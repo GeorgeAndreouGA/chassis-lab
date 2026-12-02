@@ -49,6 +49,13 @@ licences. The whole app is about 255 kB gzipped.
   light pools on the floor.
 - **Motion:** Ackermann steering, driving on a rolling road with body pitch and
   roll, a turntable, and a hoist for the underbody view.
+- **Engine sound and horn:** a live-synthesized engine for each car in the lineup
+  (911 GT3 flat-6, GT-R twin-turbo V6, Huracán V10, Corvette C8 V8, Supra 2JZ,
+  RX-7 rotary). Pitch and timbre follow rpm, throttle and gear: starter motor,
+  free revs against the limiter, automatic upshifts with an ignition cut, turbo
+  whine and blow-off, and overrun crackle. A dual-tone horn sounds on `H`. It is
+  built from Web Audio oscillators and filters, so there are no recordings or
+  licences, and it costs almost no CPU on the Pi. Pick the car in the Sound tab.
 - **Render modes:** realistic, x-ray, clay and blueprint.
 - **Adaptive quality:** low, medium, high and ultra tiers, picked automatically
   from the GPU and frame rate, with dynamic resolution while moving and a sharp
@@ -158,10 +165,13 @@ automatic switching.
 | `L` | Exploded-view labels on/off |
 | `X` | X-ray on/off |
 | `D` | Open/close both doors |
-| `H` | Headlights |
+| `F` | Headlights |
+| `H` (hold) | Horn |
 | `,` / `.` | Left / right indicator |
 | `B` (hold) | Brake lights |
 | `R` | Start/stop the engine |
+| `W` / `↑` (hold) | Throttle: free-rev in neutral, accelerate in Drive |
+| `S` / `↓` (hold) | Brake (slows down, lights the brake lamps) |
 | `T` | Turntable |
 | `Esc` | Close the info card |
 

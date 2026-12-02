@@ -12,6 +12,7 @@ import { createCar } from './car/Car.js';
 import { Panel } from './ui/panel.js';
 import { createInfoCard } from './ui/infoCard.js';
 import { createRenderModes } from './core/renderModes.js';
+import { createAudio } from './audio/index.js';
 
 const canvas = document.getElementById('viewport');
 const renderer = createRenderer(canvas);
@@ -36,6 +37,7 @@ const app = { renderer, scene, camera, state, bus, parts, quality, materials, ui
 const car = createCar(app);
 const modes = createRenderModes(app);
 createInfoCard(document.querySelector('.info-card'), bus);
+const audio = createAudio(app);
 
 // ---------- quality tier → renderer ----------
 function applyQuality() {
@@ -143,7 +145,7 @@ const keys = {
   5: () => setView('top'),
   e: () => state.set('explode', state.get('explode') > 0.5 ? 0 : 1),
   x: () => state.set('renderMode', state.get('renderMode') === 'xray' ? 'realistic' : 'xray'),
-  h: () => state.toggle('headlights'),
+  f: () => state.toggle('headlights'), // H is the horn (audio/index.js)
   d: () => {
     const open = state.get('doorL') > 0.5 ? 0 : 1;
     state.set('doorL', open);
@@ -178,6 +180,7 @@ function frame() {
   const time = clock.elapsedTime;
   const moved = rig.update(dt);
   const animating = car.update(dt, time);
+  audio.update(dt);
   env.contactShadow.material.opacity = 1 - Math.min(1, car.anchors.root.position.y * 1.5);
   env.contactShadow.rotation.z = car.anchors.root.rotation.y;
   if (moved || animating || needsRender) {

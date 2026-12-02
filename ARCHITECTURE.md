@@ -41,6 +41,7 @@ Part descriptions for the info card go in [`src/data/parts.js`](src/data/parts.j
 | Mechanical + exploded view | `car/mechanical.js`, `car/exploded.js` | mechanical |
 | Configurator: paint, wheels, materials | `config/*`, `car/wheels.js` | configurator |
 | Vehicle lights + animations | `car/lights.js`, `car/animations.js` | lights & animations |
+| Engine sound, horn, rev counter | `audio/*`, `data/engineProfiles.js` | sound |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
 
 Shared files (`dimensions.js`, `materials.js`, `state.js`, `data/parts.js`,
