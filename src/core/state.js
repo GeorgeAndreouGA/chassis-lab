@@ -21,6 +21,9 @@ export const DEFAULTS = Object.freeze({
   brakeLights: false,
   ambientLight: true,
   ambientColor: '#ff8a3d',
+  highBeam: false,
+  indicator: 'off', // off | left | right (self-cancels when the steering returns to centre)
+  sequentialIndicators: true,
 
   // Animations (targets 0..1 unless noted)
   doorL: 0,
@@ -30,7 +33,7 @@ export const DEFAULTS = Object.freeze({
   engineRunning: false,
   driving: false,
   speedKmh: 40,
-  steer: 0, // -1..1
+  steer: 0, // -1..1, + = right turn (mean road-wheel angle = steer × 35°)
   turntable: false,
   hoist: 0,
 
