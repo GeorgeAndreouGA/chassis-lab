@@ -1,0 +1,36 @@
+# Raspberry Pi 5 (8 GB) friendly deployment.
+# The container only serves the static app; rendering happens on the Pi's GPU
+# inside the browser, so the server needs very little CPU and RAM.
+services:
+  chassis-lab:
+    build:
+      context: .
+    image: chassis-lab:latest
+    container_name: chassis-lab
+    restart: unless-stopped
+    ports:
+      - "${CHASSIS_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    deploy:
+      resources:
+        limits:
+          cpus: "${CHASSIS_CPUS:-0.50}"
+          memory: "${CHASSIS_MEMORY:-128M}"
+        reservations:
+          memory: 32M
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "2"

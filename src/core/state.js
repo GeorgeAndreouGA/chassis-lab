@@ -1,0 +1,75 @@
+/**
+ * Central car/scene state. UI writes here; modules react via state.on(key, fn).
+ * Keep every user-facing setting in DEFAULTS so it is discoverable in one place.
+ */
+export const DEFAULTS = Object.freeze({
+  // Configurator (paint, wheels, materials)
+  paintColor: '#b3121f',
+  paintFinish: 'metallic', // gloss | metallic | matte | pearl
+  wheelStyle: 'sport5', // sport5 | mesh10 | turbine | aero
+  rimSize: 19, // inches: 18 | 19 | 20
+  rimColor: '#c9ccd1',
+  caliperColor: '#d4a017',
+  leatherColor: '#3a2a22',
+  trimMaterial: 'carbon', // carbon | aluminium | wood
+
+  // Lights
+  headlights: false,
+  drl: true,
+  hazards: false,
+  brakeLights: false,
+  ambientLight: true,
+  ambientColor: '#ff8a3d',
+
+  // Animations (targets 0..1 unless noted)
+  doorL: 0,
+  doorR: 0,
+  hood: 0,
+  trunk: 0,
+  engineRunning: false,
+  driving: false,
+  speedKmh: 40,
+  steer: 0, // -1..1
+  turntable: false,
+  hoist: 0,
+
+  // Inspection
+  explode: 0, // 0..1
+  renderMode: 'realistic', // realistic | xray | clay | blueprint
+
+  // Quality
+  quality: 'auto', // auto | low | medium | high | ultra
+});
+
+export class State {
+  #values = { ...DEFAULTS };
+  #listeners = new Map();
+
+  get(key) {
+    return this.#values[key];
+  }
+
+  set(key, value) {
+    if (this.#values[key] === value) return;
+    this.#values[key] = value;
+    for (const fn of this.#listeners.get(key) ?? []) fn(value, key);
+    for (const fn of this.#listeners.get('*') ?? []) fn(value, key);
+  }
+
+  toggle(key) {
+    const v = this.get(key);
+    this.set(key, typeof v === 'number' ? (v > 0.5 ? 0 : 1) : !v);
+  }
+
+  /** Subscribe to a key ('*' for all). Calls fn immediately when `immediate` is true. */
+  on(key, fn, immediate = false) {
+    if (!this.#listeners.has(key)) this.#listeners.set(key, new Set());
+    this.#listeners.get(key).add(fn);
+    if (immediate && key !== '*') fn(this.get(key), key);
+    return () => this.#listeners.get(key)?.delete(fn);
+  }
+
+  snapshot() {
+    return { ...this.#values };
+  }
+}

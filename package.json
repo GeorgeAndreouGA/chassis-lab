@@ -1,0 +1,19 @@
+{
+  "name": "chassis-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real-time browser 3D car visualizer for engineering and education, tuned for Raspberry Pi 5.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host --port 8080"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "vite": "6.3.5"
+  }
+}
