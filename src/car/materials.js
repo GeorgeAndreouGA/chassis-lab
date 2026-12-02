@@ -28,6 +28,8 @@ export function createMaterials() {
 
     // Wheels
     rubber: new THREE.MeshStandardMaterial({ name: 'rubber', color: '#141415', roughness: 0.92 }),
+    // Tyre: map + bumpMap (tread, sidewall lettering) are painted by car/wheels.js
+    tyre: new THREE.MeshStandardMaterial({ name: 'tyre', color: '#ffffff', roughness: 0.88 }),
     rim: new THREE.MeshStandardMaterial({ name: 'rim', color: '#c9ccd1', metalness: 0.9, roughness: 0.28 }),
     caliper: new THREE.MeshStandardMaterial({ name: 'caliper', color: '#d4a017', metalness: 0.3, roughness: 0.4 }),
     brakeDisc: new THREE.MeshStandardMaterial({ name: 'brakeDisc', color: '#7d7f82', metalness: 0.85, roughness: 0.45 }),

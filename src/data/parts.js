@@ -60,4 +60,11 @@ export const PARTS = {
       'Amber turn signals flash at about 1.5 Hz (90 flashes a minute; the rules allow 60–120). Sequential indicators light up from the inside outwards, which makes the direction obvious at a glance. Side repeaters on the fenders show the signal to cars alongside.',
     specs: [['Flash rate', '90 / min'], ['Colour', 'Amber'], ['Self-cancel', 'When the steering returns to centre']],
   },
+  wheel: {
+    name: 'Wheel & tyre',
+    system: 'Wheels',
+    description:
+      'Cast aluminium rim with a performance tyre. The configurator rewrites this text with the chosen design and size.',
+    specs: [['Rim', '19 × 8.5 in'], ['Tyre', '245/40 R19 97Y'], ['Bolt pattern', '5 × 112 mm']],
+  },
 };

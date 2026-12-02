@@ -9,6 +9,7 @@ export const DEFAULTS = Object.freeze({
   wheelStyle: 'sport5', // sport5 | mesh10 | turbine | aero
   rimSize: 19, // inches: 18 | 19 | 20
   rimColor: '#c9ccd1',
+  rimFinish: 'satin', // satin | gloss | polished
   caliperColor: '#d4a017',
   leatherColor: '#3a2a22',
   trimMaterial: 'carbon', // carbon | aluminium | wood
