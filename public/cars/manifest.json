@@ -1,0 +1,1370 @@
+{
+  "version": 1,
+  "default": "porsche-911-gt3",
+  "cars": [
+    {
+      "id": "porsche-911-gt3",
+      "name": "Porsche 911 GT3",
+      "source": {
+        "sketchfabUid": "39df8be273464c6980171f5758bfde97",
+        "title": "Porsche 911 GT3 2022",
+        "url": "https://sketchfab.com/3d-models/porsche-911-gt3-2022-39df8be273464c6980171f5758bfde97",
+        "author": "kevin (ケビン)",
+        "authorUrl": "https://sketchfab.com/sohyalebret",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.573,
+        "centerX": -0.01,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "/gold_0[12]_",
+          "/red_0[14]_",
+          "/black_matt_0149_",
+          "/chrome_d_01_",
+          "/black_shiny_093_"
+        ],
+        "dropMaterials": [
+          "^logo$",
+          "^plate$"
+        ],
+        "split": {
+          "lights_glass": "xz",
+          "lights": "xz",
+          "r_lights": "xz"
+        },
+        "groups": {
+          "steeringWheel": [
+            {
+              "box": [
+                [
+                  0.17,
+                  0.68,
+                  0.17
+                ],
+                [
+                  0.63,
+                  1.16,
+                  0.37
+                ]
+              ]
+            }
+          ],
+          "brakeFL": [
+            "/black_matt_0143_",
+            {
+              "box": [
+                [
+                  0.85,
+                  0.28,
+                  1.18
+                ],
+                [
+                  1.06,
+                  0.4,
+                  1.33
+                ]
+              ]
+            }
+          ],
+          "brakeFR": [
+            "/black_matt_0166_",
+            {
+              "box": [
+                [
+                  -1.06,
+                  0.28,
+                  1.18
+                ],
+                [
+                  -0.85,
+                  0.4,
+                  1.33
+                ]
+              ]
+            }
+          ],
+          "brakeRL": [
+            "/black_matt_0145_",
+            {
+              "box": [
+                [
+                  0.85,
+                  0.3,
+                  -1.33
+                ],
+                [
+                  1.06,
+                  0.42,
+                  -1.22
+                ]
+              ]
+            }
+          ],
+          "brakeRR": [
+            "/black_matt_0160_",
+            {
+              "box": [
+                [
+                  -1.06,
+                  0.3,
+                  -1.33
+                ],
+                [
+                  -0.85,
+                  0.42,
+                  -1.22
+                ]
+              ]
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.8,
+                  0,
+                  1.05
+                ],
+                [
+                  1.25,
+                  0.55,
+                  1.83
+                ]
+              ]
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.25,
+                  0,
+                  1.05
+                ],
+                [
+                  -0.8,
+                  0.55,
+                  1.83
+                ]
+              ]
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.8,
+                  0,
+                  -1.85
+                ],
+                [
+                  1.25,
+                  0.58,
+                  -1.07
+                ]
+              ]
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.25,
+                  0,
+                  -1.85
+                ],
+                [
+                  -0.8,
+                  0.58,
+                  -1.07
+                ]
+              ]
+            }
+          ],
+          "doorL": [
+            {
+              "box": [
+                [
+                  0.72,
+                  0.3,
+                  -0.7
+                ],
+                [
+                  1.25,
+                  1.45,
+                  0.83
+                ]
+              ]
+            }
+          ],
+          "doorR": [
+            {
+              "box": [
+                [
+                  -1.25,
+                  0.3,
+                  -0.7
+                ],
+                [
+                  -0.72,
+                  1.45,
+                  0.83
+                ]
+              ]
+            }
+          ],
+          "hood": [
+            "/body_053_"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#d4500f",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "d_glass"
+          ]
+        },
+        "overrides": {
+          "glass": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.12,
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "lights_glass@FL": [
+            "head",
+            "indicatorL",
+            "drl"
+          ],
+          "lights_glass@FR": [
+            "head",
+            "indicatorR",
+            "drl"
+          ],
+          "lights@FL": [
+            "indicatorL",
+            "drl"
+          ],
+          "lights@FR": [
+            "indicatorR",
+            "drl"
+          ],
+          "r_lights@BL": [
+            "brake",
+            "indicatorL",
+            "tail"
+          ],
+          "r_lights@BR": [
+            "brake",
+            "indicatorR",
+            "tail"
+          ],
+          "d_red": [
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "pivots": {
+          "doorL": {
+            "group": "doorL",
+            "hinge": "front"
+          },
+          "doorR": {
+            "group": "doorR",
+            "hinge": "front"
+          },
+          "hood": {
+            "group": "hood",
+            "hinge": "rear"
+          }
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        }
+      },
+      "file": "cars/porsche-911-gt3/car.glb",
+      "baked": {
+        "bytes": 39173044,
+        "triangles": 2513382,
+        "sourceTriangles": 2559884,
+        "drawCalls": 119,
+        "liteTriangles": 481881,
+        "liteBytes": 4013484,
+        "materials": 36,
+        "textures": 5,
+        "size": [
+          4.573,
+          1.279,
+          2.011
+        ]
+      },
+      "class": "Sports car",
+      "specs": {
+        "length": 4573,
+        "weight": 1435,
+        "layout": "Rear engine, rear-wheel drive",
+        "power": "375 kW (510 PS)",
+        "engine": "4.0 L flat-six, naturally aspirated"
+      },
+      "fileLite": "cars/porsche-911-gt3/car-lite.glb"
+    },
+    {
+      "id": "ferrari-sf90",
+      "name": "Ferrari SF90 Stradale",
+      "source": {
+        "sketchfabUid": "cbc8440a180a4017be775ad1891bb52d",
+        "title": "Ferrari Sf90 Stradale",
+        "url": "https://sketchfab.com/3d-models/ferrari-sf90-stradale-cbc8440a180a4017be775ad1891bb52d",
+        "author": "Es-star kings",
+        "authorUrl": "https://sketchfab.com/KINGSLEY_king",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 5.06,
+        "centerX": 2,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^Stradale\\.034$"
+        ],
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  1.2,
+                  0,
+                  4.13
+                ],
+                [
+                  2.3,
+                  1.5,
+                  4.430000000000001
+                ]
+              ]
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -2,
+                  0,
+                  4.13
+                ],
+                [
+                  -0.8,
+                  1.5,
+                  4.430000000000001
+                ]
+              ]
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  1.2,
+                  0,
+                  -0.39
+                ],
+                [
+                  2.3,
+                  1.5,
+                  -0.09
+                ]
+              ]
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -2,
+                  0,
+                  -0.39
+                ],
+                [
+                  -0.8,
+                  1.5,
+                  -0.09
+                ]
+              ]
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  1.2,
+                  0,
+                  3.6
+                ],
+                [
+                  2.3,
+                  1.5,
+                  5.4
+                ]
+              ]
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -2,
+                  0,
+                  3.6
+                ],
+                [
+                  -0.8,
+                  1.5,
+                  5.4
+                ]
+              ]
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  1.2,
+                  0,
+                  -1.4
+                ],
+                [
+                  2.3,
+                  1.5,
+                  0.4
+                ]
+              ]
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -2,
+                  0,
+                  -1.4
+                ],
+                [
+                  -0.8,
+                  1.5,
+                  0.4
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#c8102e",
+        "materials": {
+          "paint": [
+            "material"
+          ],
+          "glass": [
+            "Stradale.043"
+          ]
+        },
+        "driverEye": [
+          0.07,
+          1.04,
+          -0.37
+        ],
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "overrides": {
+          "Stradale.044": {
+            "map": null,
+            "emissiveMap": null,
+            "color": "#06080b",
+            "emissive": "#0a1018"
+          },
+          "Stradale.049": {
+            "color": "#1c1c1e",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Stradale.040": {
+            "emissive": "#000000"
+          },
+          "Stradale.046": {
+            "emissive": "#000000"
+          }
+        },
+        "lights": {
+          "Stradale.040": [
+            "head",
+            "drl"
+          ],
+          "Stradale.046": [
+            "tail",
+            "brake"
+          ]
+        }
+      },
+      "class": "Hypercar",
+      "specs": {
+        "length": 4710,
+        "weight": 1570,
+        "layout": "Mid engine, all-wheel drive, plug-in hybrid",
+        "power": "735 kW (1000 PS) combined",
+        "engine": "4.0 L twin-turbo V8 + three electric motors"
+      },
+      "file": "cars/ferrari-sf90/car.glb",
+      "fileLite": "cars/ferrari-sf90/car-lite.glb",
+      "baked": {
+        "bytes": 6335508,
+        "triangles": 828540,
+        "sourceTriangles": 830710,
+        "drawCalls": 48,
+        "liteTriangles": 434288,
+        "liteBytes": 3401696,
+        "materials": 28,
+        "textures": 6,
+        "size": [
+          5.06,
+          1.234,
+          2.229
+        ]
+      }
+    },
+    {
+      "id": "ferrari-f40",
+      "name": "Ferrari F40",
+      "source": {
+        "sketchfabUid": "52a66c41cfcd4f999fb1b1c49bf24d70",
+        "title": "Ferrari f40",
+        "url": "https://sketchfab.com/3d-models/ferrari-f40-52a66c41cfcd4f999fb1b1c49bf24d70",
+        "author": "Black Snow",
+        "authorUrl": "https://sketchfab.com/BlackSnow02",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.358,
+        "centerX": 0.02,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [],
+        "dropMaterials": [
+          "^F40_Logos$"
+        ],
+        "split": {
+          "super_signal_L": "xz",
+          "super_brakelight": "z",
+          "F40_Headlights": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.45,
+                  0,
+                  0.85
+                ],
+                [
+                  1.2,
+                  0.75,
+                  1.7
+                ]
+              ],
+              "material": "^(F40_Rrims|Scene_-_Root\\.002)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.2,
+                  0,
+                  0.85
+                ],
+                [
+                  -0.45,
+                  0.75,
+                  1.7
+                ]
+              ],
+              "material": "^(F40_Rrims|Scene_-_Root\\.002)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.45,
+                  0,
+                  -1.7
+                ],
+                [
+                  1.2,
+                  0.75,
+                  -0.8
+                ]
+              ],
+              "material": "^(F40_Rrims|Scene_-_Root\\.002)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.2,
+                  0,
+                  -1.7
+                ],
+                [
+                  -0.45,
+                  0.75,
+                  -0.8
+                ]
+              ],
+              "material": "^(F40_Rrims|Scene_-_Root\\.002)$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.45,
+                  0,
+                  0.85
+                ],
+                [
+                  1.2,
+                  0.75,
+                  1.7
+                ]
+              ],
+              "material": "^F40_Brake$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.2,
+                  0,
+                  0.85
+                ],
+                [
+                  -0.45,
+                  0.75,
+                  1.7
+                ]
+              ],
+              "material": "^F40_Brake$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.45,
+                  0,
+                  -1.7
+                ],
+                [
+                  1.2,
+                  0.75,
+                  -0.8
+                ]
+              ],
+              "material": "^F40_Brake$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.2,
+                  0,
+                  -1.7
+                ],
+                [
+                  -0.45,
+                  0.75,
+                  -0.8
+                ]
+              ],
+              "material": "^F40_Brake$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4358,
+        "weight": 1100,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "351 kW (478 PS)",
+        "engine": "2.9 L twin-turbo V8"
+      },
+      "file": "cars/ferrari-f40/car.glb",
+      "baked": {
+        "bytes": 1798708,
+        "triangles": 243604,
+        "sourceTriangles": 245552,
+        "drawCalls": 46,
+        "materials": 37,
+        "textures": 0,
+        "size": [
+          4.358,
+          1.127,
+          2.031
+        ]
+      },
+      "runtime": {
+        "paintColor": "#c4100c",
+        "materials": {
+          "paint": [
+            "material"
+          ],
+          "glass": [
+            "F40_Glass",
+            "F40_Window"
+          ]
+        },
+        "overrides": {
+          "F40_Headlights@L": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.2,
+            "depthWrite": false
+          },
+          "F40_Headlights@R": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.2,
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "super_headlight": [
+            "head",
+            "drl"
+          ],
+          "super_signal_L@FL": [
+            "indicatorL"
+          ],
+          "super_signal_L@FR": [
+            "indicatorR"
+          ],
+          "super_signal_L@BL": [
+            "indicatorL"
+          ],
+          "super_signal_L@BR": [
+            "indicatorR"
+          ],
+          "super_brakelight@L": [
+            "brake",
+            "tail"
+          ],
+          "super_brakelight@R": [
+            "brake",
+            "tail"
+          ],
+          "super_reverselight": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.15,
+          0.95,
+          -0.29
+        ]
+      }
+    },
+    {
+      "id": "ferrari-laferrari",
+      "name": "Ferrari LaFerrari",
+      "source": {
+        "sketchfabUid": "f75b682bb0de4a14b3b6c1f52862ca48",
+        "title": "2013 Ferrari laferrari",
+        "url": "https://sketchfab.com/3d-models/2013-ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48",
+        "author": "XENVOR creations",
+        "authorUrl": "https://sketchfab.com/srineshchethiya",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-z",
+        "up": "+y",
+        "lengthM": 4.702,
+        "centerX": 0.04,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [],
+        "dropMaterials": [
+          "^Logos$",
+          "^Rear_logo$",
+          "^Seets_logo$",
+          "^Inside_stickers$",
+          "^Material\\.(113|116|119|122)$"
+        ],
+        "split": {
+          "Front_headlights.001": "z",
+          "Rear_headlights": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  -1.6
+                ],
+                [
+                  -0.6,
+                  0.75,
+                  -0.85
+                ]
+              ],
+              "not": "^Material\\.14[4-7]$"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  -1.6
+                ],
+                [
+                  -0.6,
+                  0.75,
+                  -0.85
+                ]
+              ],
+              "material": "^Material\\.14[4-7]$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  0.6,
+                  0,
+                  -1.6
+                ],
+                [
+                  1.1,
+                  0.75,
+                  -0.85
+                ]
+              ],
+              "not": "^Material\\.14[4-7]$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  0.6,
+                  0,
+                  -1.6
+                ],
+                [
+                  1.1,
+                  0.75,
+                  -0.85
+                ]
+              ],
+              "material": "^Material\\.14[4-7]$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  0.9
+                ],
+                [
+                  -0.6,
+                  0.75,
+                  1.65
+                ]
+              ],
+              "not": "^Material\\.14[4-7]$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  0.9
+                ],
+                [
+                  -0.6,
+                  0.75,
+                  1.65
+                ]
+              ],
+              "material": "^Material\\.14[4-7]$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  0.6,
+                  0,
+                  0.9
+                ],
+                [
+                  1.1,
+                  0.75,
+                  1.65
+                ]
+              ],
+              "not": "^Material\\.14[4-7]$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  0.6,
+                  0,
+                  0.9
+                ],
+                [
+                  1.1,
+                  0.75,
+                  1.65
+                ]
+              ],
+              "material": "^Material\\.14[4-7]$"
+            }
+          ]
+        }
+      },
+      "class": "Hypercar",
+      "specs": {
+        "length": 4702,
+        "weight": 1255,
+        "layout": "Mid engine, rear-wheel drive, hybrid",
+        "power": "708 kW (963 PS) combined",
+        "engine": "6.3 L V12 + electric motor (HY-KERS)"
+      },
+      "file": "cars/ferrari-laferrari/car.glb",
+      "fileLite": "cars/ferrari-laferrari/car-lite.glb",
+      "baked": {
+        "bytes": 5135728,
+        "triangles": 562826,
+        "sourceTriangles": 587310,
+        "drawCalls": 79,
+        "liteTriangles": 434754,
+        "liteBytes": 3335704,
+        "materials": 79,
+        "textures": 2,
+        "size": [
+          4.702,
+          1.125,
+          2.102
+        ]
+      },
+      "runtime": {
+        "paintColor": "#b00c0c",
+        "materials": {
+          "paint": [
+            "Body"
+          ],
+          "glass": [
+            "Glasses"
+          ]
+        },
+        "overrides": {
+          "head_lights_glasses.002": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.15,
+            "depthWrite": false
+          },
+          "Front_headlights.001@L": {
+            "emissive": "#000000"
+          },
+          "Front_headlights.001@R": {
+            "emissive": "#000000"
+          },
+          "break_lights.001": {
+            "emissive": "#000000"
+          },
+          "tail_lights": {
+            "emissive": "#000000"
+          },
+          "red_light": {
+            "emissive": "#000000"
+          }
+        },
+        "lights": {
+          "Front_headlights.001@L": [
+            "head",
+            "drl"
+          ],
+          "Front_headlights.001@R": [
+            "head",
+            "drl"
+          ],
+          "Rear_headlights@L": [
+            "tail",
+            "brake"
+          ],
+          "Rear_headlights@R": [
+            "tail",
+            "brake"
+          ],
+          "tail_lights": [
+            "tail"
+          ],
+          "break_lights.001": [
+            "brake"
+          ],
+          "red_light": [
+            "brake"
+          ],
+          "run_lights": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.32,
+          0.86,
+          -0.325
+        ]
+      }
+    },
+    {
+      "id": "lamborghini-revuelto",
+      "name": "Lamborghini Revuelto",
+      "source": {
+        "sketchfabUid": "669d08892c9048e0897b053ab3f8e251",
+        "title": "Revuelto 3.0™️",
+        "url": "https://sketchfab.com/3d-models/revuelto-30tm-669d08892c9048e0897b053ab3f8e251",
+        "author": "SDC PERFORMANCE™️",
+        "authorUrl": "https://sketchfab.com/Lambo_SC04",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-x",
+        "up": "+y",
+        "lengthM": 5.15,
+        "centerX": 0.7,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^PZEO$",
+          "^Material\\.08[234]$"
+        ],
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  -2.8,
+                  -0.8,
+                  0.55
+                ],
+                [
+                  -1.8,
+                  0.15,
+                  1.5
+                ]
+              ],
+              "material": "^(pneu\\.005|Rim_Texture|CRBN_JANTE|visse\\.002|Material\\.01[234]|BLEU_DETAILS\\.002|BLACK|Material\\.065)$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  -2.8,
+                  -0.8,
+                  0.55
+                ],
+                [
+                  -1.8,
+                  0.15,
+                  1.5
+                ]
+              ],
+              "material": "^plaquette_de_frein\\.002$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -2.8,
+                  -0.8,
+                  -1.5
+                ],
+                [
+                  -1.8,
+                  0.15,
+                  -0.55
+                ]
+              ],
+              "material": "^(pneu\\.005|Rim_Texture|CRBN_JANTE|visse\\.002|Material\\.01[234]|BLEU_DETAILS\\.002|BLACK|Material\\.065)$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -2.8,
+                  -0.8,
+                  -1.5
+                ],
+                [
+                  -1.8,
+                  0.15,
+                  -0.55
+                ]
+              ],
+              "material": "^plaquette_de_frein\\.002$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.4,
+                  -0.8,
+                  0.55
+                ],
+                [
+                  1.4,
+                  0.15,
+                  1.5
+                ]
+              ],
+              "material": "^(pneu\\.005|Rim_Texture|CRBN_JANTE|visse\\.002|Material\\.01[234]|BLEU_DETAILS\\.002|BLACK|Material\\.065)$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.4,
+                  -0.8,
+                  0.55
+                ],
+                [
+                  1.4,
+                  0.15,
+                  1.5
+                ]
+              ],
+              "material": "^plaquette_de_frein\\.002$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  0.4,
+                  -0.8,
+                  -1.5
+                ],
+                [
+                  1.4,
+                  0.15,
+                  -0.55
+                ]
+              ],
+              "material": "^(pneu\\.005|Rim_Texture|CRBN_JANTE|visse\\.002|Material\\.01[234]|BLEU_DETAILS\\.002|BLACK|Material\\.065)$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  0.4,
+                  -0.8,
+                  -1.5
+                ],
+                [
+                  1.4,
+                  0.15,
+                  -0.55
+                ]
+              ],
+              "material": "^plaquette_de_frein\\.002$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#e8650f",
+        "materials": {
+          "paint": [
+            "Material.072",
+            "Material.073"
+          ],
+          "glass": [
+            "Material.086"
+          ]
+        },
+        "overrides": {
+          "Material.003": {
+            "emissive": "#000000"
+          },
+          "Material.085": {
+            "emissive": "#000000"
+          },
+          "Material.045": {
+            "emissive": "#000000"
+          }
+        },
+        "lights": {
+          "Material.003": [
+            "head",
+            "drl"
+          ],
+          "Material.085": [
+            "tail",
+            "brake"
+          ],
+          "Material.045": [
+            "tail"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        }
+      },
+      "file": "cars/lamborghini-revuelto/car.glb",
+      "fileLite": "cars/lamborghini-revuelto/car-lite.glb",
+      "baked": {
+        "bytes": 11350468,
+        "triangles": 1320904,
+        "sourceTriangles": 1395332,
+        "drawCalls": 65,
+        "liteTriangles": 438118,
+        "liteBytes": 2690608,
+        "materials": 32,
+        "textures": 1,
+        "size": [
+          5.15,
+          1.128,
+          2.309
+        ]
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4947,
+        "weight": 1772,
+        "layout": "Mid engine, all-wheel drive, plug-in hybrid",
+        "power": "747 kW (1015 PS) combined",
+        "engine": "6.5 L V12 + three electric motors"
+      }
+    }
+  ]
+}

@@ -11,7 +11,11 @@ import { createMaterials } from './car/materials.js';
 import { createCar } from './car/Car.js';
 import { Panel } from './ui/panel.js';
 import { createInfoCard } from './ui/infoCard.js';
+import { createCredits } from './ui/credits.js';
+import { createCarPicker } from './ui/carPicker.js';
+import { loadManifest } from './car/model.js';
 import { createRenderModes } from './core/renderModes.js';
+import { createAudio } from './audio/index.js';
 
 const canvas = document.getElementById('viewport');
 const renderer = createRenderer(canvas);
@@ -36,6 +40,7 @@ const app = { renderer, scene, camera, state, bus, parts, quality, materials, ui
 const car = createCar(app);
 const modes = createRenderModes(app);
 createInfoCard(document.querySelector('.info-card'), bus);
+const audio = createAudio(app);
 
 // ---------- quality tier → renderer ----------
 function applyQuality() {
@@ -82,9 +87,6 @@ ui.section('Lights', 'Exterior')
   .toggle('drl', 'Daytime running lights')
   .toggle('brakeLights', 'Brake lights')
   .toggle('hazards', 'Hazard lights');
-ui.section('Lights', 'Cabin')
-  .toggle('ambientLight', 'Ambient lighting')
-  .swatches('ambientColor', ['#ff8a3d', '#3da5ff', '#b04dff', '#38e6a0', '#ffffff']);
 
 ui.section('Motion', 'Body')
   .toggle('doorL', 'Driver door')
@@ -158,7 +160,7 @@ const keys = {
   5: () => setView('top'),
   e: () => state.set('explode', state.get('explode') > 0.5 ? 0 : 1),
   x: () => state.set('renderMode', state.get('renderMode') === 'xray' ? 'realistic' : 'xray'),
-  h: () => state.toggle('headlights'),
+  f: () => state.toggle('headlights'), // H is the horn (audio/index.js)
   d: () => {
     const open = state.get('doorL') > 0.5 ? 0 : 1;
     state.set('doorL', open);
@@ -193,10 +195,13 @@ function frame() {
   const time = clock.elapsedTime;
   const moved = rig.update(dt);
   const animating = car.update(dt, time);
+  audio.update(dt);
+  // full-detail model when still, light copy while moving (model.js)
+  const lodChanged = car.model.setMoving?.(moved || animating) ?? false;
   env.contactShadow.material.opacity = 1 - Math.min(1, car.anchors.root.position.y * 1.5);
   env.contactShadow.rotation.z = car.anchors.root.rotation.y;
   env.platform.rotation.z = car.anchors.root.rotation.y;
-  if (moved || animating || needsRender) {
+  if (moved || animating || needsRender || lodChanged) {
     if (quality.pixelRatio !== lastPixelRatio) {
       lastPixelRatio = quality.pixelRatio;
       renderer.setPixelRatio(lastPixelRatio);
@@ -204,7 +209,9 @@ function frame() {
     if (selection) selBox.box.setFromObject(selection);
     const t0 = performance.now();
     quality.beginFrame();
-    env.beforeRender(camera);
+    // floor mirror pass (garage) draws the light copy of the car
+    if (car.model.withLod) car.model.withLod('lite', () => env.beforeRender(camera));
+    else env.beforeRender(camera);
     modes.render();
     quality.endFrame(dt * 1000, moved || animating);
     needsRender = false;
@@ -213,9 +220,28 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
+// ---------- the car model arrives async ----------
+createCarPicker(document.querySelector('.topbar'), loadManifest);
+createCredits(document.querySelector('.topbar'), loadManifest);
+const loaderEl = document.querySelector('.loader');
+bus.on('car:loaded', (info) => {
+  document.querySelector('.brand small').textContent = info.name;
+  document.title = `${info.name} · Chassis Lab`;
+  // only offer the panels this model can open
+  for (const k of ['doorL', 'doorR', 'hood', 'trunk']) {
+    const row = document.querySelector(`.panel .row[data-key="${k}"]`);
+    if (row) row.hidden = !car.model.openable?.has(k);
+  }
+  loaderEl.classList.add('done');
+  invalidate();
+});
+bus.on('car:error', () => {
+  loaderEl.classList.add('failed');
+  loaderEl.querySelector('span').textContent = 'Could not load the car model. Check the browser console.';
+});
+
 applyQuality();
 setView('exterior');
-document.querySelector('.loader').classList.add('done');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.

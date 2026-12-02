@@ -11,8 +11,8 @@ import { clamp, damp } from '../core/math.js';
  *
  *  - Closing panels run on damped springs. Doors swing on an inclined hinge axis
  *    (they rise slightly as they open), overshoot a touch against the check strap
- *    and bounce off the seal when slammed. Hood and trunk ease like gas struts and
- *    show the struts themselves.
+ *    and bounce off the seal when slammed. Hood and trunk ease like gas struts.
+ *    Which panels open depends on the car model (model.js `pivots`).
  *  - Steering uses true Ackermann geometry: the inner front wheel turns more than
  *    the outer one so all four wheels roll around one turn centre. Each wheel spins
  *    at its own speed (the differential at work) and the steering wheel turns at a
@@ -81,7 +81,7 @@ class Spring {
 }
 
 export function createAnimations(ctx) {
-  const { anchors, state, materials: M, ui } = ctx;
+  const { anchors, state, ui } = ctx;
 
   const doorL = new Spring(5.2, 0.62, 0.18);
   const doorR = new Spring(5.2, 0.62, 0.18);
@@ -103,9 +103,6 @@ export function createAnimations(ctx) {
   // ---------- door hinge axes (inclined) ----------
   const axisR = new THREE.Vector3(0, Math.cos(DOOR_TILT), -Math.sin(DOOR_TILT));
   const axisL = new THREE.Vector3(0, Math.cos(DOOR_TILT), Math.sin(DOOR_TILT));
-
-  // ---------- gas struts (hood, trunk) ----------
-  const struts = createStruts(ctx);
 
   // ---------- sprung mass (body roll / pitch / idle shake) ----------
   const sprung = [anchors.body, anchors.interior, anchors.mechanical];
@@ -150,7 +147,6 @@ export function createAnimations(ctx) {
       anchors.doorL.quaternion.setFromAxisAngle(axisL, -doorL.x * DOOR_MAX);
       anchors.hood.rotation.z = hood.x * HOOD_MAX;
       anchors.trunk.rotation.z = -trunk.x * TRUNK_MAX;
-      struts.update(hood.x, trunk.x, state.get('explode'));
 
       // ----- hoist / turntable -----
       if (hoist.step(state.get('hoist'), dt)) changed = true;
@@ -166,12 +162,16 @@ export function createAnimations(ctx) {
       // ----- steering (Ackermann) -----
       if (steer.step(clamp(state.get('steer'), -1, 1), dt)) changed = true;
       const delta = steer.x * STEER_MAX; // bicycle-model angle, + = right
-      const L = DIM.wheelbase;
+      // geometry of the loaded car (corners sit on its real wheel centres)
+      const C0 = anchors.corners;
+      const L = C0.FL.group.position.x - C0.RL.group.position.x || DIM.wheelbase;
+      const track = Math.abs(C0.FL.group.position.z - C0.FR.group.position.z) || DIM.track;
+      const wheelR = ctx.carModel?.wheelRadius ?? DIM.wheelRadius;
       // signed lateral position of the turn centre on the rear-axle line (+Z = right)
       const C = Math.abs(delta) > 1e-5 ? L / Math.tan(delta) : Infinity;
       for (const c of Object.values(anchors.corners)) {
         if (!c.front) continue;
-        const z = (c.side * DIM.track) / 2;
+        const z = (c.side * track) / 2;
         const a = Number.isFinite(C) ? Math.atan(L / (C - z)) : 0;
         c.steer.rotation.y = -a; // rotation +Y turns the wheel to the left
       }
@@ -195,11 +195,11 @@ export function createAnimations(ctx) {
       if (speed > 0) {
         changed = true;
         for (const c of Object.values(anchors.corners)) {
-          const z = (c.side * DIM.track) / 2;
+          const z = (c.side * track) / 2;
           const dx = c.front ? L : 0;
           const r = Number.isFinite(C) ? Math.hypot(dx, C - z) : 1;
           const v = Number.isFinite(C) ? Math.abs(yawRate) * r : speed;
-          wheelPhase[c.id] += (v / DIM.wheelRadius) * dt;
+          wheelPhase[c.id] += (v / wheelR) * dt;
           c.spin.rotation.z = c.side > 0 ? -wheelPhase[c.id] : wheelPhase[c.id];
         }
         // car pose on the ground: heading along +X, + yaw turns toward +Z
@@ -235,53 +235,6 @@ export function createAnimations(ctx) {
 }
 
 // ---------------------------------------------------------------------------
-
-/** Two gas struts each for hood and trunk, re-aimed every frame the lids move. */
-function createStruts(ctx) {
-  const { anchors, materials: M } = ctx;
-  const cylGeo = new THREE.CylinderGeometry(0.011, 0.011, 1, 12);
-  cylGeo.translate(0, 0.5, 0);
-  const rodGeo = new THREE.CylinderGeometry(0.0045, 0.0045, 1, 8);
-  rodGeo.translate(0, 0.5, 0);
-  const CYL = 0.22;
-  const items = [];
-  const add = (lid, bodyPt, lidPtCar) => {
-    const cyl = new THREE.Mesh(cylGeo, M.blackGloss);
-    const rod = new THREE.Mesh(rodGeo, M.chrome);
-    cyl.name = rod.name = 'gas-strut';
-    cyl.visible = rod.visible = false;
-    anchors.body.add(cyl, rod);
-    items.push({ lid, cyl, rod, base: new THREE.Vector3(...bodyPt), lidLocal: new THREE.Vector3(...lidPtCar).sub(lid.position) });
-  };
-  for (const z of [0.44, -0.44]) {
-    add(anchors.hood, [DIM.hoodX[0] + 0.1, 0.66, z * 1.12], [DIM.hoodX[0] + 0.38, anchors.hood.position.y - 0.03, z]);
-    add(anchors.trunk, [DIM.trunkX[1] - 0.1, 0.72, z * 1.12], [DIM.trunkX[1] - 0.3, anchors.trunk.position.y - 0.03, z]);
-  }
-  const top = new THREE.Vector3();
-  const dir = new THREE.Vector3();
-  const up = new THREE.Vector3(0, 1, 0);
-  return {
-    update(hoodOpen, trunkOpen, explode) {
-      for (const s of items) {
-        const open = s.lid === anchors.hood ? hoodOpen : trunkOpen;
-        const show = open > 0.02 && explode < 0.01;
-        s.cyl.visible = s.rod.visible = show;
-        if (!show) continue;
-        // lid point in body space (lid pivots are direct children of body)
-        top.copy(s.lidLocal).applyQuaternion(s.lid.quaternion).add(s.lid.position);
-        dir.subVectors(top, s.base);
-        const len = dir.length();
-        dir.divideScalar(len);
-        s.cyl.position.copy(s.base);
-        s.cyl.quaternion.setFromUnitVectors(up, dir);
-        s.cyl.scale.set(1, Math.min(CYL, len * 0.6), 1);
-        s.rod.position.copy(top);
-        s.rod.quaternion.setFromUnitVectors(up, dir.negate());
-        s.rod.scale.set(1, Math.max(0.01, len - CYL * 0.5), 1);
-      }
-    },
-  };
-}
 
 /**
  * "Rolling road": a floor disc that fades in while driving and draws a grid that

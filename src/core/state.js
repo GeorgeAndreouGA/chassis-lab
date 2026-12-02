@@ -6,7 +6,7 @@ export const DEFAULTS = Object.freeze({
   // Configurator (paint, wheels, materials)
   paintColor: '#b3121f',
   paintFinish: 'metallic', // gloss | metallic | matte | pearl
-  wheelStyle: 'sport5', // sport5 | mesh10 | turbine | aero
+  wheelStyle: 'factory', // factory (the model's own) | sport5 | mesh10 | turbine | aero
   rimSize: 19, // inches: 18 | 19 | 20
   rimColor: '#c9ccd1',
   rimFinish: 'satin', // satin | gloss | polished
@@ -37,6 +37,12 @@ export const DEFAULTS = Object.freeze({
   turntable: false,
   hoist: 0,
   engineSlowMo: 0.1, // engine animation speed as a fraction of real rpm (0.02..1)
+
+  // Sound (src/audio/): engine + horn are synthesized live, see data/engineProfiles.js
+  engineProfile: 'gt3', // gt3 | gtr | huracan | c8 | supra | rx7 | chassis
+  sound: true,
+  soundVolume: 0.7, // 0..1
+  revCounter: true, // rev counter overlay while the engine runs
 
   // Inspection
   explode: 0, // 0..1

@@ -1,0 +1,23 @@
+/* Rev counter overlay (src/audio/index.js). Flat fill, no blur: cheap on the Pi. */
+.tach {
+  position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%);
+  width: min(420px, calc(100% - 32px)); padding: 8px 12px 7px;
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.tach[hidden] { display: none; }
+.tach-bar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.tach-fill {
+  position: absolute; inset: 0; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent) 0%, #7fe3ff 70%, #ffb347 88%, #ff3b30 100%);
+}
+.tach-red { position: absolute; top: 0; bottom: 0; right: 0; background: rgba(255, 59, 48, 0.35); }
+.tach.redline .tach-bar { box-shadow: 0 0 10px rgba(255, 59, 48, 0.6); }
+.tach-row { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.tach-row small { margin-right: 8px; }
+.tach-gear { font-size: 20px; font-weight: 700; color: var(--text); min-width: 1.4em; }
+.tach-rpm, .tach-speed { font-size: 15px; color: var(--text); }
+.tach.redline .tach-rpm { color: #ff6a5f; }
+.tach-name { margin-left: auto; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 900px) { .tach { bottom: calc(42% + 28px); } }
+.seg button { white-space: nowrap; }
