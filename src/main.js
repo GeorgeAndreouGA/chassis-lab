@@ -202,4 +202,4 @@ document.querySelector('.loader').classList.add('done');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.
-window.chassis = { app, car, rig, setView };
+window.chassis = { THREE, app, car, rig, setView };
