@@ -34,7 +34,7 @@ export const DIM = Object.freeze({
   rearWindowBaseX: -1.5,
 
   // Cabin
-  driverEye: [-0.3, 1.08, -0.38],
+  driverEye: [-0.32, 1.15, -0.38],
   frontSeatX: -0.2,
   rearSeatX: -0.95,
   seatZ: 0.38,
