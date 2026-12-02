@@ -13,7 +13,7 @@ export const VIEWS = {
   side: { pos: [0, 1.0, 7.0], target: [0, 0.6, 0] },
   top: { pos: [0.01, 8.5, 0.0], target: [0, 0.4, 0] },
   engine: { pos: [3.1, 2.1, 1.6], target: [1.3, 0.5, 0] },
-  cabin: { pos: DIM.driverEye, target: [DIM.driverEye[0] + 1, DIM.driverEye[1] - 0.12, DIM.driverEye[2]], cabin: true },
+  cabin: { pos: DIM.driverEye, target: [DIM.driverEye[0] + 1, DIM.driverEye[1] - 0.06, DIM.driverEye[2]], cabin: true },
   underbody: { pos: [2.6, 0.35, 2.4], target: [0, 1.4, 0], hoist: 1 },
 };
 
