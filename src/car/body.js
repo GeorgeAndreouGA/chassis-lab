@@ -25,11 +25,11 @@ const baseBottom = monotone([
   [-2.25, 0.4], [-2.15, 0.27], [-1.95, 0.215], [1.95, 0.215], [2.12, 0.25], [2.25, 0.33],
 ]);
 const roofCurve = monotone([
-  [-1.62, 0.86], [-1.35, 1.03], [-1.0, 1.21], [-0.6, 1.33], [-0.2, 1.37],
-  [0.15, 1.36], [0.45, 1.28], [0.75, 1.1], [1.06, 0.84],
+  [-1.66, 0.8], [-1.4, 0.98], [-1.0, 1.17], [-0.6, 1.29], [-0.2, 1.33],
+  [0.15, 1.32], [0.45, 1.25], [0.75, 1.07], [1.08, 0.78],
 ]);
 
-const U_BELT = 0.172; // section parameter where the greenhouse meets the body
+const U_BELT = 0.085; // section parameter where the greenhouse meets the body
 const AXLES = [DIM.axleFrontX, DIM.axleRearX];
 const G = 0.0035; // panel gap half-width along x (m)
 const GU = 0.0022; // panel gap half-width around the section (u)
@@ -100,14 +100,13 @@ function findGreenhouseSpan() {
 }
 
 // ---------- classification of loft quads into panels ----------
-function inU(u, u0, u1) {
-  // supports ranges that wrap below 0
-  const uu = u0 < 0 && u > 0.5 ? u - 1 : u;
-  return uu;
+/** Maps u into the range's frame so ranges that wrap below 0 work. */
+function inU(u, u0) {
+  return u0 < 0 && u > 0.5 ? u - 1 : u;
 }
 
 function panel(x, u, x0, x1, u0, u1, key) {
-  const uu = inU(u, u0, u1);
+  const uu = inU(u, u0);
   if (x < x0 - G || x > x1 + G || uu < u0 - GU || uu > u1 + GU) return null;
   if (x < x0 + G || x > x1 - G || uu < u0 + GU || uu > u1 - GU) return 'gap';
   return key;
@@ -156,17 +155,17 @@ export function createBody(ctx) {
   });
 
   const ghStations = samples(ghX0, ghX1, Math.round(110 * detail), [dx0, dx1, -0.98, 0.2]);
-  const ghAround = samples(0, 1, Math.round(56 * detail), [0.22, 0.28, 0.72, 0.78]);
+  const ghAround = samples(0, 1, Math.round(64 * detail), [0.2, 0.25, 0.75, 0.8]);
   const upper = loft({
     stations: ghStations,
     around: ghAround,
     section: greenhouseSection,
     closed: false,
     classify(x, u) {
-      const right = u < 0.22;
-      const left = u > 0.78;
+      const right = u < 0.2;
+      const left = u > 0.8;
       if (!right && !left) {
-        if ((u >= 0.22 && u <= 0.28) || (u >= 0.72 && u <= 0.78)) return 'roof'; // roof rails / A-pillars
+        if (u <= 0.25 || u >= 0.75) return 'roof'; // roof rails, running down as A-pillars
         return x > -0.98 && x < 0.2 ? 'roof' : 'glass';
       }
       if (x > dx0 && x < dx1) return right ? 'doorR_glass' : 'doorL_glass';
@@ -240,25 +239,52 @@ function addDetails(ctx, shell) {
   for (const [pivot, side] of [[anchors.doorR, 1], [anchors.doorL, -1]]) {
     const mirror = new THREE.Group();
     const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), M.paint);
-    cap.scale.set(0.1, 0.055, 0.09);
+    cap.scale.set(0.075, 0.05, 0.115);
     const glass = new THREE.Mesh(new THREE.CircleGeometry(1, 24), M.chrome);
-    glass.scale.set(0.075, 0.042, 1);
-    glass.rotation.y = -Math.PI / 2;
-    glass.position.x = -0.07;
+    glass.rotation.set(0, -Math.PI / 2, 0);
+    glass.scale.set(0.1, 0.038, 1);
+    glass.position.x = -0.052;
     const stalk = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.08), M.blackPlastic);
     stalk.position.set(0.01, -0.03, -side * 0.06);
     mirror.add(cap, glass, stalk);
-    lowerSection(0.72, side > 0 ? U_BELT : 0.5 - U_BELT, p);
-    mirror.position.set(p.x, p.y + 0.06, p.z + side * 0.1).sub(pivot.position);
+    lowerSection(0.8, side > 0 ? U_BELT : 0.5 - U_BELT, p);
+    mirror.position.set(0.8, p.y + 0.09, side * (halfWidth(0.8) + 0.07)).sub(pivot.position);
     pivot.add(mirror);
   }
 
+  // firewall (engine bay | cabin) and rear bulkhead (cabin | trunk), cut to the body section
+  const bulkhead = (x, yMax) => {
+    const shape = new THREE.Shape();
+    const n = 48;
+    for (let i = 0; i <= n; i++) {
+      // walk the lower half of the section from right side to left side
+      const u = -U_BELT + ((0.5 + 2 * U_BELT) * i) / n;
+      lowerSection(x, (u + 1) % 1, p);
+      const y = Math.min(p.y, yMax);
+      const z = p.z * 0.985;
+      if (i === 0) shape.moveTo(z, y);
+      else shape.lineTo(z, y);
+    }
+    shape.closePath();
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), M.paintInner.clone());
+    m.material.side = THREE.DoubleSide;
+    m.rotation.y = Math.PI / 2;
+    m.position.x = x;
+    m.name = 'bulkhead';
+    return m;
+  };
+  shell.add(bulkhead(DIM.windshieldBaseX + 0.02, topCurve(DIM.windshieldBaseX) - 0.02));
+  shell.add(bulkhead(DIM.trunkX[1] + 0.03, topCurve(DIM.trunkX[1]) - 0.03));
+
   // front grille + lower intake (dark recess set into the nose)
-  const grille = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.95, 6, 16), M.grille);
+  const grille = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.62, 6, 16), M.grille);
   grille.rotation.x = Math.PI / 2;
-  grille.scale.set(1, 1, 0.9);
-  grille.position.set(2.205, 0.37, 0);
+  grille.scale.set(0.6, 1, 1);
+  grille.position.set(2.2, 0.36, 0);
   shell.add(grille);
+  const splitter = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.018, 1.3), M.blackGloss);
+  splitter.position.set(2.16, 0.24, 0);
+  shell.add(splitter);
 
   // wheel arch liners
   const linerGeo = new THREE.CylinderGeometry(DIM.archRadius - 0.01, DIM.archRadius - 0.01, 0.34, 32, 1, true, -Math.PI / 2, Math.PI);
@@ -268,10 +294,6 @@ function addDetails(ctx, shell) {
   for (const xa of AXLES) {
     for (const side of [1, -1]) {
       const liner = new THREE.Mesh(linerGeo, linerMat);
-      liner.rotation.x = Math.PI / 2;
-      liner.rotation.z = Math.PI;
-      liner.rotation.y = Math.PI / 2;
-      liner.position.set(xa, DIM.wheelRadius, side * (halfWidth(xa) - 0.2));
       liner.rotation.set(Math.PI / 2, 0, 0);
       liner.position.set(xa, DIM.wheelRadius, side * (halfWidth(xa) - 0.19));
       shell.add(liner);

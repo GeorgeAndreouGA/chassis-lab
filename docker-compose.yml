@@ -16,12 +16,12 @@ services:
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
-    pids_limit: 64
     deploy:
       resources:
         limits:
           cpus: "${CHASSIS_CPUS:-0.50}"
           memory: "${CHASSIS_MEMORY:-128M}"
+          pids: 64
         reservations:
           memory: 32M
     healthcheck:
