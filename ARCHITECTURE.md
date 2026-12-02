@@ -42,6 +42,7 @@ Part descriptions for the info card go in [`src/data/parts.js`](src/data/parts.j
 | Configurator: paint, wheels, materials | `config/*`, `car/wheels.js` | configurator |
 | Vehicle lights + animations | `car/lights.js`, `car/animations.js` | lights & animations |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
+| Garage environment, floor reflections | `core/environment.js`, `core/garage.js`, `core/floorReflection.js` | environment |
 
 Shared files (`dimensions.js`, `materials.js`, `state.js`, `data/parts.js`,
 `events.js`): add to them, do not rename or remove existing keys. Keep changes
@@ -52,7 +53,9 @@ small to avoid merge conflicts.
 - Target ≥ 30 fps at 1080p on the `medium` tier while animating, 0 GPU work when idle.
 - Draw calls: keep the whole car under ~350. Share geometry and materials.
 - No real-time point/spot lights on the car: fake them with emissive materials and
-  floor decals. Lighting comes from a pre-filtered environment map (baked once).
+  floor decals. Lighting comes from a pre-filtered environment map (baked once,
+  captured inside the garage in `core/garage.js`). The floor's mirror pass hides the
+  objects named `lightFloorFx` and `rollingRoad`; keep those names for floor decals.
 - Shadows: baked contact shadow by default; shadow maps only on `high`/`ultra`.
 - MSAA from the WebGL context (cheap on tile-based GPUs); post-processing only on `ultra`.
 - Avoid `transmission`, `backdrop-filter`, and per-frame geometry rebuilds.

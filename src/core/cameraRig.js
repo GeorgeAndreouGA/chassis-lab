@@ -69,7 +69,7 @@ export class CameraRig {
       c.minPolarAngle = 0.3;
       c.maxPolarAngle = Math.PI - 0.3;
     } else {
-      Object.assign(c, { enableZoom: true, enablePan: true, minDistance: 2.2, maxDistance: 14, rotateSpeed: 0.6 });
+      Object.assign(c, { enableZoom: true, enablePan: true, minDistance: 2.2, maxDistance: 9.5, rotateSpeed: 0.6 });
       c.minPolarAngle = 0.05;
       c.maxPolarAngle = v.hoist ? Math.PI * 0.62 : Math.PI * 0.495;
     }
