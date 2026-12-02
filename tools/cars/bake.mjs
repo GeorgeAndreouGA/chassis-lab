@@ -12,7 +12,7 @@
  *  2. drop: nodes (`dropNodes`) and materials (`dropMaterials`) matching these
  *     regexes: logos, badges, stickers, damage variants, studio floors. No trademarks ship.
  *  3. orient: rotate so the nose points +X and the roof +Y (car space, see
- *     src/car/dimensions.js; source axes in `forward` / `up`), scale so the body
+ *     src/car/dimensions.js; source axes in `forward` / `up`, turned by `yawDeg`), scale so the body
  *     is `lengthM` long, tyres on y = 0, wheelbase centre at x = 0 (`centerX`).
  *  4. split: lamp materials shared by several lamps (`split`: { name: 'xz' }) are
  *     cut per triangle into "<name>@FL", "@FR", "@BL", "@BR" so each lamp can
@@ -20,7 +20,8 @@
  *  5. group: `groups` { name: [path regexes | boxes] } collects the parts the app
  *     moves (doors, lids, wheels, calipers, steering wheel) under named nodes. A box
  *     with `tri: true` cuts single triangles out of merged meshes (e.g. one mesh
- *     holding all four rims).
+ *     holding all four rims). A group named `drop` is deleted (logos cut out of
+ *     shared meshes).
  *  6. clean + join: dedup, prune, weld, then merge meshes sharing a material
  *     within each group (fewer draw calls). Simplify only above `maxTriangles`.
  *  7. textures: WebP, capped at `textureSize` (GPU memory on the Pi).
@@ -140,6 +141,10 @@ const rot = new Float32Array(16);
     0, 0, 0, 1,
   ]);
 }
+// `yawDeg`: some sources sit slightly turned on the ground; turn them about the
+// source up axis first so the car lines up with the axes (group boxes stay in
+// source coordinates).
+if (cfg.yawDeg) rot.set(mul4(rot, axisAngle(cfg.up, (cfg.yawDeg * Math.PI) / 180)));
 const meshes = doc.getRoot().listMeshes();
 for (const mesh of meshes) transformMesh(mesh, rot);
 let b = getBounds(scene);
@@ -242,6 +247,13 @@ for (const node of path.keys()) {
   groupNode(g).addChild(node);
 }
 for (const g of groups) if (!g.node) console.warn(`group ${g.name}: nothing matched`);
+// The special group `drop` is deleted: for logos that share a mesh and material
+// with real parts (cut them out with `tri: true` boxes).
+for (const g of groups.filter((gr) => gr.name === 'drop' && gr.node)) {
+  for (const c of g.node.listChildren()) c.dispose();
+  g.node.dispose();
+  console.log('dropped group drop');
+}
 
 await doc.transform(dedup({ keepUniqueNames: true }), prune(), weld());
 
@@ -251,6 +263,24 @@ if (tris > cfg.maxTriangles) {
   const ratio = cfg.maxTriangles / tris;
   console.log(`simplify: ${tris} → ~${cfg.maxTriangles} triangles (ratio ${ratio.toFixed(2)})`);
   await doc.transform(simplify({ simplifier: MeshoptSimplifier, ratio, error: cfg.simplifyError ?? 0.002 }));
+}
+
+// ---- mask: paint out logos baked into shared texture atlases ----------------
+// `maskTextures` { "<texture uri or name regex>": [[x0, y0, x1, y1], ...] } in UV
+// fractions (0..1, origin top left): each rectangle is filled with `maskColor`
+// (default black). For brand marks inside a screen or trim atlas that cannot be
+// dropped as a separate material.
+for (const [rx, rects] of Object.entries(cfg.maskTextures ?? {})) {
+  const tex = doc.getRoot().listTextures().filter((t) => new RegExp(rx).test(t.getURI() || t.getName()));
+  if (!tex.length) console.warn(`maskTextures: no texture matches ${rx}`);
+  for (const t of tex) {
+    const img = sharp(Buffer.from(t.getImage()));
+    const { width, height } = await img.metadata();
+    const svg = `<svg width="${width}" height="${height}">${rects.map(([x0, y0, x1, y1]) =>
+      `<rect x="${x0 * width}" y="${y0 * height}" width="${(x1 - x0) * width}" height="${(y1 - y0) * height}" fill="${cfg.maskColor ?? '#000'}"/>`).join('')}</svg>`;
+    t.setImage(new Uint8Array(await img.composite([{ input: Buffer.from(svg) }]).png().toBuffer())).setMimeType('image/png');
+    console.log(`masked ${rects.length} area(s) in ${t.getURI() || t.getName()}`);
+  }
 }
 
 // ---- 6. join, 7. textures, 8. compress --------------------------------------
@@ -325,6 +355,29 @@ function countTriangles(d = doc) {
     }
   }
   return Math.round(n);
+}
+
+/** Column-major 4x4 product a·b. */
+function mul4(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k];
+  return o;
+}
+
+/** Column-major rotation by `rad` about a source axis given as '+y', '-z', ... */
+function axisAngle(axis, rad) {
+  const v = [0, 0, 0];
+  v['xyz'.indexOf(axis[1])] = axis[0] === '-' ? -1 : 1;
+  const [x, y, z] = v;
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  const t = 1 - c;
+  return [
+    t * x * x + c, t * x * y + s * z, t * x * z - s * y, 0,
+    t * x * y - s * z, t * y * y + c, t * y * z + s * x, 0,
+    t * x * z + s * y, t * y * z - s * x, t * z * z + c, 0,
+    0, 0, 0, 1,
+  ];
 }
 
 function applyMat(m, v) {

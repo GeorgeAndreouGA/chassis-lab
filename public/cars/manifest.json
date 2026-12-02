@@ -2206,6 +2206,575 @@
           2.155
         ]
       }
+    },
+    {
+      "id": "toyota-supra-mk4",
+      "name": "Toyota Supra Mk4",
+      "source": {
+        "sketchfabUid": "d6f1ad4b22214abfaea1e59f98409f57",
+        "title": "toyota supra mk4",
+        "url": "https://sketchfab.com/3d-models/toyota-supra-mk4-d6f1ad4b22214abfaea1e59f98409f57",
+        "author": "xray collection",
+        "authorUrl": "https://sketchfab.com/xray_collection",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {}
+    },
+    {
+      "id": "toyota-gr-supra",
+      "name": "Toyota GR Supra",
+      "source": {
+        "sketchfabUid": "980a52a5031a4b07a0f206b82ebb1275",
+        "title": "Toyota GR Supra (A90)",
+        "url": "https://sketchfab.com/3d-models/toyota-gr-supra-a90-980a52a5031a4b07a0f206b82ebb1275",
+        "author": "Mona x Supercars",
+        "authorUrl": "https://sketchfab.com/Car2022",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "yawDeg": -7.14,
+        "lengthM": 4.379,
+        "centerX": 0,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "maskTextures": {
+          "Screen_baseColor": [
+            [
+              0.06,
+              0.24,
+              0.33,
+              0.85
+            ]
+          ]
+        },
+        "groups": {
+          "wheelFL": [
+            "/Object_47_47/",
+            "/Object_22_22/",
+            {
+              "box": [
+                [
+                  0.54,
+                  -0.05,
+                  0.835
+                ],
+                [
+                  1.38,
+                  0.75,
+                  1.6749999999999998
+                ]
+              ],
+              "material": "^BrakeDisc$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.54,
+                  -0.05,
+                  0.835
+                ],
+                [
+                  1.38,
+                  0.75,
+                  1.6749999999999998
+                ]
+              ],
+              "material": "^Brake\\.Caliper$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            "/Object_48_48/",
+            "/Object_20_20/",
+            {
+              "box": [
+                [
+                  -1.045,
+                  -0.05,
+                  1.0250000000000001
+                ],
+                [
+                  -0.20500000000000002,
+                  0.75,
+                  1.865
+                ]
+              ],
+              "material": "^BrakeDisc$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.045,
+                  -0.05,
+                  1.0250000000000001
+                ],
+                [
+                  -0.20500000000000002,
+                  0.75,
+                  1.865
+                ]
+              ],
+              "material": "^Brake\\.Caliper$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            "/Object_45_45/",
+            "/Object_26_26/",
+            {
+              "box": [
+                [
+                  0.21500000000000002,
+                  -0.05,
+                  -1.865
+                ],
+                [
+                  1.055,
+                  0.75,
+                  -1.0250000000000001
+                ]
+              ],
+              "material": "^BrakeDisc$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.21500000000000002,
+                  -0.05,
+                  -1.865
+                ],
+                [
+                  1.055,
+                  0.75,
+                  -1.0250000000000001
+                ]
+              ],
+              "material": "^Brake\\.Caliper$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            "/Object_46_46/",
+            "/Object_24_24/",
+            {
+              "box": [
+                [
+                  -1.395,
+                  -0.05,
+                  -1.665
+                ],
+                [
+                  -0.5549999999999999,
+                  0.75,
+                  -0.8250000000000002
+                ]
+              ],
+              "material": "^BrakeDisc$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.395,
+                  -0.05,
+                  -1.665
+                ],
+                [
+                  -0.5549999999999999,
+                  0.75,
+                  -0.8250000000000002
+                ]
+              ],
+              "material": "^Brake\\.Caliper$",
+              "tri": true
+            }
+          ],
+          "steeringWheel": [
+            "/Object_44_44/",
+            "/Object_13_13/"
+          ],
+          "drop": [
+            {
+              "box": [
+                [
+                  0.19,
+                  0.58,
+                  2.22
+                ],
+                [
+                  0.38,
+                  0.71,
+                  2.35
+                ]
+              ],
+              "material": "^Chrome$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  -0.38,
+                  0.77,
+                  -2.32
+                ],
+                [
+                  -0.19,
+                  0.97,
+                  -2.11
+                ]
+              ],
+              "material": "^Chrome$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  -0.5,
+                  0.82,
+                  -0.05
+                ],
+                [
+                  -0.4,
+                  0.89,
+                  -0.02
+                ]
+              ],
+              "material": "^Chrome$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  -0.4,
+                  0.75,
+                  -2.32
+                ],
+                [
+                  -0.15,
+                  0.805,
+                  -2.27
+                ]
+              ],
+              "material": "^BlackMatt$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#d81e05",
+        "engineProfile": "grsupra",
+        "materials": {
+          "paint": [
+            "Supra_body_paint"
+          ],
+          "glass": [
+            "Window"
+          ]
+        },
+        "overrides": {
+          "HeadlightGlass": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.12,
+            "depthWrite": false
+          }
+        },
+        "shell": [
+          "HeadlightGlass"
+        ],
+        "lights": {
+          "Headlight": [
+            "head"
+          ],
+          "Runninglight": [
+            "drl"
+          ],
+          "Signal.L": [
+            "indicatorL"
+          ],
+          "Signal.R": [
+            "indicatorR"
+          ],
+          "Taillight": [
+            "tail"
+          ],
+          "BrakeLight": [
+            "brake"
+          ],
+          "Reverselight": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        }
+      },
+      "class": "Sports car",
+      "specs": {
+        "length": 4379,
+        "weight": 1520,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "285 kW (387 PS)",
+        "engine": "3.0 L turbocharged inline-6 (B58)"
+      },
+      "file": "cars/toyota-gr-supra/car.glb",
+      "fileLite": "cars/toyota-gr-supra/car-lite.glb",
+      "baked": {
+        "bytes": 6029496,
+        "triangles": 845208,
+        "sourceTriangles": 855272,
+        "drawCalls": 41,
+        "liteTriangles": 437447,
+        "liteBytes": 3082464,
+        "materials": 26,
+        "textures": 4,
+        "size": [
+          4.379,
+          1.232,
+          1.903
+        ]
+      }
+    },
+    {
+      "id": "mazda-rx7",
+      "name": "Mazda RX-7",
+      "source": {
+        "sketchfabUid": "45cb02e634ed477a9a04bb19813443f2",
+        "title": "Mazda RX-7",
+        "url": "https://sketchfab.com/3d-models/mazda-rx-7-45cb02e634ed477a9a04bb19813443f2",
+        "author": "wallon",
+        "authorUrl": "https://sketchfab.com/realwallon",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {}
+    },
+    {
+      "id": "chevrolet-corvette-c8",
+      "name": "Chevrolet Corvette C8 Stingray",
+      "source": {
+        "sketchfabUid": "790c40ccff6843eab0b7b4bd18421ff8",
+        "title": "2019 Chevrolet Corvette C8 Stingray",
+        "url": "https://sketchfab.com/3d-models/2019-chevrolet-corvette-c8-stingray-790c40ccff6843eab0b7b4bd18421ff8",
+        "author": "Hari Prasath R",
+        "authorUrl": "https://sketchfab.com/Haris3D",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-z",
+        "up": "+y",
+        "lengthM": 4.63,
+        "centerX": -0.095,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "/Corvette Badge/",
+          "/License Plate/",
+          "/License Plate Lights/"
+        ],
+        "dropMaterials": [
+          "^Badges$",
+          "^Interior_Badge$",
+          "^License_Plate"
+        ],
+        "groups": {
+          "wheelFL": [
+            "/Front Left Wheel/"
+          ],
+          "wheelFR": [
+            "/Front Right Wheel/"
+          ],
+          "wheelRL": [
+            "/Rear Left Wheel/"
+          ],
+          "wheelRR": [
+            "/Rear Right Wheel/"
+          ],
+          "brakeFL": [
+            "/Front Left Brake Caliper/"
+          ],
+          "brakeFR": [
+            "/Front Right Brake Caliper/"
+          ],
+          "brakeRL": [
+            "/Rear Left Brake Caliper/"
+          ],
+          "brakeRR": [
+            "/Rear Right Brake Caliper/"
+          ],
+          "doorL": [
+            "/Left Door/"
+          ],
+          "doorR": [
+            "/Right Door/"
+          ],
+          "hood": [
+            "/Frunk/"
+          ],
+          "trunk": [
+            "/Trunk \\[or Hood\\]/"
+          ],
+          "steeringWheel": [
+            "/Steering Wheel/"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#c8102e",
+        "materials": {
+          "paint": [
+            "Body_Color"
+          ],
+          "glass": [
+            "Windshield"
+          ]
+        },
+        "lights": {
+          "Headlights": [
+            "head"
+          ],
+          "Day_Lights": [
+            "drl"
+          ],
+          "Left_Indicator": [
+            "indicatorL"
+          ],
+          "Right_Indicator": [
+            "indicatorR"
+          ],
+          "Taillights": [
+            "tail"
+          ],
+          "Brake_Lights": [
+            "brake"
+          ],
+          "Reverse_Lights": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "pivots": {
+          "doorL": {
+            "group": "doorL",
+            "hinge": "front"
+          },
+          "doorR": {
+            "group": "doorR",
+            "hinge": "front"
+          },
+          "hood": {
+            "group": "hood",
+            "hinge": "rear"
+          },
+          "trunk": {
+            "group": "trunk",
+            "hinge": "rear"
+          }
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "overrides": {
+          "Headlights": {
+            "emissiveMap": null
+          },
+          "Day_Lights": {
+            "emissiveMap": null
+          },
+          "Left_Indicator": {
+            "emissiveMap": null
+          },
+          "Right_Indicator": {
+            "emissiveMap": null
+          },
+          "Taillights": {
+            "emissiveMap": null
+          },
+          "Brake_Lights": {
+            "emissiveMap": null
+          },
+          "Reverse_Lights": {
+            "emissiveMap": null
+          },
+          "Other_Glasses_than_Windshield": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.14,
+            "depthWrite": false
+          }
+        },
+        "engineProfile": "c8",
+        "shell": [
+          "Other_Glasses_than_Windshield",
+          "Dark_Engine_View_Glass"
+        ]
+      },
+      "class": "Sports car",
+      "specs": {
+        "length": 4630,
+        "weight": 1530,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "369 kW (502 PS) with Z51",
+        "engine": "6.2 L V8 (LT2), naturally aspirated"
+      },
+      "file": "cars/chevrolet-corvette-c8/car.glb",
+      "baked": {
+        "bytes": 3895204,
+        "triangles": 262228,
+        "sourceTriangles": 263683,
+        "drawCalls": 97,
+        "materials": 45,
+        "textures": 22,
+        "size": [
+          4.63,
+          1.187,
+          2.143
+        ]
+      }
     }
   ]
 }
