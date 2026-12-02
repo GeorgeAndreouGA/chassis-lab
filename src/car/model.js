@@ -64,6 +64,8 @@ export function createModel(ctx) {
     const want = new URLSearchParams(location.search).get('car') || state.get('car') || manifest.default;
     const info = manifest.cars.find((c) => c.id === want) ?? manifest.cars[0];
     ctx.carModel.info = info;
+    // each car brings its own synthesized engine sound (id from data/engineProfiles.js)
+    if (info.runtime?.engineProfile) state.set('engineProfile', info.runtime.engineProfile);
     const files = info.fileLite ? [['lite', info.fileLite], ['full', info.file]] : [['full', info.file]];
     for (const [lod, file] of files) {
       const gltf = await loader.loadAsync(`${BASE}${file}`);

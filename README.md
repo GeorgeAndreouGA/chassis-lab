@@ -204,7 +204,8 @@ CI builds the app and the `linux/arm64` Docker image on every push and pull requ
    the model's own coordinates; `tri: true` on a box cuts single triangles out of
    merged meshes, e.g. one mesh holding all four rims), and `liteTriangles` for the moving-camera copy) and
    its `runtime` block (which materials are paint, glass, lamps, `driverEye` when
-   the model has no separate steering wheel...). The Porsche entry is a full
+   the model has no separate steering wheel, `engineProfile` = the car's sound from
+   [`src/data/engineProfiles.js`](src/data/engineProfiles.js)...). The Porsche entry is a full
    example; the F40 shows the per-triangle wheel boxes. Open `/?car=<id>` to check it.
 4. `npm run car:bake -- <id>` writes `public/cars/<id>/car.glb` and copies the
    archive's licence text next to it. Add the car to [CREDITS.md](CREDITS.md).
