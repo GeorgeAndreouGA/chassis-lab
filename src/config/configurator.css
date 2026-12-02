@@ -1,0 +1,31 @@
+/* Configurator UI (owner: configurator thread). Uses the tokens from styles.css. */
+.cfg-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.cfg-preset {
+  display: flex; align-items: center; gap: 8px; padding: 7px 8px; font-size: 12px; text-align: left;
+  background: rgba(0, 0, 0, 0.25); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--muted);
+}
+.cfg-preset:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.cfg-preset.active { color: var(--accent); border-color: rgba(79, 195, 255, 0.35); background: var(--accent-soft); }
+.cfg-chips { display: flex; flex: none; }
+.cfg-chips i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); margin-left: -4px; }
+.cfg-chips i:first-child { margin-left: 0; }
+
+.cfg-swatch-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-height: 16px; }
+.cfg-swatch-head label { font-size: 12px; color: var(--muted); }
+.cfg-swatch-name { font-size: 12px; color: var(--text); margin-left: auto; }
+.swatch.custom.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.cfg-wheels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 2px; }
+.cfg-wheel {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 5px; font-size: 11px;
+  background: rgba(0, 0, 0, 0.25); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--muted);
+}
+.cfg-wheel:hover { color: var(--text); }
+.cfg-wheel.active { color: var(--accent); border-color: rgba(79, 195, 255, 0.35); background: var(--accent-soft); }
+.cfg-wheel svg { width: 46px; height: 46px; }
+.cfg-wheel svg .t { fill: #18191b; }
+.cfg-wheel svg .l { fill: #6c7077; }
+.cfg-wheel svg .f { fill: #b9bdc4; }
+.cfg-wheel svg .c { fill: #2a2c30; }
+.cfg-wheel.active svg .f { fill: #d7ecf8; }
+.cfg-note { min-height: 2.6em; margin-top: 2px; }

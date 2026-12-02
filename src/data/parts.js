@@ -39,4 +39,11 @@ export const PARTS = {
       'Everything above the beltline: windscreen, roof, pillars and side glass. The A-pillars and roof rails form a safety cage in a rollover.',
     specs: [['Windscreen', 'Laminated glass'], ['Side glass', 'Tempered, frameless'], ['Roof', 'Steel']],
   },
+  wheel: {
+    name: 'Wheel & tyre',
+    system: 'Wheels',
+    description:
+      'Cast aluminium rim with a performance tyre. The configurator rewrites this text with the chosen design and size.',
+    specs: [['Rim', '19 × 8.5 in'], ['Tyre', '245/40 R19 97Y'], ['Bolt pattern', '5 × 112 mm']],
+  },
 };
