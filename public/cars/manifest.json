@@ -542,7 +542,8 @@
             "tail",
             "brake"
           ]
-        }
+        },
+        "engineProfile": "gtr"
       },
       "class": "Hypercar",
       "specs": {
@@ -840,7 +841,8 @@
           -0.15,
           0.95,
           -0.29
-        ]
+        ],
+        "engineProfile": "gtr"
       }
     },
     {
@@ -1119,7 +1121,8 @@
           -0.32,
           0.86,
           -0.325
-        ]
+        ],
+        "engineProfile": "huracan"
       }
     },
     {
@@ -1339,7 +1342,8 @@
           "FR": "brakeFR",
           "RL": "brakeRL",
           "RR": "brakeRR"
-        }
+        },
+        "engineProfile": "huracan"
       },
       "file": "cars/lamborghini-revuelto/car.glb",
       "fileLite": "cars/lamborghini-revuelto/car-lite.glb",
@@ -1544,7 +1548,8 @@
           -0.09,
           0.97,
           -0.372
-        ]
+        ],
+        "engineProfile": "huracan"
       }
     },
     {
@@ -1753,7 +1758,8 @@
           0.1,
           1,
           -0.33
-        ]
+        ],
+        "engineProfile": "gtr"
       },
       "class": "Supercar",
       "specs": {
@@ -1977,7 +1983,8 @@
           0.1,
           0.98,
           -0.34
-        ]
+        ],
+        "engineProfile": "gtr"
       },
       "class": "Hypercar",
       "specs": {
@@ -2171,7 +2178,8 @@
           0.22,
           0.96,
           -0.26
-        ]
+        ],
+        "engineProfile": "gtr"
       },
       "class": "Hypercar",
       "specs": {
