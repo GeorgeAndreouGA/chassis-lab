@@ -133,8 +133,8 @@ export function createBody(ctx) {
   for (const v of [U_DOOR_LO + 1, U_BELT, 0.5 - U_BELT, 0.5 - U_DOOR_LO, HOOD_U[0], HOOD_U[1]]) keyU.push(v - GU, v + GU);
   keyU.push(U_BELT, 0.5 - U_BELT, 0.68, 0.82);
 
-  const stations = samples(-L, L, Math.round(170 * detail), keyX);
-  const around = samples(0, 1, Math.round(110 * detail), keyU).filter((u) => u < 1);
+  const stations = samples(-L, L, Math.round(132 * detail), keyX);
+  const around = samples(0, 1, Math.round(88 * detail), keyU).filter((u) => u < 1);
 
   const lower = loft({
     stations,
@@ -154,8 +154,8 @@ export function createBody(ctx) {
     },
   });
 
-  const ghStations = samples(ghX0, ghX1, Math.round(110 * detail), [dx0, dx1, -0.98, 0.2]);
-  const ghAround = samples(0, 1, Math.round(64 * detail), [0.2, 0.25, 0.75, 0.8]);
+  const ghStations = samples(ghX0, ghX1, Math.round(84 * detail), [dx0, dx1, -0.98, 0.2]);
+  const ghAround = samples(0, 1, Math.round(52 * detail), [0.2, 0.25, 0.75, 0.8]);
   const upper = loft({
     stations: ghStations,
     around: ghAround,
