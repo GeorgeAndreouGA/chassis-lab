@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { carVariant } from '../core/device.js';
 import { PARTS } from '../data/parts.js';
 import { VIEWS } from '../core/cameraRig.js';
 
@@ -64,9 +65,18 @@ export function createModel(ctx) {
     const want = new URLSearchParams(location.search).get('car') || state.get('car') || manifest.default;
     const info = manifest.cars.find((c) => c.id === want) ?? manifest.cars[0];
     ctx.carModel.info = info;
-    const files = info.fileLite ? [['lite', info.fileLite], ['full', info.file]] : [['full', info.file]];
-    for (const [lod, file] of files) {
-      const gltf = await loader.loadAsync(`${BASE}${file}`);
+    // which files: phones get only car-mobile.glb (core/device.js)
+    const files = carVariant(info, ctx.device ?? { detail: 'full' });
+    const sizes = {
+      [info.file]: info.baked?.bytes,
+      [info.fileLite]: info.baked?.liteBytes,
+      [info.fileMobile]: info.mobile?.bytes,
+    };
+    for (const [i, [lod, file]] of files.entries()) {
+      // gzip hides Content-Length, so fall back to the size the bake recorded
+      const onProgress = (e) =>
+        bus.emit('car:progress', { file, step: i, steps: files.length, loaded: e.loaded, total: e.total || sizes[file] || 0 });
+      const gltf = await loader.loadAsync(`${BASE}${file}`, onProgress);
       const model = gltf.scene;
       holder.add(model);
       model.updateMatrixWorld(true);

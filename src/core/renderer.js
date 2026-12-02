@@ -10,7 +10,7 @@ export function detectGpu(renderer) {
     name: s,
     isPi: /V3D|VideoCore|broadcom/i.test(s),
     isSoftware: /llvmpipe|SwiftShader|softpipe/i.test(s),
-    isMobile: /Mali|Adreno|PowerVR|Apple GPU/i.test(s),
+    isMobile: /Mali|Adreno|PowerVR|Apple GPU|Immortalis|Xclipse|Maleoon|Tegra|Vivante/i.test(s),
     maxTextureSize: gl.getParameter(gl.MAX_TEXTURE_SIZE),
   };
 }
