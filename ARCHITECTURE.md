@@ -36,7 +36,7 @@ Part descriptions for the info card go in [`src/data/parts.js`](src/data/parts.j
 
 | area | files | owner |
 | --- | --- | --- |
-| Car body (loft, panels, glass, details) + integration (main, camera, env, render modes, UI shell) | `car/body.js`, `car/loft.js`, `car/Car.js`, `main.js`, `core/*` except quality | body/integration |
+| Car body (loft, panels, glass, details) + integration (main, camera, env, render modes, UI shell) | `car/body.js`, `car/bodyDetail.js`, `car/surface.js`, `car/loft.js`, `car/Car.js`, `main.js`, `core/*` except quality | body/integration |
 | Interior cabin | `car/interior.js`, `car/interior/*` | interior |
 | Mechanical + exploded view | `car/mechanical.js`, `car/exploded.js` | mechanical |
 | Configurator: paint, wheels, materials | `config/*`, `car/wheels.js` | configurator |

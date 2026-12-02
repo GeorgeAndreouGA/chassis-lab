@@ -48,8 +48,12 @@ export function loft({ stations, around, section, classify, closed = true, inset
       get(ip, j, a);
       get(im, j, b);
       dx.subVectors(a, b);
-      get(i, jp, a);
-      get(i, jm, b);
+      // the end stations of a closed loft can collapse to a line (nose / tail):
+      // take the around-direction from the neighbouring station there, or the
+      // normals pinch into a visible crease
+      const iu = closed && ni > 2 ? (i === 0 ? 1 : i === ni - 1 ? ni - 2 : i) : i;
+      get(iu, jp, a);
+      get(iu, jm, b);
       du.subVectors(a, b);
       n.crossVectors(dx, du);
       if (n.lengthSq() < 1e-12) n.set(Math.sign(stations[i]) || 1, 0, 0);
