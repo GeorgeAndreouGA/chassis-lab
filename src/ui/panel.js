@@ -27,7 +27,11 @@ export class Panel {
   #tab(name) {
     if (this.tabs.has(name)) return this.tabs.get(name);
     const btn = el('button', 'tab', name);
-    btn.addEventListener('click', () => this.select(name));
+    btn.addEventListener('click', () => {
+      // clicking the open tab again folds the panel away to free up the view
+      if (btn.classList.contains('active')) this.root.classList.toggle('collapsed');
+      else this.select(name);
+    });
     const page = el('div', 'tab-page');
     this.tabsEl.append(btn);
     this.bodyEl.append(page);
@@ -37,6 +41,7 @@ export class Panel {
   }
 
   select(name) {
+    this.root.classList.remove('collapsed');
     for (const [n, t] of this.tabs) {
       t.btn.classList.toggle('active', n === name);
       t.page.hidden = n !== name;

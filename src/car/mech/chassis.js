@@ -28,21 +28,21 @@ export function buildChassis({ M, seg, part, anchors }) {
   part('crash-rails', [0, 0.2, 0], 0.5, (g) => {
     const b = new Batch();
     for (const s of [1, -1]) {
-      b.add(M.steel, rbox(1.1, 0.1, 0.06, [1.55, 0.41, s * 0.47], 0.01));
+      b.add(M.steel, rbox(0.95, 0.1, 0.06, [1.47, 0.41, s * 0.47], 0.01));
       b.add(M.steel, rbox(0.3, 0.08, 0.06, [-1.92, 0.42, s * 0.5], 0.01));
     }
     b.build('crash-rails', g);
   });
   part('bumper-beam', [0.45, 0.3, 0], 0.55, (g) => {
     const b = new Batch();
-    b.add(M.aluminium, curvedBeam(2.15, 0.45, 1.25, 0.1, 0.05, 0.06, seg));
-    for (const s of [1, -1]) b.add(M.aluminium, rbox(0.1, 0.08, 0.07, [2.1, 0.43, s * 0.47], 0.01)); // crash cans
+    b.add(M.aluminium, curvedBeam(2.0, 0.45, 1.0, 0.1, 0.05, 0.06, seg));
+    for (const s of [1, -1]) b.add(M.aluminium, rbox(0.1, 0.08, 0.07, [1.95, 0.43, s * 0.42], 0.01)); // crash cans
     b.build('bumper-beam', g);
   });
   part('bumper-beam', [-0.45, 0.3, 0], 0.55, (g) => {
     const b = new Batch();
-    b.add(M.aluminium, curvedBeam(-2.09, 0.45, 1.2, 0.09, 0.05, -0.05, seg));
-    for (const s of [1, -1]) b.add(M.aluminium, rbox(0.08, 0.07, 0.07, [-2.05, 0.43, s * 0.5], 0.01));
+    b.add(M.aluminium, curvedBeam(-2.0, 0.45, 1.1, 0.09, 0.05, -0.05, seg));
+    for (const s of [1, -1]) b.add(M.aluminium, rbox(0.08, 0.07, 0.07, [-1.96, 0.43, s * 0.48], 0.01));
     b.build('bumper-beam', g);
   });
 
