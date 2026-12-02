@@ -39,6 +39,7 @@ export function createMaterials() {
     alcantara: new THREE.MeshStandardMaterial({ name: 'alcantara', color: '#202124', roughness: 0.98 }),
     trim: new THREE.MeshStandardMaterial({ name: 'trim', color: '#1a1b1d', metalness: 0.3, roughness: 0.35 }),
     carpet: new THREE.MeshStandardMaterial({ name: 'carpet', color: '#151618', roughness: 1 }),
+    stitch: new THREE.MeshStandardMaterial({ name: 'stitch', color: '#c8a27c', roughness: 0.75 }),
     screen: new THREE.MeshBasicMaterial({ name: 'screen', color: '#ffffff', toneMapped: false }),
 
     // Mechanical
