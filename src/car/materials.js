@@ -25,6 +25,14 @@ export function createMaterials() {
     blackGloss: new THREE.MeshStandardMaterial({ name: 'blackGloss', color: '#08090a', metalness: 0.2, roughness: 0.18 }),
     blackPlastic: new THREE.MeshStandardMaterial({ name: 'blackPlastic', color: '#111214', roughness: 0.65 }),
     grille: new THREE.MeshStandardMaterial({ name: 'grille', color: '#0b0c0e', metalness: 0.4, roughness: 0.45 }),
+    // Exterior detail (car/bodyDetail.js paints their canvas maps on first use)
+    grilleMesh: new THREE.MeshStandardMaterial({ name: 'grilleMesh', color: '#ffffff', metalness: 0.35, roughness: 0.42 }),
+    carbon: new THREE.MeshPhysicalMaterial({
+      name: 'carbon', color: '#ffffff', metalness: 0.2, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.05,
+    }),
+    badge: new THREE.MeshStandardMaterial({ name: 'badge', color: '#e9ecf0', metalness: 1, roughness: 0.16, alphaTest: 0.5 }),
+    plate: new THREE.MeshStandardMaterial({ name: 'plate', color: '#ffffff', roughness: 0.38, metalness: 0.05 }),
+    exhaustTip: new THREE.MeshStandardMaterial({ name: 'exhaustTip', color: '#9aa0a8', metalness: 1, roughness: 0.22, side: THREE.DoubleSide }),
 
     // Wheels
     rubber: new THREE.MeshStandardMaterial({ name: 'rubber', color: '#141415', roughness: 0.92 }),

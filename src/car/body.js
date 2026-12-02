@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { DIM } from './dimensions.js';
 import { loft } from './loft.js';
-import { monotone, sgnpow, samples } from '../core/math.js';
+import { addBodyDetail } from './bodyDetail.js';
+import { monotone, sgnpow, samples, smoothstep } from '../core/math.js';
 
 /**
  * CAR BODY — owner: body/integration thread.
@@ -36,10 +37,38 @@ const GU = 0.0022; // panel gap half-width around the section (u)
 
 export function halfWidth(x) {
   const t = Math.min(1, Math.abs(x) / L);
-  const m = x > 0 ? 3.0 : 4.0; // rounder nose, squarer tail
-  let w = 0.885 * Math.pow(Math.max(0, 1 - Math.pow(t, m)), 1 / m);
-  for (const xa of AXLES) w += 0.03 * Math.exp(-(((x - xa) / 0.5) ** 2)); // fender flares
-  return w * (1 - 0.025 * Math.max(0, x) / L);
+  const m = x > 0 ? 3.6 : 4.2; // nose rounder than the tail, both with a defined corner
+  const env = Math.pow(Math.max(0, 1 - Math.pow(t, m)), 1 / m);
+  let w = 0.875;
+  w += 0.034 * Math.exp(-(((x - AXLES[0]) / 0.5) ** 2)); // front fender flare
+  w += 0.05 * Math.exp(-(((x - AXLES[1]) / 0.56) ** 2)); // rear haunch, wider than the front
+  w -= 0.012 * Math.exp(-(((x + 0.05) / 0.55) ** 2)); // "coke bottle" waist at the doors
+  // the envelope multiplies everything, so the ends close to exactly zero width
+  return w * env * (1 - 0.025 * Math.max(0, x) / L);
+}
+
+const bump = (v, c, s) => Math.exp(-(((v - c) / s) ** 2));
+const window1 = (x, a, b, soft) => smoothstep(a - soft, a + soft, x) * (1 - smoothstep(b - soft, b + soft, x));
+
+/**
+ * Surface sculpting on top of the base super-ellipse section, as offsets in the
+ * normalised section frame (h: 0 bottom .. 1 top, zn: 0 centre .. 1 side).
+ *  - shoulder crease: a sharp feature line running nose to tail
+ *  - door scallop: the flank below the crease is pulled in on the doors
+ *  - fender peaks: the front wings stand proud of the hood, the rear haunches
+ *    rise over the rear wheels
+ *  - hood power bulge along the centre line
+ */
+function sculptZ(x, h) {
+  const crease = 0.022 * Math.exp(-Math.abs(h - 0.6) / 0.05) * window1(x, -2.05, 2.0, 0.15);
+  const scallop = -0.032 * bump(h, 0.36, 0.11) * window1(x, -0.95, 0.95, 0.35);
+  return crease + scallop;
+}
+function sculptY(x, zn) {
+  const fender = 0.028 * bump(zn, 0.8, 0.14) * window1(x, 1.0, 2.0, 0.22);
+  const haunch = 0.02 * bump(zn, 0.84, 0.13) * window1(x, -1.9, -0.95, 0.25);
+  const bulge = 0.012 * bump(zn, 0, 0.26) * window1(x, 1.08, 1.95, 0.12);
+  return fender + haunch + bulge;
 }
 
 export function bottomAt(x) {
@@ -61,10 +90,18 @@ export function lowerSection(x, u, out = new THREE.Vector3()) {
   const t = topCurve(x);
   const b = bottomAt(x);
   const cy = (t + b) / 2;
+  // round the top edge of the nose and tail over in elevation, so the ends close
+  // smoothly instead of pinching into a tall vertical knife edge
+  const d = (L - Math.abs(x)) / 0.1;
+  const endK = d >= 1 ? 1 : Math.sqrt(Math.max(0, 1 - (1 - d) ** 2));
   const hy = (t - b) / 2;
   const w = halfWidth(x);
-  const y = s >= 0 ? cy + hy * Math.pow(s, 2 / 3.2) : cy - hy * Math.pow(-s, 2 / 6);
-  const z = w * sgnpow(c, s >= 0 ? 2 / 3.4 : 2 / 7) * (1 - 0.06 * Math.max(0, s) ** 2);
+  const yn = s >= 0 ? Math.pow(s, 2 / 3.2) * (0.45 + 0.55 * endK) : -Math.pow(-s, 2 / 6);
+  const zn = sgnpow(c, s >= 0 ? 2 / 3.4 : 2 / 7) * (1 - 0.06 * Math.max(0, s) ** 2);
+  const h = 0.5 + yn / 2;
+  let y = cy + hy * yn;
+  let z = w * zn * (1 + sculptZ(x, h) / 0.88);
+  if (s > 0) y += sculptY(x, Math.abs(zn)) * Math.pow(s, 0.5);
   return out.set(x, y, z);
 }
 
@@ -132,9 +169,13 @@ export function createBody(ctx) {
   const keyU = [];
   for (const v of [U_DOOR_LO + 1, U_BELT, 0.5 - U_BELT, 0.5 - U_DOOR_LO, HOOD_U[0], HOOD_U[1]]) keyU.push(v - GU, v + GU);
   keyU.push(U_BELT, 0.5 - U_BELT, 0.68, 0.82);
+  // the flanks hold the crease and the scallop: sample them much more densely
+  // than the roof and floor, which are smooth
+  const flankStep = 0.0042 / detail;
+  for (let v = -0.075; v < U_BELT; v += flankStep) keyU.push((v + 1) % 1, 0.5 - v);
 
   const stations = samples(-L, L, Math.round(132 * detail), keyX);
-  const around = samples(0, 1, Math.round(88 * detail), keyU).filter((u) => u < 1);
+  const around = samples(0, 1, Math.round(72 * detail), keyU).filter((u) => u < 1);
 
   const lower = loft({
     stations,
@@ -154,8 +195,10 @@ export function createBody(ctx) {
     },
   });
 
-  const ghStations = samples(ghX0, ghX1, Math.round(84 * detail), [dx0, dx1, -0.98, 0.2]);
-  const ghAround = samples(0, 1, Math.round(52 * detail), [0.2, 0.25, 0.75, 0.8]);
+  const FRIT_X = 0.055;
+  const FRIT_U = 0.022;
+  const ghStations = samples(ghX0, ghX1, Math.round(84 * detail), [dx0, dx1, -0.98, 0.2, ghX1 - FRIT_X, 0.2 + FRIT_X, ghX0 + FRIT_X, -0.98 - FRIT_X]);
+  const ghAround = samples(0, 1, Math.round(52 * detail), [0.2, 0.25, 0.75, 0.8, 0.25 + 0.022, 0.75 - 0.022]);
   const upper = loft({
     stations: ghStations,
     around: ghAround,
@@ -166,7 +209,11 @@ export function createBody(ctx) {
       const left = u > 0.8;
       if (!right && !left) {
         if (u <= 0.25 || u >= 0.75) return 'roof'; // roof rails, running down as A-pillars
-        return x > -0.98 && x < 0.2 ? 'roof' : 'glass';
+        if (x > -0.98 && x < 0.2) return 'roof';
+        // black ceramic frit band round the bonded screens (hides the adhesive)
+        const edge = u < 0.25 + FRIT_U || u > 0.75 - FRIT_U || x > ghX1 - FRIT_X || x < 0.2 + FRIT_X && x > 0 ||
+          x < ghX0 + FRIT_X || (x > -0.98 - FRIT_X && x < 0);
+        return edge ? 'frit' : 'glass';
       }
       if (x > dx0 && x < dx1) return right ? 'doorR_glass' : 'doorL_glass';
       if (x < -0.98) return 'roof'; // C-pillar (fastback)
@@ -196,6 +243,7 @@ export function createBody(ctx) {
   gh.name = 'greenhouse';
   painted(upper.get('roof'), 'roof', gh, M.headliner);
   gh.add(mesh(upper.get('glass'), M.glass, 'glass'));
+  if (upper.get('frit')) gh.add(mesh(upper.get('frit'), M.blackGloss, 'glass-frit'));
   shell.add(gh);
   anchors.body.add(shell);
 
@@ -219,6 +267,7 @@ export function createBody(ctx) {
   attach(anchors.trunk, [[lower.get('trunk'), 'paint']]);
 
   addDetails(ctx, shell);
+  addBodyDetail(ctx, shell, { lowerSection, greenhouseSection, halfWidth, U_BELT, ghSpan: [ghX0, ghX1] });
 
   // inspectable parts and exploded-view offsets
   parts.register(shell, { id: 'body-shell', explode: [0, 1.9, 0] });
@@ -230,25 +279,45 @@ export function createBody(ctx) {
   return {};
 }
 
-/** Small exterior details: mirrors, grille, arch liners, exhaust tips, side skirts. */
+/** Mirrors, bulkheads and arch liners (the finer exterior kit lives in bodyDetail.js). */
 function addDetails(ctx, shell) {
   const { anchors, materials: M } = ctx;
   const p = new THREE.Vector3();
 
-  // wing mirrors ride on the doors
+  // wing mirrors ride on the doors: a teardrop cap with a flat glass face, a
+  // gloss-black lower shell and a slim arm down to the door's sail panel
+  const capGeo = new THREE.SphereGeometry(1, 32, 20);
+  {
+    const v = capGeo.attributes.position;
+    for (let i = 0; i < v.count; i++) {
+      let x = v.getX(i);
+      const y = v.getY(i);
+      if (x < 0) x *= 0.22; // flat rear face for the glass
+      else x *= 1 + 0.25 * Math.max(0, -y); // drawn forward at the bottom
+      v.setX(i, x);
+    }
+    capGeo.computeVertexNormals();
+  }
+  const mirrorGlassGeo = new THREE.CircleGeometry(1, 32);
   for (const [pivot, side] of [[anchors.doorR, 1], [anchors.doorL, -1]]) {
     const mirror = new THREE.Group();
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), M.paint);
-    cap.scale.set(0.075, 0.05, 0.115);
-    const glass = new THREE.Mesh(new THREE.CircleGeometry(1, 24), M.chrome);
+    mirror.name = 'mirror';
+    const cap = new THREE.Mesh(capGeo, M.paint);
+    cap.scale.set(0.07, 0.052, 0.115);
+    const lower = new THREE.Mesh(capGeo, M.blackGloss);
+    lower.scale.set(0.066, 0.02, 0.108);
+    lower.position.y = -0.034;
+    const glass = new THREE.Mesh(mirrorGlassGeo, M.chrome);
     glass.rotation.set(0, -Math.PI / 2, 0);
-    glass.scale.set(0.1, 0.038, 1);
-    glass.position.x = -0.052;
-    const stalk = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.08), M.blackPlastic);
-    stalk.position.set(0.01, -0.03, -side * 0.06);
-    mirror.add(cap, glass, stalk);
+    glass.scale.set(0.1, 0.042, 1);
+    glass.position.x = -0.0165;
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.016, 0.085), M.blackGloss);
+    arm.position.set(0.02, -0.045, -side * 0.075);
+    arm.rotation.set(side * 0.35, 0, 0);
+    mirror.add(cap, lower, glass, arm);
+    mirror.rotation.y = side * 0.06; // toe the caps in slightly
     lowerSection(0.8, side > 0 ? U_BELT : 0.5 - U_BELT, p);
-    mirror.position.set(0.8, p.y + 0.09, side * (halfWidth(0.8) + 0.07)).sub(pivot.position);
+    mirror.position.set(0.8, p.y + 0.09, side * (halfWidth(0.8) + 0.08)).sub(pivot.position);
     pivot.add(mirror);
   }
 
@@ -276,16 +345,6 @@ function addDetails(ctx, shell) {
   shell.add(bulkhead(DIM.windshieldBaseX + 0.02, topCurve(DIM.windshieldBaseX) - 0.02));
   shell.add(bulkhead(DIM.trunkX[1] + 0.03, topCurve(DIM.trunkX[1]) - 0.03));
 
-  // front grille + lower intake (dark recess set into the nose)
-  const grille = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.62, 6, 16), M.grille);
-  grille.rotation.x = Math.PI / 2;
-  grille.scale.set(0.6, 1, 1);
-  grille.position.set(2.2, 0.36, 0);
-  shell.add(grille);
-  const splitter = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.018, 1.3), M.blackGloss);
-  splitter.position.set(2.16, 0.24, 0);
-  shell.add(splitter);
-
   // wheel arch liners
   const linerGeo = new THREE.CylinderGeometry(DIM.archRadius - 0.01, DIM.archRadius - 0.01, 0.34, 32, 1, true, -Math.PI / 2, Math.PI);
   const linerMat = M.blackPlastic.clone();
@@ -298,27 +357,5 @@ function addDetails(ctx, shell) {
       liner.position.set(xa, DIM.wheelRadius, side * (halfWidth(xa) - 0.19));
       shell.add(liner);
     }
-  }
-
-  // side skirts
-  for (const side of [1, -1]) {
-    const skirt = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.035, 0.04), M.blackGloss);
-    skirt.position.set(0.0, 0.225, side * (halfWidth(0) - 0.005));
-    shell.add(skirt);
-  }
-
-  // rear diffuser + twin exhaust tips
-  const diffuser = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.04, 1.2), M.blackPlastic);
-  diffuser.position.set(-2.12, 0.29, 0);
-  diffuser.rotation.z = -0.25;
-  shell.add(diffuser);
-  const tipGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.16, 24, 1, true);
-  const tipMat = M.chrome.clone();
-  tipMat.side = THREE.DoubleSide;
-  for (const z of [-0.42, 0.42]) {
-    const tip = new THREE.Mesh(tipGeo, tipMat);
-    tip.rotation.z = Math.PI / 2;
-    tip.position.set(-2.2, 0.3, z);
-    shell.add(tip);
   }
 }
