@@ -32,9 +32,12 @@ export const DEFAULTS = Object.freeze({
   steer: 0, // -1..1
   turntable: false,
   hoist: 0,
+  engineSlowMo: 0.1, // engine animation speed as a fraction of real rpm (0.02..1)
 
   // Inspection
   explode: 0, // 0..1
+  explodeLabels: true, // part labels + leader lines while exploded
+  isolateSystem: 'all', // 'all' or a PARTS[id].system value (see src/data/parts.js)
   renderMode: 'realistic', // realistic | xray | clay | blueprint
 
   // Quality

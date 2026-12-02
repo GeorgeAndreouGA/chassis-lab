@@ -1,3 +1,5 @@
+import { MECHANICAL_PARTS } from './mechanicalParts.js';
+
 /**
  * Educational descriptions for every inspectable part, keyed by part id.
  * Each module adds the entries for the parts it registers.
@@ -6,6 +8,7 @@
  * Specs are representative values for a ~300 hp front-engine RWD coupe.
  */
 export const PARTS = {
+  ...MECHANICAL_PARTS,
   'body-shell': {
     name: 'Body shell',
     system: 'Body',
