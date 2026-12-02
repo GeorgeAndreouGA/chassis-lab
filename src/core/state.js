@@ -6,7 +6,7 @@ export const DEFAULTS = Object.freeze({
   // Configurator (paint, wheels, materials)
   paintColor: '#b3121f',
   paintFinish: 'metallic', // gloss | metallic | matte | pearl
-  wheelStyle: 'sport5', // sport5 | mesh10 | turbine | aero
+  wheelStyle: 'factory', // factory (the model's own) | sport5 | mesh10 | turbine | aero
   rimSize: 19, // inches: 18 | 19 | 20
   rimColor: '#c9ccd1',
   rimFinish: 'satin', // satin | gloss | polished

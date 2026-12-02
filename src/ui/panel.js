@@ -101,6 +101,7 @@ export class Panel {
       toggle(key, label) {
         const r = row();
         r.classList.add('toggle-row');
+        r.dataset.key = key;
         const lab = el('label', 'switch');
         const input = el('input');
         input.type = 'checkbox';
