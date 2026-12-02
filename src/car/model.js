@@ -245,8 +245,9 @@ export function createModel(ctx) {
       pivot.userData.rest = pivot.quaternion.clone();
       // driver's eye: behind and above the wheel hub, unless the manifest says otherwise
       const eye = rt.driverEye ?? [pivot.position.x - 0.68, pivot.position.y + 0.24, pivot.position.z];
-      VIEWS.cabin.pos = eye;
-      VIEWS.cabin.target = [eye[0] + 1, eye[1] - 0.06, eye[2]];
+      setEye(eye);
+    } else if (rt.driverEye) {
+      setEye(rt.driverEye); // no separate steering wheel in this model
     }
 
     // ---- inspectable parts (once: both detail levels share the anchors) ----
@@ -257,6 +258,11 @@ export function createModel(ctx) {
     const doorIds = { doorL: 'door', doorR: 'door', hood: 'hood', trunk: 'trunk-lid' };
     for (const k of openable) parts.register(anchors[k], { id: doorIds[k], explode: doorExplode[k], delay: 0.15 });
     describe();
+  }
+
+  function setEye(eye) {
+    VIEWS.cabin.pos = eye;
+    VIEWS.cabin.target = [eye[0] + 1, eye[1] - 0.06, eye[2]];
   }
 
   function child(parent, name) {

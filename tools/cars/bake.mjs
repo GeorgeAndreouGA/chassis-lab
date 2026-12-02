@@ -17,8 +17,10 @@
  *  4. split: lamp materials shared by several lamps (`split`: { name: 'xz' }) are
  *     cut per triangle into "<name>@FL", "@FR", "@BL", "@BR" so each lamp can
  *     light on its own (indicators, brake vs. reverse).
- *  5. group: `groups` { name: [path regexes] } collects the parts the app moves
- *     (doors, lids, wheels, calipers, steering wheel) under named nodes.
+ *  5. group: `groups` { name: [path regexes | boxes] } collects the parts the app
+ *     moves (doors, lids, wheels, calipers, steering wheel) under named nodes. A box
+ *     with `tri: true` cuts single triangles out of merged meshes (e.g. one mesh
+ *     holding all four rims).
  *  6. clean + join: dedup, prune, weld, then merge meshes sharing a material
  *     within each group (fewer draw calls). Simplify only above `maxTriangles`.
  *  7. textures: WebP, capped at `textureSize` (GPU memory on the Pi).
@@ -37,9 +39,9 @@ import {
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 import draco3d from 'draco3dgltf';
-import { readdir, mkdir, stat } from 'node:fs/promises';
+import { readdir, mkdir, stat, copyFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { join as pjoin } from 'node:path';
+import { join as pjoin, dirname } from 'node:path';
 import { readManifest, writeManifest, carById, ROOT } from './manifest.mjs';
 
 const args = process.argv.slice(2);
@@ -190,23 +192,53 @@ const groups = Object.entries(cfg.groups ?? {}).map(([name, list]) => {
       max: a.map((v, i) => Math.max(v, c[i])),
       mat: e.material ? new RegExp(e.material) : null,
       not: e.not ? new RegExp(e.not) : null,
+      tri: !!e.tri,
     };
   });
   return { name, rx, boxes, node: null };
 });
+const groupNode = (g) => {
+  if (!g.node) {
+    g.node = doc.createNode(g.name);
+    scene.addChild(g.node);
+  }
+  return g.node;
+};
+// Boxes with `tri: true` cut per triangle (centroid inside the box) out of meshes
+// whose material matches: for sources that merge e.g. all four rims into one mesh.
+for (const g of groups) {
+  for (const b of g.boxes.filter((bx) => bx.tri)) {
+    for (const node of [...path.keys()]) {
+      const mesh = node.getMesh();
+      for (const prim of mesh.listPrimitives()) {
+        const mname = prim.getMaterial()?.getName() ?? '';
+        if ((b.mat && !b.mat.test(mname)) || (b.not && b.not.test(mname))) continue;
+        const parts = new Map(cutPrimitive(prim, (c) => c.every((v, i) => v >= b.min[i] && v <= b.max[i]) ? 'in' : 'out'));
+        if (!parts.has('in')) continue;
+        const piece = doc.createMesh().addPrimitive(parts.get('in'));
+        groupNode(g).addChild(doc.createNode().setMesh(piece));
+        mesh.removePrimitive(prim);
+        if (parts.has('out')) mesh.addPrimitive(parts.get('out'));
+        prim.dispose();
+      }
+      if (!mesh.listPrimitives().length) {
+        path.delete(node);
+        node.dispose();
+      }
+    }
+  }
+}
 for (const node of path.keys()) {
   const p = path.get(node);
   node.setName('');
   const nb = getBounds(node);
   const c = nb.min.map((v, i) => (v + nb.max[i]) / 2);
   const mats = node.getMesh().listPrimitives().map((pr) => pr.getMaterial()?.getName() ?? '').join(' ');
-  const g = groups.find((gr) => gr.rx?.test(p) || gr.boxes.some((b) =>
+  const g = groups.find((gr) => gr.rx?.test(p) || gr.boxes.some((b) => !b.tri &&
     c.every((v, i) => v >= b.min[i] && v <= b.max[i]) && (!b.mat || b.mat.test(mats)) && !(b.not && b.not.test(mats))));
   if (!g) continue;
-  g.node ??= doc.createNode(g.name);
-  scene.addChild(g.node);
   scene.removeChild(node);
-  g.node.addChild(node);
+  groupNode(g).addChild(node);
 }
 for (const g of groups) if (!g.node) console.warn(`group ${g.name}: nothing matched`);
 
@@ -229,6 +261,10 @@ await doc.transform(
 
 const outDir = pjoin(ROOT, 'public', 'cars', id);
 await mkdir(outDir, { recursive: true });
+// Ship the archive's licence text next to the model (CC-BY attribution).
+const lic = (await readdir(dirname(source))).find((f) => /^licen[cs]e(\.txt)?$/i.test(f));
+if (lic) await copyFile(pjoin(dirname(source), lic), pjoin(outDir, 'LICENSE.txt'));
+else console.warn('no license.txt next to the source: add public/cars/<id>/LICENSE.txt by hand');
 
 // ---- 9. lite copy (optional): drawn while the camera or car moves --------------
 // meshoptimizer's "sloppy" simplifier ignores topology, so it also thins out
@@ -300,6 +336,16 @@ function applyMat(m, v) {
  * Returns [[region, primitive], ...]; the parts share the vertex buffers.
  */
 function splitPrimitive(prim, axes) {
+  return cutPrimitive(prim, ([x, , z]) => {
+    let key = '';
+    if (axes.includes('x')) key += x > 0 ? 'F' : 'B';
+    if (axes.includes('z')) key += z < 0 ? 'L' : 'R'; // car space: -Z is the left side
+    return key;
+  });
+}
+
+/** Split a triangle primitive by keyOf(triangle centroid) → [[key, primitive], ...]. */
+function cutPrimitive(prim, keyOf) {
   const pos = prim.getAttribute('POSITION');
   const idx = prim.getIndices();
   const count = idx ? idx.getCount() : pos.getCount();
@@ -307,16 +353,12 @@ function splitPrimitive(prim, axes) {
   const buckets = new Map();
   const a = [0, 0, 0];
   for (let t = 0; t < count; t += 3) {
-    let x = 0;
-    let z = 0;
+    const c = [0, 0, 0];
     for (let k = 0; k < 3; k++) {
       pos.getElement(get(t + k), a);
-      x += a[0];
-      z += a[2];
+      for (let i = 0; i < 3; i++) c[i] += a[i] / 3;
     }
-    let key = '';
-    if (axes.includes('x')) key += x > 0 ? 'F' : 'B';
-    if (axes.includes('z')) key += z < 0 ? 'L' : 'R'; // car space: -Z is the left side
+    const key = keyOf(c);
     if (!buckets.has(key)) buckets.set(key, []);
     buckets.get(key).push(get(t), get(t + 1), get(t + 2));
   }

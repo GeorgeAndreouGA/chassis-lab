@@ -12,6 +12,7 @@ import { createCar } from './car/Car.js';
 import { Panel } from './ui/panel.js';
 import { createInfoCard } from './ui/infoCard.js';
 import { createCredits } from './ui/credits.js';
+import { createCarPicker } from './ui/carPicker.js';
 import { loadManifest } from './car/model.js';
 import { createRenderModes } from './core/renderModes.js';
 
@@ -198,6 +199,7 @@ function frame() {
 }
 
 // ---------- the car model arrives async ----------
+createCarPicker(document.querySelector('.topbar'), loadManifest);
 createCredits(document.querySelector('.topbar'), loadManifest);
 const loaderEl = document.querySelector('.loader');
 bus.on('car:loaded', (info) => {

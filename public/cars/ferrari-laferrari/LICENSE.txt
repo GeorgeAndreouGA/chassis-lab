@@ -1,0 +1,11 @@
+Model Information:
+* title:	2013 Ferrari laferrari
+* source:	https://sketchfab.com/3d-models/2013-ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48
+* author:	SC design (https://sketchfab.com/srineshchethiya)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "2013 Ferrari laferrari" (https://sketchfab.com/3d-models/2013-ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48) by SC design (https://sketchfab.com/srineshchethiya) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

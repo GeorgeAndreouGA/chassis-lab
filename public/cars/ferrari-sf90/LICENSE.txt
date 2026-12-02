@@ -1,0 +1,11 @@
+Model Information:
+* title:	Ferrari Sf90 Stradale
+* source:	https://sketchfab.com/3d-models/ferrari-sf90-stradale-cbc8440a180a4017be775ad1891bb52d
+* author:	Es-star kings (https://sketchfab.com/KINGSLEY_king)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Ferrari Sf90 Stradale" (https://sketchfab.com/3d-models/ferrari-sf90-stradale-cbc8440a180a4017be775ad1891bb52d) by Es-star kings (https://sketchfab.com/KINGSLEY_king) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

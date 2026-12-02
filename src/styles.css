@@ -103,6 +103,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .credits-card li { line-height: 1.45; }
 .credits-card small, .credits-foot { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
 .credits-card a { color: var(--accent); }
+.car-picker { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.car-picker select {
+  background: rgba(255, 255, 255, 0.04); color: var(--text); border: 1px solid var(--glass-border); border-radius: 9px;
+  padding: 6px 10px; font: inherit; font-size: 13px; max-width: 220px;
+}
+.car-picker select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.car-picker option { background: #10141a; color: #e8edf3; }
 .credits-btn { border: 1px solid var(--glass-border) !important; }
 .panel .row[hidden] { display: none; }
 .loader.failed span { color: #ff8a80; }

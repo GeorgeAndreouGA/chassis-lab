@@ -3,7 +3,8 @@
 A real-time 3D car anatomy explorer for **engineering and education**. It runs in
 the browser and is tuned to look as good as the **Raspberry Pi 5 (8 GB)** GPU allows.
 
-You can walk around a real sports car (first up: a **Porsche 911 GT3**), sit in the
+You can walk around real sports cars (Porsche 911 GT3, Ferrari SF90 Stradale, F40,
+LaFerrari and Lamborghini Revuelto so far; pick one from the **Car** menu), sit in the
 driver's seat, open the doors and front lid, start the engine and watch the pistons
 move, then pull the whole car apart in an exploded view. Click any part to see what
 it does. You can change the paint, wheels and interior, and switch every light on.
@@ -190,11 +191,15 @@ CI builds the app and the `linux/arm64` Docker image on every push and pull requ
 3. `npm run car:bake -- <id> --inspect` lists the model's nodes and materials. Fill
    in the car's `bake` block (axes, real length, logos to drop, lamp materials to
    split, groups for doors, wheels and steering wheel, by node name or by a box in
-   the model's own coordinates, and `liteTriangles` for the moving-camera copy) and
-   its `runtime` block (which materials are paint, glass, lamps...). The Porsche
-   entry is a full example. Open `/?car=<id>` to check it.
-4. `npm run car:bake -- <id>` writes `public/cars/<id>/car.glb`. Copy the model's
-   licence text next to it and add it to [CREDITS.md](CREDITS.md).
+   the model's own coordinates; `tri: true` on a box cuts single triangles out of
+   merged meshes, e.g. one mesh holding all four rims), and `liteTriangles` for the moving-camera copy) and
+   its `runtime` block (which materials are paint, glass, lamps, `driverEye` when
+   the model has no separate steering wheel...). The Porsche entry is a full
+   example; the F40 shows the per-triangle wheel boxes. Open `/?car=<id>` to check it.
+4. `npm run car:bake -- <id>` writes `public/cars/<id>/car.glb` and copies the
+   archive's licence text next to it. Add the car to [CREDITS.md](CREDITS.md).
+   Skip models that look ripped from a racing game (part names like `_lodA`,
+   `ManufacturerPlate`): their CC licence label is not one the uploader could give.
 
 The code is split into independent modules. Each one is a `createX(ctx)` function
 that attaches to shared anchors and only reports when it needs a new frame. See
