@@ -1,0 +1,21 @@
+/* Exploded-view part labels (owner: mechanical & exploded view thread). */
+.xp-overlay { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.xp-overlay[hidden] { display: none; }
+.xp-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xp-lines line { stroke: rgba(232, 235, 240, 0.55); stroke-width: 1; }
+.xp-lines circle { fill: var(--accent, #4fc3ff); }
+.xp-lines .sel { stroke: var(--accent, #4fc3ff); stroke-width: 1.5; }
+.xp-label {
+  position: absolute; left: 0; top: 0;
+  pointer-events: auto; cursor: pointer; white-space: nowrap;
+  font-size: 11px; line-height: 1; letter-spacing: 0.02em;
+  padding: 5px 8px; border-radius: 7px;
+  color: var(--text, #e8ebf0);
+  background: rgba(14, 16, 21, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  will-change: transform, opacity;
+  transition: border-color 0.15s, background 0.15s;
+}
+.xp-label small { color: var(--muted, #8c94a1); margin-left: 6px; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.xp-label:hover, .xp-label.sel { border-color: var(--accent, #4fc3ff); background: rgba(16, 40, 56, 0.92); }
+@media (max-width: 900px) { .xp-label small { display: none; } }
