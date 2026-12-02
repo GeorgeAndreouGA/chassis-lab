@@ -35,7 +35,7 @@ const ui = new Panel(document.querySelector('.panel'), state);
 let needsRender = true;
 const invalidate = () => (needsRender = true);
 
-const env = createEnvironment(renderer, scene);
+const env = createEnvironment(renderer, scene, quality);
 const materials = createMaterials();
 const rig = new CameraRig(camera, canvas, state, invalidate);
 
@@ -55,10 +55,20 @@ function applyQuality() {
   env.key.shadow.map?.dispose();
   env.key.shadow.map = null;
   materials.paint.clearcoat = s.clearcoat ? 1 : 0;
+  applyFloorMirror();
   scene.traverse((o) => o.material && (o.material.needsUpdate = true));
   resize();
 }
 bus.on('quality:change', applyQuality);
+
+// Planar car reflection in the garage floor: tier default, or forced on/off.
+function applyFloorMirror() {
+  const mode = state.get('floorMirror');
+  const tierScale = quality.settings.floorMirror ?? 0;
+  env.setMirrorScale(mode === 'off' ? 0 : mode === 'on' ? Math.max(tierScale, 0.5) : tierScale);
+  invalidate();
+}
+state.on('floorMirror', applyFloorMirror);
 
 // ---------- views / UI ----------
 const viewBar = document.querySelector('.views');
@@ -110,6 +120,11 @@ ui.section('Quality', 'Preset').segmented('quality', [
   ['medium', 'Med'],
   ['high', 'High'],
   ['ultra', 'Ultra'],
+]);
+ui.section('Quality', 'Floor reflection').segmented('floorMirror', [
+  ['auto', 'Auto'],
+  ['on', 'On'],
+  ['off', 'Off'],
 ]);
 ui.section('Quality').note(`GPU: ${gpu.name}`);
 
@@ -193,6 +208,7 @@ function frame() {
   const lodChanged = car.model.setMoving?.(moved || animating) ?? false;
   env.contactShadow.material.opacity = 1 - Math.min(1, car.anchors.root.position.y * 1.5);
   env.contactShadow.rotation.z = car.anchors.root.rotation.y;
+  env.platform.rotation.z = car.anchors.root.rotation.y;
   if (moved || animating || needsRender || lodChanged) {
     if (quality.pixelRatio !== lastPixelRatio) {
       lastPixelRatio = quality.pixelRatio;
@@ -201,6 +217,9 @@ function frame() {
     if (selection) selBox.box.setFromObject(selection);
     const t0 = performance.now();
     quality.beginFrame();
+    // floor mirror pass (garage) draws the light copy of the car
+    if (car.model.withLod) car.model.withLod('lite', () => env.beforeRender(camera));
+    else env.beforeRender(camera);
     modes.render();
     quality.endFrame(dt * 1000, moved || animating);
     needsRender = false;

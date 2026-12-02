@@ -9,11 +9,11 @@
  * the car's `bake` block in public/cars/manifest.json:
  *
  *  1. flatten: every mesh to the scene root with its transform baked in.
- *  2. orient: rotate so the nose points +X and the roof +Y (car space, see
+ *  2. drop: nodes (`dropNodes`) and materials (`dropMaterials`) matching these
+ *     regexes: logos, badges, stickers, damage variants, studio floors. No trademarks ship.
+ *  3. orient: rotate so the nose points +X and the roof +Y (car space, see
  *     src/car/dimensions.js; source axes in `forward` / `up`), scale so the body
  *     is `lengthM` long, tyres on y = 0, wheelbase centre at x = 0 (`centerX`).
- *  3. drop: nodes (`dropNodes`) and materials (`dropMaterials`) matching these
- *     regexes: logos, badges, stickers, damage variants. No trademarks ship.
  *  4. split: lamp materials shared by several lamps (`split`: { name: 'xz' }) are
  *     cut per triangle into "<name>@FL", "@FR", "@BL", "@BR" so each lamp can
  *     light on its own (indicators, brake vs. reverse).
@@ -107,7 +107,29 @@ for (const node of meshNodes) {
 }
 for (const node of doc.getRoot().listNodes()) if (!node.getMesh()) node.dispose();
 
-// ---- 2. orient + scale + place: car space, nose +X, roof +Y, tyres on y = 0 ----
+// ---- 2. drop logos, decals, duplicates and studio props (before sizing, so a
+// display floor or backdrop never counts towards the car's bounds) ----
+const re = (list) => (list?.length ? new RegExp(list.join('|')) : null);
+const dropNode = re(cfg.dropNodes);
+const dropMat = re(cfg.dropMaterials);
+let dropped = 0;
+for (const node of [...path.keys()]) {
+  if (dropNode?.test(path.get(node))) {
+    node.dispose();
+    path.delete(node);
+    dropped++;
+    continue;
+  }
+  for (const prim of node.getMesh().listPrimitives()) {
+    if (dropMat?.test(prim.getMaterial()?.getName() ?? '')) {
+      node.getMesh().removePrimitive(prim);
+      dropped++;
+    }
+  }
+}
+console.log(`dropped ${dropped} nodes/primitives`);
+
+// ---- 3. orient + scale + place: car space, nose +X, roof +Y, tyres on y = 0 ----
 const rot = new Float32Array(16);
 {
   const q = orientation(cfg.forward, cfg.up);
@@ -129,27 +151,6 @@ const cx = cfg.centerX ?? (b.min[0] + b.max[0]) / 2;
 const place = [s, 0, 0, 0, 0, s, 0, 0, 0, 0, s, 0, -cx * s, -b.min[1] * s, (-(b.min[2] + b.max[2]) / 2) * s, 1];
 for (const mesh of meshes) transformMesh(mesh, place);
 b = getBounds(scene);
-
-// ---- 3. drop logos, decals and duplicates (no trademarks in the app) ----
-const re = (list) => (list?.length ? new RegExp(list.join('|')) : null);
-const dropNode = re(cfg.dropNodes);
-const dropMat = re(cfg.dropMaterials);
-let dropped = 0;
-for (const node of [...path.keys()]) {
-  if (dropNode?.test(path.get(node))) {
-    node.dispose();
-    path.delete(node);
-    dropped++;
-    continue;
-  }
-  for (const prim of node.getMesh().listPrimitives()) {
-    if (dropMat?.test(prim.getMaterial()?.getName() ?? '')) {
-      node.getMesh().removePrimitive(prim);
-      dropped++;
-    }
-  }
-}
-console.log(`dropped ${dropped} nodes/primitives`);
 
 // ---- 4. split shared lamp materials by region so each lamp can light alone ----
 for (const [matName, axes] of Object.entries(cfg.split ?? {})) {

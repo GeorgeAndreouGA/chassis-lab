@@ -7,6 +7,9 @@ import { easeInOutCubic } from './math.js';
  * Camera presets in CAR space. `hoist` is how far the car should be lifted for
  * the view (underbody). `cabin` switches the controls to look-around mode.
  */
+/** Orbit zoom-out limit: the camera stays inside the garage (core/garage.js ROOM). */
+const MAX_DISTANCE = 9.5;
+
 export const VIEWS = {
   exterior: { pos: [5.4, 1.7, 4.4], target: [0, 0.6, 0] },
   front: { pos: [6.2, 1.1, 0.0], target: [0, 0.6, 0] },
@@ -44,7 +47,11 @@ export class CameraRig {
     const lift = (v.hoist ?? 0) * 1.4;
     const toPos = new THREE.Vector3(...v.pos);
     const toTarget = new THREE.Vector3(...v.target);
-    if (!v.cabin && this.fit !== 1) toPos.sub(toTarget).multiplyScalar(this.fit).add(toTarget);
+    if (!v.cabin && this.fit !== 1) {
+      // pull back, but stay inside the garage (MAX_DISTANCE)
+      const off = toPos.clone().sub(toTarget).multiplyScalar(this.fit);
+      toPos.copy(toTarget).add(off.clampLength(0, MAX_DISTANCE - 0.2));
+    }
     if (v.cabin && carRoot) {
       carRoot.localToWorld(toPos);
       carRoot.localToWorld(toTarget);
@@ -72,7 +79,7 @@ export class CameraRig {
       c.minPolarAngle = 0.3;
       c.maxPolarAngle = Math.PI - 0.3;
     } else {
-      Object.assign(c, { enableZoom: true, enablePan: true, minDistance: 2.2, maxDistance: 14 * Math.min(this.fit, 1.2), rotateSpeed: 0.6 });
+      Object.assign(c, { enableZoom: true, enablePan: true, minDistance: 2.2, maxDistance: MAX_DISTANCE, rotateSpeed: 0.6 });
       c.minPolarAngle = 0.05;
       c.maxPolarAngle = v.hoist ? Math.PI * 0.62 : Math.PI * 0.495;
     }
@@ -100,7 +107,7 @@ export class CameraRig {
       this.go(this.current, carRoot);
     } else if (!VIEWS[this.current]?.cabin) {
       // keep the user's angle, rescale the distance
-      const off = this.camera.position.clone().sub(this.controls.target).multiplyScalar(fit / old);
+      const off = this.camera.position.clone().sub(this.controls.target).multiplyScalar(fit / old).clampLength(0, MAX_DISTANCE - 0.2);
       this.camera.position.copy(this.controls.target).add(off);
       this.#applyLimits(VIEWS[this.current]);
       this.controls.update();

@@ -65,6 +65,8 @@ export function createModel(ctx) {
     const want = new URLSearchParams(location.search).get('car') || state.get('car') || manifest.default;
     const info = manifest.cars.find((c) => c.id === want) ?? manifest.cars[0];
     ctx.carModel.info = info;
+    // each car brings its own synthesized engine sound (id from data/engineProfiles.js)
+    if (info.runtime?.engineProfile) state.set('engineProfile', info.runtime.engineProfile);
     // which files: phones get only car-mobile.glb (core/device.js)
     const files = carVariant(info, ctx.device ?? { detail: 'full' });
     const sizes = {
@@ -104,6 +106,21 @@ export function createModel(ctx) {
     const tier = ctx.quality?.tier;
     const lite = moving && tier !== 'high' && tier !== 'ultra';
     return show(lite ? 'lite' : 'full');
+  };
+
+  /**
+   * Run `fn` with a given detail level shown, then restore. The garage floor mirror
+   * draws the light copy: in a blurred reflection the full mesh is wasted work.
+   */
+  ctx.carModel.withLod = (lod, fn) => {
+    if (!lods.full.length || !lods.lite.length || showing === lod) return fn();
+    const prev = showing;
+    show(lod);
+    try {
+      return fn();
+    } finally {
+      show(prev);
+    }
   };
 
   function install(model, rt, lod) {

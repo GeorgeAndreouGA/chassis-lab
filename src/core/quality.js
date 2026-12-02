@@ -41,25 +41,33 @@
  *  shadows        real-time shadow map from the key light (baked contact shadow otherwise)
  *  bloom          UnrealBloom via EffectComposer (renderModes.render)
  *  detail         geometry detail hint for procedural generators (segments multiplier)
+ *  envSize        cube face size of the garage reflection capture (baked once at start-up)
+ *  garageTex      resolution scale of the garage's baked canvas textures (start-up)
+ *  floorMirror    planar car reflection in the floor: target size as a fraction of the
+ *                 canvas, 0 = off (box-projected garage reflections still show)
  */
 export const TIERS = {
   low: {
     maxPixelRatio: 0.75, supersample: 1, minScale: 0.5,
+    envSize: 128, garageTex: 0.5, floorMirror: 0,
     shadows: false, shadowSize: 512, bloom: false, clearcoat: false, detail: 0.6,
     bloomStrength: 0, bloomRadius: 0, bloomThreshold: 1,
   },
   medium: {
     maxPixelRatio: 1.0, supersample: 1, minScale: 0.6,
+    envSize: 256, garageTex: 1, floorMirror: 0,
     shadows: false, shadowSize: 1024, bloom: false, clearcoat: true, detail: 1.0,
     bloomStrength: 0, bloomRadius: 0, bloomThreshold: 1,
   },
   high: {
     maxPixelRatio: 1.5, supersample: 1.25, minScale: 0.7,
+    envSize: 512, garageTex: 1, floorMirror: 0.5,
     shadows: true, shadowSize: 1024, bloom: false, clearcoat: true, detail: 1.0,
     bloomStrength: 0, bloomRadius: 0, bloomThreshold: 1,
   },
   ultra: {
     maxPixelRatio: 2.0, supersample: 1.5, minScale: 0.75,
+    envSize: 512, garageTex: 1, floorMirror: 0.75,
     shadows: true, shadowSize: 2048, bloom: true, clearcoat: true, detail: 1.4,
     // Threshold above 1.0 (HDR, pre tone mapping): emissive lamps (headlights, DRL,
     // brake lights) glow, paint reflections of the studio do not.
@@ -79,6 +87,7 @@ export const TIER_ORDER = ['low', 'medium', 'high', 'ultra'];
 export const MOBILE = {
   maxPixelRatio: { low: 1.0, medium: 1.5, high: 2.0, ultra: 2.0 },
   phoneMaxAutoTier: 'high',
+  phoneSettings: { garageTex: 0.5 },
 };
 
 /** Controller tuning. Frame times in ms. */
@@ -166,7 +175,11 @@ export class Quality {
   }
 
   get settings() {
-    return TIERS[this.tier];
+    if (!this.device.phone) return TIERS[this.tier];
+    // phones: the garage's baked canvases at half resolution (a 1024 px wall is
+    // already sharper than a phone screen shows it), saves ~40 MB of GPU memory
+    this._phone ??= {};
+    return (this._phone[this.tier] ??= { ...TIERS[this.tier], ...MOBILE.phoneSettings });
   }
 
   /** True when the controller may change tiers on its own. */
