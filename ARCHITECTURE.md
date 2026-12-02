@@ -1,7 +1,10 @@
 # Architecture and module ownership
 
-Chassis Lab is a static Vite + Three.js app. Everything is procedural (no model
-files), so the bundle is small and the scene builds in well under a second.
+Chassis Lab is a static Vite + Three.js app. The car itself (body, cabin, lamps,
+factory wheels) is a real, licensed 3D model baked offline by `tools/cars/` into
+`public/cars/<id>/car.glb` and described by `public/cars/manifest.json`. Everything
+else (mechanical layer, procedural wheel styles, animations, exploded view,
+configurator, studio) is generated in code.
 
 ## Frame of reference
 
@@ -36,16 +39,39 @@ Part descriptions for the info card go in [`src/data/parts.js`](src/data/parts.j
 
 | area | files | owner |
 | --- | --- | --- |
-| Car body (loft, panels, glass, details) + integration (main, camera, env, render modes, UI shell) | `car/body.js`, `car/bodyDetail.js`, `car/surface.js`, `car/loft.js`, `car/Car.js`, `main.js`, `core/*` except quality | body/integration |
-| Interior cabin | `car/interior.js`, `car/interior/*` | interior |
+| Real car models (loader, lamps, rigging), model pipeline, credits + integration (main, camera, env, render modes, UI shell) | `car/model.js`, `tools/cars/*`, `public/cars/*`, `ui/credits.js`, `car/Car.js`, `main.js`, `core/*` except quality | body/integration |
 | Mechanical + exploded view | `car/mechanical.js`, `car/exploded.js` | mechanical |
 | Configurator: paint, wheels, materials | `config/*`, `car/wheels.js` | configurator |
-| Vehicle lights + animations | `car/lights.js`, `car/animations.js` | lights & animations |
+| Animations | `car/animations.js` | lights & animations |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
 
 Shared files (`dimensions.js`, `materials.js`, `state.js`, `data/parts.js`,
 `events.js`): add to them, do not rename or remove existing keys. Keep changes
 small to avoid merge conflicts.
+
+## Real car models
+
+`car/model.js` loads the manifest's default car (or state key `car`) asynchronously
+and emits `car:loaded` (the manifest entry) on `ctx.bus`. On load it:
+
+- swaps the model's paint, glass, rim, caliper, tyre and leather materials for the
+  shared library entries, so the configurator and render modes work on them;
+- moves the corner anchors to the model's real wheel centres and puts its wheels in
+  the `spin` groups (calipers in `steer`), so steering and driving animate them;
+- re-parents doors and lids into the `doorL` / `doorR` / `hood` / `trunk` pivots
+  (hinge found from the part's bounds), and the steering wheel into a
+  `steeringWheel` pivot under `interior`;
+- drives its lamp materials from the lights state (emissive only).
+
+`ctx.carModel` = `{ ready, info, factoryWheels, openable, wheelRadius }`. The
+procedural mechanical layer is hidden in the plain realistic view (it is a generic
+package that would poke through a real body) and shows in x-ray, clay, blueprint
+and the exploded view. `DIM` in `dimensions.js` still describes that generic
+package; per-car engineering layers are future work.
+
+Licences: only CC0, CC-BY and CC-BY-SA models (the fetch script enforces it).
+Logos and badges are dropped at bake time. Every model is credited in the app
+(`ui/credits.js`, from the manifest) and in `CREDITS.md`.
 
 ## Performance budget (Raspberry Pi 5, VideoCore VII, WebGL2)
 

@@ -91,3 +91,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .panel { top: auto; bottom: 16px; right: 16px; left: 16px; width: auto; max-height: 42%; }
   .info-card { bottom: calc(42% + 28px); }
 }
+
+/* Credits (licensed 3D models) */
+.credits-card {
+  position: fixed; top: 84px; right: 16px; width: min(420px, calc(100% - 32px)); max-height: calc(100% - 120px); overflow: auto;
+  padding: 16px 18px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius); font-size: 13px; z-index: 5;
+}
+.credits-card[hidden] { display: none; }
+.credits-card h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: 0.04em; }
+.credits-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.credits-card li { line-height: 1.45; }
+.credits-card small, .credits-foot { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+.credits-card a { color: var(--accent); }
+.credits-btn { border: 1px solid var(--glass-border) !important; }
+.panel .row[hidden] { display: none; }
+.loader.failed span { color: #ff8a80; }

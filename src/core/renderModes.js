@@ -22,7 +22,20 @@ export function createRenderModes({ renderer, scene, camera, state, materials: M
   const bgDefault = env.background.clone();
   const bgBlueprint = new THREE.Color('#0a1a33');
 
+  // The car model's other outer-shell materials (bumpers, trim, lamp lenses) ghost
+  // too: model.js tags them with userData.xray = 'shell' when the car loads.
+  function collectShell() {
+    scene.traverse((o) => {
+      for (const m of o.isMesh ? [o.material].flat() : []) {
+        if (m.userData.xray !== 'shell' || saved.has(m)) continue;
+        ghostable.push(m);
+        saved.set(m, { transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite });
+      }
+    });
+  }
+
   function apply(mode) {
+    collectShell();
     for (const m of ghostable) {
       const s = saved.get(m);
       const ghost = mode === 'xray';
@@ -37,6 +50,7 @@ export function createRenderModes({ renderer, scene, camera, state, materials: M
     env.contactShadow.visible = mode !== 'blueprint';
   }
   state.on('renderMode', apply, true);
+  bus?.on('car:loaded', () => apply(state.get('renderMode')));
 
   // ---------- render hook (owner: adaptive quality) ----------
   const post = createPost({ renderer, scene, camera, quality, bus, state });

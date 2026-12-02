@@ -35,6 +35,13 @@ const HUB_R = 0.075; // solid hub area around the lug nuts
  * sits behind the rim lip (concavity).
  */
 export const WHEEL_STYLES = {
+  factory: {
+    label: 'Factory',
+    info: "The car's own wheels, as the manufacturer fits them. Colour and finish still apply.",
+    factory: true, // uses the model's wheels (model.js); bands only draw the button icon
+    dish: 0.02,
+    bands: (rf) => [{ n: 10, ri: HUB_R + 0.008, ro: rf - 0.016, spokeIn: 0.016, spokeOut: 0.02, phase: 0.25 }],
+  },
   sport5: {
     label: 'Sport 5',
     info: 'Five wide spokes: simple, strong and easy to clean. Big openings cool the brakes.',
@@ -116,9 +123,29 @@ export function createWheels(ctx) {
     parts.register(c.group, { id: 'wheel', explode: [0, 0, 0.9 * c.side], delay: 0.05 });
   }
 
+  // Factory style: show the model's own wheels (they arrive async, see model.js)
+  // and hide the procedural ones; any other style does the opposite.
+  function showFactory() {
+    const factory = ctx.carModel?.factoryWheels;
+    const on = !!WHEEL_STYLES[state.get('wheelStyle')]?.factory && !!factory?.size;
+    for (const c of Object.values(anchors.corners)) {
+      c.spin.getObjectByName('wheel').visible = !on;
+      const f = factory?.get(c.id);
+      if (f) f.visible = on;
+    }
+    invalidate();
+    return on;
+  }
+  bus?.on('wheels:factory', () => {
+    showFactory();
+    rebuild();
+  });
+
   let builtKey = '';
   function rebuild() {
-    const style = WHEEL_STYLES[state.get('wheelStyle')] ? state.get('wheelStyle') : 'sport5';
+    if (showFactory()) return updateInfo('factory', null);
+    let style = WHEEL_STYLES[state.get('wheelStyle')] ? state.get('wheelStyle') : 'sport5';
+    if (WHEEL_STYLES[style].factory) style = 'sport5'; // model not loaded (yet)
     const size = RIM_SIZES.includes(state.get('rimSize')) ? state.get('rimSize') : 19;
     const detail = quality?.settings?.detail ?? 1;
     const key = `${style}|${size}|${detail}`;
@@ -146,6 +173,11 @@ function updateInfo(style, size) {
   const s = WHEEL_STYLES[style];
   const info = PARTS.wheel;
   if (!info) return;
+  if (s.factory) {
+    info.description = `${s.label}: ${s.info} Pick another design to compare spoke layouts and rim sizes.`;
+    info.specs = [['Wheels', 'Factory fitment']];
+    return;
+  }
   info.description = `${s.label}: ${s.info} The tyre's outer diameter stays the same at every rim size, so a bigger rim means a lower, stiffer sidewall: sharper steering, but a harsher ride.`;
   info.specs = [
     ['Rim', `${size} × 8.5 in, ${s.label}`],

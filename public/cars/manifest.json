@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "default": "porsche-911-gt3",
+  "cars": [
+    {
+      "id": "porsche-911-gt3",
+      "name": "Porsche 911 GT3",
+      "class": "Sports car",
+      "specs": {
+        "length": 4573,
+        "weight": 1435,
+        "layout": "Rear engine, rear-wheel drive",
+        "power": "375 kW (510 PS)",
+        "engine": "4.0 L flat-six, naturally aspirated"
+      },
+      "source": {
+        "sketchfabUid": "78d5c47ab2554c2592b7e499179a0792",
+        "title": "Porsche 911 GT3",
+        "url": "https://sketchfab.com/3d-models/porsche-911-gt3-78d5c47ab2554c2592b7e499179a0792",
+        "author": "ChevroletSS",
+        "authorUrl": "https://sketchfab.com/ChevroletSS",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.573,
+        "centerX": 0.015,
+        "maxTriangles": 240000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "/GEO_rim_blur",
+          "/DamageGlass",
+          "/CINTURE_OFF"
+        ],
+        "dropMaterials": [
+          "^EXT_Logos",
+          "^INT_Logo",
+          "^INT_Stickers",
+          "LOGOs",
+          "^DAMAGE_GLASS",
+          "^INT_Windows"
+        ],
+        "split": {
+          "EXT_Flat_Light.001": "xz",
+          "EXT_Front_Light.001": "xz"
+        },
+        "groups": {
+          "doorL": [
+            "/GEO_Door_L_SUB",
+            "/GEO_window_L\\.",
+            "/GEO_Door_HR_SUB",
+            "/GEO_Mirror_L\\."
+          ],
+          "doorR": [
+            "/GEO_Door_R_SUB",
+            "/GEO_window_L1\\.",
+            "/INT_Plastic_Flat2_SUB",
+            "/GEO_Mirror_R\\."
+          ],
+          "hood": [
+            "/GEO_MotorHood_SUB"
+          ],
+          "wheelFL": [
+            "/A_Tyre_LF\\.",
+            "/GEO_rim_LF_SUB0",
+            "/A_DISC_LF",
+            "/Wheel_Hub_LF\\."
+          ],
+          "wheelFR": [
+            "/A_Tyre_LF2\\.",
+            "/GEO_rim_RF_SUB0",
+            "/A_DISC_RF",
+            "/Wheel_Hub_LF1\\."
+          ],
+          "wheelRL": [
+            "/Tyre_RR1\\.",
+            "/GEO_rim_front2_SUB0",
+            "/A_DISC_LR",
+            "/Wheel_Hub_LR\\."
+          ],
+          "wheelRR": [
+            "/Tyre_RR2\\.",
+            "/GEO_rim_front3_SUB0",
+            "/A_DISC_RR",
+            "/Wheel_Hub_LR1\\."
+          ],
+          "brakeFL": [
+            "/g_Brake_Caliper_LF_SUB"
+          ],
+          "brakeFR": [
+            "/g_Brake_Caliper_LF1_SUB"
+          ],
+          "brakeRL": [
+            "/g_Brake_Caliper_LR_SUB"
+          ],
+          "brakeRR": [
+            "/g_Brake_Caliper_LR1_SUB"
+          ],
+          "steeringWheel": [
+            "/GEO_Steer_SUB"
+          ]
+        }
+      },
+      "runtime": {
+        "materials": {
+          "paint": [
+            "EXT_Carpaint.004"
+          ],
+          "glass": [
+            "EXT_Glass_Windows.001"
+          ],
+          "rim": [
+            "EXT_Rim.004"
+          ],
+          "caliper": [
+            "Brake_Caliper.001"
+          ],
+          "brakeDisc": [
+            "EXT_Disc.001"
+          ],
+          "rubber": [
+            "EXT_Tyre.004"
+          ],
+          "leather": [
+            "INT_Skin_Grey.002"
+          ],
+          "alcantara": [
+            "INT_Alcantara.004"
+          ]
+        },
+        "shell": [
+          "EXT_Carpaint_Plastic.001",
+          "EXT_Carpaint_Aluminium.001",
+          "EXT_Glass_Windows_black.001",
+          "EXT_Glass_light_EXT.001",
+          "EXT_grid.001",
+          "EXT_Front_Light_chrome.001",
+          "Material.001",
+          "EXT_Mechanics_Flat.001",
+          "INT_Carpaint.004",
+          "EXT_Front_Light.001@FL",
+          "EXT_Front_Light.001@FR",
+          "EXT_Front_Light.001@BL",
+          "EXT_Front_Light.001@BR"
+        ],
+        "lights": {
+          "EXT_Front_Light.001@FL": [
+            "head"
+          ],
+          "EXT_Front_Light.001@FR": [
+            "head"
+          ],
+          "EXT_Front_Light.001@BL": [
+            "reverse"
+          ],
+          "EXT_Front_Light.001@BR": [
+            "reverse"
+          ],
+          "EXT_Flat_Light.001@FL": [
+            "indicatorL",
+            "drl"
+          ],
+          "EXT_Flat_Light.001@FR": [
+            "indicatorR",
+            "drl"
+          ],
+          "EXT_Flat_Light.001@BL": [
+            "indicatorL",
+            "brake",
+            "tail"
+          ],
+          "EXT_Flat_Light.001@BR": [
+            "indicatorR",
+            "brake",
+            "tail"
+          ],
+          "EXT_Glass_Light_INT.001": [
+            "brake",
+            "tail"
+          ],
+          "EXT_AT_Light.001": [
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "pivots": {
+          "doorL": {
+            "group": "doorL",
+            "hinge": "front"
+          },
+          "doorR": {
+            "group": "doorR",
+            "hinge": "front"
+          },
+          "hood": {
+            "group": "hood",
+            "hinge": "rear"
+          }
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "overrides": {
+          "EXT_Glass_light_EXT.001": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.03,
+            "opacity": 0.16,
+            "transparent": true,
+            "depthWrite": false
+          },
+          "EXT_Front_Light.001@FL": {
+            "color": "#d9dde3",
+            "metalness": 0.6,
+            "roughness": 0.25
+          },
+          "EXT_Front_Light.001@FR": {
+            "color": "#d9dde3",
+            "metalness": 0.6,
+            "roughness": 0.25
+          }
+        }
+      },
+      "file": "cars/porsche-911-gt3/car.glb",
+      "baked": {
+        "bytes": 1977024,
+        "triangles": 230740,
+        "sourceTriangles": 239088,
+        "drawCalls": 107,
+        "materials": 56,
+        "textures": 0,
+        "size": [
+          4.573,
+          1.308,
+          1.99
+        ]
+      }
+    }
+  ]
+}
