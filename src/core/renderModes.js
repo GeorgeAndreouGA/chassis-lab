@@ -46,7 +46,7 @@ export function createRenderModes({ renderer, scene, camera, state, materials: M
     }
     scene.overrideMaterial = mode === 'clay' ? clay : mode === 'blueprint' ? blueprint : null;
     scene.background = mode === 'blueprint' ? bgBlueprint : bgDefault;
-    env.floor.visible = mode !== 'blueprint';
+    env.garage.visible = mode !== 'blueprint';
     env.contactShadow.visible = mode !== 'blueprint';
   }
   state.on('renderMode', apply, true);
