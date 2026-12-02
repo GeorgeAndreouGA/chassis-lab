@@ -96,6 +96,21 @@ export function createModel(ctx) {
     return show(lite ? 'lite' : 'full');
   };
 
+  /**
+   * Run `fn` with a given detail level shown, then restore. The garage floor mirror
+   * draws the light copy: in a blurred reflection the full mesh is wasted work.
+   */
+  ctx.carModel.withLod = (lod, fn) => {
+    if (!lods.full.length || !lods.lite.length || showing === lod) return fn();
+    const prev = showing;
+    show(lod);
+    try {
+      return fn();
+    } finally {
+      show(prev);
+    }
+  };
+
   function install(model, rt, lod) {
     const byName = new Map();
     model.traverse((o) => {

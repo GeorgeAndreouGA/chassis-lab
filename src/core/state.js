@@ -52,6 +52,7 @@ export const DEFAULTS = Object.freeze({
 
   // Quality
   quality: 'auto', // auto | low | medium | high | ultra
+  floorMirror: 'auto', // auto (tier default) | on | off: planar car reflection in the garage floor
 });
 
 export class State {

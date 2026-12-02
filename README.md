@@ -49,6 +49,11 @@ The engineering layer (mechanicals, exploded view) is generated in code.
   (automatic under hard braking) and hazards, on the model's own lamps.
 - **Motion:** Ackermann steering, driving on a rolling road with body pitch and
   roll, a turntable, and a hoist for the underbody view.
+- **Luxury garage:** the car sits on a turntable in a showroom garage with a
+  polished porcelain floor, a hexagonal LED ceiling light, walnut slat and
+  charcoal panel walls, LED strips and coves, a workbench and a tyre wall. The car's
+  reflections are captured from that room, so the hex light and strips show up in
+  the paint and glass.
 - **Engine sound and horn:** a live-synthesized engine for each car in the lineup
   (911 GT3 flat-6, GT-R twin-turbo V6, Huracán V10, Corvette C8 V8, Supra 2JZ,
   RX-7 rotary). Pitch and timbre follow rpm, throttle and gear: starter motor,
@@ -131,8 +136,14 @@ The app is built around the Pi 5's VideoCore VII (WebGL2):
 
 - **It only renders when something changes.** When the car and camera are still,
   the GPU does nothing.
-- **Lighting is baked.** Studio reflections and ambient light come from an
-  environment map built once at start-up. The contact shadow is painted, not
+- **Lighting is baked.** The garage's lighting is painted into its textures and
+  its LED fixtures are emissive geometry, so the room costs about 12 draw calls
+  and no real-time lights. Reflections and ambient light on the car come from an
+  environment map captured from inside the garage once at start-up. The floor
+  reuses it with box projection, so the strips reflect in the right place for
+  one extra ray test per pixel. A mirror image of the car in the floor is a
+  second render pass, so it is on for `high` and `ultra` only (Quality ›
+  Floor reflection forces it on or off). The contact shadow is painted, not
   ray-traced or shadow-mapped.
 - **No real-time lamps.** Headlights and tail lights are emissive materials.
 - **Models are baked offline.** Logos stripped, meshes merged per material,
@@ -147,10 +158,10 @@ The app is built around the Pi 5's VideoCore VII (WebGL2):
 
 | Tier | Used for | Resolution | Extras |
 | --- | --- | --- | --- |
-| `low` | software GL, very weak GPUs | ≤ 0.75× | no clearcoat, lighter geometry |
-| `medium` | **Raspberry Pi 5**, phones | ≤ 1× | clearcoat paint |
-| `high` | laptops and desktops | ≤ 1.5×, supersampled stills | real-time shadows |
-| `ultra` | strong desktop GPUs | ≤ 2× | shadows + bloom |
+| `low` | software GL, very weak GPUs | ≤ 0.75× | no clearcoat, lighter geometry, half-size garage textures |
+| `medium` | **Raspberry Pi 5**, phones | ≤ 1× | clearcoat paint, box-projected floor reflections |
+| `high` | laptops and desktops | ≤ 1.5×, supersampled stills | real-time shadows, car mirrored in the floor, sharper reflections |
+| `ultra` | strong desktop GPUs | ≤ 2× | shadows, floor mirror at 0.75×, bloom on the LEDs |
 
 `Auto` (the default) starts from the detected GPU. While you move it scales the
 resolution to stay above 30 fps, and it changes tier if needed. To force a tier,
@@ -221,7 +232,7 @@ public/cars/         manifest.json + baked car models (car.glb, LICENSE.txt)
 tools/cars/          fetch + bake pipeline (Node, glTF-Transform, meshoptimizer)
 src/
   main.js            app shell: renderer, loop, picking, keyboard, UI wiring
-  core/              renderer, studio environment, camera rig, quality, render modes, state
+  core/              renderer, garage environment + floor reflections, camera rig, quality, render modes, state
   car/               model.js (loads a real car), mech/, wheels, animations, exploded view
   config/            configurator: paint, textures, presets
   data/              educational text for every part
