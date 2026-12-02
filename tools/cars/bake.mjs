@@ -23,6 +23,8 @@
  *     within each group (fewer draw calls). Simplify only above `maxTriangles`.
  *  7. textures: WebP, capped at `textureSize` (GPU memory on the Pi).
  *  8. compress: EXT_meshopt_compression (decoded by three's MeshoptDecoder).
+ *  9. lite (`liteTriangles`): a sloppy-simplified copy, car-lite.glb, that the app
+ *     draws while moving; the full car.glb shows as soon as everything is still.
  *
  * Writes public/cars/<id>/car.glb and the bake stats back into the manifest.
  */
@@ -30,7 +32,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import {
   dedup, prune, weld, join, simplify, textureCompress, meshopt, getBounds, clearNodeTransform, clearNodeParent,
-  transformMesh, inspect,
+  transformMesh, inspect, cloneDocument,
 } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
@@ -170,18 +172,43 @@ for (const [matName, axes] of Object.entries(cfg.split ?? {})) {
 }
 
 // ---- 5. groups: runtime-addressable parts (doors, wheels, steering wheel) ----
-const groups = Object.entries(cfg.groups ?? {}).map(([name, list]) => [name, re(list), null]);
+// An entry is a regex on the source node path, or { box: [[x,y,z], [x,y,z]],
+// material?: regex, not?: regex } in SOURCE coordinates: nodes whose bounds centre
+// falls inside the box (and whose material matches) join the group. Boxes are for
+// models whose nodes are only named after their material.
+const toCar = (v) => {
+  const a = applyMat(rot, v);
+  return applyMat(place, a);
+};
+const groups = Object.entries(cfg.groups ?? {}).map(([name, list]) => {
+  const rx = re(list.filter((e) => typeof e === 'string'));
+  const boxes = list.filter((e) => typeof e === 'object').map((e) => {
+    const a = toCar(e.box[0]);
+    const c = toCar(e.box[1]);
+    return {
+      min: a.map((v, i) => Math.min(v, c[i])),
+      max: a.map((v, i) => Math.max(v, c[i])),
+      mat: e.material ? new RegExp(e.material) : null,
+      not: e.not ? new RegExp(e.not) : null,
+    };
+  });
+  return { name, rx, boxes, node: null };
+});
 for (const node of path.keys()) {
   const p = path.get(node);
   node.setName('');
-  const g = groups.find(([, rx]) => rx.test(p));
+  const nb = getBounds(node);
+  const c = nb.min.map((v, i) => (v + nb.max[i]) / 2);
+  const mats = node.getMesh().listPrimitives().map((pr) => pr.getMaterial()?.getName() ?? '').join(' ');
+  const g = groups.find((gr) => gr.rx?.test(p) || gr.boxes.some((b) =>
+    c.every((v, i) => v >= b.min[i] && v <= b.max[i]) && (!b.mat || b.mat.test(mats)) && !(b.not && b.not.test(mats))));
   if (!g) continue;
-  g[2] ??= doc.createNode(g[0]);
-  scene.addChild(g[2]);
+  g.node ??= doc.createNode(g.name);
+  scene.addChild(g.node);
   scene.removeChild(node);
-  g[2].addChild(node);
+  g.node.addChild(node);
 }
-for (const [name, , node] of groups) if (!node) console.warn(`group ${name}: nothing matched`);
+for (const g of groups) if (!g.node) console.warn(`group ${g.name}: nothing matched`);
 
 await doc.transform(dedup({ keepUniqueNames: true }), prune(), weld());
 
@@ -198,22 +225,50 @@ await doc.transform(
   join({ keepNamed: false }),
   prune(),
   textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [cfg.textureSize, cfg.textureSize], quality: 88 }),
-  meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
 );
 
 const outDir = pjoin(ROOT, 'public', 'cars', id);
 await mkdir(outDir, { recursive: true });
+
+// ---- 9. lite copy (optional): drawn while the camera or car moves --------------
+// meshoptimizer's "sloppy" simplifier ignores topology, so it also thins out
+// dense grilles and meshes that the regular simplifier cannot touch. Coarse,
+// but this copy is only on screen while things move.
+let lite = null;
+if (cfg.liteTriangles && countTriangles() > cfg.liteTriangles) {
+  lite = cloneDocument(doc);
+  const ratio = cfg.liteTriangles / countTriangles();
+  for (const mesh of lite.getRoot().listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      const idx = prim.getIndices();
+      if (!idx || prim.getMode() !== 4 || idx.getCount() < 3 * 600) continue;
+      const pos = prim.getAttribute('POSITION');
+      const target = Math.max(3 * 200, Math.floor((idx.getCount() * ratio) / 3) * 3);
+      const indices = new Uint32Array(idx.getArray());
+      const positions = new Float32Array(pos.getArray());
+      const [out] = MeshoptSimplifier.simplifySloppy(indices, positions, 3, null, target, cfg.liteError ?? 0.02);
+      if (out.length >= 3) idx.setArray(new Uint32Array(out));
+    }
+  }
+  await lite.transform(prune(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
+  await io.write(pjoin(outDir, 'car-lite.glb'), lite);
+}
+
+await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
 const out = pjoin(outDir, 'car.glb');
 await io.write(out, doc);
 
 const report = inspect(doc);
 const drawCalls = doc.getRoot().listNodes().reduce((n, node) => n + (node.getMesh()?.listPrimitives().length ?? 0), 0);
 car.file = `cars/${id}/car.glb`;
+if (lite) car.fileLite = `cars/${id}/car-lite.glb`;
+else delete car.fileLite;
 car.baked = {
   bytes: (await stat(out)).size,
   triangles: countTriangles(),
   sourceTriangles: before,
   drawCalls,
+  ...(lite ? { liteTriangles: countTriangles(lite), liteBytes: (await stat(pjoin(outDir, 'car-lite.glb'))).size } : {}),
   materials: doc.getRoot().listMaterials().length,
   textures: report.textures.properties.length,
   size: b.max.map((v, i) => +(v - b.min[i]).toFixed(3)),
@@ -224,15 +279,19 @@ console.table(car.baked);
 
 // ---------------------------------------------------------------------------
 
-function countTriangles() {
+function countTriangles(d = doc) {
   let n = 0;
-  for (const node of doc.getRoot().listNodes()) {
+  for (const node of d.getRoot().listNodes()) {
     for (const p of node.getMesh()?.listPrimitives() ?? []) {
       if (p.getMode() !== 4) continue;
       n += (p.getIndices()?.getCount() ?? p.getAttribute('POSITION').getCount()) / 3;
     }
   }
   return Math.round(n);
+}
+
+function applyMat(m, v) {
+  return [0, 1, 2].map((i) => m[i] * v[0] + m[4 + i] * v[1] + m[8 + i] * v[2] + m[12 + i]);
 }
 
 /**

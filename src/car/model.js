@@ -52,40 +52,74 @@ export function createModel(ctx) {
   const lamps = createLamps(ctx);
   ctx.carModel = { ready: null, info: null };
 
+  // Level of detail: a light copy (car-lite.glb) loads first and is drawn while
+  // the camera or the car moves; the full-detail car.glb takes over whenever
+  // everything is still (render-on-demand then draws one sharp frame).
+  const lods = { full: [], lite: [] };
+  let showing = null;
+  let first = true;
+
   ctx.carModel.ready = (async () => {
     const manifest = await loadManifest();
-    const info = manifest.cars.find((c) => c.id === (state.get('car') || manifest.default)) ?? manifest.cars[0];
-    const gltf = await loader.loadAsync(`${BASE}${info.file}`);
-    const model = gltf.scene;
-    holder.add(model);
-    model.updateMatrixWorld(true);
-    install(model, info.runtime ?? {});
+    const want = new URLSearchParams(location.search).get('car') || state.get('car') || manifest.default;
+    const info = manifest.cars.find((c) => c.id === want) ?? manifest.cars[0];
     ctx.carModel.info = info;
-    bus.emit('car:loaded', info);
-    invalidate();
+    const files = info.fileLite ? [['lite', info.fileLite], ['full', info.file]] : [['full', info.file]];
+    for (const [lod, file] of files) {
+      const gltf = await loader.loadAsync(`${BASE}${file}`);
+      const model = gltf.scene;
+      holder.add(model);
+      model.updateMatrixWorld(true);
+      install(model, info.runtime ?? {}, lod);
+      show(lod === 'full' ? 'full' : 'lite');
+      bus.emit('car:loaded', info);
+      invalidate();
+    }
     return info;
   })().catch((err) => {
     console.error('[car] failed to load model', err);
     bus.emit('car:error', err);
   });
 
-  function install(model, rt) {
+  function show(lod) {
+    if (showing === lod) return false;
+    showing = lod;
+    for (const [k, list] of Object.entries(lods)) for (const o of list) o.visible = k === lod;
+    return true;
+  }
+
+  /** Called every frame by main.js; returns true when the detail level changed. */
+  ctx.carModel.setMoving = (moving) => {
+    if (!lods.full.length || !lods.lite.length) return false;
+    const tier = ctx.quality?.tier;
+    const lite = moving && tier !== 'high' && tier !== 'ultra';
+    return show(lite ? 'lite' : 'full');
+  };
+
+  function install(model, rt, lod) {
     const byName = new Map();
     model.traverse((o) => {
       if (!o.isMesh) return;
       o.castShadow = o.receiveShadow = true;
-      for (const m of [o.material].flat()) if (!byName.has(m.name)) byName.set(m.name, m);
+      o.userData.lod = lod;
+      lods[lod].push(o);
+      // GLTFLoader may clone a material (e.g. for meshes without normals), so one
+      // name can map to several instances: keep them all.
+      for (const m of [o.material].flat()) {
+        if (!byName.has(m.name)) byName.set(m.name, new Set());
+        byName.get(m.name).add(m);
+      }
     });
 
     // ---- per-material fixes (e.g. lamp lenses exported as dark mirrors) ----
     for (const [name, props] of Object.entries(rt.overrides ?? {})) {
-      const m = byName.get(name);
-      if (!m) continue;
-      for (const [k, v] of Object.entries(props)) {
-        if (m[k]?.isColor) m[k].set(v);
-        else m[k] = v;
+      for (const m of byName.get(name) ?? []) {
+        for (const [k, v] of Object.entries(props)) {
+          if (m[k]?.isColor) m[k].set(v);
+          else m[k] = v;
+        }
+        m.needsUpdate = true;
       }
-      m.needsUpdate = true;
     }
 
     // ---- shared materials (configurator + render modes act on them) ----
@@ -94,20 +128,17 @@ export function createModel(ctx) {
       const shared = M[key];
       if (!shared) continue;
       for (const n of names) {
-        const orig = byName.get(n);
-        if (!orig) continue;
-        // keep the model's detail maps (leather grain, tyre lettering, rim normal map)
-        for (const slot of ['map', 'normalMap', 'aoMap', 'roughnessMap', 'metalnessMap']) {
-          if (orig[slot] && !shared[slot]) shared[slot] = orig[slot];
+        for (const orig of byName.get(n) ?? []) {
+          // keep the model's detail maps (leather grain, tyre lettering, rim normal map)
+          for (const slot of ['map', 'normalMap', 'aoMap', 'roughnessMap', 'metalnessMap']) {
+            if (orig[slot] && !shared[slot]) shared[slot] = orig[slot];
+          }
+          if (key === 'paint' && first) state.set('paintColor', rt.paintColor ?? `#${orig.color.getHexString()}`);
+          swap.set(orig, shared);
         }
-        if (key === 'paint' && orig.color) state.set('paintColor', `#${orig.color.getHexString()}`);
-        swap.set(orig, shared);
       }
     }
-    for (const n of rt.shell ?? []) {
-      const m = byName.get(n);
-      if (m) m.userData.xray = 'shell';
-    }
+    for (const n of rt.shell ?? []) for (const m of byName.get(n) ?? []) m.userData.xray = 'shell';
     model.traverse((o) => {
       if (!o.isMesh) return;
       if (Array.isArray(o.material)) o.material = o.material.map((m) => swap.get(m) ?? m);
@@ -126,37 +157,58 @@ export function createModel(ctx) {
       const node = model.getObjectByName(name);
       const corner = anchors.corners[id];
       if (!node || !corner) continue;
-      box.setFromObject(node).getCenter(centre); // car space: holder sits at the body origin
-      corner.group.position.copy(centre);
-      corner.group.updateMatrixWorld(true);
-      const wrap = new THREE.Group();
-      wrap.name = 'factoryWheel';
-      corner.spin.add(wrap);
-      wrap.updateMatrixWorld(true);
+      if (first) {
+        box.setFromObject(node).getCenter(centre); // car space: holder sits at the body origin
+        corner.group.position.copy(centre);
+        corner.group.updateMatrixWorld(true);
+      }
+      const wrap = child(corner.spin, 'factoryWheel');
       wrap.attach(node); // keeps its placement, now spins and steers with the corner
       const brake = model.getObjectByName(rt.brakes?.[id]);
-      if (brake) {
-        const bw = new THREE.Group();
-        bw.name = 'factoryBrake';
-        corner.steer.add(bw);
-        bw.updateMatrixWorld(true);
-        bw.attach(brake);
-      }
+      if (brake) child(corner.steer, 'factoryBrake').attach(brake);
       factory.set(id, wrap);
     }
     ctx.carModel.factoryWheels = factory;
-    if (factory.size) {
+    if (factory.size && first) {
       const radius = box.setFromObject(factory.values().next().value).getSize(centre).y / 2;
       ctx.carModel.wheelRadius = radius;
       bus.emit('wheels:factory', factory);
     }
 
     // ---- closing panels: hinge on the front (doors) or rear (hood) edge ----
+    // Models often skin panels one-sided; an open lid would show nothing from
+    // below. Give painted panel meshes a dark inner side (same geometry).
+    // Pushed back in depth so it never fights with a panel's own inner faces.
+    Object.assign(M.paintInner, { polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 4 });
+    for (const p of Object.values(rt.pivots ?? {})) {
+      const node = model.getObjectByName(p.group);
+      const add = [];
+      node?.traverse((o) => o.isMesh && o.material === M.paint && add.push(o));
+      for (const o of add) {
+        const inner = new THREE.Mesh(o.geometry, M.paintInner);
+        inner.name = 'panelInner';
+        inner.userData.lod = lod;
+        lods[lod].push(inner);
+        o.add(inner);
+      }
+    }
     const openable = new Set();
     for (const [key, p] of Object.entries(rt.pivots ?? {})) {
       const pivot = anchors[key];
       const node = model.getObjectByName(p.group);
       if (!pivot || !node) continue;
+      if (!first) {
+        // the hinge is already placed; the panel must be closed while we attach
+        const q = pivot.quaternion.clone();
+        const r = pivot.rotation.clone();
+        pivot.quaternion.identity();
+        pivot.updateMatrixWorld(true);
+        pivot.attach(node);
+        pivot.quaternion.copy(q);
+        pivot.rotation.copy(r);
+        openable.add(key);
+        continue;
+      }
       box.setFromObject(node);
       if (Array.isArray(p.hinge)) pivot.position.fromArray(p.hinge);
       else if (key === 'hood' || key === 'trunk') {
@@ -169,11 +221,18 @@ export function createModel(ctx) {
       pivot.attach(node);
       openable.add(key);
     }
-    ctx.carModel.openable = openable;
+    if (first) ctx.carModel.openable = openable;
 
     // ---- steering wheel (animations.js turns a group named steeringWheel about local X) ----
     const sw = rt.steeringWheel && model.getObjectByName(rt.steeringWheel.group);
-    if (sw) {
+    const swPivot = anchors.interior.getObjectByName('steeringWheel');
+    if (sw && swPivot) {
+      const q = swPivot.quaternion.clone();
+      swPivot.quaternion.copy(swPivot.userData.rest ?? q);
+      swPivot.updateMatrixWorld(true);
+      swPivot.attach(sw);
+      swPivot.quaternion.copy(q);
+    } else if (sw) {
       const pivot = new THREE.Group();
       pivot.name = 'steeringWheel';
       box.setFromObject(sw).getCenter(pivot.position);
@@ -183,18 +242,32 @@ export function createModel(ctx) {
       anchors.interior.add(pivot);
       pivot.updateMatrixWorld(true);
       pivot.attach(sw);
+      pivot.userData.rest = pivot.quaternion.clone();
       // driver's eye: behind and above the wheel hub, unless the manifest says otherwise
-      const eye = rt.driverEye ?? [pivot.position.x - 0.5, pivot.position.y + 0.32, pivot.position.z];
+      const eye = rt.driverEye ?? [pivot.position.x - 0.68, pivot.position.y + 0.24, pivot.position.z];
       VIEWS.cabin.pos = eye;
       VIEWS.cabin.target = [eye[0] + 1, eye[1] - 0.06, eye[2]];
     }
 
-    // ---- inspectable parts ----
+    // ---- inspectable parts (once: both detail levels share the anchors) ----
+    if (!first) return;
+    first = false;
     parts.register(holder, { id: 'body-shell', explode: [0, 1.9, 0] });
     const doorExplode = { doorL: [0, 1.6, -1.3], doorR: [0, 1.6, 1.3], hood: [0.7, 2.1, 0], trunk: [-0.7, 2.1, 0] };
     const doorIds = { doorL: 'door', doorR: 'door', hood: 'hood', trunk: 'trunk-lid' };
     for (const k of openable) parts.register(anchors[k], { id: doorIds[k], explode: doorExplode[k], delay: 0.15 });
     describe();
+  }
+
+  function child(parent, name) {
+    let g = parent.getObjectByName(name);
+    if (!g) {
+      g = new THREE.Group();
+      g.name = name;
+      parent.add(g);
+    }
+    g.updateMatrixWorld(true);
+    return g;
   }
 
   function describe() {
@@ -304,13 +377,15 @@ function createLamps(ctx) {
 
   function bind(byName, map) {
     for (const [name, roles] of Object.entries(map)) {
-      const mat = byName.get(name);
-      if (!mat) {
+      const mats = byName.get(name);
+      if (!mats) {
         console.warn(`[car] no lamp material ${name}`);
         continue;
       }
-      mat.emissive ??= new THREE.Color();
-      lamps.push({ mat, roles, key: '' });
+      for (const mat of mats) {
+        mat.emissive ??= new THREE.Color();
+        lamps.push({ mat, roles, key: '' });
+      }
     }
   }
 

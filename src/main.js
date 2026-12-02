@@ -177,9 +177,11 @@ function frame() {
   const time = clock.elapsedTime;
   const moved = rig.update(dt);
   const animating = car.update(dt, time);
+  // full-detail model when still, light copy while moving (model.js)
+  const lodChanged = car.model.setMoving?.(moved || animating) ?? false;
   env.contactShadow.material.opacity = 1 - Math.min(1, car.anchors.root.position.y * 1.5);
   env.contactShadow.rotation.z = car.anchors.root.rotation.y;
-  if (moved || animating || needsRender) {
+  if (moved || animating || needsRender || lodChanged) {
     if (quality.pixelRatio !== lastPixelRatio) {
       lastPixelRatio = quality.pixelRatio;
       renderer.setPixelRatio(lastPixelRatio);

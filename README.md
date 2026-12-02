@@ -15,9 +15,9 @@ The engineering layer (mechanicals, exploded view) is generated in code.
 
 ![Exterior](docs/img/exterior.png)
 
-| Exploded view with labels | Engine bay |
+| Exploded view with labels | Doors and front lid open |
 | --- | --- |
-| ![Exploded view](docs/img/exploded.png) | ![Engine bay](docs/img/engine-bay.png) |
+| ![Exploded view](docs/img/exploded.png) | ![Doors open](docs/img/doors.png) |
 | **Cabin (driver's seat)** | **X-ray** |
 | ![Cabin](docs/img/cabin.png) | ![X-ray](docs/img/xray.png) |
 
@@ -128,7 +128,12 @@ The app is built around the Pi 5's VideoCore VII (WebGL2):
   ray-traced or shadow-mapped.
 - **No real-time lamps.** Headlights and tail lights are emissive materials.
 - **Models are baked offline.** Logos stripped, meshes merged per material,
-  meshopt-compressed: the Porsche is 2 MB, about 230k triangles and 110 draw calls.
+  meshopt-compressed. The 911 GT3 keeps its full 2.5M-triangle detail (39 MB,
+  about 120 draw calls).
+- **Two levels of detail.** A light copy (about 480k triangles, 4 MB) loads first
+  and is drawn while the camera or car moves on the medium and low tiers. The
+  full-detail model takes over as soon as everything is still, so every still
+  frame is full detail.
 - **Antialiasing is built in.** MSAA from the WebGL context is cheap on the Pi's
   tile-based GPU. Post-processing (bloom) only runs on the ultra tier.
 
@@ -184,8 +189,10 @@ CI builds the app and the `linux/arm64` Docker image on every push and pull requ
    token in `SKETCHFAB_API_TOKEN`, or a proxy that injects it.
 3. `npm run car:bake -- <id> --inspect` lists the model's nodes and materials. Fill
    in the car's `bake` block (axes, real length, logos to drop, lamp materials to
-   split, groups for doors, wheels and steering wheel) and its `runtime` block (which
-   materials are paint, glass, rims, lamps...). The Porsche entry is a full example.
+   split, groups for doors, wheels and steering wheel, by node name or by a box in
+   the model's own coordinates, and `liteTriangles` for the moving-camera copy) and
+   its `runtime` block (which materials are paint, glass, lamps...). The Porsche
+   entry is a full example. Open `/?car=<id>` to check it.
 4. `npm run car:bake -- <id>` writes `public/cars/<id>/car.glb`. Copy the model's
    licence text next to it and add it to [CREDITS.md](CREDITS.md).
 

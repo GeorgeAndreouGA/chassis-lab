@@ -4,7 +4,7 @@
 
 | Car | Model | Author | Licence | Changes |
 | --- | --- | --- | --- | --- |
-| Porsche 911 GT3 | [“Porsche 911 GT3”](https://sketchfab.com/3d-models/porsche-911-gt3-78d5c47ab2554c2592b7e499179a0792) | [ChevroletSS](https://sketchfab.com/ChevroletSS) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Re-oriented and scaled to real size, logos and decals removed, meshes merged and compressed, lamp, paint and wheel materials rigged for the app |
+| Porsche 911 GT3 | [“Porsche 911 GT3 2022”](https://sketchfab.com/3d-models/porsche-911-gt3-2022-39df8be273464c6980171f5758bfde97) | [kevin (ケビン)](https://sketchfab.com/sohyalebret) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Re-oriented and scaled to real size, logos, badges and plates removed, meshes merged and compressed, a simplified copy added for motion, lamp, paint, glass, door and wheel rigging for the app |
 
 Each model's original licence text is next to it: `public/cars/<id>/LICENSE.txt`.
 
