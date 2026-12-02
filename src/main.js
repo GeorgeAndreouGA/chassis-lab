@@ -11,6 +11,8 @@ import { createMaterials } from './car/materials.js';
 import { createCar } from './car/Car.js';
 import { Panel } from './ui/panel.js';
 import { createInfoCard } from './ui/infoCard.js';
+import { createCredits } from './ui/credits.js';
+import { loadManifest } from './car/model.js';
 import { createRenderModes } from './core/renderModes.js';
 
 const canvas = document.getElementById('viewport');
@@ -72,9 +74,6 @@ ui.section('Lights', 'Exterior')
   .toggle('drl', 'Daytime running lights')
   .toggle('brakeLights', 'Brake lights')
   .toggle('hazards', 'Hazard lights');
-ui.section('Lights', 'Cabin')
-  .toggle('ambientLight', 'Ambient lighting')
-  .swatches('ambientColor', ['#ff8a3d', '#3da5ff', '#b04dff', '#38e6a0', '#ffffff']);
 
 ui.section('Motion', 'Body')
   .toggle('doorL', 'Driver door')
@@ -178,9 +177,11 @@ function frame() {
   const time = clock.elapsedTime;
   const moved = rig.update(dt);
   const animating = car.update(dt, time);
+  // full-detail model when still, light copy while moving (model.js)
+  const lodChanged = car.model.setMoving?.(moved || animating) ?? false;
   env.contactShadow.material.opacity = 1 - Math.min(1, car.anchors.root.position.y * 1.5);
   env.contactShadow.rotation.z = car.anchors.root.rotation.y;
-  if (moved || animating || needsRender) {
+  if (moved || animating || needsRender || lodChanged) {
     if (quality.pixelRatio !== lastPixelRatio) {
       lastPixelRatio = quality.pixelRatio;
       renderer.setPixelRatio(lastPixelRatio);
@@ -196,9 +197,27 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
+// ---------- the car model arrives async ----------
+createCredits(document.querySelector('.topbar'), loadManifest);
+const loaderEl = document.querySelector('.loader');
+bus.on('car:loaded', (info) => {
+  document.querySelector('.brand small').textContent = info.name;
+  document.title = `${info.name} · Chassis Lab`;
+  // only offer the panels this model can open
+  for (const k of ['doorL', 'doorR', 'hood', 'trunk']) {
+    const row = document.querySelector(`.panel .row[data-key="${k}"]`);
+    if (row) row.hidden = !car.model.openable?.has(k);
+  }
+  loaderEl.classList.add('done');
+  invalidate();
+});
+bus.on('car:error', () => {
+  loaderEl.classList.add('failed');
+  loaderEl.querySelector('span').textContent = 'Could not load the car model. Check the browser console.';
+});
+
 applyQuality();
 setView('exterior');
-document.querySelector('.loader').classList.add('done');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.

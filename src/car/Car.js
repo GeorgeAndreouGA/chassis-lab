@@ -1,10 +1,8 @@
 import * as THREE from 'three';
 import { DIM, CORNERS } from './dimensions.js';
-import { createBody } from './body.js';
-import { createInterior } from './interior.js';
+import { createModel } from './model.js';
 import { createMechanical } from './mechanical.js';
 import { createWheels } from './wheels.js';
-import { createLights } from './lights.js';
 import { createAnimations } from './animations.js';
 import { createExploded } from './exploded.js';
 import { createConfigurator } from '../config/configurator.js';
@@ -17,13 +15,17 @@ import { createConfigurator } from '../config/configurator.js';
  * `update` returns true when it changed something that needs a re-render
  * (the app renders on demand to keep the Pi cool and fast when idle).
  *
+ * The body, cabin and lamps come from a real, licensed 3D model (model.js, files
+ * in public/cars/). The mechanical layer, procedural wheel styles, animations,
+ * exploded view and configurator are this app's own.
+ *
  * Anchor hierarchy (car space, see dimensions.js):
  *   root                    moved by hoist / turntable
- *   ├─ body                 static body shell
+ *   ├─ body                 the car model (model.js)
  *   │   ├─ doorL, doorR     pivots on the door hinge axis (rotate about Y)
  *   │   ├─ hood             pivot on the rear hood hinge (rotate about Z)
  *   │   └─ trunk            pivot on the front trunk hinge (rotate about Z)
- *   ├─ interior             cabin parts
+ *   ├─ interior             cabin extras (steering-wheel pivot)
  *   ├─ mechanical           powertrain, chassis, suspension
  *   └─ corners.{FR,FL,RR,RL} at the wheel centre
  *       └─ steer            rotates about Y for steering (front only)
@@ -68,17 +70,16 @@ export function createCar(app) {
   const ctx = { ...app, anchors };
 
   const modules = [
-    createBody(ctx),
-    createInterior(ctx),
+    createModel(ctx),
     createMechanical(ctx),
     createWheels(ctx),
-    createLights(ctx),
     createAnimations(ctx),
     createExploded(ctx),
     createConfigurator(ctx),
   ].filter(Boolean);
 
-  // Every mesh casts/receives shadows when the tier enables shadow maps.
+  // Every mesh casts/receives shadows when the tier enables shadow maps
+  // (the async model sets its own flags when it arrives).
   root.traverse((o) => {
     if (o.isMesh) {
       o.castShadow = true;
@@ -88,6 +89,7 @@ export function createCar(app) {
 
   return {
     anchors,
+    model: ctx.carModel,
     update(dt, time) {
       let changed = false;
       for (const mod of modules) if (mod.update?.(dt, time)) changed = true;

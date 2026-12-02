@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "default": "porsche-911-gt3",
+  "cars": [
+    {
+      "id": "porsche-911-gt3",
+      "name": "Porsche 911 GT3",
+      "source": {
+        "sketchfabUid": "39df8be273464c6980171f5758bfde97",
+        "title": "Porsche 911 GT3 2022",
+        "url": "https://sketchfab.com/3d-models/porsche-911-gt3-2022-39df8be273464c6980171f5758bfde97",
+        "author": "kevin (ケビン)",
+        "authorUrl": "https://sketchfab.com/sohyalebret",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.573,
+        "centerX": -0.01,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "/gold_0[12]_",
+          "/red_0[14]_",
+          "/black_matt_0149_",
+          "/chrome_d_01_",
+          "/black_shiny_093_"
+        ],
+        "dropMaterials": [
+          "^logo$",
+          "^plate$"
+        ],
+        "split": {
+          "lights_glass": "xz",
+          "lights": "xz",
+          "r_lights": "xz"
+        },
+        "groups": {
+          "steeringWheel": [
+            {
+              "box": [
+                [
+                  0.17,
+                  0.68,
+                  0.17
+                ],
+                [
+                  0.63,
+                  1.16,
+                  0.37
+                ]
+              ]
+            }
+          ],
+          "brakeFL": [
+            "/black_matt_0143_",
+            {
+              "box": [
+                [
+                  0.85,
+                  0.28,
+                  1.18
+                ],
+                [
+                  1.06,
+                  0.4,
+                  1.33
+                ]
+              ]
+            }
+          ],
+          "brakeFR": [
+            "/black_matt_0166_",
+            {
+              "box": [
+                [
+                  -1.06,
+                  0.28,
+                  1.18
+                ],
+                [
+                  -0.85,
+                  0.4,
+                  1.33
+                ]
+              ]
+            }
+          ],
+          "brakeRL": [
+            "/black_matt_0145_",
+            {
+              "box": [
+                [
+                  0.85,
+                  0.3,
+                  -1.33
+                ],
+                [
+                  1.06,
+                  0.42,
+                  -1.22
+                ]
+              ]
+            }
+          ],
+          "brakeRR": [
+            "/black_matt_0160_",
+            {
+              "box": [
+                [
+                  -1.06,
+                  0.3,
+                  -1.33
+                ],
+                [
+                  -0.85,
+                  0.42,
+                  -1.22
+                ]
+              ]
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.8,
+                  0,
+                  1.05
+                ],
+                [
+                  1.25,
+                  0.55,
+                  1.83
+                ]
+              ]
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.25,
+                  0,
+                  1.05
+                ],
+                [
+                  -0.8,
+                  0.55,
+                  1.83
+                ]
+              ]
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.8,
+                  0,
+                  -1.85
+                ],
+                [
+                  1.25,
+                  0.58,
+                  -1.07
+                ]
+              ]
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.25,
+                  0,
+                  -1.85
+                ],
+                [
+                  -0.8,
+                  0.58,
+                  -1.07
+                ]
+              ]
+            }
+          ],
+          "doorL": [
+            {
+              "box": [
+                [
+                  0.72,
+                  0.3,
+                  -0.7
+                ],
+                [
+                  1.25,
+                  1.45,
+                  0.83
+                ]
+              ]
+            }
+          ],
+          "doorR": [
+            {
+              "box": [
+                [
+                  -1.25,
+                  0.3,
+                  -0.7
+                ],
+                [
+                  -0.72,
+                  1.45,
+                  0.83
+                ]
+              ]
+            }
+          ],
+          "hood": [
+            "/body_053_"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#d4500f",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "d_glass"
+          ]
+        },
+        "overrides": {
+          "glass": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.12,
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "lights_glass@FL": [
+            "head",
+            "indicatorL",
+            "drl"
+          ],
+          "lights_glass@FR": [
+            "head",
+            "indicatorR",
+            "drl"
+          ],
+          "lights@FL": [
+            "indicatorL",
+            "drl"
+          ],
+          "lights@FR": [
+            "indicatorR",
+            "drl"
+          ],
+          "r_lights@BL": [
+            "brake",
+            "indicatorL",
+            "tail"
+          ],
+          "r_lights@BR": [
+            "brake",
+            "indicatorR",
+            "tail"
+          ],
+          "d_red": [
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "pivots": {
+          "doorL": {
+            "group": "doorL",
+            "hinge": "front"
+          },
+          "doorR": {
+            "group": "doorR",
+            "hinge": "front"
+          },
+          "hood": {
+            "group": "hood",
+            "hinge": "rear"
+          }
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        }
+      },
+      "file": "cars/porsche-911-gt3/car.glb",
+      "baked": {
+        "bytes": 39173044,
+        "triangles": 2513382,
+        "sourceTriangles": 2559884,
+        "drawCalls": 119,
+        "liteTriangles": 481881,
+        "liteBytes": 4013484,
+        "materials": 36,
+        "textures": 5,
+        "size": [
+          4.573,
+          1.279,
+          2.011
+        ]
+      },
+      "class": "Sports car",
+      "specs": {
+        "length": 4573,
+        "weight": 1435,
+        "layout": "Rear engine, rear-wheel drive",
+        "power": "375 kW (510 PS)",
+        "engine": "4.0 L flat-six, naturally aspirated"
+      },
+      "fileLite": "cars/porsche-911-gt3/car-lite.glb"
+    }
+  ]
+}
