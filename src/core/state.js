@@ -9,6 +9,7 @@ export const DEFAULTS = Object.freeze({
   wheelStyle: 'sport5', // sport5 | mesh10 | turbine | aero
   rimSize: 19, // inches: 18 | 19 | 20
   rimColor: '#c9ccd1',
+  rimFinish: 'satin', // satin | gloss | polished
   caliperColor: '#d4a017',
   leatherColor: '#3a2a22',
   trimMaterial: 'carbon', // carbon | aluminium | wood
@@ -20,6 +21,9 @@ export const DEFAULTS = Object.freeze({
   brakeLights: false,
   ambientLight: true,
   ambientColor: '#ff8a3d',
+  highBeam: false,
+  indicator: 'off', // off | left | right (self-cancels when the steering returns to centre)
+  sequentialIndicators: true,
 
   // Animations (targets 0..1 unless noted)
   doorL: 0,
@@ -29,12 +33,15 @@ export const DEFAULTS = Object.freeze({
   engineRunning: false,
   driving: false,
   speedKmh: 40,
-  steer: 0, // -1..1
+  steer: 0, // -1..1, + = right turn (mean road-wheel angle = steer × 35°)
   turntable: false,
   hoist: 0,
+  engineSlowMo: 0.1, // engine animation speed as a fraction of real rpm (0.02..1)
 
   // Inspection
   explode: 0, // 0..1
+  explodeLabels: true, // part labels + leader lines while exploded
+  isolateSystem: 'all', // 'all' or a PARTS[id].system value (see src/data/parts.js)
   renderMode: 'realistic', // realistic | xray | clay | blueprint
 
   // Quality

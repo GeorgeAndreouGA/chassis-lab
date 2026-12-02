@@ -28,6 +28,8 @@ export function createMaterials() {
 
     // Wheels
     rubber: new THREE.MeshStandardMaterial({ name: 'rubber', color: '#141415', roughness: 0.92 }),
+    // Tyre: map + bumpMap (tread, sidewall lettering) are painted by car/wheels.js
+    tyre: new THREE.MeshStandardMaterial({ name: 'tyre', color: '#ffffff', roughness: 0.88 }),
     rim: new THREE.MeshStandardMaterial({ name: 'rim', color: '#c9ccd1', metalness: 0.9, roughness: 0.28 }),
     caliper: new THREE.MeshStandardMaterial({ name: 'caliper', color: '#d4a017', metalness: 0.3, roughness: 0.4 }),
     brakeDisc: new THREE.MeshStandardMaterial({ name: 'brakeDisc', color: '#7d7f82', metalness: 0.85, roughness: 0.45 }),
@@ -54,6 +56,14 @@ export function createMaterials() {
     lampRed: new THREE.MeshStandardMaterial({ name: 'lampRed', color: '#3a0205', emissive: '#ff1a1a', emissiveIntensity: 0.4, roughness: 0.25 }),
     lampAmber: new THREE.MeshStandardMaterial({ name: 'lampAmber', color: '#3a2405', emissive: '#ff9a1a', emissiveIntensity: 0.0, roughness: 0.25 }),
     ambientStrip: new THREE.MeshBasicMaterial({ name: 'ambientStrip', color: '#ff8a3d', toneMapped: false }),
+    // Per-function lamp materials so each function can be switched on its own (lights module)
+    lampDrl: new THREE.MeshStandardMaterial({ name: 'lampDrl', color: '#cfd6de', emissive: '#f2f7ff', emissiveIntensity: 0.0, roughness: 0.2 }),
+    lampBrake: new THREE.MeshStandardMaterial({ name: 'lampBrake', color: '#2a0104', emissive: '#ff0010', emissiveIntensity: 0.0, roughness: 0.25 }),
+    lampAmberL: new THREE.MeshStandardMaterial({ name: 'lampAmberL', color: '#3a2405', emissive: '#ff8c0a', emissiveIntensity: 0.0, roughness: 0.25 }),
+    lampAmberR: new THREE.MeshStandardMaterial({ name: 'lampAmberR', color: '#3a2405', emissive: '#ff8c0a', emissiveIntensity: 0.0, roughness: 0.25 }),
+    lampLens: new THREE.MeshStandardMaterial({
+      name: 'lampLens', color: '#ffffff', metalness: 0, roughness: 0.04, transparent: true, opacity: 0.14, depthWrite: false, envMapIntensity: 1.4,
+    }),
   };
   return m;
 }

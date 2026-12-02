@@ -98,11 +98,17 @@ export function sweep(rows, { closed = true, caps = false, tag = () => 'main', c
   const nj = rows[0].length;
   const pos = [];
   const uv = [];
+  // metric UVs (1 unit = 10 cm) so procedural trim textures keep a real-world scale
+  const UVS = 10;
+  const along = new Float32Array(nj);
   for (let i = 0; i < ni; i++) {
+    let across = 0;
     for (let j = 0; j < nj; j++) {
       const p = rows[i][j];
+      if (i > 0) along[j] += p.distanceTo(rows[i - 1][j]);
+      if (j > 0) across += p.distanceTo(rows[i][j - 1]);
       pos.push(p.x, p.y, p.z);
-      uv.push(i / (ni - 1), j / (nj - 1));
+      uv.push(along[j] * UVS, across * UVS);
     }
   }
   const idx = [];
