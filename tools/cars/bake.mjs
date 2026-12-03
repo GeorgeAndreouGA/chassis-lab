@@ -12,7 +12,7 @@
  *  2. drop: nodes (`dropNodes`) and materials (`dropMaterials`) matching these
  *     regexes: logos, badges, stickers, damage variants, studio floors. No trademarks ship.
  *  3. orient: rotate so the nose points +X and the roof +Y (car space, see
- *     src/car/dimensions.js; source axes in `forward` / `up`), scale so the body
+ *     src/car/dimensions.js; source axes in `forward` / `up`, turned by `yawDeg`), scale so the body
  *     is `lengthM` long, tyres on y = 0, wheelbase centre at x = 0 (`centerX`).
  *  4. split: lamp materials shared by several lamps (`split`: { name: 'xz' }) are
  *     cut per triangle into "<name>@FL", "@FR", "@BL", "@BR" so each lamp can
@@ -22,7 +22,9 @@
  *     group: `groups` { name: [path regexes | boxes] } collects the parts the app
  *     moves (doors, lids, wheels, calipers, steering wheel) under named nodes. A box
  *     with `tri: true` cuts single triangles out of merged meshes (e.g. one mesh
- *     holding all four rims).
+ *     holding all four rims). A group named `drop` is deleted (logos cut out of
+ *     shared meshes). `turn` { group: degrees } straightens wheels modelled
+ *     steered.
  *  6. clean + join: dedup, prune, weld, then merge meshes sharing a material
  *     within each group (fewer draw calls). Simplify only above `maxTriangles`.
  *  7. textures: WebP, capped at `textureSize` (GPU memory on the Pi).
@@ -157,6 +159,10 @@ const rot = new Float32Array(16);
     }
   }
 }
+// `yawDeg`: some sources sit slightly turned on the ground; turn them about the
+// source up axis first so the car lines up with the axes (group boxes stay in
+// source coordinates).
+if (cfg.yawDeg) rot.set(mul4(rot, axisAngle(cfg.up, (cfg.yawDeg * Math.PI) / 180)));
 const meshes = doc.getRoot().listMeshes();
 for (const mesh of meshes) transformMesh(mesh, rot);
 let b = getBounds(scene);
@@ -368,6 +374,27 @@ for (const node of path.keys()) {
   groupNode(g).addChild(node);
 }
 for (const g of groups) if (!g.node) console.warn(`group ${g.name}: nothing matched`);
+// `turn` { group: degrees }: turn a group about the vertical axis through its
+// centre, for sources modelled with the front wheels steered.
+for (const [name, deg] of Object.entries(cfg.turn ?? {})) {
+  const g = groups.find((gr) => gr.name === name);
+  if (!g?.node) {
+    console.warn(`turn: no group ${name}`);
+    continue;
+  }
+  const gb = getBounds(g.node);
+  const c = gb.min.map((v, i) => (v + gb.max[i]) / 2);
+  const r = axisAngle('+y', (deg * Math.PI) / 180);
+  const m = mul4([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, c[0], c[1], c[2], 1], mul4(r, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -c[0], -c[1], -c[2], 1]));
+  for (const child of g.node.listChildren()) transformMesh(child.getMesh(), m);
+}
+// The special group `drop` is deleted: for logos that share a mesh and material
+// with real parts (cut them out with `tri: true` boxes).
+for (const g of groups.filter((gr) => gr.name === 'drop' && gr.node)) {
+  for (const c of g.node.listChildren()) c.dispose();
+  g.node.dispose();
+  console.log('dropped group drop');
+}
 
 await doc.transform(dedup({ keepUniqueNames: true }), prune(), weld());
 
@@ -377,6 +404,41 @@ if (tris > cfg.maxTriangles) {
   const ratio = cfg.maxTriangles / tris;
   console.log(`simplify: ${tris} → ~${cfg.maxTriangles} triangles (ratio ${ratio.toFixed(2)})`);
   await doc.transform(simplify({ simplifier: MeshoptSimplifier, ratio, error: cfg.simplifyError ?? 0.002 }));
+}
+
+// ---- mask: paint out logos baked into shared texture atlases ----------------
+// `maskTextures` { "<texture uri or name regex>": [area, ...] } where an area is
+// [x0, y0, x1, y1] in UV fractions (0..1, origin top left), filled with
+// `maskColor` (default black), or { rect: [x0, y0, x1, y1], from: '#rrggbb',
+// tolerance: 0..441, to: '#rrggbb' } that only recolours pixels close to `from`
+// (e.g. brand lettering on a tyre sidewall). For brand marks inside an atlas
+// that cannot be dropped as a separate material.
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+for (const [rx, areas] of Object.entries(cfg.maskTextures ?? {})) {
+  const tex = doc.getRoot().listTextures().filter((t) => new RegExp(rx).test(t.getURI() || t.getName()));
+  if (!tex.length) console.warn(`maskTextures: no texture matches ${rx}`);
+  for (const t of tex) {
+    const { data, info } = await sharp(Buffer.from(t.getImage())).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { width: w, height: h } = info;
+    let n = 0;
+    for (const a of areas) {
+      const [x0, y0, x1, y1] = Array.isArray(a) ? a : a.rect;
+      const from = a.from ? hex(a.from) : null;
+      const to = hex(a.to ?? cfg.maskColor ?? '#000000');
+      const tol = a.tolerance ?? 90;
+      for (let y = Math.floor(y0 * h); y < Math.ceil(y1 * h); y++) {
+        for (let x = Math.floor(x0 * w); x < Math.ceil(x1 * w); x++) {
+          const i = (y * w + x) * 4;
+          if (from && Math.hypot(data[i] - from[0], data[i + 1] - from[1], data[i + 2] - from[2]) > tol) continue;
+          data.set(to, i);
+          n++;
+        }
+      }
+    }
+    const png = await sharp(data, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+    t.setImage(new Uint8Array(png)).setMimeType('image/png');
+    console.log(`masked ${n} px in ${t.getURI() || t.getName()}`);
+  }
 }
 
 // ---- 6. join, 7. textures, 8. compress --------------------------------------
@@ -455,6 +517,29 @@ function countTriangles(d = doc) {
     }
   }
   return Math.round(n);
+}
+
+/** Column-major 4x4 product a·b. */
+function mul4(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k];
+  return o;
+}
+
+/** Column-major rotation by `rad` about a source axis given as '+y', '-z', ... */
+function axisAngle(axis, rad) {
+  const v = [0, 0, 0];
+  v['xyz'.indexOf(axis[1])] = axis[0] === '-' ? -1 : 1;
+  const [x, y, z] = v;
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  const t = 1 - c;
+  return [
+    t * x * x + c, t * x * y + s * z, t * x * z - s * y, 0,
+    t * x * y - s * z, t * y * y + c, t * y * z + s * x, 0,
+    t * x * z + s * y, t * y * z - s * x, t * z * z + c, 0,
+    0, 0, 0, 1,
+  ];
 }
 
 function applyMat(m, v) {
