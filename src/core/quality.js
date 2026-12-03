@@ -77,6 +77,19 @@ export const TIERS = {
 
 export const TIER_ORDER = ['low', 'medium', 'high', 'ultra'];
 
+/**
+ * Phones and tablets (core/device.js). Their screens are 2-3x devicePixelRatio but
+ * small, so a pixel ratio of 1 looks soft; 1.5 on a 390 px wide phone is ~0.75 MP,
+ * still well under the Pi's 2 MP at 1080p. Dynamic resolution scales down from here.
+ * No supersampling: the panel is already dense. Phones never auto-raise to ultra
+ * (bloom + 2048 shadows): heat and battery matter more than the last 5%.
+ */
+export const MOBILE = {
+  maxPixelRatio: { low: 1.0, medium: 1.5, high: 2.0, ultra: 2.0 },
+  phoneMaxAutoTier: 'high',
+  phoneSettings: { garageTex: 0.5 },
+};
+
 /** Controller tuning. Frame times in ms. */
 export const TUNING = {
   targetFps: 30, // performance budget from ARCHITECTURE.md (Pi 5 @ 1080p)
@@ -96,9 +109,10 @@ export const TUNING = {
 const STORE_KEY = 'chassis-lab:quality:';
 
 export class Quality {
-  constructor(renderer, gpu, state, bus) {
+  constructor(renderer, gpu, state, bus, device = null) {
     this.renderer = renderer;
     this.gpu = gpu;
+    this.device = device ?? {};
     this.state = state;
     this.bus = bus;
     this.scale = 1;
@@ -135,7 +149,7 @@ export class Quality {
     if (this._forced) return this._forced;
     let base = 'high';
     if (this.gpu.isSoftware) base = 'low';
-    else if (this.gpu.isPi || this.gpu.isMobile) base = 'medium';
+    else if (this.gpu.isPi || this.gpu.isMobile || this.device.touch) base = 'medium';
     const learned = this.#load();
     return learned && TIERS[learned] ? learned : base;
   }
@@ -161,7 +175,11 @@ export class Quality {
   }
 
   get settings() {
-    return TIERS[this.tier];
+    if (!this.device.phone) return TIERS[this.tier];
+    // phones: the garage's baked canvases at half resolution (a 1024 px wall is
+    // already sharper than a phone screen shows it), saves ~40 MB of GPU memory
+    this._phone ??= {};
+    return (this._phone[this.tier] ??= { ...TIERS[this.tier], ...MOBILE.phoneSettings });
   }
 
   /** True when the controller may change tiers on its own. */
@@ -173,6 +191,7 @@ export class Quality {
   get basePixelRatio() {
     const s = this.settings;
     const dpr = window.devicePixelRatio || 1;
+    if (this.device.touch) return Math.min(MOBILE.maxPixelRatio[this.tier], dpr);
     return Math.min(s.maxPixelRatio, dpr * s.supersample);
   }
 
@@ -292,7 +311,8 @@ export class Quality {
     this._headroomSince ||= now;
     if (now - this._headroomSince >= TUNING.raiseAfterMs) {
       const up = TIER_ORDER[TIER_ORDER.indexOf(this.tier) + 1];
-      if (up && !this._failed.has(up)) this.#switch(up);
+      const capped = this.device.phone && TIER_ORDER.indexOf(up) > TIER_ORDER.indexOf(MOBILE.phoneMaxAutoTier);
+      if (up && !capped && !this._failed.has(up)) this.#switch(up);
       else this._headroomSince = now;
     }
   }

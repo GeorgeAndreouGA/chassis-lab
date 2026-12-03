@@ -110,6 +110,30 @@ On the Pi itself, launch Chromium full-screen with GPU acceleration:
 
 From another computer on the same network, open `http://<pi-address>:8080`.
 
+### Phones and tablets
+
+Open the same address on a phone or tablet on the network. The app detects touch
+screens and switches to a touch layout:
+
+- a **drive dock** at the bottom: Engine, Lights, Doors, Horn (hold), Brake (hold)
+  and Gas (hold; also starts the engine);
+- the control panel becomes a **settings sheet** behind the sliders button in the
+  top bar, and the camera views become a swipeable strip;
+- one finger orbits, pinch zooms, two fingers pan, tap a part for its info card,
+  double-tap to re-frame the view;
+- portrait screens get a wider field of view so the whole car fits.
+
+Phones load a **phone model** of each car (`car-mobile.glb`: ~400k triangles,
+1024 px textures, 2-6 MB instead of up to 39 MB, about a quarter of the graphics
+memory). Tablets and computers load the full-detail model. *Quality → Car detail*
+switches between them (remembered per browser); `?detail=mobile|full` does the same
+from the URL, and `?device=phone|tablet|desktop` fakes the device for testing.
+If a phone browser runs out of graphics memory anyway, the app offers to reload
+with the phone model.
+
+Tip: *Add to Home Screen* (iOS Share menu, Android browser menu) opens it full
+screen, with no address bar. Android Chrome also gets a fullscreen button.
+
 ### Resource limits
 
 The container is a static nginx server only. All rendering happens in the browser
@@ -194,6 +218,8 @@ automatic switching.
 | `T` | Turntable |
 | `Esc` | Close the info card |
 
+On touch screens, the drive dock buttons replace the keys (see *Phones and tablets*).
+
 ## Develop
 
 ```bash
@@ -223,7 +249,9 @@ CI builds the app and the `linux/arm64` Docker image on every push and pull requ
    [`src/data/engineProfiles.js`](src/data/engineProfiles.js)...). The Porsche entry is a full
    example; the F40 shows the per-triangle wheel boxes. Open `/?car=<id>` to check it.
 4. `npm run car:bake -- <id>` writes `public/cars/<id>/car.glb` and copies the
-   archive's licence text next to it. Add the car to [CREDITS.md](CREDITS.md).
+   archive's licence text next to it, plus the phone copy `car-mobile.glb`
+   (`npm run car:mobile -- <id>` rebuilds just that; a `bake.mobile` block with
+   `triangles` / `textureSize` overrides the defaults). Add the car to [CREDITS.md](CREDITS.md).
    Skip models that look ripped from a racing game (part names like `_lodA`,
    `ManufacturerPlate`): their CC licence label is not one the uploader could give.
 

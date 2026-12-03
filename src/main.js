@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import './styles.css';
 import { createRenderer, detectGpu } from './core/renderer.js';
+import { detectDevice } from './core/device.js';
 import { createEnvironment } from './core/environment.js';
 import { CameraRig, VIEWS } from './core/cameraRig.js';
 import { Quality } from './core/quality.js';
@@ -16,17 +17,19 @@ import { createCarPicker } from './ui/carPicker.js';
 import { loadManifest } from './car/model.js';
 import { createRenderModes } from './core/renderModes.js';
 import { createAudio } from './audio/index.js';
+import { createMobileUI } from './ui/mobile.js';
 
 const canvas = document.getElementById('viewport');
 const renderer = createRenderer(canvas);
 const gpu = detectGpu(renderer);
+const device = detectDevice(gpu); // phone / tablet / desktop, car detail (core/device.js)
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.03, 60);
 
 const state = new State();
 const bus = new EventBus();
 const parts = new PartRegistry();
-const quality = new Quality(renderer, gpu, state, bus);
+const quality = new Quality(renderer, gpu, state, bus, device);
 const ui = new Panel(document.querySelector('.panel'), state);
 
 let needsRender = true;
@@ -36,11 +39,12 @@ const env = createEnvironment(renderer, scene, quality);
 const materials = createMaterials();
 const rig = new CameraRig(camera, canvas, state, invalidate);
 
-const app = { renderer, scene, camera, state, bus, parts, quality, materials, ui, env, invalidate, gpu };
+const app = { renderer, scene, camera, state, bus, parts, quality, materials, ui, env, invalidate, gpu, device };
 const car = createCar(app);
 const modes = createRenderModes(app);
 createInfoCard(document.querySelector('.info-card'), bus);
 const audio = createAudio(app);
+const mobile = createMobileUI(app, { audio, setView, carModel: car.model });
 
 // ---------- quality tier → renderer ----------
 function applyQuality() {
@@ -179,13 +183,17 @@ window.addEventListener('keydown', (e) => {
 function resize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  // portrait phones: wider FOV + pulled-back views (cameraRig), and the image nudged
+  // up so the car sits above the drive dock instead of behind it
+  if (device.touch && h > w) camera.setViewOffset(w, h, 0, h * 0.06, w, h);
+  else camera.clearViewOffset();
+  rig.setAspect(w / h, car.anchors.root);
   renderer.setPixelRatio(quality.pixelRatio);
   renderer.setSize(w, h, false);
   invalidate();
 }
 window.addEventListener('resize', resize);
+window.visualViewport?.addEventListener('resize', resize); // mobile URL bar show/hide
 
 const hud = document.querySelector('.hud');
 const clock = new THREE.Clock();

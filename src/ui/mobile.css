@@ -1,0 +1,157 @@
+/* Phones and tablets (src/ui/mobile.js). body.touch / .phone / .tablet come from core/device.js. */
+
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, select { -webkit-user-select: auto; user-select: auto; }
+button, select, .tab, .seg button { touch-action: manipulation; }
+
+/* Loading progress */
+.loader-bar { width: min(240px, 60vw); height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.loader-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 0.2s; }
+.loader span { font-variant-numeric: tabular-nums; }
+
+.ctx-lost {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 12px;
+  background: rgba(13, 15, 19, 0.92); color: var(--text); font-size: 14px; text-align: center; padding: 24px;
+}
+.ctx-lost .btn { color: var(--accent); border-color: rgba(79, 195, 255, 0.4); padding: 10px 16px; }
+
+.icon-btn { display: inline-grid; place-items: center; padding: 6px; margin: 0; border-color: var(--glass-border); }
+.icon-btn.active { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+.hint { transition: opacity 0.6s; }
+.hint.gone { opacity: 0; pointer-events: none; }
+
+/* ---------------------------------------------------------------- touch layout */
+body.touch {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --gap: 10px;
+  --dock-h: 64px;
+}
+body.touch .hud { display: none; }
+body.touch .hint {
+  display: block; top: auto; bottom: calc(var(--dock-h) + var(--safe-b) + 2 * var(--gap));
+  white-space: normal; text-align: center; width: max-content; max-width: calc(100% - 32px);
+}
+
+/* top bar: one compact row + a scrolling strip of camera views */
+body.touch .topbar {
+  top: calc(var(--safe-t) + var(--gap)); left: calc(var(--safe-l) + var(--gap)); right: calc(var(--safe-r) + var(--gap));
+  padding: 8px 10px; gap: 8px; flex-wrap: wrap; row-gap: 6px;
+}
+body.touch .brand { min-width: 0; flex: 0 1 auto; margin-right: 0; }
+body.touch .brand > div { min-width: 0; }
+body.touch .car-picker { flex: 1 1 120px; min-width: 0; order: 2; }
+body.touch .car-picker > span { display: none; }
+body.touch .car-picker select { width: 100%; max-width: none; padding: 8px 10px; font-size: 16px; /* 16px: iOS does not zoom */ }
+body.touch .credits-btn { order: 3; margin: 0; padding: 8px 10px; font-size: 12px; }
+body.touch .fs-btn { order: 4; }
+body.touch .menu-btn { order: 5; }
+body.touch .icon-btn { width: 40px; height: 40px; }
+body.touch .views {
+  order: 10; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+  margin: 0 -4px; padding: 0 4px; scroll-snap-type: x proximity;
+}
+body.touch .views::-webkit-scrollbar { display: none; }
+body.touch .views button { flex: none; padding: 8px 12px; scroll-snap-align: start; }
+
+/* panel → bottom sheet */
+body.touch .panel.sheet {
+  top: auto; right: calc(var(--safe-r) + var(--gap)); left: calc(var(--safe-l) + var(--gap));
+  bottom: calc(var(--dock-h) + var(--safe-b) + 2 * var(--gap)); width: auto; max-height: 52%; z-index: 4;
+  transition: transform 0.25s ease, opacity 0.2s;
+  background: rgba(16, 19, 24, 0.95); /* near-opaque: the scene and rev counter must not show through text */
+}
+body.touch .panel.sheet.collapsed { transform: translateY(24px); opacity: 0; pointer-events: none; }
+body.touch .panel.sheet.collapsed .panel-body { display: block; }
+body.touch .panel-tabs { flex: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-top: 2px; }
+body.touch .panel-tabs::-webkit-scrollbar { display: none; }
+body.touch .tab { flex: none; padding: 9px 12px; font-size: 13px; }
+body.touch .panel-body { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.sheet-grab { display: none; }
+body.touch .sheet-grab {
+  display: block; flex: none; align-self: center; width: 56px; height: 18px; border: none; padding: 0; background: none; position: relative;
+}
+body.touch .sheet-grab::after {
+  content: ''; position: absolute; left: 12px; right: 12px; top: 7px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.25);
+}
+/* bigger targets inside the sheet */
+body.touch .switch { min-height: 36px; font-size: 14px; }
+body.touch .switch .knob { width: 42px; height: 26px; border-radius: 13px; }
+body.touch .switch .knob::after { width: 20px; height: 20px; }
+body.touch .switch input:checked + .knob::after { transform: translateX(16px); }
+body.touch .seg button { padding: 9px 6px; font-size: 13px; }
+body.touch .swatch { width: 34px; height: 34px; }
+body.touch .slider { height: 28px; }
+body.touch .btn { padding: 9px 12px; }
+
+/* info card + credits sit above the dock */
+body.touch .info-card {
+  left: calc(var(--safe-l) + var(--gap)); right: calc(var(--safe-r) + var(--gap)); width: auto;
+  bottom: calc(var(--dock-h) + var(--safe-b) + 2 * var(--gap)); max-height: 45%; overflow: auto; z-index: 5;
+}
+body.touch .info-close { font-size: 26px; padding: 4px 10px; top: 4px; right: 4px; }
+body.touch .credits-card { top: calc(var(--safe-t) + 70px); right: calc(var(--safe-r) + var(--gap)); max-height: calc(100% - var(--safe-t) - 90px); }
+
+/* rev counter above the dock */
+body.touch .tach { bottom: calc(var(--dock-h) + var(--safe-b) + 2 * var(--gap)); width: min(420px, calc(100% - 2 * var(--gap))); }
+
+/* ---------------------------------------------------------------- drive dock */
+.dock {
+  position: fixed; z-index: 3; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--safe-b) + var(--gap)); display: flex; align-items: stretch; gap: 6px; padding: 6px;
+  width: min(560px, calc(100% - var(--safe-l) - var(--safe-r) - 2 * var(--gap)));
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 18px;
+  touch-action: none;
+}
+.dock-gap { flex: 0.4 1 0; }
+.dock-btn {
+  flex: 1 1 0; min-width: 0; height: calc(var(--dock-h) - 12px); display: grid; place-items: center; align-content: center; gap: 2px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); border-radius: 13px; color: var(--muted);
+  font-size: 10px; letter-spacing: 0.04em; padding: 0; touch-action: none; -webkit-user-select: none; user-select: none;
+  transition: background 0.12s, color 0.12s, transform 0.08s;
+}
+.dock-btn[hidden] { display: none; }
+.dock-btn svg { width: 22px; height: 22px; }
+.dock-btn.on { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+.dock-btn.down { transform: scale(0.94); color: #fff; background: rgba(255, 255, 255, 0.14); }
+.dock-btn.pedal { flex-grow: 1.35; }
+.dock-btn.gas.down { background: rgba(79, 195, 255, 0.35); }
+.dock-btn.brake.down { background: rgba(255, 59, 48, 0.35); }
+.dock-btn.engine.on { color: #5df08b; background: rgba(93, 240, 139, 0.14); border-color: rgba(93, 240, 139, 0.35); }
+
+/* ---------------------------------------------------------------- phone portrait */
+body.phone .brand strong { font-size: 12px; letter-spacing: 0.12em; }
+body.phone .brand small { max-width: 30vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 420px) {
+  body.phone .brand > div { display: none; } /* logo only; the car name is in the picker */
+}
+
+/* ---------------------------------------------------------------- phone landscape: short screens */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.touch { --dock-h: 56px; --gap: 8px; }
+  body.touch .topbar { flex-wrap: nowrap; padding: 6px 8px; }
+  body.touch .brand > div { display: none; }
+  body.touch .views { order: 1; flex: 1 1 auto; margin: 0; }
+  body.touch .car-picker { flex: 0 1 180px; }
+  body.touch .credits-btn { display: none; }
+  /* sheet on the right side instead of the bottom */
+  body.touch .panel.sheet {
+    top: calc(var(--safe-t) + 64px); bottom: calc(var(--dock-h) + var(--safe-b) + 2 * var(--gap));
+    left: auto; width: min(340px, 48vw); max-height: none;
+  }
+  body.touch .panel.sheet.collapsed { transform: translateX(24px); }
+  body.touch .info-card { right: auto; width: min(380px, 48vw); }
+  .dock { width: min(520px, 70vw); }
+}
+
+/* tablets: the panel can stay a side sheet, it does not cover the car */
+@media (min-width: 900px) {
+  body.tablet .panel.sheet {
+    top: calc(var(--safe-t) + 84px); left: auto; width: 340px; max-height: none;
+  }
+  body.tablet .panel.sheet.collapsed { transform: translateX(24px); }
+  body.tablet .info-card { right: auto; width: 380px; }
+}

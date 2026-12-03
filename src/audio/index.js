@@ -146,8 +146,20 @@ export function createAudio(app) {
 
   state.on('revCounter', (v) => tach.enable(v), true);
 
+  // pedals and horn for on-screen buttons (ui/mobile.js), same as the keys
+  const setBrake = (on) => {
+    keys.brake = on;
+    state.set('brakeLights', on);
+  };
+
   return {
     model,
+    controls: {
+      throttle: (on) => (keys.throttle = on),
+      brake: setBrake,
+      horn: (on) => (on ? ensureAudio()?.horn.press() : audio?.horn.release()),
+      unlock: () => ensureAudio(),
+    },
     /** Per frame. Returns nothing: audio and the DOM overlay never need a WebGL re-render. */
     update(dt) {
       const driving = state.get('driving');

@@ -75,6 +75,19 @@ Licences: only CC0, CC-BY and CC-BY-SA models (the fetch script enforces it).
 Logos and badges are dropped at bake time. Every model is credited in the app
 (`ui/credits.js`, from the manifest) and in `CREDITS.md`.
 
+## Phones and tablets
+
+`core/device.js` classifies the device once at start-up (touch, phone, tablet,
+memory) and picks the car file: phones load only `car-mobile.glb` (made by
+`tools/cars/mobile.mjs` from the baked `car.glb`, so node and material names are
+identical and `model.js` installs it the same way), everything else loads
+`car-lite.glb` then `car.glb`. `core/quality.js` caps the pixel ratio per tier on
+touch screens (`MOBILE`) and never auto-raises a phone past `high`. `ui/mobile.js`
+adds the touch layout (drive dock, settings sheet, view strip, loading progress,
+WebGL context-loss recovery); it drives the audio through `audio.controls`
+(throttle, brake, horn). `CameraRig.setAspect` widens the FOV and pulls orbit views
+back on portrait screens.
+
 ## Performance budget (Raspberry Pi 5, VideoCore VII, WebGL2)
 
 - Target ≥ 30 fps at 1080p on the `medium` tier while animating, 0 GPU work when idle.

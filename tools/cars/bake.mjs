@@ -29,6 +29,7 @@
  *  8. compress: EXT_meshopt_compression (decoded by three's MeshoptDecoder).
  *  9. lite (`liteTriangles`): a sloppy-simplified copy, car-lite.glb, that the app
  *     draws while moving; the full car.glb shows as soon as everything is still.
+ * 10. mobile: car-mobile.glb for phones (tools/cars/mobile.mjs, `bake.mobile`).
  *
  * Writes public/cars/<id>/car.glb and the bake stats back into the manifest.
  */
@@ -45,6 +46,7 @@ import { readdir, mkdir, stat, copyFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join as pjoin, dirname } from 'node:path';
 import { readManifest, writeManifest, carById, ROOT } from './manifest.mjs';
+import { bakeMobile } from './mobile.mjs';
 
 const args = process.argv.slice(2);
 const INSPECT = args.includes('--inspect');
@@ -434,6 +436,10 @@ car.baked = {
 await writeManifest(manifest);
 console.log(`wrote ${out}`);
 console.table(car.baked);
+
+// ---- 10. phone variant: car-mobile.glb (tools/cars/mobile.mjs) -------------------
+await bakeMobile(car);
+await writeManifest(manifest);
 
 // ---------------------------------------------------------------------------
 
