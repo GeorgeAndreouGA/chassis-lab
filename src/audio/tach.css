@@ -21,3 +21,9 @@
 .tach-name { margin-left: auto; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 900px) { .tach { bottom: calc(42% + 28px); } }
 .seg button { white-space: nowrap; }
+
+/* top-bar music switch (audio/index.js): the slash shows while music is off */
+.music-btn .music-off { display: none; }
+.music-btn:not(.active) .music-off { display: inline; }
+.music-btn:not(.active) { color: var(--muted, #8a93a3); }
+body.touch .music-btn { order: 4; }

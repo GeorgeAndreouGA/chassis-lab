@@ -76,6 +76,13 @@ changed live in the app.
   from Web Audio oscillators and filters, with no recordings, and costs almost no
   CPU on the Pi. The **Sound** tab has volume, a rev counter, and lets you try
   another car's engine.
+- **Background music:** "Night Garage", a slow deep-house / lounge loop composed
+  in code for this app (`tools/music/`, `npm run music:render`), 80 s, ~800 KB,
+  fetched only when music starts. It always sits well under the car: about 8 dB
+  below an idling engine at default volumes, it dips another 6 dB while the engine
+  runs and 10 dB under the horn, and the engine volume caps it. The note button in
+  the top bar (key `M`) switches it; the **Sound** tab has its volume. Both are
+  remembered per browser.
 - **About this car:** the **About** button (key `C`) opens a card with the car's
   maker, years, class, key specs (power, torque, 0-100 km/h, top speed, weight,
   layout, gearbox, chassis), history and engineering highlights.
@@ -145,6 +152,7 @@ changed live in the app.
 | `W` / `↑` (hold) | Throttle: free-rev in neutral, accelerate in Drive |
 | `S` / `↓` (hold) | Brake (slows down, lights the brake lamps) |
 | `H` (hold) | Horn |
+| `M` | Music on/off |
 | `F` | Headlights |
 | `,` / `.` | Left / right indicator |
 | `B` (hold) | Brake lights |
@@ -369,11 +377,12 @@ the shared state keys and the performance budget.
 public/cars/         manifest.json + baked car models (car.glb, car-lite.glb, car-mobile.glb, LICENSE.txt)
 tools/cars/          fetch + bake + phone-copy pipeline (Node, glTF-Transform, meshoptimizer)
 tools/check-cars.mjs lists cars without a description file
+tools/music/         background music: composed in code, rendered in Chromium, encoded to public/audio/music.mp3
 src/
   main.js            app shell: renderer, loop, picking, keyboard, UI wiring
   core/              renderer, garage + floor reflections, camera rig, quality, render modes, device detection, state
   car/               model.js (loads a real car), mech/, wheels, animations, exploded view
-  audio/             engine synth, engine model, horn
+  audio/             engine synth, engine model, horn, background music
   config/            configurator: paint, textures, presets
   data/              part texts, part details, engine profiles, cars/<id>.json descriptions
   ui/                control panel, car hub, part inspector, About card, credits, touch layout

@@ -3,19 +3,24 @@ import { ENGINE_PROFILES, engineProfile } from '../data/engineProfiles.js';
 import { EngineModel } from './engineModel.js';
 import { EngineSynth } from './engineSynth.js';
 import { Horn } from './horn.js';
+import { Music } from './music.js';
 
 /**
  * Car audio: synthesized engine (follows rpm, throttle, gears, turbo boost) and
  * a dual-tone horn, plus a small rev counter overlay.
  *
  * Keys: R start/stop engine (main.js) · W / ↑ throttle (hold) · S / ↓ brake (hold)
- *       H horn (hold).
+ *       H horn (hold) · M music on/off.
  *
  * Browsers only allow audio after a user gesture, so the AudioContext is created on
  * the first click or key press. The engine model keeps running without audio, so
  * the rev counter works even when sound is off.
  *
- * State keys: engineProfile, sound, soundVolume, revCounter (core/state.js).
+ * Background music (music.js) starts with the audio graph and ducks under the
+ * engine and horn; the 🎵 button in the top bar and the Sound tab switch it.
+ *
+ * State keys: engineProfile, sound, soundVolume, revCounter, music, musicVolume
+ * (core/state.js).
  * Other modules (e.g. the car lineup) select a car's sound with
  * `state.set('engineProfile', id)` using an id from data/engineProfiles.js.
  */
@@ -23,7 +28,9 @@ export function createAudio(app) {
   const { state, ui, bus } = app;
   const model = new EngineModel(engineProfile(state.get('engineProfile')));
   const keys = { throttle: false, brake: false };
-  let audio = null; // { ac, master, cabin, synth, horn }
+  let audio = null; // { ac, master, cabin, synth, horn, music }
+  let bornAt = 0; // when the audio graph was created (first user gesture)
+  restoreMusicPrefs(state);
   let view = 'exterior';
   let pedalKmh = null;
   const tach = createTach(); // rev counter overlay
@@ -54,10 +61,15 @@ export function createAudio(app) {
     cabin.connect(dc).connect(master).connect(comp).connect(ac.destination);
     const synth = new EngineSynth(ac, cabin, noise(ac, 2));
     const horn = new Horn(ac, dc); // the horn is outside the cabin filter: it is loud everywhere
-    audio = { ac, master, cabin, synth, horn };
+    // music skips the engine compressor, so revs do not pump it; it ducks itself instead
+    const music = new Music(ac, ac.destination);
+    audio = { ac, master, cabin, synth, horn, music };
+    bornAt = performance.now();
     applyProfile();
     applyVolume();
     applyView();
+    mixMusic();
+    applyMusic();
     return audio;
   }
   const unlock = () => ensureAudio();
@@ -83,6 +95,29 @@ export function createAudio(app) {
     const v = state.get('sound') ? state.get('soundVolume') : 0;
     audio.master.gain.setTargetAtTime(v * v, audio.ac.currentTime, 0.05);
   }
+  function applyMusic() {
+    if (!audio) return;
+    if (state.get('music')) audio.music.play();
+    else audio.music.stop();
+  }
+  /**
+   * Music button / M key. If this very gesture is the one that just unlocked audio,
+   * music (on by default) has only now become audible: keep it on instead of
+   * switching it straight back off.
+   */
+  function toggleMusic() {
+    if (state.get('music') && performance.now() - bornAt < 800) return;
+    state.toggle('music');
+  }
+  function mixMusic() {
+    if (!audio) return;
+    const v = state.get('soundVolume');
+    audio.music.mix(state.get('musicVolume'), {
+      soundGain: state.get('sound') ? v * v : 0,
+      running: model.phase !== 'off',
+      horn: !!audio.horn.voice,
+    });
+  }
   function applyView() {
     if (!audio) return;
     audio.cabin.frequency.setTargetAtTime(view === 'cabin' ? 1400 : 18000, audio.ac.currentTime, 0.1);
@@ -95,6 +130,8 @@ export function createAudio(app) {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (k === 'h') {
       if (!e.repeat) ensureAudio()?.horn.press();
+    } else if (k === 'm') {
+      if (!e.repeat) toggleMusic();
     } else if (k === 'w' || k === 'ArrowUp') {
       keys.throttle = true;
       e.preventDefault();
@@ -126,11 +163,15 @@ export function createAudio(app) {
     .toggle('sound', 'Sound on')
     .slider('soundVolume', 'Volume', 0, 1, 0.01, (v) => `${Math.round(v * 100)}%`)
     .toggle('revCounter', 'Rev counter');
+  ui.section('Sound', 'Music')
+    .toggle('music', 'Music on')
+    .slider('musicVolume', 'Music volume', 0, 1, 0.01, (v) => `${Math.round(v * 100)}%`)
+    .note('“Night Garage”, composed for Chassis Lab. It always plays quieter than the car and dips while the engine runs or the horn sounds.');
   const engineInfo = ui.section('Sound').note('');
   const infoEl = engineInfo.el.lastElementChild;
   ui.section('Sound', 'Horn')
     .button('Sound the horn', () => ensureAudio()?.horn.beep(450))
-    .note('Hold H for the horn. R starts the engine, hold W or ↑ to rev or accelerate, S or ↓ to brake. Turn on Drive (Motion tab) to go through the gears.');
+    .note('Hold H for the horn, M switches the music. R starts the engine, hold W or ↑ to rev or accelerate, S or ↓ to brake. Turn on Drive (Motion tab) to go through the gears.');
 
   state.on('engineProfile', () => {
     applyProfile();
@@ -138,6 +179,12 @@ export function createAudio(app) {
     infoEl.textContent = `${p.engine}. Synthesized live from ${p.electric ? 'motor' : 'engine'} physics; no recordings.`;
   }, true);
   state.on('sound', applyVolume);
+  state.on('music', () => {
+    applyMusic();
+    saveMusicPrefs(state);
+  });
+  state.on('musicVolume', () => saveMusicPrefs(state));
+  createMusicButton(state, toggleMusic);
   state.on('soundVolume', applyVolume);
   bus.on('view:change', ({ name }) => {
     view = name;
@@ -178,12 +225,54 @@ export function createAudio(app) {
         brake: keys.brake,
       });
       if (audio && audio.ac.state === 'running') {
+        mixMusic(); // no-op unless the level changes
         audio.synth.update(model);
         for (const ev of events) audio.synth.trigger(ev);
       }
       tach.update(model, driving, dt);
     },
   };
+}
+
+const MUSIC_KEY = 'chassis.music';
+function restoreMusicPrefs(state) {
+  try {
+    const p = JSON.parse(localStorage.getItem(MUSIC_KEY) || 'null');
+    if (typeof p?.on === 'boolean') state.set('music', p.on);
+    if (typeof p?.volume === 'number') state.set('musicVolume', Math.min(1, Math.max(0, p.volume)));
+  } catch {
+    /* private mode: defaults */
+  }
+}
+function saveMusicPrefs(state) {
+  try {
+    localStorage.setItem(MUSIC_KEY, JSON.stringify({ on: state.get('music'), volume: state.get('musicVolume') }));
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Music on/off in the top bar: one tap on phones, no need to open the Sound tab. */
+function createMusicButton(state, toggle) {
+  const topbar = document.querySelector('.topbar');
+  if (!topbar) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'btn icon-btn music-btn';
+  b.innerHTML =
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="music-off" d="M3 3l18 18"/></svg>';
+  b.addEventListener('click', toggle);
+  state.on(
+    'music',
+    (on) => {
+      b.classList.toggle('active', !!on);
+      b.setAttribute('aria-pressed', String(!!on));
+      b.setAttribute('aria-label', on ? 'Music on (tap to mute)' : 'Music off (tap to play)');
+      b.title = on ? 'Music on' : 'Music off';
+    },
+    true,
+  );
+  topbar.append(b);
 }
 
 function shortName(name) {

@@ -43,6 +43,8 @@ export const DEFAULTS = Object.freeze({
   sound: true,
   soundVolume: 0.7, // 0..1
   revCounter: true, // rev counter overlay while the engine runs
+  music: true, // background music (audio/music.js); always ducks under the engine and horn
+  musicVolume: 0.5, // 0..1, remembered per browser
 
   // Inspection
   explode: 0, // 0..1
