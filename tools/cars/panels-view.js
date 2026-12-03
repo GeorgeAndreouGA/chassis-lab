@@ -44,6 +44,7 @@ async function run(pivots, opts = {}) {
   model = gltf.scene;
   scene.add(model);
   model.updateMatrixWorld(true);
+  resolveAuto(model, pivots);
   const t0 = performance.now();
   const made = cutPanels(model, pivots, { loose: /lite/.test(q.get('file') ?? '') });
   const ms = performance.now() - t0;
@@ -55,7 +56,12 @@ async function run(pivots, opts = {}) {
     o.userData.origMat = o.material.name;
     let panel = null;
     for (let p = o.parent; p && p !== model; p = p.parent) if (PANEL_COLORS[p.name] || pivots[p.name]) panel = p.name;
-    if (panel) stats[panel] = (stats[panel] ?? 0) + (o.geometry.index ? o.geometry.index.count / 3 : 0);
+    if (panel) {
+      const t = o.geometry.index ? o.geometry.index.count / 3 : 0;
+      stats[panel] = (stats[panel] ?? 0) + t;
+      const k = `${panel}:${o.material.name}`;
+      stats[k] = (stats[k] ?? 0) + t;
+    }
     if (color === 'pieces') {
       const g = o.geometry;
       const n = g.attributes.position.count;
@@ -83,7 +89,46 @@ async function run(pivots, opts = {}) {
     }
   });
   draw(opts.views);
-  return { made, ms: Math.round(ms), tris: stats };
+  return { made, ms: Math.round(ms), tris: stats, resolved: Object.fromEntries(Object.entries(pivots).map(([k, p]) => [k, (p.cut ?? []).map((c) => c.y)])) };
+}
+
+/**
+ * A lid outline with `y: 'auto'`: its floor is the lowest point of the body skin
+ * inside the outline (rays straight down), minus `drop` (default 4 cm), so the lid
+ * takes the skin but not what sits deeper in the bay.
+ */
+function resolveAuto(root, pivots) {
+  const ray = new THREE.Raycaster();
+  root.updateMatrixWorld(true);
+  for (const p of Object.values(pivots)) {
+    for (const c of p.cut ?? []) {
+      if (c.y !== 'auto' || !c.top) continue;
+      const xs = c.top.map((q) => q[0]);
+      const zs = c.top.map((q) => q[1]);
+      let low = Infinity;
+      for (let i = 1; i < 12; i++) {
+        for (let j = 1; j < 12; j++) {
+          const x = Math.min(...xs) + ((Math.max(...xs) - Math.min(...xs)) * i) / 12;
+          const z = Math.min(...zs) + ((Math.max(...zs) - Math.min(...zs)) * j) / 12;
+          if (!pointIn(c.top, x, z)) continue;
+          ray.set(new THREE.Vector3(x, 5, z), new THREE.Vector3(0, -1, 0));
+          const h = ray.intersectObject(root, true).find((q) => q.face && q.object.isMesh);
+          if (h) low = Math.min(low, h.point.y);
+        }
+      }
+      c.y = [+(low - (c.drop ?? 0.04)).toFixed(3), 2.5];
+      delete c.drop;
+    }
+  }
+}
+function pointIn(poly, x, y) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
 }
 
 function makeGrid(plane) {
@@ -273,4 +318,44 @@ window.hit = (o, d) => {
   if (!h) return [];
   const p = new THREE.Vector3().fromBufferAttribute(h.object.geometry.attributes.position, h.face.a).applyMatrix4(h.object.matrixWorld);
   return window.probe(p.x, p.y, p.z, 0.0005).map((r) => ({ ...r, at: h.point.toArray().map((q) => +q.toFixed(2)) }));
+};
+
+/**
+ * What sits under each lid once it is cut out: rays straight down on a grid inside the
+ * lid's bounds, skipping the lid itself. `solid` = share of rays that hit an upward-facing
+ * surface within 45 cm of the lid (a modelled engine, tub or trim), the rest look into a void.
+ */
+window.bays = () => {
+  const out = {};
+  const ray = new THREE.Raycaster();
+  const n = new THREE.Vector3();
+  for (const key of ['hood', 'trunk']) {
+    const g = model.getObjectByName(key);
+    if (!g) continue;
+    const own = new Set();
+    g.traverse((o) => o.isMesh && own.add(o));
+    if (!own.size) continue;
+    const box = new THREE.Box3().setFromObject(g);
+    let solid = 0;
+    let total = 0;
+    const mats = {};
+    for (let i = 1; i < 8; i++) {
+      for (let j = 1; j < 8; j++) {
+        const x = box.min.x + ((box.max.x - box.min.x) * (0.1 + (0.8 * i) / 8));
+        const z = box.min.z + ((box.max.z - box.min.z) * (0.1 + (0.8 * j) / 8));
+        ray.set(new THREE.Vector3(x, 3, z), new THREE.Vector3(0, -1, 0));
+        const h = ray.intersectObject(model, true).find((q) => q.face && q.object.isMesh && !own.has(q.object) && q.point.y < box.max.y);
+        total++;
+        if (!h) continue;
+        n.copy(h.face.normal).transformDirection(h.object.matrixWorld);
+        if (n.y > 0.2 && h.point.y > box.min.y - 0.45) {
+          solid++;
+          const m = h.object.userData.origMat ?? h.object.material.name;
+          mats[m] = (mats[m] ?? 0) + 1;
+        }
+      }
+    }
+    out[key] = { solid: +(solid / total).toFixed(2), box: [box.min.toArray(), box.max.toArray()].map((v) => v.map((q) => +q.toFixed(2))), mats };
+  }
+  return out;
 };

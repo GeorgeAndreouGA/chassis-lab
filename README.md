@@ -100,6 +100,9 @@ changed live in the app.
   for example only the brakes.
 - **Tap to open:** in the plain view, click or tap a door, hood, trunk or engine
   cover to open it, and again to close it. Press and hold it for its card instead.
+  Every car opens both doors, the front lid and the rear lid. Under a lid the model
+  left empty you see the car's own engine (from its powertrain in the mechanical
+  layer) or a carpeted frunk or boot tub.
 - **Tap-to-inspect parts:** click or tap a part to open its card: what it does, how
   it works, its materials, typical specs and a "did you know" fact. **View on its
   own** shows the part alone on a dark backdrop, slowly spinning, with full 360°
@@ -332,7 +335,11 @@ CI builds the app and the `linux/arm64` Docker image on every push and pull requ
    loads: give the `runtime.pivots` entry a `cut` (outlines in car space, see
    `src/car/panels.js`) and a door `style`. Draw the outlines with the authoring
    view at `/tools/cars/panels.html?car=<id>` on the dev server (`color=pieces`
-   shows which parts of the model are already separate).
+   shows which parts of the model are already separate). A lid outline can use
+   `y: 'auto'` there (its floor drops to just under the skin); bake the number it
+   reports into the manifest. Run `window.bays()` after cutting: a lid whose
+   `solid` share is under 0.5 looks into a void, so give its pivot `bay: true`
+   (`src/car/bays.js` then fills it with the engine or a luggage tub).
 4. `npm run car:bake -- <id>` writes `public/cars/<id>/car.glb`, copies the
    archive's licence text next to it, and writes the phone copy `car-mobile.glb`
    (`npm run car:mobile -- <id>` rebuilds just that; a `bake.mobile` block with

@@ -5,6 +5,7 @@ import { carVariant } from '../core/device.js';
 import { PARTS } from '../data/parts.js';
 import { VIEWS } from '../core/cameraRig.js';
 import { cutPanels } from './panels.js';
+import { createBays } from './bays.js';
 
 /**
  * REAL CAR MODEL — owner: body/integration thread.
@@ -30,7 +31,8 @@ import { cutPanels } from './panels.js';
  *               style?, axis?, angle?, cut? } } opening panels. `cut` outlines a
  *               panel that the bake left welded to the body (src/car/panels.js);
  *               `style` is how a door opens: swing (default), scissor, butterfly,
- *               dihedral or gullwing (see PANEL_STYLES).
+ *               dihedral or gullwing (see PANEL_STYLES). `bay: true` on a lid
+ *               whose model is hollow underneath fills it while open (bays.js).
  *   steeringWheel { group, axis?: [x,y,z] } (axis found from the rim if omitted)
  *   driverEye   [x, y, z] cabin camera (default: behind and above the wheel hub)
  *
@@ -56,6 +58,7 @@ export function createModel(ctx) {
   anchors.body.add(holder);
 
   const lamps = createLamps(ctx);
+  const bays = createBays(ctx);
   ctx.carModel = { ready: null, info: null };
   const panels = {}; // key -> { style, hinge, axis (car space), angle } for animations.js
 
@@ -257,6 +260,7 @@ export function createModel(ctx) {
       motion.axis = openAxis(motion, box);
       panels[key] = motion;
       openable.add(key);
+      if (key === 'hood' || key === 'trunk') bays.add(key, pivot, p, new THREE.Box3().setFromObject(model));
     }
     if (first) {
       ctx.carModel.openable = openable;
@@ -333,19 +337,10 @@ export function createModel(ctx) {
     };
   }
 
-  // The procedural mechanical layer is a generic package, not this car's real one,
-  // so in the plain realistic view it would poke through the bodywork. Show it
-  // when inspecting: x-ray, clay, blueprint or the exploded view.
-  function syncMechanical() {
-    const show = state.get('renderMode') !== 'realistic' || state.get('explode') > 0.001;
-    if (anchors.mechanical.visible === show) return false;
-    anchors.mechanical.visible = show;
-    return true;
-  }
-
   return {
     update(dt, time) {
-      const a = syncMechanical();
+      // the mechanical layer: whole when inspecting, else only in open engine bays (bays.js)
+      const a = bays.sync();
       return lamps.update(dt, time) || a;
     },
   };
