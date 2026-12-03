@@ -1,0 +1,11 @@
+Model Information:
+* title:	Porsche Carrara GT
+* source:	https://sketchfab.com/3d-models/porsche-carrara-gt-90d32f48d4964bc9b5a9df88fcc3aa3d
+* author:	No Limits (https://sketchfab.com/nolimitsofficial)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Porsche Carrara GT" (https://sketchfab.com/3d-models/porsche-carrara-gt-90d32f48d4964bc9b5a9df88fcc3aa3d) by No Limits (https://sketchfab.com/nolimitsofficial) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

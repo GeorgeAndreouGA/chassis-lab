@@ -9,8 +9,11 @@
  * through the selected gear; an automatic picks gears from rpm and throttle, with
  * a short ignition cut on each upshift.
  *
+ * Electric profiles (`electric: true`): no starter, no idle (the motor stands
+ * still with the car), one fixed reduction gear, no limiter bounce or pops.
+ *
  * update() returns a list of one-shot events for the synth:
- *   { type: 'start' } { type: 'shift' } { type: 'bov', amount } { type: 'pop', amount }
+ *   { type: 'start' } { type: 'ready' } (electric) { type: 'shift' } { type: 'bov', amount } { type: 'pop', amount }
  */
 const CRANK_TIME = 0.75; // s of starter motor before the engine catches
 const SHIFT_TIME = 0.16; // s of ignition cut per upshift
@@ -64,9 +67,11 @@ export class EngineModel {
 
     // ---- phase changes ----
     if (input.running && (this.phase === 'off' || this.phase === 'stop')) {
-      this.phase = this.rpm > p.idle * 0.6 ? 'run' : 'crank';
+      // electric: no starter, the drive system is simply "ready"
+      this.phase = p.electric || this.rpm > p.idle * 0.6 ? 'run' : 'crank';
       this.phaseTime = 0;
       if (this.phase === 'crank') events.push({ type: 'start' });
+      else if (p.electric && this.rpm < 1) events.push({ type: 'ready' });
     } else if (!input.running && (this.phase === 'run' || this.phase === 'crank')) {
       this.phase = 'stop';
       this.phaseTime = 0;
@@ -106,7 +111,7 @@ export class EngineModel {
     } else if (this.phase === 'stop') {
       this.rpm = Math.max(0, this.rpm - p.revDown * 0.35 * dt - this.rpm * 2 * dt);
       this.throttle = 0;
-      if (this.rpm < 40) {
+      if (this.rpm < 40 || (p.electric && this.speed < 0.3)) {
         this.rpm = 0;
         this.phase = 'off';
       }
@@ -177,8 +182,8 @@ export class EngineModel {
           events.push({ type: 'shift', down: true });
         }
       }
-      // clutch slip off the line keeps the engine above idle
-      const slip = this.gear === 1 ? idleWobble + this.throttle * p.redline * 0.35 * clamp(1 - this.speed / 6, 0, 1) : 0;
+      // clutch slip off the line keeps the engine above idle (no clutch on an electric motor)
+      const slip = this.gear === 1 && !p.electric ? idleWobble + this.throttle * p.redline * 0.35 * clamp(1 - this.speed / 6, 0, 1) : 0;
       const tgt = Math.max(idleWobble, this.rpmInGear(this.gear), slip);
       if (this.shiftTimer > 0) {
         this.shiftTimer -= dt;
@@ -189,6 +194,11 @@ export class EngineModel {
       }
     }
 
+    // electric: the inverter just holds top speed, no limiter bounce
+    if (p.electric) {
+      this.rpm = Math.min(this.rpm, p.limiter);
+      return 0;
+    }
     // rev limiter: fuel cut, rpm sags, ignition comes back, repeat (~12 Hz bounce)
     if (this.rpm >= p.limiter) {
       this.rpm = p.limiter - 220;
