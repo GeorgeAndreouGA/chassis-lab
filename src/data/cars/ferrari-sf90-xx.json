@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-sf90-xx",
+  "name": "Ferrari SF90 XX Stradale",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2023–present",
+  "class": "Track-bred plug-in hybrid hypercar",
+  "tagline": "Ferrari's XX track-car programme made road legal for the first time, with the first fixed rear wing on a road Ferrari since the F40.",
+  "specs": {
+    "engine": "4.0 L twin-turbo V8 (797 cv) + three electric motors",
+    "power": "1,030 cv (757 kW) combined",
+    "torque": "800 Nm (V8)",
+    "zeroTo100": "2.3 s",
+    "topSpeed": "320 km/h",
+    "weight": "1,560 kg (dry)",
+    "layout": "Mid engine, all-wheel drive (front axle electric), plug-in hybrid",
+    "transmission": "8-speed dual-clutch",
+    "chassis": "Aluminium and carbon-fibre spaceframe",
+    "production": "799 coupés and 599 Spiders"
+  },
+  "history": [
+    "Since the Enzo-based FXX of 2005, Ferrari's XX cars were track-only machines for selected customers, developed with feedback from their owners. The SF90 XX Stradale of 2023 is the first XX car you can drive on the road.",
+    "It is based on the SF90 Stradale, with more power, more downforce and less weight."
+  ],
+  "highlights": [
+    "Fixed rear wing and a shut-off Gurney flap: up to 530 kg of downforce at 250 km/h, twice the SF90 Stradale's.",
+    "\"Extra Boost\" from Formula 1: the battery can deliver extra power on demand, as in qualifying.",
+    "Only two seats and a stripped, lightweight cabin."
+  ],
+  "facts": [
+    "The last road Ferrari with a fixed rear wing before it was the F40, also in this lineup."
+  ]
+}
