@@ -1,0 +1,11 @@
+Model Information:
+* title:	Aston Martin V12 Vantage 2022
+* source:	https://sketchfab.com/3d-models/aston-martin-v12-vantage-2022-3df2bb2b7c464b0c807613632647f54d
+* author:	kevin (ケビン) (https://sketchfab.com/sohyalebret)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Aston Martin V12 Vantage 2022" (https://sketchfab.com/3d-models/aston-martin-v12-vantage-2022-3df2bb2b7c464b0c807613632647f54d) by kevin (ケビン) (https://sketchfab.com/sohyalebret) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

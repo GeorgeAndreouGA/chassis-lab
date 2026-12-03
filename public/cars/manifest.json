@@ -3104,6 +3104,275 @@
       }
     },
     {
+      "id": "aston-martin-v12-vantage",
+      "name": "Aston Martin V12 Vantage",
+      "source": {
+        "sketchfabUid": "3df2bb2b7c464b0c807613632647f54d",
+        "title": "Aston Martin V12 Vantage 2022",
+        "url": "https://sketchfab.com/3d-models/aston-martin-v12-vantage-2022-3df2bb2b7c464b0c807613632647f54d",
+        "author": "kevin (ケビン)",
+        "authorUrl": "https://sketchfab.com/sohyalebret",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.513,
+        "centerX": 0,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "_logo_",
+          "logoLeather",
+          "Badge_Geo",
+          "chrome_V12_"
+        ],
+        "dropMaterials": [
+          "^AstonMartin_DBSGTZagato_2020BadgeA_Material$",
+          "^logo_leatherA$"
+        ],
+        "split": {
+          "glass_led_bumpA": "z",
+          "glass_lens": "xz",
+          "glass_red_illum_bumpA": "z",
+          "glass_red": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  0,
+                  0.009
+                ],
+                [
+                  0.011,
+                  0.008,
+                  0.018
+                ]
+              ],
+              "material": "^(tire_mat5|rim_chrome|material_47|brakedisk)$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.011,
+                  0,
+                  0.009
+                ],
+                [
+                  -0.006,
+                  0.008,
+                  0.018
+                ]
+              ],
+              "material": "^(tire_mat5|rim_chrome|material_47|brakedisk)$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  0,
+                  -0.018
+                ],
+                [
+                  0.011,
+                  0.008,
+                  -0.009
+                ]
+              ],
+              "material": "^(tire_mat5|rim_chrome|material_47|brakedisk)$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.011,
+                  0,
+                  -0.018
+                ],
+                [
+                  -0.006,
+                  0.008,
+                  -0.009
+                ]
+              ],
+              "material": "^(tire_mat5|rim_chrome|material_47|brakedisk)$"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  0,
+                  0.009
+                ],
+                [
+                  0.011,
+                  0.008,
+                  0.018
+                ]
+              ],
+              "material": "^brakeCaliper$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -0.011,
+                  0,
+                  0.009
+                ],
+                [
+                  -0.006,
+                  0.008,
+                  0.018
+                ]
+              ],
+              "material": "^brakeCaliper$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  0,
+                  -0.018
+                ],
+                [
+                  0.011,
+                  0.008,
+                  -0.009
+                ]
+              ],
+              "material": "^brakeCaliper$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -0.011,
+                  0,
+                  -0.018
+                ],
+                [
+                  -0.006,
+                  0.008,
+                  -0.009
+                ]
+              ],
+              "material": "^brakeCaliper$"
+            }
+          ],
+          "steeringWheel": [
+            "STEER_HR"
+          ]
+        }
+      },
+      "class": "Grand tourer",
+      "specs": {
+        "length": 4513,
+        "weight": 1795,
+        "layout": "Front-mid engine, rear-wheel drive",
+        "power": "515 kW (700 PS)",
+        "engine": "5.2 L twin-turbo V12"
+      },
+      "runtime": {
+        "paintColor": "#0f3b2e",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "glass_dark"
+          ]
+        },
+        "lights": {
+          "glass_led_bumpA@L": [
+            "drl",
+            "indicatorL"
+          ],
+          "glass_led_bumpA@R": [
+            "drl",
+            "indicatorR"
+          ],
+          "glass_lens@FL": [
+            "head"
+          ],
+          "glass_lens@FR": [
+            "head"
+          ],
+          "glass_red_illum_bumpA@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "glass_red_illum_bumpA@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "glass_red@L": [
+            "brake"
+          ],
+          "glass_red@R": [
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "engineProfile": "v12vantage"
+      },
+      "file": "cars/aston-martin-v12-vantage/car.glb",
+      "fileLite": "cars/aston-martin-v12-vantage/car-lite.glb",
+      "baked": {
+        "bytes": 5954412,
+        "triangles": 911958,
+        "sourceTriangles": 991757,
+        "drawCalls": 74,
+        "liteTriangles": 448117,
+        "liteBytes": 3319488,
+        "materials": 56,
+        "textures": 3,
+        "size": [
+          4.513,
+          1.284,
+          2.162
+        ]
+      },
+      "fileMobile": "cars/aston-martin-v12-vantage/car-mobile.glb",
+      "mobile": {
+        "bytes": 3042156,
+        "triangles": 400235,
+        "textureSize": 1024
+      }
+    },
+    {
       "id": "audi-r8",
       "name": "Audi R8",
       "source": {

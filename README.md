@@ -6,7 +6,7 @@ the browser and is tuned to look as good as the **Raspberry Pi 5 (8 GB)** GPU al
 You can walk around real sports cars (Porsche 911 GT3, 911 Turbo (930) and Carrera GT,
 Ferrari SF90 Stradale, F40, LaFerrari, Lamborghini Revuelto and Centenario, McLaren
 720S Spider, P1 and Senna, Ford Mustang Shelby GT500, Dodge Viper SRT, Aston Martin
-V8 Vantage S, Audi R8, BMW M4 CSL, the electric Rimac Nevera, Bugatti Chiron Sport,
+V8 Vantage S, V12 Vantage, Audi R8, BMW M4 CSL, the electric Rimac Nevera, Bugatti Chiron Sport,
 Koenigsegg One:1, Pagani Zonda C12 and Nissan GT-R Nismo so far; pick one from the
 **Car** menu), sit in the
 driver's seat, open the doors and front lid, start the engine and watch the pistons

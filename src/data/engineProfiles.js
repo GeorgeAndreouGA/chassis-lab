@@ -472,6 +472,38 @@ export const ENGINE_PROFILES = {
     hornTone: 0.6,
   },
 
+  v12vantage: {
+    name: 'Aston Martin V12 Vantage',
+    engine: '5.2 L twin-turbo V12',
+    firings: 12,
+    cycleRevs: 2,
+    idle: 750,
+    redline: 7000,
+    limiter: 7000,
+    revUp: 8500,
+    revDown: 6000,
+    gears: [4.71, 3.14, 2.11, 1.67, 1.29, 1.0, 0.84, 0.67],
+    finalDrive: 2.93,
+    tyreRadius: 0.35,
+    tone: {
+      // Even-firing V12: smooth, dense harmonics, muffled a little by the turbos.
+      rolloff: 0.9,
+      uneven: 0.08,
+      halfOrder: 0.08,
+      drive: 0.5,
+      lp: [900, 6500],
+      q: 1.3,
+      formant: [700, 6, 1.0],
+      noise: 0.25,
+      intake: 0.3,
+    },
+    turbo: { whine: [2400, 7000], gain: 0.04, spool: 0.5, bov: 0.5 },
+    pops: 0.6,
+    gain: 0.95,
+    horn: [400, 500],
+    hornTone: 0.55,
+  },
+
   chassis: {
     name: 'Chassis Lab 2.0T (current model)',
     engine: '2.0 L turbo inline-4',
