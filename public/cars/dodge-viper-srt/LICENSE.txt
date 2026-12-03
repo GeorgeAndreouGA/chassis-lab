@@ -1,0 +1,11 @@
+Model Information:
+* title:	Dodge SRT Viper 2013
+* source:	https://sketchfab.com/3d-models/dodge-srt-viper-2013-829b5400ed9348e0a63d2d11194e708d
+* author:	Nieve5677 (https://sketchfab.com/niev)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Dodge SRT Viper 2013" (https://sketchfab.com/3d-models/dodge-srt-viper-2013-829b5400ed9348e0a63d2d11194e708d) by Nieve5677 (https://sketchfab.com/niev) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
