@@ -1,0 +1,11 @@
+Model Information:
+* title:	2020 Bugatti Chiron Sport
+* source:	https://sketchfab.com/3d-models/2020-bugatti-chiron-sport-991b66dc000547c4a7e8a94f41a3a592
+* author:	Res1n (https://sketchfab.com/Res1n)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "2020 Bugatti Chiron Sport" (https://sketchfab.com/3d-models/2020-bugatti-chiron-sport-991b66dc000547c4a7e8a94f41a3a592) by Res1n (https://sketchfab.com/Res1n) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

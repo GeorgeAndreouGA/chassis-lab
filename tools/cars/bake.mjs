@@ -141,6 +141,19 @@ const rot = new Float32Array(16);
     2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y), 0,
     0, 0, 0, 1,
   ]);
+  // `pitchDeg`: level a source modelled with rake (front and rear tyres not on one
+  // plane). Positive lifts the nose, so the rear tyres come down onto the ground.
+  if (cfg.pitchDeg) {
+    const a = (cfg.pitchDeg * Math.PI) / 180;
+    const c = Math.cos(a);
+    const sn = Math.sin(a);
+    const r = [...rot];
+    for (let col = 0; col < 4; col++) {
+      const [x0, y0] = [r[col * 4], r[col * 4 + 1]];
+      rot[col * 4] = c * x0 - sn * y0;
+      rot[col * 4 + 1] = sn * x0 + c * y0;
+    }
+  }
 }
 const meshes = doc.getRoot().listMeshes();
 for (const mesh of meshes) transformMesh(mesh, rot);
@@ -151,6 +164,80 @@ const cx = cfg.centerX ?? (b.min[0] + b.max[0]) / 2;
 const place = [s, 0, 0, 0, 0, s, 0, 0, 0, 0, s, 0, -cx * s, -b.min[1] * s, (-(b.min[2] + b.max[2]) / 2) * s, 1];
 for (const mesh of meshes) transformMesh(mesh, place);
 b = getBounds(scene);
+
+// ---- 3b. drop logo geometry merged into bigger meshes ----------------------------
+// `dropBoxes`: [{ box: [[x,y,z],[x,y,z]] in CAR space (metres, after placing),
+// material?: regex, maxTris?: n }]. Inside a material-matching primitive, every
+// connected piece (triangles sharing vertices) lying fully in the box and no larger
+// than maxTris (default 3000) is removed: modelled script lettering and roundels
+// that the source merged into the body or trim mesh. With `tri: true` every
+// matching triangle whose centre is in the box goes instead (lettering welded to
+// a larger piece).
+for (const db of cfg.dropBoxes ?? []) {
+  const [lo, hi] = [0, 1].map((k) => db.box[0].map((v, i) => (k ? Math.max(v, db.box[1][i]) : Math.min(v, db.box[1][i]))));
+  const mat = db.material ? new RegExp(db.material) : null;
+  const maxTris = db.maxTris ?? 3000;
+  const v = [0, 0, 0];
+  let removed = 0;
+  for (const node of path.keys()) {
+    for (const prim of node.getMesh().listPrimitives()) {
+      if (mat && !mat.test(prim.getMaterial()?.getName() ?? '')) continue;
+      const pos = prim.getAttribute('POSITION');
+      const idx = prim.getIndices();
+      if (!idx || prim.getMode() !== 4) continue;
+      const ia = idx.getArray();
+      // union-find over vertices, joined through triangles and identical positions
+      const parent = new Int32Array(pos.getCount()).map((_, i) => i);
+      const find = (i) => {
+        while (parent[i] !== i) i = parent[i] = parent[parent[i]];
+        return i;
+      };
+      const unite = (a, b) => (parent[find(a)] = find(b));
+      const seen = new Map();
+      for (let i = 0; i < pos.getCount(); i++) {
+        pos.getElement(i, v);
+        const key = v.map((x) => Math.round(x * 1e5)).join(',');
+        if (seen.has(key)) unite(i, seen.get(key));
+        else seen.set(key, i);
+      }
+      for (let t = 0; t < ia.length; t += 3) {
+        unite(ia[t], ia[t + 1]);
+        unite(ia[t], ia[t + 2]);
+      }
+      const comp = new Map(); // root -> { tris, inside }
+      for (let t = 0; t < ia.length; t += 3) {
+        const r = find(ia[t]);
+        if (!comp.has(r)) comp.set(r, { tris: 0, inside: true });
+        const c = comp.get(r);
+        c.tris++;
+        for (let k = 0; k < 3 && c.inside; k++) {
+          pos.getElement(ia[t + k], v);
+          if (v.some((x, i) => x < lo[i] || x > hi[i])) c.inside = false;
+        }
+      }
+      const keep = [];
+      for (let t = 0; t < ia.length; t += 3) {
+        const c = comp.get(find(ia[t]));
+        let drop = c.inside && c.tris <= maxTris;
+        if (db.tri) {
+          const ctr = [0, 0, 0];
+          for (let k = 0; k < 3; k++) {
+            pos.getElement(ia[t + k], v);
+            for (let i = 0; i < 3; i++) ctr[i] += v[i] / 3;
+          }
+          drop = ctr.every((x, i) => x >= lo[i] && x <= hi[i]);
+        }
+        if (drop) {
+          removed++;
+          continue;
+        }
+        keep.push(ia[t], ia[t + 1], ia[t + 2]);
+      }
+      if (keep.length !== ia.length) prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(keep)));
+    }
+  }
+  console.log(`dropBoxes: removed ${removed} triangles in [${lo}]..[${hi}]`);
+}
 
 // ---- 4. split shared lamp materials by region so each lamp can light alone ----
 for (const [matName, axes] of Object.entries(cfg.split ?? {})) {
