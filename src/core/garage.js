@@ -9,10 +9,10 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
  *    canvas textures: cove washes, LED strip halos, grazing light on the walnut
  *    slats, ambient occlusion behind the furniture.
  *  - Every LED fixture (hex ceiling grid, wall strips, coves, turntable ring) is one
- *    merged mesh with HDR vertex colours. They are what the car and the floor reflect.
- *  - The floor is a polished porcelain-tile PBR surface with a baked lightmap. Its
- *    reflections come from floorReflection.js (box-projected environment, and an
- *    optional planar mirror of the car on stronger GPUs).
+ *    merged mesh with HDR vertex colours. They are what the car reflects.
+ *  - The floor is honed (matte) porcelain tile with a baked lightmap. It is a
+ *    Lambert surface on purpose: no specular term and no environment map, so
+ *    nothing reflects in it (no floor reflections, by request).
  *
  * Room frame = car frame: +X forward, +Y up, origin at the car's centre on the floor.
  * Every face points into the room, so from outside (zoomed far out, top view)
@@ -28,6 +28,9 @@ const TIRES = { x0: -6.4, x1: -1.6, rows: [1.15, 1.95] }; // display on the +Z w
 const HEX = { x: 4.4, z: 2.9, side: 0.48, y: ROOM.h - 0.3 };
 const DOOR = { w: 7, h: 3.6 }; // sectional door on the +X wall
 const SIGN = { w: 5.6, h: 0.7, y: 3.35 };
+// Matte floor: the baked light map carries the room's light (there is no IBL term).
+const FLOOR_LIGHTMAP = 2.6;
+const TILE_SHADE = 84; // honed grey porcelain (sRGB 0-255); was darker when the floor was a mirror
 
 // HDR emissive levels (linear). Tone mapping takes them to white; bloom on ultra.
 const LED = {
@@ -78,20 +81,14 @@ export function createGarage({ texScale = 1, anisotropy = 4 } = {}) {
 
   // ---------------- floor ----------------
   const tileMap = tex(paintTiles(px(1024), noise));
-  const tileRough = tex(paintTileRoughness(px(1024), noise), false);
-  for (const t of [tileMap, tileRough]) {
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set((2 * RX) / 4.8, (2 * RZ) / 4.8); // the canvas holds 4 × 4 tiles of 1.2 m
-  }
+  tileMap.wrapS = tileMap.wrapT = THREE.RepeatWrapping;
+  tileMap.repeat.set((2 * RX) / 4.8, (2 * RZ) / 4.8); // the canvas holds 4 × 4 tiles of 1.2 m
   const lightMap = tex(paintFloorLight(px(1024)));
-  const floorMat = new THREE.MeshStandardMaterial({
+  const floorMat = new THREE.MeshLambertMaterial({
     color: 0xffffff,
     map: tileMap,
-    roughnessMap: tileRough,
-    roughness: 1,
-    metalness: 0,
     lightMap,
-    lightMapIntensity: 2.2,
+    lightMapIntensity: FLOOR_LIGHTMAP,
   });
   const floor = plane(2 * RX, 2 * RZ, floorMat);
   floor.rotation.x = -Math.PI / 2;
@@ -99,11 +96,11 @@ export function createGarage({ texScale = 1, anisotropy = 4 } = {}) {
   floor.receiveShadow = true;
   group.add(floor);
 
-  // Turntable platform: one glossy disc, flush with the floor, turns with the car.
-  const platformMat = new THREE.MeshStandardMaterial({
+  // Turntable platform: one matte disc, flush with the floor, turns with the car.
+  const platformMat = new THREE.MeshLambertMaterial({
     map: tex(paintPlatform(px(1024))),
-    roughness: 0.09,
-    metalness: 0,
+    lightMap: tex(paintPlatformLight(256)), // radial, so it is right at any turntable angle
+    lightMapIntensity: FLOOR_LIGHTMAP,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
@@ -631,7 +628,7 @@ function paintTiles(size, noise) {
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   for (let i = 0; i < 4; i++) {
     for (let j = 0; j < 4; j++) {
-      const v = 46 + (rnd() - 0.5) * 7;
+      const v = TILE_SHADE + (rnd() - 0.5) * 7;
       g.fillStyle = `rgb(${v},${v + 1},${v + 4})`;
       g.fillRect(i * t, j * t, t, t);
       // veining
@@ -661,35 +658,6 @@ function paintTiles(size, noise) {
   }
   g.fillRect(size - gw / 2, 0, gw, size);
   g.fillRect(0, size - gw / 2, size, gw);
-  return c;
-}
-
-function paintTileRoughness(size, noise) {
-  const c = canvas(size, size);
-  const g = c.getContext('2d');
-  const t = size / 4;
-  g.fillStyle = 'rgb(30,30,30)'; // ≈ 0.12 roughness: polished
-  g.fillRect(0, 0, size, size);
-  let seed = 5;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  // wipe marks and footfall haze
-  for (let k = 0; k < 26; k++) {
-    const x = rnd() * size;
-    const y = rnd() * size;
-    const r = (0.05 + rnd() * 0.18) * size;
-    const gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, `rgba(80,80,80,${0.12 + rnd() * 0.18})`);
-    gr.addColorStop(1, 'rgba(80,80,80,0)');
-    g.fillStyle = gr;
-    g.fillRect(x - r, y - r, 2 * r, 2 * r);
-  }
-  grain(g, noise, 0.08);
-  const gw = Math.max(2, t * 0.006);
-  g.fillStyle = 'rgb(210,210,210)';
-  for (let k = 0; k <= 4; k++) {
-    g.fillRect(k * t - gw / 2, 0, gw, size);
-    g.fillRect(0, k * t - gw / 2, size, gw);
-  }
   return c;
 }
 
@@ -760,15 +728,29 @@ function paintFloorLight(width) {
 }
 
 /** Turntable top: dark lacquer with 12 radial joints and a fine centre rosette. */
+/** Baked light on the turntable disc: the hex light right above it (matches the floor's centre). */
+function paintPlatformLight(size) {
+  const c = canvas(size, size);
+  const g = c.getContext('2d');
+  const r = size / 2;
+  const gr = g.createRadialGradient(r, r, 0, r, r, r);
+  gr.addColorStop(0, 'rgb(150,150,156)');
+  gr.addColorStop(0.7, 'rgb(130,131,138)');
+  gr.addColorStop(1, 'rgb(112,113,120)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
+
 function paintPlatform(size) {
   const c = canvas(size, size);
   const g = c.getContext('2d');
   const r = size / 2;
-  g.fillStyle = '#17181b';
+  g.fillStyle = '#3e4046';
   g.fillRect(0, 0, size, size);
   const gr = g.createRadialGradient(r, r, 0, r, r, r);
-  gr.addColorStop(0, '#1d1e22');
-  gr.addColorStop(1, '#141518');
+  gr.addColorStop(0, '#4c4e55');
+  gr.addColorStop(1, '#3b3d43');
   g.fillStyle = gr;
   g.beginPath();
   g.arc(r, r, r, 0, Math.PI * 2);
