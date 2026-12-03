@@ -2,6 +2,11 @@
 
 ## 3D car models
 
+The Licence column is the label each uploader chose on Sketchfab. Several of these
+uploads are re-uploads of other people's work or rips from racing games, so that
+label may not be valid. The models are kept in this private repository for personal
+use only and must not be redistributed.
+
 | Car | Model | Author | Licence | Changes |
 | --- | --- | --- | --- | --- |
 | Porsche 911 GT3 | [“Porsche 911 GT3 2022”](https://sketchfab.com/3d-models/porsche-911-gt3-2022-39df8be273464c6980171f5758bfde97) | [kevin (ケビン)](https://sketchfab.com/sohyalebret) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Re-oriented and scaled to real size, logos, badges and plates removed, meshes merged and compressed, a simplified copy added for motion, lamp, paint, glass, door and wheel rigging for the app |
