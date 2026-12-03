@@ -60,7 +60,7 @@ changed live in the app.
   hinges where the model has them, the wheels spin and steer, the steering wheel
   turns, and the lamps light up. Logos and badges are removed.
 - **Luxury garage:** the car sits on a turntable in a showroom garage with a
-  polished porcelain floor, a hexagonal LED ceiling light, walnut slat and
+  matte honed-porcelain floor (no floor reflections), a hexagonal LED ceiling light, walnut slat and
   charcoal panel walls, LED strips and coves, a workbench and a tyre wall. The
   car's reflections are captured from that room, so the hex light and strips show
   up in the paint and glass.
@@ -106,6 +106,12 @@ changed live in the app.
 - **Adaptive quality:** low, medium, high and ultra tiers, picked automatically
   from the GPU and frame rate, with dynamic resolution while moving and a sharp
   frame once you stop.
+- **Car hub:** every car in one drawer that slides in from the left side: a
+  picture of each car, grouped by maker, with power, 0–100 km/h and years, a
+  search box, class filters (hypercars, supercars, sports cars, GT and muscle)
+  and sorting by brand, power or name. Open it with the **Cars** tab on the left
+  edge, the car name in the top bar, `G`, or a swipe in from the left edge on a
+  phone.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone
   model of each car (see below).
 
@@ -115,6 +121,7 @@ changed live in the app.
 | --- | --- |
 | Drag / scroll / right-drag | Orbit / zoom / pan |
 | Click a part or label | Open its part card |
+| `G` | Car hub (pick another car) |
 | `1` `2` `3` `4` `5` | Exterior, cabin, engine, underbody, top view (the top bar also has Front and Side) |
 | `R` | Start/stop the engine |
 | `W` / `↑` (hold) | Throttle: free-rev in neutral, accelerate in Drive |
@@ -251,11 +258,8 @@ The app is built around the Pi 5's VideoCore VII (WebGL2):
   its LED fixtures are emissive geometry, so the room costs about 12 draw calls
   and no real-time lights. Reflections and ambient light on the car come from an
   environment map captured from inside the garage once at start-up. The floor
-  reuses it with box projection, so the strips reflect in the right place for
-  one extra ray test per pixel. A mirror image of the car in the floor is a
-  second render pass, so it is on for `high` and `ultra` only (Quality ›
-  Floor reflection forces it on or off). The contact shadow is painted, not
-  ray-traced or shadow-mapped.
+  and turntable are matte (no reflections, no mirror pass), lit by a baked light
+  map. The contact shadow is painted, not ray-traced or shadow-mapped.
 - **No real-time lamps.** Headlights and tail lights are emissive materials.
 - **Models are baked offline.** Logos stripped, meshes merged per material,
   meshopt-compressed. Full models are up to 39 MB (the 911 GT3 keeps all of its
@@ -263,17 +267,16 @@ The app is built around the Pi 5's VideoCore VII (WebGL2):
 - **Two levels of detail.** A light copy loads first and is drawn while the
   camera or car moves on the medium and low tiers. The full-detail model takes
   over as soon as everything is still, so every still frame is full detail.
-- **The part inspector is cheap.** In the solo view only one part is drawn and the
-  floor mirror pass is skipped.
+- **The part inspector is cheap.** In the solo view only one part is drawn.
 - **Antialiasing is built in.** MSAA from the WebGL context is cheap on the Pi's
   tile-based GPU. Post-processing (bloom) only runs on the ultra tier.
 
 | Tier | Used for | Resolution | Extras |
 | --- | --- | --- | --- |
 | `low` | software GL, very weak GPUs | ≤ 0.75× | no clearcoat, lighter geometry, half-size garage textures |
-| `medium` | **Raspberry Pi 5**, phones | ≤ 1× | clearcoat paint, box-projected floor reflections |
-| `high` | laptops and desktops | ≤ 1.5×, supersampled stills | real-time shadows, car mirrored in the floor, sharper reflections |
-| `ultra` | strong desktop GPUs | ≤ 2× | shadows, floor mirror at 0.75×, bloom on the LEDs |
+| `medium` | **Raspberry Pi 5**, phones | ≤ 1× | clearcoat paint |
+| `high` | laptops and desktops | ≤ 1.5×, supersampled stills | real-time shadows, sharper reflections in the paint |
+| `ultra` | strong desktop GPUs | ≤ 2× | shadows, bloom on the LEDs |
 
 `Auto` (the default) starts from the detected GPU. While you move it scales the
 resolution to stay above 30 fps, and it changes tier if needed. To force a tier,
@@ -319,6 +322,11 @@ CI builds the app and the `linux/arm64` Docker image on every push and pull requ
 6. Add its description, `src/data/cars/<id>.json` (format in
    [`src/data/cars/README.md`](src/data/cars/README.md)), and add the car to
    [CREDITS.md](CREDITS.md).
+7. `npm run car:thumbs -- <id>` renders its car hub picture,
+   `public/cars/<id>/thumb.webp` (480 × 270, about 10 KB), in the real app with
+   headless Chromium. `npm run car:thumbs` alone does every car that has none;
+   `--all` redoes them all. `npm run check:cars` lists cars still missing a
+   description or a picture.
 
 Bake one car at a time: parallel bakes overwrite each other's manifest changes.
 
@@ -340,7 +348,7 @@ src/
   audio/             engine synth, engine model, horn
   config/            configurator: paint, textures, presets
   data/              part texts, part details, engine profiles, cars/<id>.json descriptions
-  ui/                control panel, car picker, part inspector, About card, credits, touch layout
+  ui/                control panel, car hub, part inspector, About card, credits, touch layout
 ```
 
 ## Licences

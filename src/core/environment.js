@@ -1,6 +1,5 @@
 import * as THREE from 'three';
-import { createGarage, ROOM } from './garage.js';
-import { createFloorReflection } from './floorReflection.js';
+import { createGarage } from './garage.js';
 
 /**
  * Luxury garage environment with baked lighting:
@@ -10,8 +9,8 @@ import { createFloorReflection } from './floorReflection.js';
  *    (cube camera at the car → PMREM), so the paint, glass and chrome reflect the
  *    hex light, the strips and the walls you actually see. After that, reflections
  *    and ambient light cost a single texture lookup.
- *  - The polished floor uses the same capture, box-projected onto the room, plus an
- *    optional planar mirror of the car on tiers that can afford it.
+ *  - The floor and turntable are matte Lambert surfaces with no reflections at all.
+ *    They are lit by a baked light map plus the key light.
  *  - A canvas-painted contact shadow under the car instead of a real-time shadow map.
  *  - One directional key light whose shadow map is only enabled on high tiers.
  */
@@ -21,15 +20,6 @@ export function createEnvironment(renderer, scene, quality) {
   const tier = quality?.settings ?? {};
   const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const garage = createGarage({ texScale: tier.garageTex ?? 1, anisotropy });
-
-  const reflection = createFloorReflection(renderer, {
-    boxMin: new THREE.Vector3(-ROOM.x, 0, -ROOM.z),
-    boxMax: new THREE.Vector3(ROOM.x, ROOM.h, ROOM.z),
-    probe: PROBE,
-  });
-  reflection.patch(garage.floorMat);
-  reflection.patch(garage.platformMat);
-  reflection.uniforms.uReflectBoost.value = 1.6;
 
   const envTex = bakeEnvironment(renderer, garage.group, tier.envSize ?? 256);
   scene.add(garage.group);
@@ -66,11 +56,6 @@ export function createEnvironment(renderer, scene, quality) {
   contactShadow.raycast = () => {};
   scene.add(contactShadow);
 
-  // Things the floor mirror must not show (resolved lazily: car modules add some).
-  let mirrorHide = null;
-  const hideList = () =>
-    (mirrorHide ??= [garage.group, contactShadow, ...['lightFloorFx', 'rollingRoad'].map((n) => scene.getObjectByName(n)).filter(Boolean)]);
-
   return {
     envTex,
     key,
@@ -81,16 +66,6 @@ export function createEnvironment(renderer, scene, quality) {
     platform: garage.platform,
     contactShadow,
     background: bg,
-    reflection,
-    /** 0 = off, else mirror resolution as a fraction of the canvas. */
-    setMirrorScale(s) {
-      reflection.setScale(s);
-    },
-    /** Per rendered frame, before the main render. */
-    beforeRender(camera) {
-      if (!garage.group.visible) return reflection.uniforms.uMirrorOn.value = 0;
-      reflection.render(scene, camera, hideList());
-    },
   };
 }
 

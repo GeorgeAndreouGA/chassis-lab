@@ -44,8 +44,6 @@ body.touch .topbar {
 body.touch .brand { min-width: 0; flex: 0 1 auto; margin-right: 0; }
 body.touch .brand > div { min-width: 0; }
 body.touch .car-picker { flex: 1 1 120px; min-width: 0; order: 2; }
-body.touch .car-picker > span { display: none; }
-body.touch .car-picker select { width: 100%; max-width: none; padding: 8px 10px; font-size: 16px; /* 16px: iOS does not zoom */ }
 body.touch .credits-btn { order: 3; margin: 0; padding: 8px 10px; font-size: 12px; }
 body.touch .fs-btn { order: 4; }
 body.touch .menu-btn { order: 5; }
