@@ -69,6 +69,9 @@ export function createBays(ctx) {
     const engine = engineFrame != null && ex > box.min.x - 0.1 && ex < box.max.x + 0.1;
 
     const half = (bodyBox.max.z - bodyBox.min.z) / 2;
+    // a clamshell (wings and nose or tail lift with it) leaves the wheels and the
+    // frame open to view: no tub there, only the mechanical parts it covered
+    const clam = box.max.z - box.min.z > half * 2 * 0.85 || box.min.y < 0.3;
     const cz = (box.min.z + box.max.z) / 2;
     // inboard of the tyres (about 30 cm wide), and inside the lid's own edges
     const hz = Math.max(0.2, Math.min(((box.max.z - box.min.z) / 2) * 0.88, half - 0.36));
@@ -108,15 +111,15 @@ export function createBays(ctx) {
     mesh.name = `${bay.key}Bay`;
     mesh.receiveShadow = true;
     mesh.visible = false;
-    anchors.root.add(mesh);
+    if (!clam) anchors.root.add(mesh);
 
     // the mechanical parts that sit in this bay
     const members = new Set();
-    if (engine) {
+    if (engine || clam) {
       const b = new THREE.Box3();
       const c = new THREE.Vector3();
       const inv = new THREE.Matrix4().copy(anchors.root.matrixWorld).invert();
-      const top = Math.max(...rim) + 0.1;
+      const top = clam ? box.max.y : Math.max(...rim) + 0.1;
       for (const o of anchors.mechanical.children) {
         b.setFromObject(o);
         if (b.isEmpty()) continue;
