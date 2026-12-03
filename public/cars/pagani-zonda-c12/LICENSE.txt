@@ -1,0 +1,11 @@
+Model Information:
+* title:	Pagani Zonda C12
+* source:	https://sketchfab.com/3d-models/pagani-zonda-c12-de954b33bc8e4552903f98941ae41be2
+* author:	jpo1703 (https://sketchfab.com/jpo1703)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Pagani Zonda C12" (https://sketchfab.com/3d-models/pagani-zonda-c12-de954b33bc8e4552903f98941ae41be2) by jpo1703 (https://sketchfab.com/jpo1703) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

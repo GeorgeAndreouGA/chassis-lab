@@ -32,10 +32,14 @@ export class EngineSynth {
   /** (Re)build the voice for a profile. Cheap: a dozen nodes. */
   setProfile(p) {
     this.dispose();
+    this.p = p;
+    if (p.electric) {
+      this.#buildElectric(p);
+      return;
+    }
     const ac = this.ac;
     const t = ac.currentTime;
     const n = {};
-    this.p = p;
 
     // --- tone ---
     n.osc = ac.createOscillator();
@@ -104,11 +108,122 @@ export class EngineSynth {
     this.nodes = n;
   }
 
+  /**
+   * Electric drive unit (`profile.electric`). An EV has no combustion, so what you
+   * hear is the motor and its gearing, all locked to motor speed:
+   *   - electromagnetic whine: the stator field turns at pole pairs × shaft speed;
+   *     its harmonics (`orders`, in multiples of shaft speed) give the clean,
+   *     rising "turbine" tone,
+   *   - reduction gear mesh: teeth × shaft speed, a thinner tone above it,
+   *   - inverter switching: a faint fixed carrier tone that steps down the
+   *     scale at low speed and fades as the motor speeds up,
+   *   - tyre and wind noise, rising with road speed (it dominates at speed).
+   * Regenerative braking (throttle off while rolling) keeps the whine, a bit
+   * duller and quieter.
+   */
+  #buildElectric(p) {
+    const ac = this.ac;
+    const t = ac.currentTime;
+    const e = p.motor;
+    const n = { whines: [] };
+    n.lp = ac.createBiquadFilter();
+    n.lp.type = 'lowpass';
+    n.lp.Q.value = 0.7;
+    n.lp.frequency.value = 9000;
+    n.toneGain = ac.createGain();
+    n.toneGain.gain.value = 0;
+    n.lp.connect(n.toneGain).connect(this.out);
+    for (const [order, gain, type] of [...e.orders.map(([o, g]) => [o, g, 'sine']), [e.gearTeeth / e.gearRatio, e.gearGain, 'triangle']]) {
+      const osc = ac.createOscillator();
+      osc.type = type;
+      osc.frequency.value = 1;
+      const g = ac.createGain();
+      g.gain.value = gain;
+      osc.connect(g).connect(n.lp);
+      osc.start(t);
+      n.whines.push({ osc, g, order });
+      n[`w${n.whines.length}`] = osc; // flat keys so dispose() stops them
+      n[`wg${n.whines.length}`] = g;
+    }
+    n.inv = ac.createOscillator();
+    n.inv.type = 'square';
+    n.inv.frequency.value = e.inverter[0];
+    n.invBp = ac.createBiquadFilter();
+    n.invBp.type = 'bandpass';
+    n.invBp.Q.value = 4;
+    n.invGain = ac.createGain();
+    n.invGain.gain.value = 0;
+    n.inv.connect(n.invBp).connect(n.invGain).connect(this.out);
+    n.inv.start(t);
+    // road: tyre roar + wind, from the shared noise loop
+    n.noise = ac.createBufferSource();
+    n.noise.buffer = this.noiseBuffer;
+    n.noise.loop = true;
+    n.roadLp = ac.createBiquadFilter();
+    n.roadLp.type = 'lowpass';
+    n.roadLp.frequency.value = 500;
+    n.roadGain = ac.createGain();
+    n.roadGain.gain.value = 0;
+    n.noise.connect(n.roadLp).connect(n.roadGain).connect(this.out);
+    n.noise.start(t, Math.random() * 1.5);
+    this.nodes = n;
+  }
+
+  #updateElectric(m) {
+    const n = this.nodes;
+    const p = this.p;
+    const e = p.motor;
+    const t = this.ac.currentTime;
+    const tc = 0.03;
+    const shaftHz = Math.max(m.rpm, 0) / 60;
+    const r = m.rpmNorm;
+    const on = m.phase === 'off' ? 0 : 1;
+    for (const w of n.whines) w.osc.frequency.setTargetAtTime(Math.max(1, shaftHz * w.order), t, tc);
+    // the whine is loudest under power, still clear on regen, silent at a standstill
+    const drive = Math.max(m.load, 0.45 * m.overrun);
+    const level = p.gain * on * Math.min(1, shaftHz / 25) * (0.18 + 0.5 * drive + 0.32 * r);
+    n.toneGain.gain.setTargetAtTime(level * 0.35, t, tc);
+    n.lp.frequency.setTargetAtTime(3000 + 9000 * (0.4 + 0.6 * drive) * (1 - 0.3 * m.overrun), t, tc);
+    // inverter carrier: steps through a few fixed pitches at low motor speed
+    const [f0, f1] = e.inverter;
+    const step = Math.min(3, Math.floor(r * 12));
+    const fInv = f0 + ((f1 - f0) * step) / 3;
+    n.inv.frequency.setTargetAtTime(fInv, t, 0.01);
+    n.invBp.frequency.setTargetAtTime(fInv, t, 0.01);
+    n.invGain.gain.setTargetAtTime(on * e.inverterGain * drive * Math.max(0, 1 - r * 4), t, tc);
+    const v = m.speed / 90; // ~0..1 over 0..324 km/h
+    n.roadLp.frequency.setTargetAtTime(300 + 2500 * Math.min(1, v), t, 0.1);
+    n.roadGain.gain.setTargetAtTime(e.road * Math.min(1, v * 1.6) ** 1.5, t, 0.1);
+  }
+
+  /** "Ready": two soft rising notes when the drive system switches on. */
+  #ready() {
+    const ac = this.ac;
+    const t = ac.currentTime;
+    [[660, 0], [990, 0.14]].forEach(([f, d]) => {
+      const o = ac.createOscillator();
+      o.type = 'sine';
+      o.frequency.value = f;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0, t + d);
+      g.gain.linearRampToValueAtTime(0.08, t + d + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + d + 0.5);
+      o.connect(g).connect(this.bus);
+      o.start(t + d);
+      o.stop(t + d + 0.55);
+      o.onended = () => g.disconnect();
+    });
+  }
+
   /** Push the model's state into the audio graph. Called once per frame. */
   update(m) {
     const n = this.nodes;
     if (!n) return;
     const p = this.p;
+    if (p.electric) {
+      this.#updateElectric(m);
+      return;
+    }
     const t = this.ac.currentTime;
     const tc = 0.025; // parameter smoothing time constant (s)
     const rpm = Math.max(m.rpm, 1);
@@ -151,6 +266,10 @@ export class EngineSynth {
   /** One-shot events from the model. */
   trigger(ev) {
     if (!this.nodes) return;
+    if (this.p.electric) {
+      if (ev.type === 'ready') this.#ready();
+      return;
+    }
     if (ev.type === 'start') this.#starter();
     else if (ev.type === 'pop') this.#pop(ev.amount);
     else if (ev.type === 'bov') this.#bov(ev.amount);
@@ -228,7 +347,7 @@ export class EngineSynth {
       } catch {
         /* already stopped */
       }
-      node.disconnect();
+      node.disconnect?.(); // skips plain bookkeeping (the electric voice's whine list)
     }
     this.nodes = null;
   }
