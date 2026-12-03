@@ -161,6 +161,46 @@ body.touch .hub-sort button { padding: 7px 11px; }
   .hub { width: 640px; }
   .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* ---------- landing page (no ?car= in the URL): the hub is the first screen ---------- */
+body.landing .topbar, body.landing .panel, body.landing .hint, body.landing .hud, body.landing .dock,
+body.landing .hub-tab, body.landing .car-card, body.landing .info-card, body.landing .hub-scrim { display: none !important; }
+body.landing .hub {
+  width: 100vw; border-right: none; box-shadow: none; transition: none;
+  /* the empty garage shows through at the top and fades to solid behind the cards */
+  background: linear-gradient(180deg, rgba(9, 11, 15, 0.72) 0%, rgba(11, 13, 18, 0.92) 38%, rgba(12, 14, 19, 0.97) 100%);
+  --hub-pad: max(20px, calc((100vw - 1240px) / 2));
+}
+body.landing .hub-head { padding: calc(40px + env(safe-area-inset-top, 0px)) var(--hub-pad) 14px; }
+body.landing .hub-search { margin: 6px var(--hub-pad) 12px; max-width: 560px; }
+body.landing .hub-tools { padding: 0 var(--hub-pad) 12px; flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+body.landing .hub-list { padding: 6px var(--hub-pad) calc(32px + env(safe-area-inset-bottom, 0px)); }
+body.landing .hub-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+body.landing .hub-group h3 { background: rgba(12, 14, 19, 0.97); }
+body.landing .hub-kicker { font-size: 11px; }
+body.landing .hub-title h2 { font-size: clamp(26px, 4vw, 40px); margin: 6px 0 4px; letter-spacing: -0.01em; }
+.hub-intro { margin: 10px 0 0; max-width: 560px; color: #b4bcc8; font-size: 14px; line-height: 1.5; }
+.hub-resume[hidden] { display: none; }
+/* wide screens: maker groups flow side by side instead of one short row each */
+@media (min-width: 561px) {
+  body.landing .hub-list { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px; }
+  body.landing .hub-group { flex: 0 1 auto; min-width: 0; }
+  body.landing .hub-group .hub-grid { grid-template-columns: repeat(var(--n, 1), minmax(0, 230px)); }
+  body.landing .hub-list > .hub-grid { flex: 1 1 100%; }
+}
+.hub-resume {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 14px 10px 16px;
+  border-radius: 10px; border: 1px solid rgba(79, 195, 255, 0.45); background: var(--accent-soft); color: var(--text); font-size: 14px;
+}
+.hub-resume span { color: var(--muted); }
+.hub-resume .chev { color: var(--accent); }
+.hub-resume:hover { background: rgba(79, 195, 255, 0.24); }
+.hub-resume.loading { opacity: 0.6; }
+@media (max-width: 560px) {
+  body.landing .hub-head { padding-top: calc(24px + env(safe-area-inset-top, 0px)); }
+  body.landing .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hub-intro { font-size: 13px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hub, .hub-scrim { transition: none; }
 }

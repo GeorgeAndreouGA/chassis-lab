@@ -10,6 +10,10 @@ import './carHub.css';
  * from the left edge on touch screens, or the G key. Esc, the × button, a tap
  * outside or a swipe to the left closes it.
  *
+ * Landing page: opened with no ?car= in the URL, the hub is the first screen. It
+ * fills the window over the empty garage, cannot be closed, and offers "Continue
+ * with <last car>" for returning visitors. No car loads until one is picked.
+ *
  * Picking a car reloads the page with ?car=<id>: each car is a large model, and a
  * fresh page frees the previous car's GPU memory completely (important on the Pi).
  *
@@ -34,7 +38,7 @@ const SORTS = [
 ];
 const MULTI_WORD_MAKERS = ['Aston Martin', 'Alfa Romeo', 'Land Rover', 'Mercedes-AMG', 'Rolls-Royce'];
 
-export function createCarHub(topbar, loadManifest, { device } = {}) {
+export function createCarHub(topbar, loadManifest, { device, landing = false } = {}) {
   const current = new URLSearchParams(location.search).get('car');
   let cars = null; // normalised manifest entries
   let currentId = current;
@@ -70,11 +74,30 @@ export function createCarHub(topbar, loadManifest, { device } = {}) {
   const head = h('header', 'hub-head');
   const titleWrap = h('div', 'hub-title');
   const count = h('small', 'hub-count', '');
-  titleWrap.append(h('span', 'hub-kicker', 'Garage'), h('h2', '', 'Choose a car'), count);
+  titleWrap.append(
+    h('span', 'hub-kicker', landing ? 'Chassis Lab · Vehicle anatomy explorer' : 'Garage'),
+    h('h2', '', landing ? 'Choose a car to explore' : 'Choose a car'),
+    count,
+  );
+  if (landing) {
+    titleWrap.append(
+      h('p', 'hub-intro', 'Open the doors, sit in the cabin, explode it into parts, start the engine. Pick a car to load it into the garage.'),
+    );
+  }
   const close = h('button', 'hub-close', '×');
   close.type = 'button';
   close.setAttribute('aria-label', 'Close the car hub');
-  head.append(titleWrap, close);
+  head.append(titleWrap);
+  if (!landing) head.append(close);
+  // returning visitors: one tap back to the car they looked at last
+  let last = null;
+  try {
+    last = landing ? localStorage.getItem('chassis.lastCar') : null;
+  } catch {}
+  const resume = h('button', 'hub-resume');
+  resume.type = 'button';
+  resume.hidden = true;
+  titleWrap.append(resume);
 
   const search = document.createElement('input');
   search.type = 'search';
@@ -102,11 +125,18 @@ export function createCarHub(topbar, loadManifest, { device } = {}) {
   // ---------- data ----------
   const ready = loadManifest()
     .then((manifest) => {
-      currentId ??= manifest.default;
+      if (!landing) currentId ??= manifest.default;
       cars = manifest.cars.filter((c) => c.file).map(normalise);
       const cur = cars.find((c) => c.id === currentId);
       openBtn.querySelector('b').textContent = cur?.name ?? 'Choose a car';
       count.textContent = `${cars.length} cars`;
+      const lastCar = last && cars.find((c) => c.id === last);
+      if (lastCar) {
+        resume.innerHTML = `<span>Continue with</span><b></b>${ICON_CHEVRON}`;
+        resume.querySelector('b').textContent = lastCar.name;
+        resume.hidden = false;
+        resume.addEventListener('click', () => pick(lastCar, resume));
+      }
       return cars;
     })
     .catch((err) => {
@@ -195,6 +225,7 @@ export function createCarHub(topbar, loadManifest, { device } = {}) {
         const gh = h('h3', '', m);
         gh.append(h('i', '', String(group.length)));
         const grid = h('div', 'hub-grid');
+        grid.style.setProperty('--n', String(group.length)); // landing page: groups flow side by side
         for (const c of group) grid.append(card(c));
         sec.append(gh, grid);
         list.append(sec);
@@ -264,20 +295,21 @@ export function createCarHub(topbar, loadManifest, { device } = {}) {
   // ---------- open / close ----------
   let isOpen = false;
   async function toggle(open = !isOpen) {
-    if (open === isOpen) return;
+    if (open === isOpen || (landing && !open)) return;
     isOpen = open;
     if (open) {
       await ready;
       build();
     }
     document.body.classList.toggle('hub-open', open);
+    document.body.classList.toggle('landing', landing);
     hub.inert = !open;
     hub.setAttribute('aria-hidden', String(!open));
     openBtn.setAttribute('aria-expanded', String(open));
     tab.setAttribute('aria-expanded', String(open));
     if (open) {
       // keyboard users land in the search box; on touch that would pop the keyboard up
-      if (!device?.touch) setTimeout(() => search.focus({ preventScroll: true }), 60);
+      if (!device?.touch && !landing) setTimeout(() => search.focus({ preventScroll: true }), 60);
       list.querySelector('.hub-card.current')?.scrollIntoView({ block: 'center' });
     } else if (hub.contains(document.activeElement)) {
       document.activeElement.blur();
@@ -293,7 +325,7 @@ export function createCarHub(topbar, loadManifest, { device } = {}) {
     render();
   });
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isOpen) {
+    if (e.key === 'Escape' && isOpen && !landing) {
       e.stopPropagation();
       toggle(false);
       return;

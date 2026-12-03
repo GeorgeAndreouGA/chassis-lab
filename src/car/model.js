@@ -67,6 +67,9 @@ export function createModel(ctx) {
   let first = true;
 
   ctx.carModel.ready = (async () => {
+    // landing page (no ?car= in the URL): the car hub is shown first and nothing
+    // loads until the visitor picks a car (ui/carHub.js reloads with ?car=<id>)
+    if (ctx.landing) return null;
     const manifest = await loadManifest();
     const want = new URLSearchParams(location.search).get('car') || state.get('car') || manifest.default;
     const info = manifest.cars.find((c) => c.id === want) ?? manifest.cars[0];
