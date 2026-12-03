@@ -549,7 +549,7 @@
             "brake"
           ]
         },
-        "engineProfile": "gtr"
+        "engineProfile": "ferrariSF90"
       },
       "class": "Hypercar",
       "specs": {
@@ -854,7 +854,7 @@
           0.95,
           -0.29
         ],
-        "engineProfile": "gtr"
+        "engineProfile": "ferrariF40"
       },
       "fileMobile": "cars/ferrari-f40/car-mobile.glb",
       "mobile": {
@@ -1140,7 +1140,7 @@
           0.86,
           -0.325
         ],
-        "engineProfile": "huracan"
+        "engineProfile": "ferrariLaFerrari"
       },
       "fileMobile": "cars/ferrari-laferrari/car-mobile.glb",
       "mobile": {
@@ -1367,7 +1367,7 @@
           "RL": "brakeRL",
           "RR": "brakeRR"
         },
-        "engineProfile": "huracan"
+        "engineProfile": "lamboRevuelto"
       },
       "file": "cars/lamborghini-revuelto/car.glb",
       "fileLite": "cars/lamborghini-revuelto/car-lite.glb",
@@ -1579,7 +1579,7 @@
           0.97,
           -0.372
         ],
-        "engineProfile": "huracan"
+        "engineProfile": "lamboCentenario"
       },
       "fileMobile": "cars/lamborghini-centenario/car-mobile.glb",
       "mobile": {
@@ -1795,7 +1795,7 @@
           1,
           -0.33
         ],
-        "engineProfile": "gtr"
+        "engineProfile": "mclaren720s"
       },
       "class": "Supercar",
       "specs": {
@@ -2026,7 +2026,7 @@
           0.98,
           -0.34
         ],
-        "engineProfile": "gtr"
+        "engineProfile": "mclarenP1"
       },
       "class": "Hypercar",
       "specs": {
@@ -2227,7 +2227,7 @@
           0.96,
           -0.26
         ],
-        "engineProfile": "gtr"
+        "engineProfile": "mclarenSenna"
       },
       "class": "Hypercar",
       "specs": {
