@@ -278,7 +278,8 @@ const toCar = (v) => {
 // ---- 5a. retag: give the triangles of a shared material inside a box their own
 // material, e.g. the lamp lenses of a model whose lamps share "chrome" or
 // "clearglass" with the trim, so the lamp alone can light up.
-// `retag`: { newName: [{ box: [[x,y,z], [x,y,z]] (source coords), material: regex }] }
+// `retag`: { newName: [{ box: [[x,y,z], [x,y,z]] (source coords), material: regex,
+//   node?: regex on the source node path (only those nodes) }] }
 for (const [newName, list] of Object.entries(cfg.retag ?? {})) {
   let mat = null;
   let n = 0;
@@ -288,7 +289,9 @@ for (const [newName, list] of Object.entries(cfg.retag ?? {})) {
     const min = a.map((v, i) => Math.min(v, c[i]));
     const max = a.map((v, i) => Math.max(v, c[i]));
     const mrx = new RegExp(e.material);
+    const nrx = e.node ? new RegExp(e.node) : null;
     for (const node of path.keys()) {
+      if (nrx && !nrx.test(path.get(node))) continue;
       const mesh = node.getMesh();
       for (const prim of mesh.listPrimitives()) {
         if (!mrx.test(prim.getMaterial()?.getName() ?? '')) continue;

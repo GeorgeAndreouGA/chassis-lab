@@ -1,0 +1,11 @@
+Model Information:
+* title:	JESKO
+* source:	https://sketchfab.com/3d-models/jesko-e6bde31310894ab7af71b22bcf57d539
+* author:	ym96794 (https://sketchfab.com/ym96794)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "JESKO" (https://sketchfab.com/3d-models/jesko-e6bde31310894ab7af71b22bcf57d539) by ym96794 (https://sketchfab.com/ym96794) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
