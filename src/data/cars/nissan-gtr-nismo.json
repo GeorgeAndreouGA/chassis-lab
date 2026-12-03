@@ -1,0 +1,32 @@
+{
+  "id": "nissan-gtr-nismo",
+  "name": "Nissan GT-R Nismo (R35)",
+  "maker": "Nissan",
+  "country": "Japan",
+  "years": "2014–2025 (Nismo)",
+  "class": "Sports car",
+  "tagline": "\"Godzilla\": an all-wheel-drive, twin-turbo supercar-killer, here in its sharpest Nismo form.",
+  "specs": {
+    "engine": "3.8 L twin-turbo V6 (VR38DETT), hand-built",
+    "power": "600 PS (441 kW) at 6,800 rpm",
+    "torque": "652 Nm",
+    "zeroTo100": "about 2.7 s",
+    "topSpeed": "315 km/h",
+    "weight": "about 1,720 kg",
+    "layout": "Front engine, all-wheel drive (ATTESA E-TS)",
+    "transmission": "6-speed dual-clutch, rear transaxle",
+    "chassis": "Steel, aluminium and carbon-fibre body (Premium Midship platform)"
+  },
+  "history": [
+    "The Skyline GT-R was a Japanese legend in touring car racing; the Australian magazine Wheels nicknamed the R32 \"Godzilla\". The R35 of 2007 dropped the Skyline name and became a global supercar rival at a fraction of the price.",
+    "Nismo is Nissan's motorsport division. The Nismo version uses turbochargers from the GT-R GT3 race car and carbon-fibre body panels."
+  ],
+  "highlights": [
+    "Each engine is assembled by a single master technician (a \"takumi\") in Yokohama, who signs a plaque on it.",
+    "Gearbox and transfer case sit at the rear axle (transaxle), with a second propshaft running forward to the front wheels.",
+    "Carbon-fibre roof, bonnet and front wings on the 2020 Nismo."
+  ],
+  "facts": [
+    "The R35 stayed in production for well over 15 years with constant updates, one of the longest model runs of any sports car."
+  ]
+}

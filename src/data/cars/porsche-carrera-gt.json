@@ -1,0 +1,33 @@
+{
+  "id": "porsche-carrera-gt",
+  "name": "Porsche Carrera GT",
+  "maker": "Porsche",
+  "country": "Germany",
+  "years": "2004–2007",
+  "class": "Supercar",
+  "tagline": "A racing V10 born for Le Mans, a carbon chassis and a six-speed manual: one of the last analogue supercars.",
+  "specs": {
+    "engine": "5.7 L V10, naturally aspirated, dry sump",
+    "power": "612 PS (450 kW) at 8,000 rpm",
+    "torque": "590 Nm at 5,750 rpm",
+    "zeroTo100": "3.9 s",
+    "topSpeed": "330 km/h",
+    "weight": "1,380 kg (DIN)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "6-speed manual with ceramic clutch",
+    "chassis": "Carbon-fibre monocoque and carbon engine subframe",
+    "production": "1,270 cars"
+  },
+  "history": [
+    "Its V10 began life in the 1990s as a Formula 1 project and was then developed for a Le Mans prototype that Porsche cancelled in 1999. The engine was turned into a road car instead, shown as a concept in Paris in 2000.",
+    "The Carrera GT was built in Porsche's Leipzig factory. With no stability control in early cars and a very sharp clutch, it earned a reputation as a car that demands respect."
+  ],
+  "highlights": [
+    "First production car with both a carbon-fibre monocoque and a carbon-fibre engine subframe.",
+    "Porsche Ceramic Composite Clutch (PCCC): small and light, so the engine could sit very low.",
+    "Pushrod-operated inboard suspension, like a race car."
+  ],
+  "facts": [
+    "The wooden gear knob is a tribute to the wooden gear levers of Porsche's racing cars, such as the 917."
+  ]
+}

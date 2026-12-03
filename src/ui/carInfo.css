@@ -1,0 +1,46 @@
+/* "About this car" card (src/ui/carInfo.js). */
+.about-btn { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.about-btn.active { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+
+.car-card {
+  position: fixed; z-index: 5; top: 84px; right: 16px; width: min(430px, calc(100% - 32px));
+  max-height: calc(100% - 110px); display: flex; flex-direction: column;
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  background-color: rgba(16, 18, 24, 0.95);
+}
+.car-card[hidden] { display: none; }
+.car-head { position: relative; padding: 16px 44px 8px 18px; }
+.car-kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.car-title { margin: 4px 0 2px; font-size: 21px; letter-spacing: 0.01em; }
+.car-class { display: inline-block; margin: 2px 0 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; color: var(--text); background: rgba(255, 255, 255, 0.07); border: 1px solid var(--glass-border); }
+.car-tagline { margin: 2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.car-body { overflow: auto; padding: 4px 18px 16px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+.car-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0 12px; }
+.car-spec { padding: 7px 9px; border-radius: 9px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); min-width: 0; }
+.car-spec dt { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.car-spec dd { margin: 2px 0 0; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.car-spec-power dd, .car-spec-zeroTo100 dd, .car-spec-topSpeed dd, .car-spec-torque dd { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.car-spec-engine, .car-spec-layout, .car-spec-chassis, .car-spec-transmission, .car-spec-production { grid-column: 1 / -1; }
+
+.car-sec { margin: 0 0 12px; }
+.car-sec h3 { margin: 0 0 4px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.car-sec p { margin: 0 0 7px; font-size: 13px; line-height: 1.58; color: #c7ccd4; }
+.car-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; line-height: 1.5; color: #c7ccd4; }
+.car-facts { padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); border: 1px solid rgba(79, 195, 255, 0.22); }
+.car-facts h3 { color: var(--accent); }
+.car-facts p:last-child { margin-bottom: 0; }
+.car-note { font-size: 12px; color: var(--muted); }
+
+/* phones / tablets */
+body.touch .car-card { top: calc(var(--safe-t) + 70px); right: calc(var(--safe-r) + var(--gap)); max-height: calc(100% - var(--safe-t) - 90px); }
+body.phone .car-card {
+  top: auto; left: calc(var(--safe-l) + var(--gap)); right: calc(var(--safe-r) + var(--gap)); width: auto;
+  bottom: calc(var(--safe-b) + var(--gap)); max-height: 72%; z-index: 6;
+}
+body.phone .about-btn span { display: none; }
+body.phone .about-btn { padding: 6px; }
+body.touch .car-card .info-close { font-size: 26px; padding: 4px 10px; top: 4px; right: 4px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  body.phone .car-card { top: calc(var(--safe-t) + 64px); bottom: calc(var(--safe-b) + var(--gap)); left: auto; width: min(420px, 55vw); max-height: none; }
+}

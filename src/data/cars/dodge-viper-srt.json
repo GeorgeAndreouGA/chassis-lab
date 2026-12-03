@@ -1,0 +1,32 @@
+{
+  "id": "dodge-viper-srt",
+  "name": "Dodge Viper SRT (VX)",
+  "maker": "Dodge (SRT)",
+  "country": "United States",
+  "years": "2013–2017",
+  "class": "Sports car",
+  "tagline": "An 8.4-litre V10 with a manual gearbox: the last Viper, hand-built in Detroit.",
+  "specs": {
+    "engine": "8.4 L V10, naturally aspirated",
+    "power": "645 hp (654 PS, 481 kW)",
+    "torque": "813 Nm (600 lb-ft)",
+    "zeroTo100": "about 3.5 s",
+    "topSpeed": "about 330 km/h (206 mph)",
+    "weight": "about 1,490 kg",
+    "layout": "Front-mid engine, rear-wheel drive",
+    "transmission": "6-speed Tremec manual",
+    "chassis": "Steel spaceframe with carbon-fibre and aluminium panels"
+  },
+  "history": [
+    "The Viper began as a 1989 concept, a modern take on the Shelby Cobra, and went on sale in 1992. The fifth generation launched in 2013, first as an SRT model and later as a Dodge again.",
+    "Production at Detroit's Conner Avenue plant ended in 2017. The track-focused ACR version set records at many US circuits."
+  ],
+  "highlights": [
+    "Largest-displacement V10 in a production car, with an all-aluminium block.",
+    "Carbon-fibre hood, roof and boot lid; aluminium doors.",
+    "The first Viper with stability control and traction control."
+  ],
+  "facts": [
+    "Side-exit exhausts run under the doors, so the sills get hot enough to warn passengers about."
+  ]
+}

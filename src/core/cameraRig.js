@@ -30,6 +30,7 @@ export class CameraRig {
     this.controls.dampingFactor = 0.08;
     this.controls.addEventListener('change', invalidate);
     this.tween = null;
+    this.inspecting = null; // { dist, radius, autoRotate } while the part inspector is open
     this.current = 'exterior';
     this.fit = 1; // >1 pulls orbit views back on narrow (portrait) screens, see setAspect
     this.baseFov = camera.fov;
@@ -42,6 +43,8 @@ export class CameraRig {
   go(name, carRoot) {
     const v = VIEWS[name];
     if (!v) return;
+    this.inspecting = null;
+    this.controls.autoRotate = false;
     this.current = name;
     this.state.set('hoist', v.hoist ?? 0);
     const lift = (v.hoist ?? 0) * 1.4;
@@ -103,7 +106,9 @@ export class CameraRig {
     if (!changed) return;
     const old = this.fit;
     this.fit = fit;
-    if (this.tween) {
+    if (this.inspecting) {
+      // the part inspector keeps its own framing
+    } else if (this.tween) {
       this.go(this.current, carRoot);
     } else if (!VIEWS[this.current]?.cabin) {
       // keep the user's angle, rescale the distance
@@ -113,6 +118,59 @@ export class CameraRig {
       this.controls.update();
     }
     this.invalidate();
+  }
+
+  /**
+   * Part inspector: fly to orbit a single part (world-space centre + bounding radius).
+   * Full 360° rotation (all azimuths, pole to pole), zoom in close, optional auto-spin.
+   * `release()` returns to the view that was active before.
+   */
+  focus(center, radius, { autoRotate = true, fit = 1 } = {}) {
+    const r = Math.max(0.04, radius);
+    const half = THREE.MathUtils.degToRad(this.camera.fov / 2);
+    const halfH = Math.atan(Math.tan(half) * Math.min(1, this.camera.aspect));
+    const dist = (r / Math.sin(Math.min(half, halfH))) * 1.18 * fit;
+    // keep the current viewing direction, slightly from above, so the fly-in reads as a zoom
+    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+    if (Math.abs(dir.y) > 0.9 || !Number.isFinite(dir.x)) dir.set(0.75, 0.35, 0.55).normalize();
+    dir.y = Math.max(dir.y, 0.25);
+    dir.normalize();
+    const toTarget = center.clone();
+    const toPos = center.clone().addScaledVector(dir, dist);
+    this.inspecting = { dist, radius: r, autoRotate };
+    this.tween = { t: 0, dur: 0.9, fromPos: this.camera.position.clone(), fromTarget: this.controls.target.clone(), toPos, toTarget, view: null };
+    this.controls.enabled = false;
+    this.controls.autoRotate = false;
+  }
+
+  /** Leave the part inspector and fly back to the last named view. */
+  release(carRoot) {
+    if (!this.inspecting) return;
+    this.inspecting = null;
+    this.controls.autoRotate = false;
+    this.go(this.current, carRoot);
+  }
+
+  setAutoRotate(on) {
+    if (this.inspecting) this.inspecting.autoRotate = on;
+    this.controls.autoRotate = !!on && !!this.inspecting && !this.tween;
+    this.invalidate();
+  }
+
+  #applyInspectLimits() {
+    const c = this.controls;
+    const { dist, radius } = this.inspecting;
+    Object.assign(c, {
+      enableZoom: true,
+      enablePan: false,
+      minDistance: Math.max(0.06, radius * 0.7),
+      maxDistance: Math.max(dist * 3, 1.5),
+      rotateSpeed: 0.7,
+      autoRotateSpeed: 3, // one turn every ~20 s
+      minPolarAngle: 0,
+      maxPolarAngle: Math.PI,
+    });
+    c.autoRotate = this.inspecting.autoRotate;
   }
 
   /** @returns {boolean} true if the camera moved this frame */
@@ -125,7 +183,8 @@ export class CameraRig {
       this.controls.target.lerpVectors(tw.fromTarget, tw.toTarget, k);
       this.camera.lookAt(this.controls.target);
       if (tw.t >= 1) {
-        this.#applyLimits(tw.view);
+        if (tw.view) this.#applyLimits(tw.view);
+        else if (this.inspecting) this.#applyInspectLimits();
         this.controls.enabled = true;
         this.tween = null;
         this.controls.update();

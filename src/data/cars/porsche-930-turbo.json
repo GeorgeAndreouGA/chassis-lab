@@ -1,0 +1,32 @@
+{
+  "id": "porsche-930-turbo",
+  "name": "Porsche 911 Turbo 3.3 (930)",
+  "maker": "Porsche",
+  "country": "Germany",
+  "years": "1978–1989",
+  "class": "Classic sports car",
+  "tagline": "The original \"widowmaker\": a turbocharged, air-cooled 911 with savage turbo lag and a tea-tray wing.",
+  "specs": {
+    "engine": "3.3 L turbocharged flat-six, air-cooled, with intercooler",
+    "power": "300 PS (221 kW) at 5,500 rpm",
+    "torque": "412 Nm at 4,000 rpm",
+    "zeroTo100": "5.4 s",
+    "topSpeed": "260 km/h",
+    "weight": "about 1,300 kg",
+    "layout": "Rear engine, rear-wheel drive",
+    "transmission": "4-speed manual (5-speed G50 in 1989)",
+    "chassis": "Galvanised steel monocoque"
+  },
+  "history": [
+    "Porsche showed the 911 Turbo in 1974 and sold it from 1975 with a 3.0-litre, 260 PS engine, using turbo know-how from its dominant 917/30 Can-Am racers. In 1978 it grew to 3.3 litres and gained an intercooler.",
+    "At a time of fuel crises, a turbocharged road car was a bold statement, and the 930 became the poster car of its decade."
+  ],
+  "highlights": [
+    "Single KKK turbocharger and air-to-air intercooler, packaged under the rear spoiler.",
+    "Flared rear wings for much wider rear tyres than the regular 911.",
+    "Reinforced 4-speed gearbox: the torque was too much for the standard 5-speed."
+  ],
+  "facts": [
+    "The \"tea tray\" rear spoiler grew a raised rubber lip on the 3.3 to make room for the intercooler underneath."
+  ]
+}

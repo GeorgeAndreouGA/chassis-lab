@@ -1,0 +1,45 @@
+/* Part inspector card + solo view (src/ui/partInspector.js). */
+.info-card.inspector {
+  display: flex; flex-direction: column; padding: 0; z-index: 4;
+  max-height: min(70vh, calc(100% - 120px));
+}
+.info-card.inspector[hidden] { display: none; }
+.insp-head { position: relative; padding: 14px 44px 4px 18px; }
+.insp-head .info-title { margin: 4px 0 0; }
+.insp-body { overflow: auto; padding: 6px 18px 10px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.insp-sec { margin: 0 0 10px; }
+.insp-sec[hidden] { display: none; }
+.insp-sec h3 { margin: 0 0 3px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.insp-sec p { margin: 0; font-size: 13px; line-height: 1.55; color: #c7ccd4; }
+.insp-fact { padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); border: 1px solid rgba(79, 195, 255, 0.22); margin-top: 10px; }
+.insp-fact h3 { color: var(--accent); }
+.info-card.inspector .info-specs { margin-bottom: 4px; }
+.insp-bar {
+  display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--glass-border);
+}
+.insp-bar .btn { margin: 0; min-width: 36px; min-height: 34px; display: inline-grid; place-items: center; }
+.insp-bar .btn[hidden] { display: none; }
+.insp-prev, .insp-next { font-size: 20px; line-height: 1; padding: 0 10px; }
+.insp-solo { flex: 1 1 auto; color: var(--accent); border-color: rgba(79, 195, 255, 0.4); font-size: 12.5px; }
+.insp-spin { font-size: 17px; }
+.insp-spin.on { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+.insp-count { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 44px; text-align: center; }
+.info-card.inspector.solo { border-color: rgba(79, 195, 255, 0.3); }
+
+/* solo view: only the part, the card and the top bar */
+body.inspecting .xp-overlay,
+body.inspecting .hint,
+body.inspecting .tach { display: none !important; }
+
+/* phones / tablets: the card is a bottom sheet; while solo the drive dock steps aside */
+body.touch .info-card.inspector { max-height: 46%; }
+body.touch.inspecting .dock { display: none; }
+body.touch.inspecting .info-card.inspector { bottom: calc(var(--safe-b) + var(--gap)); max-height: 42%; }
+body.touch .insp-bar .btn { min-height: 42px; min-width: 44px; }
+body.touch .insp-head { padding-top: 12px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  body.touch .info-card.inspector,
+  body.touch.inspecting .info-card.inspector {
+    top: calc(var(--safe-t) + 64px); bottom: calc(var(--safe-b) + var(--gap)); max-height: none;
+  }
+}

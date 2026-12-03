@@ -11,7 +11,8 @@
     "preview": "vite preview --host --port 8080",
     "car:fetch": "node tools/cars/fetch.mjs",
     "car:bake": "node tools/cars/bake.mjs",
-    "car:mobile": "node tools/cars/mobile.mjs"
+    "car:mobile": "node tools/cars/mobile.mjs",
+    "check:cars": "node tools/check-cars.mjs"
   },
   "dependencies": {
     "three": "0.170.0"

@@ -1,0 +1,32 @@
+{
+  "id": "aston-martin-v8-vantage-s",
+  "name": "Aston Martin V8 Vantage S",
+  "maker": "Aston Martin",
+  "country": "United Kingdom",
+  "years": "2011–2017",
+  "class": "Grand tourer",
+  "tagline": "A compact, front-mid-engined British coupé with a naturally aspirated V8 and a rear gearbox.",
+  "specs": {
+    "engine": "4.7 L V8, naturally aspirated",
+    "power": "436 PS (321 kW) at 7,300 rpm",
+    "torque": "490 Nm at 5,000 rpm",
+    "zeroTo100": "4.8 s",
+    "topSpeed": "305 km/h",
+    "weight": "about 1,610 kg",
+    "layout": "Front-mid engine, rear-wheel drive (rear transaxle)",
+    "transmission": "7-speed Sportshift II automated manual, later also 7-speed manual",
+    "chassis": "Bonded aluminium VH platform"
+  },
+  "history": [
+    "The V8 Vantage arrived in 2005 as Aston Martin's entry-level car and stayed in production for more than a decade. The S version of 2011 added power, a quicker steering rack and stiffer suspension.",
+    "It was built at Gaydon and raced widely in GT classes, including at Le Mans."
+  ],
+  "highlights": [
+    "Engine mounted behind the front axle and gearbox at the rear (transaxle) for near 50:50 weight distribution.",
+    "Bonded and riveted aluminium chassis: light, stiff and corrosion-proof.",
+    "A bypass valve in the exhaust opens at high rpm for more sound."
+  ],
+  "facts": [
+    "The Vantage name was first used by Aston Martin in 1951, for a more powerful DB2."
+  ]
+}

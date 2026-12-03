@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-sf90",
+  "name": "Ferrari SF90 Stradale",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2019–present",
+  "class": "Plug-in hybrid hypercar",
+  "tagline": "Ferrari's first series-production plug-in hybrid: a twin-turbo V8 and three electric motors make 1,000 cv.",
+  "specs": {
+    "engine": "4.0 L twin-turbo V8 (780 cv) + three electric motors (220 cv)",
+    "power": "1,000 cv (735 kW) combined",
+    "torque": "800 Nm (V8)",
+    "zeroTo100": "2.5 s",
+    "topSpeed": "340 km/h",
+    "weight": "1,570 kg (dry)",
+    "layout": "Mid engine, all-wheel drive (front axle electric)",
+    "transmission": "8-speed dual-clutch, no reverse gear (the electric motors reverse the car)",
+    "chassis": "Aluminium and carbon-fibre spaceframe"
+  },
+  "history": [
+    "Named for 90 years of Scuderia Ferrari (founded 1929), the SF90 was launched in 2019 as the most powerful road Ferrari of its time and the brand's first plug-in hybrid series car.",
+    "Unlike the limited LaFerrari it is a regular production model, and it introduced the electrified powertrain technology Ferrari later used across its range."
+  ],
+  "highlights": [
+    "Two front motors drive and torque-vector the front wheels; a third sits between engine and gearbox.",
+    "eDrive mode drives the car on electricity alone for about 25 km, using front-wheel drive only.",
+    "Shut-off Gurney flap at the rear changes downforce at speed.",
+    "7.9 kWh battery behind the seats."
+  ],
+  "facts": [
+    "The gearbox has no reverse gear: the car reverses with the front electric motors, which saved weight."
+  ]
+}

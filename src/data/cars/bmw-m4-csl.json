@@ -1,0 +1,33 @@
+{
+  "id": "bmw-m4-csl",
+  "name": "BMW M4 CSL (G82)",
+  "maker": "BMW M",
+  "country": "Germany",
+  "years": "2022–2023",
+  "class": "Lightweight sports coupé",
+  "tagline": "\"Competition, Sport, Lightweight\": 100 kg lighter and more powerful than the M4 Competition, in a run of 1,000 cars.",
+  "specs": {
+    "engine": "3.0 L twin-turbo inline-6 (S58)",
+    "power": "550 PS (405 kW)",
+    "torque": "650 Nm",
+    "zeroTo100": "3.7 s",
+    "topSpeed": "307 km/h (limited)",
+    "weight": "1,625 kg (DIN)",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "8-speed M Steptronic automatic",
+    "chassis": "Steel and aluminium body with carbon-fibre roof, bonnet and boot lid",
+    "production": "1,000 cars"
+  },
+  "history": [
+    "The CSL badge belongs to BMW's most celebrated lightweights: the 3.0 CSL \"Batmobile\" of 1972 and the E46 M3 CSL of 2003. The G82 M4 CSL revived it for BMW M's 50th anniversary in 2022.",
+    "It lapped the Nürburgring Nordschleife in 7:20.207, at the time the fastest production BMW ever."
+  ],
+  "highlights": [
+    "Rear seats removed and replaced by storage, carbon-fibre bucket seats in front.",
+    "Boost raised to 2.1 bar for 40 PS more than the Competition.",
+    "Laser headlights with yellow daytime running lights, a nod to GT racing cars."
+  ],
+  "facts": [
+    "Even the sound insulation and some cabin trim were removed to save weight."
+  ]
+}

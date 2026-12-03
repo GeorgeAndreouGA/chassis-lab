@@ -1,0 +1,32 @@
+{
+  "id": "chevrolet-corvette-c8",
+  "name": "Chevrolet Corvette Stingray (C8)",
+  "maker": "Chevrolet",
+  "country": "United States",
+  "years": "2020–present",
+  "class": "Mid-engine sports car",
+  "tagline": "After 67 years with the engine in front, the Corvette moved it behind the driver.",
+  "specs": {
+    "engine": "6.2 L V8 (LT2), naturally aspirated, dry sump",
+    "power": "502 PS (369 kW, 495 hp) with Z51 package",
+    "torque": "637 Nm (470 lb-ft)",
+    "zeroTo100": "about 3 s",
+    "topSpeed": "312 km/h",
+    "weight": "about 1,530 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "8-speed Tremec dual-clutch",
+    "chassis": "Aluminium structure with a central \"backbone\" tunnel"
+  },
+  "history": [
+    "Zora Arkus-Duntov, the Corvette's legendary engineer, built mid-engine prototypes as early as the 1960s, but every Corvette from 1953 to 2019 kept a front engine. The C8, revealed in 2019, finally made the switch.",
+    "It is built in Bowling Green, Kentucky, and costs a fraction of European mid-engine rivals."
+  ],
+  "highlights": [
+    "Pushrod V8 with dry-sump lubrication, sitting low behind the cabin.",
+    "Removable roof panel that stores in the rear trunk; there is a second trunk in the nose.",
+    "Front-axle lift that remembers up to 1,000 GPS locations, such as a steep driveway, and raises the nose automatically."
+  ],
+  "facts": [
+    "The C8 was the first Corvette sold in right-hand drive from the factory."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "bugatti-chiron",
+  "name": "Bugatti Chiron Sport",
+  "maker": "Bugatti",
+  "country": "France",
+  "years": "2018–2022",
+  "class": "Hypercar",
+  "tagline": "A quad-turbo W16 with 1,500 PS, a top speed limited to 420 km/h, and a lighter, sharper chassis than the standard Chiron.",
+  "specs": {
+    "engine": "8.0 L quad-turbo W16",
+    "power": "1,500 PS (1,103 kW) at 6,700 rpm",
+    "torque": "1,600 Nm from 2,000 to 6,000 rpm",
+    "zeroTo100": "2.4 s",
+    "topSpeed": "420 km/h (limited)",
+    "weight": "about 1,995 kg",
+    "layout": "Mid engine, all-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Carbon-fibre monocoque",
+    "production": "500 Chirons of all versions"
+  },
+  "history": [
+    "Bugatti was founded by Ettore Bugatti in Molsheim, Alsace, in 1909. Revived by Volkswagen, it launched the Veyron in 2005 and its successor, the Chiron, in 2016, named after the Monégasque racing driver Louis Chiron.",
+    "The Chiron Sport (2018) is 18 kg lighter with stiffer suspension and torque vectoring. A Chiron-based prototype became the first hypercar to pass 300 mph (490.48 km/h) in 2019."
+  ],
+  "highlights": [
+    "Sequential turbocharging: two turbos at low rpm, all four from about 3,800 rpm.",
+    "Ten radiators keep the W16 and its gearbox cool.",
+    "A special key unlocks Top Speed mode, which lowers the car and trims the wing."
+  ],
+  "facts": [
+    "At full throttle the W16 breathes about 60,000 litres of air per minute."
+  ]
+}

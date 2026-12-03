@@ -1,0 +1,33 @@
+{
+  "id": "mclaren-p1",
+  "name": "McLaren P1",
+  "maker": "McLaren",
+  "country": "United Kingdom",
+  "years": "2013–2015",
+  "class": "Hybrid hypercar",
+  "tagline": "The spiritual successor to the McLaren F1, and one of the original \"holy trinity\" of hybrid hypercars.",
+  "specs": {
+    "engine": "3.8 L twin-turbo V8 (737 PS) + electric motor (179 PS)",
+    "power": "916 PS (674 kW) combined",
+    "torque": "900 Nm combined",
+    "zeroTo100": "2.8 s",
+    "topSpeed": "350 km/h (limited)",
+    "weight": "1,395 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive, hybrid",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Carbon-fibre MonoCage",
+    "production": "375 cars"
+  },
+  "history": [
+    "The P1 (for \"position one\", first place) was revealed in 2012 and built from 2013 to 2015. It used electric power not for economy but to fill the turbo lag and add instant torque.",
+    "In Race mode the car drops 50 mm and the rear wing rises to give up to 600 kg of downforce."
+  ],
+  "highlights": [
+    "IPAS button gives an electric power boost; DRS flattens the wing on straights, both ideas from F1.",
+    "RaceActive Chassis Control: hydro-pneumatic suspension that changes stiffness and ride height.",
+    "Can drive about 10 km on electric power alone."
+  ],
+  "facts": [
+    "It accelerates from rest to 300 km/h in about 16.5 seconds."
+  ]
+}

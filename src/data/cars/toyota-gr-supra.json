@@ -1,0 +1,32 @@
+{
+  "id": "toyota-gr-supra",
+  "name": "Toyota GR Supra (A90)",
+  "maker": "Toyota (Gazoo Racing)",
+  "country": "Japan / Austria",
+  "years": "2019–present",
+  "class": "Sports car",
+  "tagline": "The Supra name revived after 17 years, co-developed with BMW and built alongside the Z4 in Austria.",
+  "specs": {
+    "engine": "3.0 L turbocharged inline-6 (BMW B58)",
+    "power": "387 PS (285 kW) in the later 3.0 versions",
+    "torque": "500 Nm",
+    "zeroTo100": "about 4 s",
+    "topSpeed": "250 km/h (limited)",
+    "weight": "about 1,520 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "8-speed ZF automatic, 6-speed manual from 2022",
+    "chassis": "Steel and aluminium body shared with the BMW Z4 (G29)"
+  },
+  "history": [
+    "Toyota and BMW agreed in 2012 to develop a sports car platform together. Toyota's chief engineer Tetsuya Tada tuned the Supra for a sharper, coupé-only character while BMW made the convertible Z4.",
+    "Both cars are built by Magna Steyr in Graz, Austria. The GR Supra was the first global model of Toyota's Gazoo Racing brand."
+  ],
+  "highlights": [
+    "50:50 weight distribution and a low centre of gravity, lower than the GT86.",
+    "Body is stiffer in torsion than the carbon-tubbed Lexus LFA, according to Toyota.",
+    "Short wheelbase (2,470 mm) and wide track, a very compact footprint for agility."
+  ],
+  "facts": [
+    "The GR Supra's wheelbase is 10 cm shorter than that of the smaller Toyota GT86."
+  ]
+}
