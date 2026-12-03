@@ -2493,6 +2493,12 @@
           1.382,
           2.078
         ]
+      },
+      "fileMobile": "cars/ford-mustang-shelby-gt500/car-mobile.glb",
+      "mobile": {
+        "bytes": 3092340,
+        "triangles": 346380,
+        "textureSize": 1024
       }
     },
     {
@@ -2760,6 +2766,12 @@
           1.26,
           2.042
         ]
+      },
+      "fileMobile": "cars/dodge-viper-srt/car-mobile.glb",
+      "mobile": {
+        "bytes": 3326708,
+        "triangles": 400151,
+        "textureSize": 1024
       }
     },
     {
@@ -3083,6 +3095,12 @@
           1.254,
           1.994
         ]
+      },
+      "fileMobile": "cars/aston-martin-v8-vantage-s/car-mobile.glb",
+      "mobile": {
+        "bytes": 5499088,
+        "triangles": 538547,
+        "textureSize": 1024
       }
     },
     {
@@ -3332,6 +3350,12 @@
           -0.36
         ],
         "engineProfile": "r8"
+      },
+      "fileMobile": "cars/audi-r8/car-mobile.glb",
+      "mobile": {
+        "bytes": 4478728,
+        "triangles": 496852,
+        "textureSize": 1024
       }
     },
     {
@@ -3602,6 +3626,12 @@
           1.403,
           2.062
         ]
+      },
+      "fileMobile": "cars/bmw-m4-csl/car-mobile.glb",
+      "mobile": {
+        "bytes": 3536864,
+        "triangles": 400095,
+        "textureSize": 1024
       }
     },
     {
@@ -3729,6 +3759,12 @@
           1.298,
           2.048
         ]
+      },
+      "fileMobile": "cars/porsche-930-turbo/car-mobile.glb",
+      "mobile": {
+        "bytes": 3679420,
+        "triangles": 414655,
+        "textureSize": 1024
       }
     },
     {
@@ -3983,6 +4019,12 @@
           1.137,
           1.944
         ]
+      },
+      "fileMobile": "cars/porsche-carrera-gt/car-mobile.glb",
+      "mobile": {
+        "bytes": 1409816,
+        "triangles": 172459,
+        "textureSize": 1024
       }
     },
     {
@@ -4304,6 +4346,12 @@
           1.196,
           2.159
         ]
+      },
+      "fileMobile": "cars/rimac-nevera/car-mobile.glb",
+      "mobile": {
+        "bytes": 3195012,
+        "triangles": 401974,
+        "textureSize": 1024
       }
     },
     {
@@ -4557,6 +4605,12 @@
           1.229,
           2.285
         ]
+      },
+      "fileMobile": "cars/bugatti-chiron/car-mobile.glb",
+      "mobile": {
+        "bytes": 4678624,
+        "triangles": 431326,
+        "textureSize": 1024
       }
     },
     {
@@ -4854,6 +4908,12 @@
           1.388,
           1.984
         ]
+      },
+      "fileMobile": "cars/nissan-gtr-nismo/car-mobile.glb",
+      "mobile": {
+        "bytes": 3280972,
+        "triangles": 401068,
+        "textureSize": 1024
       }
     },
     {
@@ -5007,6 +5067,12 @@
           1.188,
           2.21
         ]
+      },
+      "fileMobile": "cars/koenigsegg-one1/car-mobile.glb",
+      "mobile": {
+        "bytes": 6576500,
+        "triangles": 686610,
+        "textureSize": 1024
       }
     },
     {
@@ -5401,6 +5467,12 @@
           1.194,
           1.947
         ]
+      },
+      "fileMobile": "cars/pagani-zonda-c12/car-mobile.glb",
+      "mobile": {
+        "bytes": 2655208,
+        "triangles": 399945,
+        "textureSize": 1024
       }
     }
   ]
