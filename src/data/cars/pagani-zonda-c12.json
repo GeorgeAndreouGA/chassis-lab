@@ -1,0 +1,32 @@
+{
+  "id": "pagani-zonda-c12",
+  "name": "Pagani Zonda C12",
+  "maker": "Pagani",
+  "country": "Italy",
+  "years": "1999–2000",
+  "class": "Supercar",
+  "tagline": "The first Pagani: a carbon-fibre Italian supercar with a Mercedes V12 and four central exhaust pipes.",
+  "specs": {
+    "engine": "6.0 L Mercedes-Benz V12 (M120), naturally aspirated",
+    "power": "400 PS (294 kW)",
+    "torque": "570 Nm",
+    "zeroTo100": "4.2 s",
+    "topSpeed": "about 300 km/h",
+    "weight": "1,250 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Carbon-fibre monocoque with chromoly steel subframes"
+  },
+  "history": [
+    "Horacio Pagani, from Argentina, worked on composite materials at Lamborghini before founding his own company near Modena. His first car was to be called the \"Fangio F1\" in honour of Juan Manuel Fangio, who had introduced him to Mercedes-Benz.",
+    "After Fangio died in 1995 the car was renamed Zonda, after a wind that blows across Argentina. It was revealed at Geneva in 1999, and a long line of Zonda versions followed."
+  ],
+  "highlights": [
+    "Monocoque, body and many details made of carbon fibre, then still rare for a small maker.",
+    "Four exhaust pipes grouped in a circle at the centre of the rear.",
+    "Mercedes V12, the engine supplier Pagani still uses for every car."
+  ],
+  "facts": [
+    "Horacio Pagani follows Leonardo da Vinci's idea that art and science belong together, which is why even the bolts on a Pagani are designed to be looked at."
+  ]
+}

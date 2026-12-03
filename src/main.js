@@ -11,7 +11,8 @@ import { PartRegistry } from './core/parts.js';
 import { createMaterials } from './car/materials.js';
 import { createCar } from './car/Car.js';
 import { Panel } from './ui/panel.js';
-import { createInfoCard } from './ui/infoCard.js';
+import { createPartInspector } from './ui/partInspector.js';
+import { createCarInfo } from './ui/carInfo.js';
 import { createCredits } from './ui/credits.js';
 import { createCarPicker } from './ui/carPicker.js';
 import { loadManifest } from './car/model.js';
@@ -38,13 +39,15 @@ const invalidate = () => (needsRender = true);
 const env = createEnvironment(renderer, scene, quality);
 const materials = createMaterials();
 const rig = new CameraRig(camera, canvas, state, invalidate);
+let inspector = { solo: false, apply() {} }; // part inspector, created once the car exists
 
 const app = { renderer, scene, camera, state, bus, parts, quality, materials, ui, env, invalidate, gpu, device };
 const car = createCar(app);
 const modes = createRenderModes(app);
-createInfoCard(document.querySelector('.info-card'), bus);
 const audio = createAudio(app);
 const mobile = createMobileUI(app, { audio, setView, carModel: car.model });
+inspector = createPartInspector({ ...app, rig, car });
+bus.on('inspect:change', resize);
 
 // ---------- quality tier → renderer ----------
 function applyQuality() {
@@ -106,7 +109,7 @@ ui.section('Motion', 'Drive')
 
 ui.section('Inspect', 'Exploded view')
   .slider('explode', 'Explode', 0, 1, 0.01, (v) => `${Math.round(v * 100)}%`)
-  .note('Click any part to see what it does.');
+  .note('Click or tap any part: it opens on its own with a 360° view and a description. ‹ › walk through every part.');
 ui.section('Inspect', 'Render mode').segmented('renderMode', [
   ['realistic', 'Real'],
   ['xray', 'X-ray'],
@@ -142,13 +145,19 @@ scene.add(selBox);
 canvas.addEventListener('pointerdown', (e) => (downAt = [e.clientX, e.clientY]));
 canvas.addEventListener('pointerup', (e) => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
+  if (inspector.solo) return; // solo view: only the part is on screen, taps just orbit
   const r = canvas.getBoundingClientRect();
   pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
-  const hit = raycaster.intersectObject(car.anchors.root, true).find((h) => h.object.visible && h.object.material?.visible !== false);
+  const hit = raycaster.intersectObject(car.anchors.root, true).find((h) => shown(h.object) && h.object.material?.visible !== false);
   const part = hit ? parts.resolve(hit.object) : null;
   bus.emit('part:select', part ? { id: part.userData.partId, object: part } : null);
 });
+/** visible on screen: the object and every ancestor (hidden layers are still raycastable) */
+function shown(o) {
+  for (; o; o = o.parent) if (!o.visible) return false;
+  return true;
+}
 bus.on('part:select', (sel) => {
   selection = sel?.object ?? null;
   selBox.visible = !!selection;
@@ -185,7 +194,8 @@ function resize() {
   const h = window.innerHeight;
   // portrait phones: wider FOV + pulled-back views (cameraRig), and the image nudged
   // up so the car sits above the drive dock instead of behind it
-  if (device.touch && h > w) camera.setViewOffset(w, h, 0, h * 0.06, w, h);
+  // the part inspector's bottom sheet covers more: lift the part further
+  if (device.touch && h > w) camera.setViewOffset(w, h, 0, h * (inspector.solo ? 0.2 : 0.06), w, h);
   else camera.clearViewOffset();
   rig.setAspect(w / h, car.anchors.root);
   renderer.setPixelRatio(quality.pixelRatio);
@@ -215,6 +225,7 @@ function frame() {
       renderer.setPixelRatio(lastPixelRatio);
     }
     if (selection) selBox.box.setFromObject(selection);
+    inspector.apply(); // solo view: keep everything but the inspected part hidden
     const t0 = performance.now();
     quality.beginFrame();
     // floor mirror pass (garage) draws the light copy of the car
@@ -230,6 +241,7 @@ function frame() {
 
 // ---------- the car model arrives async ----------
 createCarPicker(document.querySelector('.topbar'), loadManifest);
+createCarInfo(document.querySelector('.topbar'), loadManifest, { bus, device });
 createCredits(document.querySelector('.topbar'), loadManifest);
 const loaderEl = document.querySelector('.loader');
 bus.on('car:loaded', (info) => {

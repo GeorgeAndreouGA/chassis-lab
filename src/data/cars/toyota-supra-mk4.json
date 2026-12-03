@@ -1,0 +1,32 @@
+{
+  "id": "toyota-supra-mk4",
+  "name": "Toyota Supra (A80, Mk4)",
+  "maker": "Toyota",
+  "country": "Japan",
+  "years": "1993–2002",
+  "class": "Sports car",
+  "tagline": "A 2JZ twin-turbo six that tuners have pushed past 1,000 hp, and a film star in The Fast and the Furious.",
+  "specs": {
+    "engine": "3.0 L sequential twin-turbo inline-6 (2JZ-GTE)",
+    "power": "280 PS (206 kW) Japan, 326 PS (320 hp) export",
+    "torque": "431–451 Nm",
+    "zeroTo100": "about 5 s",
+    "topSpeed": "250 km/h (limited, export)",
+    "weight": "about 1,500–1,570 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "6-speed Getrag manual or 4-speed automatic",
+    "chassis": "Steel unibody"
+  },
+  "history": [
+    "The fourth-generation Supra launched in 1993 as Toyota's flagship sports car. Japanese makers then had a \"gentleman's agreement\" to quote no more than 280 PS, so the home-market car was officially limited to that.",
+    "Its cast-iron 2JZ engine proved almost unbreakable, and the Supra became an icon of tuning culture after starring in The Fast and the Furious (2001)."
+  ],
+  "highlights": [
+    "Sequential turbos: one works alone at low rpm, the second joins in from about 3,500 rpm.",
+    "Aluminium bonnet, hollow carpet fibres and lightweight parts kept the weight down despite all its equipment; a targa roof was optional.",
+    "Large 4-piston front brakes and a big rear wing on the turbo model."
+  ],
+  "facts": [
+    "Clean, unmodified Mk4 Supra Turbos with the 6-speed manual now sell for many times their original price."
+  ]
+}

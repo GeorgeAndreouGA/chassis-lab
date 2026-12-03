@@ -1,0 +1,33 @@
+{
+  "id": "koenigsegg-one1",
+  "name": "Koenigsegg One:1",
+  "maker": "Koenigsegg",
+  "country": "Sweden",
+  "years": "2014–2015",
+  "class": "Hypercar (\"megacar\")",
+  "tagline": "One horsepower (PS) per kilogram: 1,360 PS and 1,360 kg, the first production car with one megawatt.",
+  "specs": {
+    "engine": "5.0 L twin-turbo V8, on E85 fuel",
+    "power": "1,360 PS (1,000 kW)",
+    "torque": "1,371 Nm",
+    "zeroTo100": "about 2.8 s",
+    "topSpeed": "about 440 km/h (calculated)",
+    "weight": "1,360 kg (with fluids)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Carbon-fibre monocoque with aluminium honeycomb",
+    "production": "7 cars (6 customer cars and a prototype)"
+  },
+  "history": [
+    "Christian von Koenigsegg founded his company in 1994. The One:1 (2014) was built from the Agera to hit the \"1:1\" power-to-weight ratio, and Koenigsegg called it the world's first megacar.",
+    "In 2015 it set a 0–300–0 km/h record of 17.95 seconds."
+  ],
+  "highlights": [
+    "Active aerodynamics with an adjustable rear wing and front flaps, up to 610 kg of downforce.",
+    "Removable carbon roof stowed in the front.",
+    "Telemetry and lap-time prediction built into the car using GPS."
+  ],
+  "facts": [
+    "Koenigsegg is based in a former Swedish Air Force fighter jet hangar in Ängelholm; the \"ghost\" badge on its cars comes from the squadron that was stationed there."
+  ]
+}

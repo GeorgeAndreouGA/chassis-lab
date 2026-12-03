@@ -1,0 +1,32 @@
+{
+  "id": "ford-mustang-shelby-gt500",
+  "name": "Ford Mustang Shelby GT500",
+  "maker": "Ford",
+  "country": "United States",
+  "years": "2020–2022",
+  "class": "Muscle car",
+  "tagline": "The most powerful street-legal Ford ever built at its launch: a supercharged V8 in a Mustang.",
+  "specs": {
+    "engine": "5.2 L supercharged V8 (\"Predator\")",
+    "power": "760 hp (770 PS, 566 kW)",
+    "torque": "847 Nm (625 lb-ft)",
+    "zeroTo100": "about 3.5 s",
+    "topSpeed": "290 km/h (180 mph, limited)",
+    "weight": "about 1,916 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "7-speed Tremec dual-clutch",
+    "chassis": "Steel unibody (S550)"
+  },
+  "history": [
+    "The Shelby name goes back to Carroll Shelby's 1960s GT350 and GT500 Mustangs. Ford revived the GT500 for the S550 Mustang in 2020 as its top performance model.",
+    "Ford Performance developed it with the cooling and aerodynamics to survive track days, not just straight-line runs."
+  ],
+  "highlights": [
+    "2.65 L roots-type supercharger nestled inside the V of the engine.",
+    "First Mustang with a dual-clutch gearbox, changing gear in under 100 ms.",
+    "Optional Carbon Fiber Track Pack with carbon wheels and a GT4-style wing."
+  ],
+  "facts": [
+    "To keep it cool on track, the front of the car carries nearly twice the heat-exchanger area of the previous GT500."
+  ]
+}

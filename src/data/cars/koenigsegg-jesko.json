@@ -1,0 +1,33 @@
+{
+  "id": "koenigsegg-jesko",
+  "name": "Koenigsegg Jesko",
+  "maker": "Koenigsegg",
+  "country": "Sweden",
+  "years": "2021–present",
+  "class": "Hypercar",
+  "tagline": "A 1,600 hp flat-plane V8, a nine-speed gearbox with seven clutches, and the name of Christian von Koenigsegg's father.",
+  "specs": {
+    "engine": "5.0 L twin-turbo V8 with flat-plane crankshaft, 8,500 rpm",
+    "power": "1,625 PS (1,195 kW) on E85, about 1,300 PS on petrol",
+    "torque": "1,500 Nm",
+    "topSpeed": "over 480 km/h (calculated, Absolut version)",
+    "weight": "about 1,420 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "9-speed Light Speed Transmission (multi-clutch)",
+    "chassis": "Carbon-fibre monocoque with aluminium honeycomb",
+    "production": "125 cars (Attack and Absolut)"
+  },
+  "history": [
+    "Revealed in Geneva in 2019 as the successor to the Agera, the Jesko is named after Jesko von Koenigsegg, the founder's father, who supported the company from the start.",
+    "It comes in two forms: the Attack, built for downforce and lap times, and the low-drag Absolut, aimed at top speed."
+  ],
+  "highlights": [
+    "Light Speed Transmission: nine gears and seven wet clutches, able to jump to any gear almost instantly instead of shifting one step at a time.",
+    "Flat-plane crankshaft weighing only 12.5 kg, which lets the V8 rev to 8,500 rpm.",
+    "Rear-wheel steering and \"Triplex\" dampers with a third, horizontal damper that controls squat under acceleration.",
+    "More than 1,000 kg of downforce for the Attack version."
+  ],
+  "facts": [
+    "A small air compressor stores pressurised air that it can blow into the turbos to spool them up before the exhaust gas arrives, cutting lag."
+  ]
+}

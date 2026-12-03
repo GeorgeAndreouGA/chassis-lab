@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-f40",
+  "name": "Ferrari F40",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "1987–1992",
+  "class": "Supercar",
+  "tagline": "The last Ferrari launched by Enzo Ferrari himself, and the first road car claimed to top 200 mph.",
+  "specs": {
+    "engine": "2.9 L twin-turbo V8 (Tipo F120A)",
+    "power": "478 PS (351 kW) at 7,000 rpm",
+    "torque": "577 Nm at 4,000 rpm",
+    "zeroTo100": "about 4.1 s",
+    "topSpeed": "324 km/h",
+    "weight": "1,100 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Tubular steel frame with bonded Kevlar and carbon-fibre composite panels",
+    "production": "1,315 cars"
+  },
+  "history": [
+    "Built to celebrate Ferrari's 40th anniversary, the F40 was unveiled in 1987 and approved by Enzo Ferrari a year before his death. It grew out of the 288 GTO Evoluzione racing project.",
+    "It was a deliberately raw car: no ABS, no power steering, no carpets, and door pulls made of cord. Early cars even had sliding plastic side windows."
+  ],
+  "highlights": [
+    "Composite body panels made of Kevlar, carbon fibre and aluminium honeycomb, unusual for a road car in 1987.",
+    "Two IHI turbochargers with a big step in boost, the famous \"on/off\" power delivery.",
+    "Large fixed rear wing integrated into the bodywork, a race car look on a road car."
+  ],
+  "facts": [
+    "The paint on the composite body is so thin that the carbon weave can be seen through it in places."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "aston-martin-v12-vantage",
+  "name": "Aston Martin V12 Vantage (2022)",
+  "maker": "Aston Martin",
+  "country": "United Kingdom",
+  "years": "2022",
+  "class": "Limited-edition sports car",
+  "tagline": "The last V12 Vantage: a 700 PS twin-turbo V12 squeezed into Aston Martin's smallest car.",
+  "specs": {
+    "engine": "5.2 L twin-turbo V12",
+    "power": "700 PS (515 kW) at 6,500 rpm",
+    "torque": "753 Nm",
+    "zeroTo100": "3.5 s",
+    "topSpeed": "322 km/h",
+    "weight": "1,795 kg (dry)",
+    "layout": "Front-mid engine, rear-wheel drive",
+    "transmission": "8-speed ZF automatic (rear transaxle)",
+    "chassis": "Bonded aluminium structure with carbon-fibre bumper, bonnet and wings",
+    "production": "333 coupés"
+  },
+  "history": [
+    "Aston Martin first fitted a V12 into the compact Vantage in 2009, creating a cult car. The 2022 V12 Vantage was announced as the final chapter of that idea before the brand moved to electrification.",
+    "All 333 coupés were sold before the car was revealed. A roadster followed."
+  ],
+  "highlights": [
+    "Body 40 mm wider than the V8 Vantage to fit the wider track.",
+    "Carbon-ceramic brakes as standard, saving 23 kg.",
+    "Large carbon rear wing producing 204 kg of downforce at top speed."
+  ],
+  "facts": [
+    "The bonnet is a single carbon-fibre piece with a large vent to let heat out of the crowded engine bay."
+  ]
+}

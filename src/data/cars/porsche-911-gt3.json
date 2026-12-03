@@ -1,0 +1,33 @@
+{
+  "id": "porsche-911-gt3",
+  "name": "Porsche 911 GT3 (992)",
+  "maker": "Porsche",
+  "country": "Germany",
+  "years": "2021–present",
+  "class": "Track-focused sports car",
+  "tagline": "A naturally aspirated, 9,000 rpm racing engine in a road-legal 911, with suspension taken from the GT3 R race car.",
+  "specs": {
+    "engine": "4.0 L flat-six, naturally aspirated, 9,000 rpm redline",
+    "power": "510 PS (375 kW) at 8,400 rpm",
+    "torque": "470 Nm at 6,100 rpm",
+    "zeroTo100": "3.4 s (PDK)",
+    "topSpeed": "318 km/h (PDK), 320 km/h (manual)",
+    "weight": "1,435 kg (DIN, PDK)",
+    "layout": "Rear engine, rear-wheel drive",
+    "transmission": "7-speed PDK dual-clutch or 6-speed manual",
+    "chassis": "Steel and aluminium body, double-wishbone front suspension"
+  },
+  "history": [
+    "The GT3 name has stood since 1999 for the most track-focused regular 911, built by Porsche's motorsport department in Weissach. The 992 generation arrived in 2021 and kept a high-revving naturally aspirated flat-six when nearly every rival had switched to turbos.",
+    "Its engine is closely related to the one in the 911 GT3 Cup race car. It lapped the Nürburgring Nordschleife in 6:59.927, the first time a GT3 went under seven minutes."
+  ],
+  "highlights": [
+    "First road-going 911 with double-wishbone front suspension, taken from the GT3 R race car.",
+    "Swan-neck rear wing mounted from above, so the important underside of the wing is undisturbed by brackets.",
+    "Individual throttle bodies for each cylinder and a dry-sump oil system.",
+    "Rear-axle steering for agility at low speed and stability at high speed."
+  ],
+  "facts": [
+    "A Touring version deletes the fixed wing for an active spoiler, for people who want the engine without the look."
+  ]
+}

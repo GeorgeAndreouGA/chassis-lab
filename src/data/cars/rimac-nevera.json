@@ -1,0 +1,33 @@
+{
+  "id": "rimac-nevera",
+  "name": "Rimac Nevera",
+  "maker": "Rimac",
+  "country": "Croatia",
+  "years": "2021–present",
+  "class": "Electric hypercar",
+  "tagline": "Four motors, 1,914 PS, under two seconds to 100 km/h: the fastest-accelerating production car of its time.",
+  "specs": {
+    "engine": "Four permanent-magnet electric motors, 120 kWh battery",
+    "power": "1,914 PS (1,408 kW)",
+    "torque": "2,360 Nm",
+    "zeroTo100": "1.97 s",
+    "topSpeed": "412 km/h",
+    "weight": "about 2,150 kg",
+    "layout": "Four motors, all-wheel drive with torque vectoring",
+    "transmission": "Single-speed gearboxes at each axle",
+    "chassis": "Carbon-fibre monocoque with the battery built into it",
+    "production": "150 cars"
+  },
+  "history": [
+    "Mate Rimac started out in 2009 converting an old BMW 3 Series to electric power in his garage. His company grew into a supplier of electric drive systems for other carmakers, and the Nevera (first shown as the C_Two in 2018) is its own hypercar.",
+    "In 2023 it set 23 performance records in a single day and reached 412 km/h, a record for a production electric car."
+  ],
+  "highlights": [
+    "Torque vectoring by four independent motors replaces stability control: each wheel gets exactly the torque it needs, up to 100 times a second.",
+    "H-shaped battery forms part of the structure, lowering the centre of gravity.",
+    "Range of about 490 km (WLTP)."
+  ],
+  "facts": [
+    "\"Nevera\" is the name of a sudden, powerful storm off the coast of Croatia."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "lamborghini-centenario",
+  "name": "Lamborghini Centenario",
+  "maker": "Lamborghini",
+  "country": "Italy",
+  "years": "2016–2017",
+  "class": "Limited-edition supercar",
+  "tagline": "Built for the 100th birthday of company founder Ferruccio Lamborghini, born in 1916.",
+  "specs": {
+    "engine": "6.5 L V12, naturally aspirated",
+    "power": "770 CV (566 kW) at 8,500 rpm",
+    "torque": "690 Nm at 5,500 rpm",
+    "zeroTo100": "2.8 s",
+    "topSpeed": "over 350 km/h",
+    "weight": "1,520 kg (dry)",
+    "layout": "Mid engine, all-wheel drive",
+    "transmission": "7-speed ISR automated single-clutch",
+    "chassis": "Carbon-fibre monocoque and carbon body",
+    "production": "20 coupés and 20 roadsters"
+  },
+  "history": [
+    "Shown at Geneva in 2016, the Centenario was based on the Aventador but got an all-carbon body and the most powerful version of the V12 yet. All 40 cars were sold before the reveal.",
+    "It was a design statement as much as a car: sharp, layered bodywork from the Centro Stile, with aerodynamics developed for downforce."
+  ],
+  "highlights": [
+    "First Lamborghini with rear-wheel steering.",
+    "Extensive carbon fibre body with exposed-weave sections.",
+    "Active rear wing that extends by 150 mm."
+  ],
+  "facts": [
+    "Every one was sold for about 1.75 million euros before tax, before a single customer had seen it."
+  ]
+}

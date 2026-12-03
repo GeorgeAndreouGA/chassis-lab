@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-laferrari",
+  "name": "Ferrari LaFerrari",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2013–2016",
+  "class": "Hybrid hypercar",
+  "tagline": "\"The Ferrari\": a V12 with Formula 1 style energy recovery, built in a limited run of 499 coupés.",
+  "specs": {
+    "engine": "6.3 L V12, naturally aspirated (800 cv) + HY-KERS electric motor (163 cv)",
+    "power": "963 cv (708 kW) combined",
+    "torque": "over 900 Nm combined",
+    "zeroTo100": "under 3 s",
+    "topSpeed": "over 350 km/h",
+    "weight": "1,255 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Carbon-fibre monocoque built by Ferrari's Formula 1 department",
+    "production": "499 coupés (plus one for charity) and 210 Aperta"
+  },
+  "history": [
+    "LaFerrari was revealed in Geneva in 2013, alongside the McLaren P1 and Porsche 918, the \"holy trinity\" of hybrid hypercars. Ferrari used it to bring KERS energy recovery from its F1 cars to the road.",
+    "Customers were invited to buy; Ferrari chose the owners. An open-top Aperta followed in 2016."
+  ],
+  "highlights": [
+    "HY-KERS: an electric motor on the gearbox fills torque gaps and recovers energy under braking.",
+    "Driver's seat is fixed to the chassis; the pedals and steering wheel adjust to the driver instead.",
+    "Active aerodynamics: front flaps, an underbody guide vane and a deploying rear spoiler."
+  ],
+  "facts": [
+    "The 500th car was built for the 2016 earthquake relief in Italy and sold at auction for 7 million US dollars."
+  ]
+}

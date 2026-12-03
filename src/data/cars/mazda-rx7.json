@@ -1,0 +1,32 @@
+{
+  "id": "mazda-rx7",
+  "name": "Mazda RX-7 (FD)",
+  "maker": "Mazda",
+  "country": "Japan",
+  "years": "1992–2002",
+  "class": "Sports car",
+  "tagline": "A lightweight, perfectly balanced sports car powered by a twin-turbo rotary engine, the last RX-7.",
+  "specs": {
+    "engine": "1.3 L (2 × 654 cc) twin-rotor Wankel, sequential twin-turbo (13B-REW)",
+    "power": "255 PS, up to 280 PS (206 kW) in late Japanese cars",
+    "torque": "294–314 Nm",
+    "zeroTo100": "about 5 s",
+    "topSpeed": "250 km/h (limited, export)",
+    "weight": "about 1,280 kg",
+    "layout": "Front-mid engine, rear-wheel drive",
+    "transmission": "5-speed manual or 4-speed automatic",
+    "chassis": "Steel unibody with aluminium bonnet and double-wishbone suspension"
+  },
+  "history": [
+    "Mazda has championed the Wankel rotary engine since the Cosmo of 1967, and in 1991 won Le Mans with the rotary-powered 787B, still the only win for a car without pistons.",
+    "The third-generation RX-7 (FD) launched in 1991–92. Its compact engine sits behind the front axle, giving 50:50 weight distribution. Production ended in 2002 with the Spirit R edition."
+  ],
+  "highlights": [
+    "Rotary engine: three-sided rotors turn inside a figure-of-eight housing, with no pistons, valves or camshafts.",
+    "Sequential twin turbos to reduce lag.",
+    "Aluminium bonnet, hollow-section parts and a \"power plant frame\" linking gearbox and diff to keep the weight down."
+  ],
+  "facts": [
+    "In a rotary engine the output shaft turns three times for each turn of the rotor, so each rotor fires once per shaft revolution."
+  ]
+}

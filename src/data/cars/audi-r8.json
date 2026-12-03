@@ -1,0 +1,32 @@
+{
+  "id": "audi-r8",
+  "name": "Audi R8 V10 plus (2nd generation)",
+  "maker": "Audi",
+  "country": "Germany",
+  "years": "2015–2024",
+  "class": "Supercar",
+  "tagline": "A mid-engined V10 supercar you could drive every day, hand-assembled at Audi Sport.",
+  "specs": {
+    "engine": "5.2 L V10, naturally aspirated (FSI)",
+    "power": "610 PS (449 kW) at 8,250 rpm",
+    "torque": "560 Nm at 6,500 rpm",
+    "zeroTo100": "3.2 s",
+    "topSpeed": "330 km/h",
+    "weight": "1,454 kg (dry)",
+    "layout": "Mid engine, all-wheel drive (quattro)",
+    "transmission": "7-speed S tronic dual-clutch",
+    "chassis": "Audi Space Frame: aluminium with carbon-fibre parts"
+  },
+  "history": [
+    "The first R8 (2006) took its name from Audi's Le Mans-winning prototype. The second generation of 2015 shared its platform and V10 with the Lamborghini Huracán and was built at the Böllinger Höfe factory near Heilbronn.",
+    "Production ended in 2024, also ending Audi's V10 engine."
+  ],
+  "highlights": [
+    "Multi-material space frame: aluminium nodes and extrusions with a carbon-fibre rear wall and tunnel.",
+    "quattro drive with an electro-hydraulic clutch that can send up to 100 % of the torque to either axle.",
+    "Cylinder deactivation shuts off one bank of five cylinders when cruising."
+  ],
+  "facts": [
+    "The R8 LMS GT3 race car was built on the same line, with about half of its parts shared with the road car."
+  ]
+}

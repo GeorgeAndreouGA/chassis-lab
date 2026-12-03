@@ -1,0 +1,32 @@
+{
+  "id": "lamborghini-revuelto",
+  "name": "Lamborghini Revuelto",
+  "maker": "Lamborghini",
+  "country": "Italy",
+  "years": "2023–present",
+  "class": "Plug-in hybrid supercar",
+  "tagline": "The Aventador's successor: a new V12 joined by three electric motors, Lamborghini's first hybrid flagship.",
+  "specs": {
+    "engine": "6.5 L V12, naturally aspirated (825 CV) + three electric motors",
+    "power": "1,015 CV (747 kW) combined",
+    "torque": "725 Nm (V12)",
+    "zeroTo100": "2.5 s",
+    "topSpeed": "over 350 km/h",
+    "weight": "1,772 kg (dry)",
+    "layout": "Mid engine, all-wheel drive (front axle electric)",
+    "transmission": "8-speed dual-clutch, mounted transversely behind the engine",
+    "chassis": "Carbon-fibre \"monofuselage\""
+  },
+  "history": [
+    "Revealed in 2023, the Revuelto (named after a fighting bull, as Lamborghini tradition requires) replaced the Aventador. It is the first of Lamborghini's \"HPEV\" high-performance electrified cars.",
+    "The V12 revs to 9,500 rpm and is the lightest V12 Lamborghini has built."
+  ],
+  "highlights": [
+    "Two front motors give electric all-wheel drive and torque vectoring; a third sits on the gearbox.",
+    "The 3.8 kWh battery sits in the central tunnel, where the gearbox used to be.",
+    "Electric-only \"Città\" mode for quiet town driving."
+  ],
+  "facts": [
+    "Moving the gearbox behind the engine freed the tunnel for the battery and gave more legroom."
+  ]
+}

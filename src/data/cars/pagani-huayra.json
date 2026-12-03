@@ -1,0 +1,31 @@
+{
+  "id": "pagani-huayra",
+  "name": "Pagani Huayra Roadster",
+  "maker": "Pagani",
+  "country": "Italy",
+  "years": "2017–2021",
+  "class": "Roadster hypercar",
+  "tagline": "A roadster that is lighter than the coupé it is based on, built from Pagani's own carbon-titanium composite.",
+  "specs": {
+    "engine": "6.0 L twin-turbo V12 (Mercedes-AMG M158)",
+    "power": "764 CV (562 kW); 800 CV in the Roadster BC",
+    "torque": "1,000 Nm",
+    "weight": "1,280 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed automated single-clutch (Xtrac)",
+    "chassis": "Carbon-titanium and carbo-triax monocoque",
+    "production": "100 Roadsters"
+  },
+  "history": [
+    "The Huayra replaced the Zonda in 2011 and is named after Huayra Tata, the Andean god of the winds. The Roadster followed in 2017 after six years of development.",
+    "Making a roadster stiff usually adds weight; Pagani instead built a new monocoque from improved composites, so the Roadster weighs about 80 kg less than the coupé."
+  ],
+  "highlights": [
+    "Four active flaps, two at the front and two at the rear, move independently to balance the car in corners and under braking.",
+    "Carbon-titanium: carbon fibre woven with titanium strands for strength and safety in a crash.",
+    "Removable carbon hard top with a glass centre section, plus a fabric soft top."
+  ],
+  "facts": [
+    "A single-clutch gearbox was chosen over a dual-clutch because it is lighter and smaller."
+  ]
+}

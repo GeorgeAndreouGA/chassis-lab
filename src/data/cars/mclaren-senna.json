@@ -1,0 +1,33 @@
+{
+  "id": "mclaren-senna",
+  "name": "McLaren Senna",
+  "maker": "McLaren",
+  "country": "United Kingdom",
+  "years": "2018–2019",
+  "class": "Track hypercar",
+  "tagline": "Named after Ayrton Senna: a road-legal track car built around downforce, not looks.",
+  "specs": {
+    "engine": "4.0 L twin-turbo V8 (M840TR)",
+    "power": "800 PS (588 kW) at 7,250 rpm",
+    "torque": "800 Nm at 5,500 rpm",
+    "zeroTo100": "2.8 s",
+    "topSpeed": "335 km/h",
+    "weight": "1,198 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Carbon-fibre Monocage III",
+    "production": "500 cars"
+  },
+  "history": [
+    "The Senna was launched in 2017 as the most track-focused McLaren road car. Every surface was shaped for function, which made it one of the most debated designs of its time.",
+    "A track-only GTR version followed with even more downforce."
+  ],
+  "highlights": [
+    "Up to 800 kg of downforce at 250 km/h from an active rear wing and front flaps.",
+    "Glass panels in the lower doors so the driver can see the kerbs.",
+    "Lightest McLaren road car since the F1 at launch."
+  ],
+  "facts": [
+    "The body panels are so light that the front fenders weigh about 660 g each."
+  ]
+}

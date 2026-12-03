@@ -33,7 +33,14 @@ the Raspberry Pi.
 | `quality` | current tier settings (`quality.settings.detail` = geometry detail hint) |
 | `invalidate()` | request a re-render |
 
-Part descriptions for the info card go in [`src/data/parts.js`](src/data/parts.js).
+Part descriptions for the info card go in [`src/data/parts.js`](src/data/parts.js); deeper notes
+(how it works, materials, a fact) in [`src/data/partDetails.js`](src/data/partDetails.js). Clicking a
+part opens the part inspector (`ui/partInspector.js`): in the exploded view or x-ray / clay /
+blueprint it shows the part on its own with a 360° orbit; otherwise a card with a "View on its own" button.
+
+Each car has a description file `src/data/cars/<id>.json` (history, engine, power, 0–100, top
+speed, weight...) shown by the About button (`ui/carInfo.js`). **Adding a car = adding its file**;
+`npm run check:cars` lists cars without one. Format: [`src/data/cars/README.md`](src/data/cars/README.md).
 
 ## Ownership (parallel work)
 

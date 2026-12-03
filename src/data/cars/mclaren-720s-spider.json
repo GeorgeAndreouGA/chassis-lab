@@ -1,0 +1,32 @@
+{
+  "id": "mclaren-720s-spider",
+  "name": "McLaren 720S Spider",
+  "maker": "McLaren",
+  "country": "United Kingdom",
+  "years": "2019–2023",
+  "class": "Convertible supercar",
+  "tagline": "A convertible that is almost as quick as the coupé, thanks to a carbon tub that needs no extra strengthening.",
+  "specs": {
+    "engine": "4.0 L twin-turbo V8 (M840T)",
+    "power": "720 PS (530 kW) at 7,500 rpm",
+    "torque": "770 Nm at 5,500 rpm",
+    "zeroTo100": "2.9 s",
+    "topSpeed": "341 km/h (roof up), 325 km/h (roof down)",
+    "weight": "1,332 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch (SSG)",
+    "chassis": "Carbon-fibre Monocage II-S"
+  },
+  "history": [
+    "McLaren Automotive was founded to bring its F1 know-how to road cars. The 720S coupé arrived in 2017; the Spider followed in 2019, weighing only 49 kg more.",
+    "The carbon tub is so stiff that removing the roof did not require heavy reinforcement, a big advantage over steel or aluminium convertibles."
+  ],
+  "highlights": [
+    "Retractable hard top opens or closes in 11 seconds, at up to 50 km/h.",
+    "Proactive Chassis Control II: hydraulically linked dampers instead of anti-roll bars.",
+    "Glass flying buttresses behind the seats keep visibility good with the roof up."
+  ],
+  "facts": [
+    "The \"eye socket\" headlights hide air intakes that feed the front radiators."
+  ]
+}
