@@ -3,8 +3,9 @@
 A real-time 3D car anatomy explorer for **engineering and education**. It runs in
 the browser and is tuned to look as good as the **Raspberry Pi 5 (8 GB)** GPU allows.
 
-You can walk around real sports cars (Porsche 911 GT3, Ferrari SF90 Stradale, F40,
-LaFerrari and Lamborghini Revuelto so far; pick one from the **Car** menu), sit in the
+You can walk around real sports cars (Porsche 911 GT3, 911 Turbo (930) and Carrera GT,
+Ferrari SF90 Stradale, F40, LaFerrari, Lamborghini Revuelto and Centenario, McLaren
+720S Spider, P1 and Senna, BMW M4 CSL and the electric Rimac Nevera so far; pick one from the **Car** menu), sit in the
 driver's seat, open the doors and front lid, start the engine and watch the pistons
 move, then pull the whole car apart in an exploded view. Click any part to see what
 it does. You can change the paint, wheels and interior, and switch every light on.

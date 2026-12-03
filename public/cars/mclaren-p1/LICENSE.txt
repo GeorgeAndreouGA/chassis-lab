@@ -1,0 +1,11 @@
+Model Information:
+* title:	MCLAREN-P1
+* source:	https://sketchfab.com/3d-models/mclaren-p1-bcdada1b0b3041a18c387ef2e87b2455
+* author:	Alien1974555 (https://sketchfab.com/Alien1974555)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "MCLAREN-P1" (https://sketchfab.com/3d-models/mclaren-p1-bcdada1b0b3041a18c387ef2e87b2455) by Alien1974555 (https://sketchfab.com/Alien1974555) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

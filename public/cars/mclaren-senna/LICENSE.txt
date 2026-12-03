@@ -1,0 +1,11 @@
+Model Information:
+* title:	McLaren Senna
+* source:	https://sketchfab.com/3d-models/mclaren-senna-42a67f79f3d64ba58c7746b6d48d0ab7
+* author:	LiteBeet (https://sketchfab.com/litebeet)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "McLaren Senna" (https://sketchfab.com/3d-models/mclaren-senna-42a67f79f3d64ba58c7746b6d48d0ab7) by LiteBeet (https://sketchfab.com/litebeet) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

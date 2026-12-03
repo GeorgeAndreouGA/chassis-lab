@@ -542,7 +542,8 @@
             "tail",
             "brake"
           ]
-        }
+        },
+        "engineProfile": "gtr"
       },
       "class": "Hypercar",
       "specs": {
@@ -840,7 +841,8 @@
           -0.15,
           0.95,
           -0.29
-        ]
+        ],
+        "engineProfile": "gtr"
       }
     },
     {
@@ -1119,7 +1121,8 @@
           -0.32,
           0.86,
           -0.325
-        ]
+        ],
+        "engineProfile": "huracan"
       }
     },
     {
@@ -1339,7 +1342,8 @@
           "FR": "brakeFR",
           "RL": "brakeRL",
           "RR": "brakeRR"
-        }
+        },
+        "engineProfile": "huracan"
       },
       "file": "cars/lamborghini-revuelto/car.glb",
       "fileLite": "cars/lamborghini-revuelto/car-lite.glb",
@@ -1365,6 +1369,842 @@
         "layout": "Mid engine, all-wheel drive, plug-in hybrid",
         "power": "747 kW (1015 PS) combined",
         "engine": "6.5 L V12 + three electric motors"
+      }
+    },
+    {
+      "id": "lamborghini-centenario",
+      "name": "Lamborghini Centenario",
+      "source": {
+        "sketchfabUid": "171f26d365da4772aaa64d6726ffc37d",
+        "title": "Lamborghini Centenario",
+        "url": "https://sketchfab.com/3d-models/lamborghini-centenario-171f26d365da4772aaa64d6726ffc37d",
+        "author": "MdMahib",
+        "authorUrl": "https://sketchfab.com/MdMahib",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.924,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "/The_Lamborghini_Logo",
+          "/Lamborghini_Rear_Logo",
+          "/Signature_V12_Logo",
+          "/License_Plate_"
+        ],
+        "dropMaterials": [
+          "Logo"
+        ],
+        "groups": {
+          "brakeFL": [
+            "/Front_Left_Brake_Caliper"
+          ],
+          "brakeFR": [
+            "/Front_Right_Brake_Caliper"
+          ],
+          "brakeRL": [
+            "/Rear_Left_Brake_Caliper"
+          ],
+          "brakeRR": [
+            "/Rear_Right_Brake_Caliper"
+          ],
+          "wheelFL": [
+            "/Front_Left_Wheel"
+          ],
+          "wheelFR": [
+            "/Front_Right_Wheel"
+          ],
+          "wheelRL": [
+            "/Rear_Left_Wheel"
+          ],
+          "wheelRR": [
+            "/Rear_Right_Wheel"
+          ],
+          "doorL": [
+            "/Left_Door",
+            "/Left_Mirror"
+          ],
+          "doorR": [
+            "/Right_Door",
+            "/Right_Mirror"
+          ],
+          "hood": [
+            "/Frunk_bonnet"
+          ],
+          "trunk": [
+            "/Hood_/_Trunk_boot"
+          ],
+          "steeringWheel": [
+            "/Steering_Wheel"
+          ]
+        },
+        "centerX": -0.035
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4924,
+        "weight": 1520,
+        "layout": "Mid engine, all-wheel drive",
+        "power": "566 kW (770 PS)",
+        "engine": "6.5 L V12, naturally aspirated"
+      },
+      "file": "cars/lamborghini-centenario/car.glb",
+      "fileLite": "cars/lamborghini-centenario/car-lite.glb",
+      "baked": {
+        "bytes": 5529280,
+        "triangles": 463150,
+        "sourceTriangles": 465334,
+        "drawCalls": 93,
+        "liteTriangles": 344056,
+        "liteBytes": 3120716,
+        "materials": 42,
+        "textures": 6,
+        "size": [
+          4.924,
+          1.144,
+          2.263
+        ]
+      },
+      "runtime": {
+        "paintColor": "#f2b705",
+        "materials": {
+          "paint": [
+            "Yellow_Secondary_Color"
+          ],
+          "glass": [
+            "Glass"
+          ]
+        },
+        "lights": {
+          "Headlights": [
+            "head"
+          ],
+          "Day_Lights": [
+            "drl"
+          ],
+          "Day_Lights.001": [
+            "drl"
+          ],
+          "Left_Indicator": [
+            "indicatorL"
+          ],
+          "Right_Indicator": [
+            "indicatorR"
+          ],
+          "Rear_Lights": [
+            "tail",
+            "brake"
+          ],
+          "plate_light": [
+            "tail"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "pivots": {
+          "doorL": {
+            "group": "doorL",
+            "hinge": "front"
+          },
+          "doorR": {
+            "group": "doorR",
+            "hinge": "front"
+          },
+          "hood": {
+            "group": "hood",
+            "hinge": "rear"
+          },
+          "trunk": {
+            "group": "trunk",
+            "hinge": "front"
+          }
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "overrides": {
+          "Pirelli_PZero_Tire": {
+            "map": null,
+            "color": "#101010",
+            "roughness": 0.9,
+            "metalness": 0
+          }
+        },
+        "driverEye": [
+          -0.09,
+          0.97,
+          -0.372
+        ],
+        "engineProfile": "huracan"
+      }
+    },
+    {
+      "id": "mclaren-720s-spider",
+      "name": "McLaren 720S Spider",
+      "source": {
+        "sketchfabUid": "e820cf40821940bcafebf24bec693d16",
+        "title": "McLaren 720s Spider",
+        "url": "https://sketchfab.com/3d-models/mclaren-720s-spider-e820cf40821940bcafebf24bec693d16",
+        "author": "Mpgs.studio3DModels",
+        "authorUrl": "https://sketchfab.com/mpgs.studio",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.543,
+        "centerX": -1.03,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [],
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.75,
+                  0,
+                  0.05
+                ],
+                [
+                  1.4,
+                  0.72,
+                  0.9
+                ]
+              ],
+              "material": "^(Tire|Carbon_Fiber_Procedural|11_Break_Disc\\.001)$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.75,
+                  0,
+                  0.05
+                ],
+                [
+                  1.4,
+                  0.72,
+                  0.9
+                ]
+              ],
+              "material": "^Car_leather_red\\.001$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.05,
+                  0,
+                  0.05
+                ],
+                [
+                  -0.4,
+                  0.72,
+                  0.9
+                ]
+              ],
+              "material": "^(Tire|Carbon_Fiber_Procedural|11_Break_Disc\\.001)$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.05,
+                  0,
+                  0.05
+                ],
+                [
+                  -0.4,
+                  0.72,
+                  0.9
+                ]
+              ],
+              "material": "^Car_leather_red\\.001$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.75,
+                  0,
+                  -2.95
+                ],
+                [
+                  1.4,
+                  0.72,
+                  -2.1
+                ]
+              ],
+              "material": "^(Tire|Carbon_Fiber_Procedural|11_Break_Disc\\.001)$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.75,
+                  0,
+                  -2.95
+                ],
+                [
+                  1.4,
+                  0.72,
+                  -2.1
+                ]
+              ],
+              "material": "^Car_leather_red\\.001$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.05,
+                  0,
+                  -2.95
+                ],
+                [
+                  -0.4,
+                  0.72,
+                  -2.1
+                ]
+              ],
+              "material": "^(Tire|Carbon_Fiber_Procedural|11_Break_Disc\\.001)$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.05,
+                  0,
+                  -2.95
+                ],
+                [
+                  -0.4,
+                  0.72,
+                  -2.1
+                ]
+              ],
+              "material": "^Car_leather_red\\.001$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#ff7a00",
+        "materials": {
+          "paint": [
+            "Car_Paint"
+          ],
+          "glass": [
+            "Glass",
+            "Car_windshield_glass",
+            "Car_windshield_glass.004"
+          ]
+        },
+        "lights": {
+          "Bulb_Emmision_Light": [
+            "head",
+            "drl"
+          ],
+          "Red_car_lights_glass": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          0.1,
+          1,
+          -0.33
+        ],
+        "engineProfile": "gtr"
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4543,
+        "weight": 1468,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "530 kW (720 PS)",
+        "engine": "4.0 L twin-turbo V8"
+      },
+      "file": "cars/mclaren-720s-spider/car.glb",
+      "fileLite": "cars/mclaren-720s-spider/car-lite.glb",
+      "baked": {
+        "bytes": 10613988,
+        "triangles": 1670011,
+        "sourceTriangles": 1670011,
+        "drawCalls": 50,
+        "liteTriangles": 491190,
+        "liteBytes": 2811228,
+        "materials": 29,
+        "textures": 0,
+        "size": [
+          4.543,
+          1.155,
+          2.189
+        ]
+      }
+    },
+    {
+      "id": "mclaren-p1",
+      "name": "McLaren P1",
+      "source": {
+        "sketchfabUid": "bcdada1b0b3041a18c387ef2e87b2455",
+        "title": "MCLAREN-P1",
+        "url": "https://sketchfab.com/3d-models/mclaren-p1-bcdada1b0b3041a18c387ef2e87b2455",
+        "author": "Alien1974555",
+        "authorUrl": "https://sketchfab.com/Alien1974555",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.588,
+        "centerX": -0.27,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^PZEO\\.",
+          "^INT_Decals"
+        ],
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  2.4,
+                  -1.3,
+                  4
+                ],
+                [
+                  4.7,
+                  2.2,
+                  7.2
+                ]
+              ],
+              "material": "^(Material\\.(061|020|014|008)|plaquette_de_frein\\.00[3568])$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -4.7,
+                  -1.3,
+                  4
+                ],
+                [
+                  -2.4,
+                  2.2,
+                  7.2
+                ]
+              ],
+              "material": "^(Material\\.(061|020|014|008)|plaquette_de_frein\\.00[3568])$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  2.4,
+                  -1.3,
+                  -7.7
+                ],
+                [
+                  4.7,
+                  2.2,
+                  -4.4
+                ]
+              ],
+              "material": "^(Material\\.(061|020|014|008)|plaquette_de_frein\\.00[3568])$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -4.7,
+                  -1.3,
+                  -7.7
+                ],
+                [
+                  -2.4,
+                  2.2,
+                  -4.4
+                ]
+              ],
+              "material": "^(Material\\.(061|020|014|008)|plaquette_de_frein\\.00[3568])$"
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  2.4,
+                  -1.3,
+                  4
+                ],
+                [
+                  4.7,
+                  2.2,
+                  7.2
+                ]
+              ]
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -4.7,
+                  -1.3,
+                  4
+                ],
+                [
+                  -2.4,
+                  2.2,
+                  7.2
+                ]
+              ]
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  2.4,
+                  -1.3,
+                  -7.7
+                ],
+                [
+                  4.7,
+                  2.2,
+                  -4.4
+                ]
+              ]
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -4.7,
+                  -1.3,
+                  -7.7
+                ],
+                [
+                  -2.4,
+                  2.2,
+                  -4.4
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#f5a300",
+        "materials": {
+          "paint": [
+            "Carpaint"
+          ],
+          "glass": [
+            "Windows",
+            "Clear_Glass"
+          ]
+        },
+        "lights": {
+          "Headlights": [
+            "head",
+            "drl"
+          ],
+          "Taillights": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          0.1,
+          0.98,
+          -0.34
+        ],
+        "engineProfile": "gtr"
+      },
+      "class": "Hypercar",
+      "specs": {
+        "length": 4588,
+        "weight": 1395,
+        "layout": "Mid engine, rear-wheel drive, hybrid",
+        "power": "674 kW (916 PS) combined",
+        "engine": "3.8 L twin-turbo V8 + electric motor"
+      },
+      "file": "cars/mclaren-p1/car.glb",
+      "fileLite": "cars/mclaren-p1/car-lite.glb",
+      "baked": {
+        "bytes": 5910256,
+        "triangles": 647003,
+        "sourceTriangles": 660039,
+        "drawCalls": 86,
+        "liteTriangles": 450720,
+        "liteBytes": 3557180,
+        "materials": 78,
+        "textures": 17,
+        "size": [
+          4.588,
+          1.285,
+          2.148
+        ]
+      }
+    },
+    {
+      "id": "mclaren-senna",
+      "name": "McLaren Senna",
+      "source": {
+        "sketchfabUid": "42a67f79f3d64ba58c7746b6d48d0ab7",
+        "title": "McLaren Senna",
+        "url": "https://sketchfab.com/3d-models/mclaren-senna-42a67f79f3d64ba58c7746b6d48d0ab7",
+        "author": "LiteBeet",
+        "authorUrl": "https://sketchfab.com/litebeet",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.744,
+        "centerX": -0.195,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "/Cylinder",
+          "/Plane_7"
+        ],
+        "dropMaterials": [
+          "^Back_Plate$",
+          "^Shining$"
+        ],
+        "split": {
+          "Headlight": "xz"
+        },
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.8,
+                  0,
+                  1.1
+                ],
+                [
+                  1.5,
+                  1.1,
+                  2.2
+                ]
+              ],
+              "material": "^wire_135006006"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.5,
+                  0,
+                  1.1
+                ],
+                [
+                  -0.8,
+                  1.1,
+                  2.2
+                ]
+              ],
+              "material": "^wire_135006006"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.8,
+                  0,
+                  -2.6
+                ],
+                [
+                  1.5,
+                  1.1,
+                  -1.5
+                ]
+              ],
+              "material": "^wire_135006006"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.5,
+                  0,
+                  -2.6
+                ],
+                [
+                  -0.8,
+                  1.1,
+                  -1.5
+                ]
+              ],
+              "material": "^wire_135006006"
+            }
+          ],
+          "wheelFL": [
+            "/FL_0"
+          ],
+          "wheelFR": [
+            "/FR_1"
+          ],
+          "wheelRL": [
+            "/RL_2"
+          ],
+          "wheelRR": [
+            "/RR_4"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#ff6a13",
+        "materials": {
+          "paint": [
+            "BodyPaint"
+          ],
+          "glass": [
+            "Windows",
+            "Glass"
+          ]
+        },
+        "lights": {
+          "Headlight@FL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "Headlight@FR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "Headlight@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "Headlight@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "Baclight": [
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          0.22,
+          0.96,
+          -0.26
+        ],
+        "engineProfile": "gtr"
+      },
+      "class": "Hypercar",
+      "specs": {
+        "length": 4744,
+        "weight": 1198,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "588 kW (800 PS)",
+        "engine": "4.0 L twin-turbo V8"
+      },
+      "file": "cars/mclaren-senna/car.glb",
+      "fileLite": "cars/mclaren-senna/car-lite.glb",
+      "baked": {
+        "bytes": 7660712,
+        "triangles": 1178203,
+        "sourceTriangles": 1185253,
+        "drawCalls": 32,
+        "liteTriangles": 446715,
+        "liteBytes": 2678392,
+        "materials": 32,
+        "textures": 0,
+        "size": [
+          4.744,
+          1.232,
+          2.155
+        ]
       }
     },
     {
