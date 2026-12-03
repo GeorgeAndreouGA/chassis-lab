@@ -360,4 +360,87 @@ export const MECHANICAL_PARTS = {
       'The brake pedal pushes into the booster, which uses vacuum to multiply the driver\'s force. The master cylinder converts that push into hydraulic pressure that travels down the brake lines to every caliper.',
     specs: [['Boost ratio', '≈ 7 : 1'], ['Circuits', '2 (diagonal split)'], ['Line pressure', 'up to ≈ 150 bar']],
   },
+
+  // ---------------- per-car hardware (src/data/powertrains.js) ----------------
+  supercharger: {
+    name: 'Supercharger',
+    system: AIR,
+    description:
+      'A belt-driven air pump sitting in the V of the engine. Two meshing screw-shaped rotors squeeze air into the cylinders, so boost arrives instantly with no turbo lag, at the cost of some crankshaft power to drive it.',
+    specs: [['Type', 'Roots / twin-screw'], ['Drive', 'Belt from the crankshaft']],
+  },
+  'rotor-housings': {
+    name: 'Rotor housings',
+    system: ENGINE,
+    description:
+      'A Wankel engine has no cylinders: each rotor turns inside an oval-ish (epitrochoid) housing. The three chambers between the rotor and the housing grow and shrink as it turns, doing intake, compression, power and exhaust all at once around the housing.',
+    specs: [['Rotors', '2'], ['Material', 'Aluminium, chrome-plated running surface']],
+  },
+  rotors: {
+    name: 'Rotors',
+    system: ENGINE,
+    description:
+      'Triangular rotors with spring-loaded apex seals at each tip. Each rotor turns at one third of the eccentric shaft speed while orbiting around it, and every face fires once per rotor revolution: three power strokes per rotor turn.',
+    specs: [['Seals', 'Apex, side and corner seals'], ['Speed', '⅓ × eccentric shaft']],
+  },
+  'eccentric-shaft': {
+    name: 'Eccentric shaft',
+    system: ENGINE,
+    description: 'The Wankel\'s crankshaft: a straight shaft with an offset lobe for each rotor. The rotors push on the lobes and turn the shaft, which drives the clutch and gearbox.',
+    specs: [['Lobes', '2, 180° apart'], ['Function', 'Output shaft']],
+  },
+  'electric-motor': {
+    name: 'Electric motor',
+    system: DRIVE,
+    description:
+      'A permanent-magnet synchronous motor. The inverter feeds its stator coils with three-phase AC whose frequency sets the speed; magnets in the rotor follow the rotating field. It drives the wheels and, when braking, works as a generator to recharge the battery.',
+    specs: [['Type', 'Permanent-magnet synchronous'], ['Cooling', 'Liquid']],
+  },
+  'hv-battery': {
+    name: 'High-voltage battery',
+    system: FUEL,
+    description: 'Hundreds or thousands of lithium-ion cells in series and parallel, with liquid cooling and a battery management system. It stores the energy for the electric motors and takes it back under braking.',
+    specs: [['Chemistry', 'Lithium-ion'], ['Cooling', 'Liquid']],
+  },
+  inverter: {
+    name: 'Inverter',
+    system: FUEL,
+    description: 'Power electronics that turn the battery\'s direct current into the three-phase alternating current the motors need, switching thousands of times a second. It sets motor torque and runs regenerative braking.',
+    specs: [['Switches', 'Silicon-carbide or IGBT transistors'], ['Cooling', 'Liquid']],
+  },
+  'front-differential': {
+    name: 'Front differential & coupling',
+    system: DRIVE,
+    description:
+      'On an all-wheel-drive car with a propshaft to the front, this unit splits drive between the front wheels. A clutch pack in front of it decides how much torque goes to the front axle at any moment.',
+    specs: [['Coupling', 'Multi-plate clutch'], ['Function', 'Front torque split']],
+  },
+  'dual-clutch': {
+    name: 'Dual-clutch pack',
+    system: DRIVE,
+    description:
+      'Two clutches in one drum: one drives the odd gears, the other the even gears. The next gear is already engaged on the idle shaft, so a shift is just one clutch opening while the other closes, in a few hundredths of a second.',
+    specs: [['Clutches', '2 × wet multi-plate'], ['Shift time', '< 100 ms']],
+  },
+  'torque-converter': {
+    name: 'Torque converter',
+    system: DRIVE,
+    description:
+      'A fluid coupling between engine and automatic gearbox: an impeller on the engine side throws oil at a turbine on the gearbox side. It multiplies torque when pulling away and a lock-up clutch makes it a solid link once moving.',
+    specs: [['Lock-up', 'Clutch, from 1st gear'], ['Fluid', 'ATF']],
+  },
+  pushrod: {
+    name: 'Pushrod & rocker',
+    system: SUSP,
+    description:
+      'Race-car suspension: when the wheel rises, a diagonal pushrod turns a rocker mounted on the chassis, which compresses a spring and damper lying inside the body. Taking them out of the wheel area cuts unsprung mass and frees the airflow.',
+    specs: [['Spring/damper', 'Inboard'], ['Rocker', 'Machined aluminium']],
+  },
+  'trailing-arm': {
+    name: 'Semi-trailing arm & torsion bar',
+    system: SUSP,
+    description:
+      'A triangular arm that pivots on an axis angled across the car, ahead of the wheel. The springing comes from a steel torsion bar running across the car that twists as the arm moves.',
+    specs: [['Spring', 'Transverse torsion bar'], ['Arm', 'Cast / pressed steel']],
+  },
 };

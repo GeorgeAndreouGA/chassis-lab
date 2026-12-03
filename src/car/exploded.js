@@ -264,9 +264,12 @@ export function createExploded(ctx) {
   }
   state.on('isolateSystem', applyIsolation);
 
-  // UI: added after main.js has built its own Inspect sections (same tick, later microtask),
-  // and after every module has registered its parts, so the system list is complete.
-  queueMicrotask(() => {
+  // UI: built once the car's mechanical layer exists (it is made per car after the model
+  // loads), so the system list is complete. Falls back to the body parts if that fails.
+  let uiBuilt = false;
+  const buildUi = () => {
+    if (uiBuilt) return;
+    uiBuilt = true;
     const systems = [];
     for (const o of parts.items) {
       const s = PARTS[o.userData.partId]?.system;
@@ -277,13 +280,24 @@ export function createExploded(ctx) {
       .toggle('explodeLabels', 'Part labels in exploded view (L)')
       .note('Pick a system to see only its parts. Combine with the Explode slider to take it apart.');
     if (state.get('isolateSystem') !== 'all') applyIsolation(state.get('isolateSystem'));
+  };
+  // a rebuilt mechanical layer: re-apply explode offsets, isolation and labels
+  let repose = false;
+  bus.on('mechanical:built', () => {
+    buildUi();
+    repose = true;
+    dirty = true;
+    for (const l of labels.values()) l.object = null;
+    if (state.get('isolateSystem') !== 'all') applyIsolation(state.get('isolateSystem'));
   });
+  bus.on('car:error', () => queueMicrotask(buildUi));
 
   return {
     update(dt) {
       const target = state.get('explode');
       let moved = false;
-      if (Math.abs(target - t) >= 1e-4) {
+      if (repose || Math.abs(target - t) >= 1e-4) {
+        repose = false;
         t = Math.abs(target - t) < 0.001 ? target : damp(t, target, 4, dt);
         for (const o of parts.items) {
           const d = o.userData.explodeDelay || 0;

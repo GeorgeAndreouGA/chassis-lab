@@ -1,5 +1,6 @@
 // Lists cars in public/cars/manifest.json that have no description file in
-// src/data/cars/<id>.json, and checks that every description file parses.
+// src/data/cars/<id>.json or no entry in src/data/powertrains.js, and checks that
+// every description file parses.
 // Usage: npm run check:cars   (exit code 1 only on invalid JSON)
 import { readFileSync, readdirSync } from 'node:fs';
 
@@ -20,4 +21,10 @@ const have = new Set(files.map((f) => f.replace(/\.json$/, '')));
 const missing = manifest.cars.filter((c) => !have.has(c.id));
 for (const c of missing) console.warn(`! no description yet: ${c.id} (${c.name})`);
 console.log(`${manifest.cars.length - missing.length}/${manifest.cars.length} cars described.`);
+
+// every car also needs its real mechanical layout (src/data/powertrains.js)
+const { POWERTRAINS } = await import('../src/data/powertrains.js');
+const noPt = manifest.cars.filter((c) => !POWERTRAINS[c.id]);
+for (const c of noPt) console.warn(`! no powertrain yet: ${c.id} (${c.name}) — the exploded view falls back to a generic inline-4`);
+console.log(`${manifest.cars.length - noPt.length}/${manifest.cars.length} cars have a powertrain.`);
 process.exit(bad ? 1 : 0);

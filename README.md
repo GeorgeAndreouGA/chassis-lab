@@ -78,13 +78,20 @@ changed live in the app.
   layout, gearbox, chassis), history and engineering highlights.
 - **Interior:** the model's own cabin, seen from the driver's seat.
 - **Mechanicals (engineering layer):** shown in x-ray, clay, blueprint and the
-  exploded view. It is one generic package for every car: a turbocharged inline-4
-  (block, head, camshafts, pistons and rods, crank, timing and accessory drive,
-  turbo, cooling), plus clutch, gearbox, propshaft, differential, half shafts,
-  exhaust, fuel tank, battery, subframes, double wishbones, coilovers, anti-roll
-  bars, steering rack, brake discs and calipers. With the engine running, the parts
-  move with correct slider-crank and gear ratios, in slow motion so you can follow
-  them.
+  exploded view, and built for each car from its real layout
+  (`src/data/powertrains.js`): the right engine (flat-6, inline-6, V6, cross- or
+  flat-plane V8, V10, V12, W16, twin-rotor Wankel, or the Nevera's four electric
+  motors) with its real bore, stroke and bank angle, pushrod or overhead cams, its
+  turbos, supercharger or individual throttle bodies, wet or dry sump, water or air
+  cooling; placed front, front-mid, mid or rear on the car's real wheelbase. The
+  gearbox sits where the car has it (behind the engine, rear transaxle, ahead of the
+  engine, or across the car) with a clutch, dual clutch or torque converter; AWD cars
+  get a front propshaft and differential or electric front motors; hybrids get their
+  motors and battery. Suspension follows the car (double wishbone, MacPherson,
+  multi-link, pushrod with inboard dampers, semi-trailing arm) and the brakes have the
+  real disc sizes, piston counts and carbon-ceramic or iron discs. With the engine
+  running, pistons, crank, cams, rotors, turbos and shafts move with correct
+  geometry, in slow motion so you can follow them.
 - **Exploded view:** a slider separates the body, cabin and running gear. Each
   part gets a label with a leader line. You can also show one system at a time,
   for example only the brakes.
@@ -356,6 +363,7 @@ src/
   are used only to identify the vehicles. This project is not affiliated with or
   endorsed by any manufacturer.
 
-The specs on the mechanical part cards are representative values for a ~300 hp
-front-engine, rear-wheel-drive coupe, meant for teaching. The specs on the About
-cards are for the real car.
+The engine, gearbox, driveline, suspension and brake specs on the mechanical part
+cards are the real car's (public spec-sheet values); smaller items (bushes, spring
+rates, pads) keep representative teaching values. The geometry is built in code from
+those numbers, so it is a faithful layout, not a scan of the real parts.
