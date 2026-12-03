@@ -153,3 +153,30 @@ body.phone .brand small { max-width: 30vw; overflow: hidden; text-overflow: elli
   body.tablet .panel.sheet.collapsed { transform: translateX(24px); }
   body.tablet .info-card { right: auto; width: 380px; }
 }
+
+/* ---------------------------------------------------------------- every menu closes with one tap */
+.sheet-close { display: none; }
+body.touch .sheet-close {
+  display: grid; place-items: center; flex: none; position: sticky; right: 0; margin-left: auto;
+  width: 40px; height: 40px; border-radius: 10px; font-size: 24px; line-height: 1; padding: 0;
+  background: rgba(16, 19, 24, 0.98); border: 1px solid var(--glass-border); color: var(--text);
+}
+body.touch .info-close, body.touch .car-card .info-close {
+  width: 40px; height: 40px; display: grid; place-items: center; padding: 0; top: 6px; right: 6px;
+  border-radius: 10px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border); color: var(--text); font-size: 24px;
+}
+
+/* phones: sheets cover at most ~45% of the screen so the car stays in view */
+body.phone .panel.sheet { max-height: 45%; }
+body.touch .car-card {
+  top: auto; left: calc(var(--safe-l) + var(--gap)); right: calc(var(--safe-r) + var(--gap)); width: auto;
+  bottom: calc(var(--dock-h) + var(--safe-b) + 2 * var(--gap)); max-height: 48%;
+}
+body.touch .credits-card { max-height: 48%; }
+@media (orientation: landscape) and (max-height: 520px) {
+  body.touch .car-card { top: calc(var(--safe-t) + 64px); left: auto; width: min(380px, 48vw); max-height: none; }
+}
+@media (min-width: 900px) {
+  body.tablet .car-card { top: calc(var(--safe-t) + 84px); bottom: auto; left: auto; width: 430px; max-height: calc(100% - 200px); }
+}
+body.touch .info-card { background: rgba(16, 19, 24, 0.95); }
