@@ -109,7 +109,10 @@ changed live in the app.
 - **Car hub:** every car in one drawer that slides in from the left side: a
   picture of each car, grouped by maker, with power, 0–100 km/h and years, a
   search box, class filters (hypercars, supercars, sports cars, GT and muscle)
-  and sorting by brand, power or name. Open it with the **Cars** tab on the left
+  and sorting by brand, power or name. It is the first screen: opening the site
+  without `?car=` shows the hub over the empty garage (with "Continue with" the
+  last car you looked at) and loads nothing until a car is picked; a link with
+  `?car=<id>` opens that car directly. Later, open it with the **Cars** tab on the left
   edge, the car name in the top bar, `G`, or a swipe in from the left edge on a
   phone.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone

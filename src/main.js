@@ -41,7 +41,9 @@ const materials = createMaterials();
 const rig = new CameraRig(camera, canvas, state, invalidate);
 let inspector = { solo: false, apply() {} }; // part inspector, created once the car exists
 
-const app = { renderer, scene, camera, state, bus, parts, quality, materials, ui, env, invalidate, gpu, device };
+// No ?car= in the URL: open on the car hub (landing page) and load no car until one is picked.
+const landing = !new URLSearchParams(location.search).get('car');
+const app = { renderer, scene, camera, state, bus, parts, quality, materials, ui, env, invalidate, gpu, device, landing };
 const car = createCar(app);
 const modes = createRenderModes(app);
 const audio = createAudio(app);
@@ -222,7 +224,7 @@ function frame() {
 }
 
 // ---------- the car model arrives async ----------
-createCarHub(document.querySelector('.topbar'), loadManifest, { device });
+const hub = createCarHub(document.querySelector('.topbar'), loadManifest, { device, landing });
 createCarInfo(document.querySelector('.topbar'), loadManifest, { bus, device });
 createCredits(document.querySelector('.topbar'), loadManifest);
 const loaderEl = document.querySelector('.loader');
@@ -235,8 +237,21 @@ bus.on('car:loaded', (info) => {
     if (row) row.hidden = !car.model.openable?.has(k);
   }
   loaderEl.classList.add('done');
+  rememberCar(info.id);
   invalidate();
 });
+if (landing) {
+  loaderEl.classList.add('done');
+  // no car yet: hide the car rig (wheels, mechanical layer) and its shadow, show the empty garage
+  car.anchors.root.visible = false;
+  env.contactShadow.visible = false;
+  hub.open();
+}
+function rememberCar(id) {
+  try {
+    localStorage.setItem('chassis.lastCar', id); // the landing page offers "Continue with …"
+  } catch {}
+}
 bus.on('car:error', () => {
   loaderEl.classList.add('failed');
   loaderEl.querySelector('span').textContent = 'Could not load the car model. Check the browser console.';

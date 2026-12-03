@@ -46,6 +46,8 @@ Cars are picked in the car hub (`ui/carHub.js`), a drawer that slides in from th
 (Cars tab on the left edge, the car name in the top bar, `G`, or an edge swipe). It reads
 the manifest plus the description files, and shows `public/cars/<id>/thumb.webp` for each
 car: a new car also needs `npm run car:thumbs -- <id>`. Picking reloads with `?car=<id>`.
+Without `?car=` the app opens on the hub as a landing page (`app.landing`): no car model loads
+and the car rig is hidden until one is picked; the last car is kept in `localStorage` (`chassis.lastCar`).
 
 ## Ownership (parallel work)
 
