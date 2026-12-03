@@ -1,0 +1,11 @@
+Model Information:
+* title:	Audi R8 2016
+* source:	https://sketchfab.com/3d-models/audi-r8-2016-8a9c1ef1245a49d681dc183752f7f977
+* author:	hsm9099 (https://sketchfab.com/hsm9099)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Audi R8 2016" (https://sketchfab.com/3d-models/audi-r8-2016-8a9c1ef1245a49d681dc183752f7f977) by hsm9099 (https://sketchfab.com/hsm9099) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
