@@ -134,7 +134,8 @@ export function createAudio(app) {
 
   state.on('engineProfile', () => {
     applyProfile();
-    infoEl.textContent = `${engineProfile(state.get('engineProfile')).engine}. Synthesized live from engine physics; no recordings.`;
+    const p = engineProfile(state.get('engineProfile'));
+    infoEl.textContent = `${p.engine}. Synthesized live from ${p.electric ? 'motor' : 'engine'} physics; no recordings.`;
   }, true);
   state.on('sound', applyVolume);
   state.on('soundVolume', applyVolume);
@@ -240,7 +241,7 @@ function createTach() {
       const visible = enabled && m.phase !== 'off';
       if (el.hidden === visible) el.hidden = !visible;
       if (!visible || since < 1 / 30) return;
-      const gear = m.phase !== 'run' ? '–' : !driving ? 'N' : m.gear || 'N';
+      const gear = m.phase !== 'run' ? '–' : !driving ? (m.p.electric ? 'P' : 'N') : m.p.electric ? 'D' : m.gear || 'N';
       const sig = `${Math.round(m.rpm / 25)}|${gear}|${Math.round(m.speed * 3.6)}|${m.rpm >= m.p.redline}`;
       if (sig === shown) return;
       shown = sig;

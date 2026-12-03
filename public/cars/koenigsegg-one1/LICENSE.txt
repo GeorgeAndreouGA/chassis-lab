@@ -1,0 +1,11 @@
+Model Information:
+* title:	Koenigsegg One:1
+* source:	https://sketchfab.com/3d-models/koenigsegg-one1-9ed5d043a4194fb9a24cbaa27282d78f
+* author:	zjafar889 (https://sketchfab.com/zjafar889)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Koenigsegg One:1" (https://sketchfab.com/3d-models/koenigsegg-one1-9ed5d043a4194fb9a24cbaa27282d78f) by zjafar889 (https://sketchfab.com/zjafar889) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
