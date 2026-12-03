@@ -143,10 +143,16 @@ export function createAnimations(ctx) {
       const t = state.get('trunk');
       if (hood.step(h, dt, h < hood.x ? 4.2 : 3.0, h < hood.x ? 0.85 : 1.0)) changed = true;
       if (trunk.step(t, dt, t < trunk.x ? 4.2 : 3.0, t < trunk.x ? 0.85 : 1.0)) changed = true;
-      anchors.doorR.quaternion.setFromAxisAngle(axisR, doorR.x * DOOR_MAX);
-      anchors.doorL.quaternion.setFromAxisAngle(axisL, -doorL.x * DOOR_MAX);
-      anchors.hood.rotation.z = hood.x * HOOD_MAX;
-      anchors.trunk.rotation.z = -trunk.x * TRUNK_MAX;
+      // per-car hinge axes and door styles (model.js panelMotion); generic fallback
+      const pm = ctx.carModel?.panels;
+      if (pm?.doorR) anchors.doorR.quaternion.setFromAxisAngle(pm.doorR.axis, doorR.x * pm.doorR.angle);
+      else anchors.doorR.quaternion.setFromAxisAngle(axisR, doorR.x * DOOR_MAX);
+      if (pm?.doorL) anchors.doorL.quaternion.setFromAxisAngle(pm.doorL.axis, doorL.x * pm.doorL.angle);
+      else anchors.doorL.quaternion.setFromAxisAngle(axisL, -doorL.x * DOOR_MAX);
+      if (pm?.hood) anchors.hood.quaternion.setFromAxisAngle(pm.hood.axis, hood.x * pm.hood.angle);
+      else anchors.hood.rotation.z = hood.x * HOOD_MAX;
+      if (pm?.trunk) anchors.trunk.quaternion.setFromAxisAngle(pm.trunk.axis, trunk.x * pm.trunk.angle);
+      else anchors.trunk.rotation.z = -trunk.x * TRUNK_MAX;
 
       // ----- hoist / turntable -----
       if (hoist.step(state.get('hoist'), dt)) changed = true;

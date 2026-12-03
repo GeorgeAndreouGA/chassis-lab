@@ -56,8 +56,11 @@ changed live in the app.
 
 ## Features
 
-- **Real cars:** detailed 3D models, scaled to real size. Doors and lids open on
-  hinges where the model has them, the wheels spin and steer, the steering wheel
+- **Real cars:** detailed 3D models, scaled to real size. On every car the doors,
+  the hood or frunk and the trunk or engine cover open on hinges (where the model
+  has them), each the way the real car's do: ordinary doors, Lamborghini scissor
+  doors, McLaren / LaFerrari / Nevera butterfly doors, Koenigsegg dihedral doors
+  and Huayra gullwings. The wheels spin and steer, the steering wheel
   turns, and the lamps light up. Logos and badges are removed.
 - **Luxury garage:** the car sits on a turntable in a showroom garage with a
   matte honed-porcelain floor (no floor reflections), a hexagonal LED ceiling light, walnut slat and
@@ -88,6 +91,8 @@ changed live in the app.
 - **Exploded view:** a slider separates the body, cabin and running gear. Each
   part gets a label with a leader line. You can also show one system at a time,
   for example only the brakes.
+- **Tap to open:** in the plain view, click or tap a door, hood, trunk or engine
+  cover to open it, and again to close it. Press and hold it for its card instead.
 - **Tap-to-inspect parts:** click or tap a part to open its card: what it does, how
   it works, its materials, typical specs and a "did you know" fact. **View on its
   own** shows the part alone on a dark backdrop, slowly spinning, with full 360°
@@ -153,7 +158,8 @@ The app detects touch screens and switches to a touch layout:
   and Gas (hold; also starts the engine);
 - the control panel becomes a **settings sheet** behind the sliders button in the
   top bar, and the camera views become a swipeable strip;
-- one finger orbits, pinch zooms, two fingers pan, tap a part for its card,
+- one finger orbits, pinch zooms, two fingers pan, tap a door or lid to open it,
+  press and hold a part for its card,
   double-tap to re-frame the view;
 - portrait screens get a wider field of view so the whole car fits.
 
@@ -312,6 +318,11 @@ CI builds the app and the `linux/arm64` Docker image on every push and pull requ
    lamps, `driverEye` when the model has no separate steering wheel...). The
    Porsche entry is a full example; the F40 shows the per-triangle wheel boxes.
    Open `/?car=<id>` to check it.
+   Doors and lids the bake leaves welded into the body are cut out when the car
+   loads: give the `runtime.pivots` entry a `cut` (outlines in car space, see
+   `src/car/panels.js`) and a door `style`. Draw the outlines with the authoring
+   view at `/tools/cars/panels.html?car=<id>` on the dev server (`color=pieces`
+   shows which parts of the model are already separate).
 4. `npm run car:bake -- <id>` writes `public/cars/<id>/car.glb`, copies the
    archive's licence text next to it, and writes the phone copy `car-mobile.glb`
    (`npm run car:mobile -- <id>` rebuilds just that; a `bake.mobile` block with
