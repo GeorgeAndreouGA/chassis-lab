@@ -2208,6 +2208,1079 @@
       }
     },
     {
+      "id": "ford-mustang-shelby-gt500",
+      "name": "Ford Mustang Shelby GT500",
+      "source": {
+        "sketchfabUid": "0eaa7a16796540f29461ddae05ecdeb3",
+        "title": "Ford Mustang Shelby GT500",
+        "url": "https://sketchfab.com/3d-models/ford-mustang-shelby-gt500-0eaa7a16796540f29461ddae05ecdeb3",
+        "author": "Jiaxing",
+        "authorUrl": "https://sketchfab.com/saitoyang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.818,
+        "maxTriangles": 3000000,
+        "liteTriangles": 250000,
+        "textureSize": 2048,
+        "centerX": 2.33,
+        "dropNodes": [
+          "GT500\\.Badge\\."
+        ],
+        "dropMaterials": [
+          "^white_gloss$"
+        ],
+        "split": {
+          "light": "z",
+          "rearlight": "z",
+          "orange": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            "GT500\\.Wheel\\.Ft\\.L"
+          ],
+          "wheelFR": [
+            "GT500\\.Wheel\\.Ft\\.R"
+          ],
+          "wheelRL": [
+            "GT500\\.Wheel\\.Bk\\.L"
+          ],
+          "wheelRR": [
+            "GT500\\.Wheel\\.Bk\\.R"
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.6,
+                  0,
+                  3.2
+                ],
+                [
+                  1.1,
+                  0.7,
+                  4.2
+                ]
+              ],
+              "material": "^brake$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  3.2
+                ],
+                [
+                  -0.6,
+                  0.7,
+                  4.2
+                ]
+              ],
+              "material": "^brake$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.6,
+                  0,
+                  0.4
+                ],
+                [
+                  1.1,
+                  0.7,
+                  1.4
+                ]
+              ],
+              "material": "^brake$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  0.4
+                ],
+                [
+                  -0.6,
+                  0.7,
+                  1.4
+                ]
+              ],
+              "material": "^brake$"
+            }
+          ],
+          "doorL": [
+            "GT500\\.Door\\.L",
+            "GT500\\.DoorGlass\\.L"
+          ],
+          "doorR": [
+            "GT500\\.Door\\.R",
+            "GT500\\.DoorGlass\\.R"
+          ],
+          "hood": [
+            "GT500\\.Hood"
+          ],
+          "trunk": [
+            "GT500\\.Trunk",
+            "GT500\\.Wing"
+          ],
+          "steeringWheel": [
+            "GT500\\.Steer/"
+          ]
+        }
+      },
+      "file": "cars/ford-mustang-shelby-gt500/car.glb",
+      "class": "Muscle car",
+      "specs": {
+        "length": 4818,
+        "weight": 1916,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "566 kW (770 PS)",
+        "engine": "5.2 L supercharged V8"
+      },
+      "runtime": {
+        "paintColor": "#1d4f91",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "tinted_glass"
+          ]
+        },
+        "lights": {
+          "light@L": [
+            "head",
+            "drl"
+          ],
+          "light@R": [
+            "head",
+            "drl"
+          ],
+          "orange@FL": [
+            "indicatorL"
+          ],
+          "orange@FR": [
+            "indicatorR"
+          ],
+          "rearlight@L": [
+            "brake",
+            "tail",
+            "indicatorL"
+          ],
+          "rearlight@R": [
+            "brake",
+            "tail",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "pivots": {
+          "doorL": {
+            "group": "doorL",
+            "hinge": "front"
+          },
+          "doorR": {
+            "group": "doorR",
+            "hinge": "front"
+          },
+          "hood": {
+            "group": "hood",
+            "hinge": "rear"
+          },
+          "trunk": {
+            "group": "trunk",
+            "hinge": "front"
+          }
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "engineProfile": "gt500",
+        "driverEye": [
+          -0.38,
+          1.12,
+          -0.39
+        ]
+      },
+      "fileLite": "cars/ford-mustang-shelby-gt500/car-lite.glb",
+      "baked": {
+        "bytes": 3092360,
+        "triangles": 346380,
+        "sourceTriangles": 348393,
+        "drawCalls": 47,
+        "liteTriangles": 248292,
+        "liteBytes": 1754672,
+        "materials": 17,
+        "textures": 0,
+        "size": [
+          4.818,
+          1.382,
+          2.078
+        ]
+      }
+    },
+    {
+      "id": "dodge-viper-srt",
+      "name": "Dodge Viper SRT",
+      "source": {
+        "sketchfabUid": "829b5400ed9348e0a63d2d11194e708d",
+        "title": "Dodge SRT Viper 2013",
+        "url": "https://sketchfab.com/3d-models/dodge-srt-viper-2013-829b5400ed9348e0a63d2d11194e708d",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.463,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "centerX": 14,
+        "dropNodes": [],
+        "dropMaterials": [
+          "^Newlogo",
+          "^Newdiles$"
+        ],
+        "split": {
+          "o_glass": "z",
+          "orange": "z",
+          "r_glass": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  150,
+                  -10,
+                  245
+                ],
+                [
+                  265,
+                  165,
+                  440
+                ]
+              ],
+              "material": "^(rims|material|silver)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -265,
+                  -10,
+                  245
+                ],
+                [
+                  -150,
+                  165,
+                  440
+                ]
+              ],
+              "material": "^(rims|material|silver)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  150,
+                  -10,
+                  -415
+                ],
+                [
+                  265,
+                  165,
+                  -215
+                ]
+              ],
+              "material": "^(rims|material|silver)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -265,
+                  -10,
+                  -415
+                ],
+                [
+                  -150,
+                  165,
+                  -215
+                ]
+              ],
+              "material": "^(rims|material|silver)$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  150,
+                  -10,
+                  245
+                ],
+                [
+                  265,
+                  165,
+                  440
+                ]
+              ],
+              "material": "^red_metal$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -265,
+                  -10,
+                  245
+                ],
+                [
+                  -150,
+                  165,
+                  440
+                ]
+              ],
+              "material": "^red_metal$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  150,
+                  -10,
+                  -415
+                ],
+                [
+                  265,
+                  165,
+                  -215
+                ]
+              ],
+              "material": "^red_metal$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -265,
+                  -10,
+                  -415
+                ],
+                [
+                  -150,
+                  165,
+                  -215
+                ]
+              ],
+              "material": "^red_metal$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "file": "cars/dodge-viper-srt/car.glb",
+      "fileLite": "cars/dodge-viper-srt/car-lite.glb",
+      "class": "Sports car",
+      "specs": {
+        "length": 4463,
+        "weight": 1490,
+        "layout": "Front-mid engine, rear-wheel drive",
+        "power": "481 kW (654 PS)",
+        "engine": "8.4 L V10, naturally aspirated"
+      },
+      "runtime": {
+        "paintColor": "#0c0c0e",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "d_glass"
+          ]
+        },
+        "overrides": {
+          "glass": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.15,
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "o_glass@L": [
+            "head",
+            "drl"
+          ],
+          "o_glass@R": [
+            "head",
+            "drl"
+          ],
+          "orange@L": [
+            "indicatorL"
+          ],
+          "orange@R": [
+            "indicatorR"
+          ],
+          "r_glass@L": [
+            "brake",
+            "tail",
+            "indicatorL"
+          ],
+          "r_glass@R": [
+            "brake",
+            "tail",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.6,
+          1,
+          -0.37
+        ],
+        "engineProfile": "viper"
+      },
+      "baked": {
+        "bytes": 10498176,
+        "triangles": 1258510,
+        "sourceTriangles": 1261512,
+        "drawCalls": 38,
+        "liteTriangles": 444499,
+        "liteBytes": 2713536,
+        "materials": 24,
+        "textures": 0,
+        "size": [
+          4.463,
+          1.26,
+          2.042
+        ]
+      }
+    },
+    {
+      "id": "aston-martin-v8-vantage-s",
+      "name": "Aston Martin V8 Vantage S",
+      "source": {
+        "sketchfabUid": "89d84a0a54374530bac03965e05cf1aa",
+        "title": "2015 Aston Martin V8 Vantage S",
+        "url": "https://sketchfab.com/3d-models/2015-aston-martin-v8-vantage-s-89d84a0a54374530bac03965e05cf1aa",
+        "author": "Res1n",
+        "authorUrl": "https://sketchfab.com/Res1n",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.385,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "centerX": 4.5,
+        "dropNodes": [
+          "/Object_81/",
+          "/Object_67/"
+        ],
+        "dropMaterials": [
+          "^LicPlate_",
+          "^green$"
+        ],
+        "split": {
+          "clearglass": "xz",
+          "white": "xz",
+          "redglass": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  65,
+                  -5,
+                  100
+                ],
+                [
+                  100,
+                  72,
+                  180
+                ]
+              ],
+              "material": "^(rim_second|tire|brakedisk)$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  65,
+                  -5,
+                  100
+                ],
+                [
+                  100,
+                  72,
+                  180
+                ]
+              ],
+              "material": "^chrome$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -100,
+                  -5,
+                  100
+                ],
+                [
+                  -65,
+                  72,
+                  180
+                ]
+              ],
+              "material": "^(rim_second|tire|brakedisk)$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  -100,
+                  -5,
+                  100
+                ],
+                [
+                  -65,
+                  72,
+                  180
+                ]
+              ],
+              "material": "^chrome$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  65,
+                  -5,
+                  -172
+                ],
+                [
+                  100,
+                  72,
+                  -90
+                ]
+              ],
+              "material": "^(rim_second|tire|brakedisk)$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  65,
+                  -5,
+                  -172
+                ],
+                [
+                  100,
+                  72,
+                  -90
+                ]
+              ],
+              "material": "^chrome$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -100,
+                  -5,
+                  -172
+                ],
+                [
+                  -65,
+                  72,
+                  -90
+                ]
+              ],
+              "material": "^(rim_second|tire|brakedisk)$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  -100,
+                  -5,
+                  -172
+                ],
+                [
+                  -65,
+                  72,
+                  -90
+                ]
+              ],
+              "material": "^chrome$"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  65,
+                  -5,
+                  100
+                ],
+                [
+                  100,
+                  72,
+                  180
+                ]
+              ],
+              "material": "^(carpaint_second|black)$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -100,
+                  -5,
+                  100
+                ],
+                [
+                  -65,
+                  72,
+                  180
+                ]
+              ],
+              "material": "^(carpaint_second|black)$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  65,
+                  -5,
+                  -172
+                ],
+                [
+                  100,
+                  72,
+                  -90
+                ]
+              ],
+              "material": "^(carpaint_second|black)$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -100,
+                  -5,
+                  -172
+                ],
+                [
+                  -65,
+                  72,
+                  -90
+                ]
+              ],
+              "material": "^(carpaint_second|black)$"
+            }
+          ]
+        }
+      },
+      "class": "Grand tourer",
+      "specs": {
+        "length": 4385,
+        "weight": 1610,
+        "layout": "Front-mid engine, rear-wheel drive",
+        "power": "321 kW (436 PS)",
+        "engine": "4.7 L V8, naturally aspirated"
+      },
+      "runtime": {
+        "paintColor": "#8a1010",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "windowglass"
+          ]
+        },
+        "lights": {
+          "white@FL": [
+            "head",
+            "drl"
+          ],
+          "white@FR": [
+            "head",
+            "drl"
+          ],
+          "clearglass@FL": [
+            "indicatorL"
+          ],
+          "clearglass@FR": [
+            "indicatorR"
+          ],
+          "clearglass@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "clearglass@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "redglass@L": [
+            "brake"
+          ],
+          "redglass@R": [
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.45,
+          1,
+          -0.37
+        ],
+        "engineProfile": "vantage"
+      },
+      "file": "cars/aston-martin-v8-vantage-s/car.glb",
+      "fileLite": "cars/aston-martin-v8-vantage-s/car-lite.glb",
+      "baked": {
+        "bytes": 11267164,
+        "triangles": 1601726,
+        "sourceTriangles": 1609366,
+        "drawCalls": 40,
+        "liteTriangles": 387777,
+        "liteBytes": 2383516,
+        "materials": 21,
+        "textures": 1,
+        "size": [
+          4.385,
+          1.254,
+          1.994
+        ]
+      }
+    },
+    {
+      "id": "audi-r8",
+      "name": "Audi R8",
+      "source": {
+        "sketchfabUid": "8a9c1ef1245a49d681dc183752f7f977",
+        "title": "Audi R8 2016",
+        "url": "https://sketchfab.com/3d-models/audi-r8-2016-8a9c1ef1245a49d681dc183752f7f977",
+        "author": "hsm9099",
+        "authorUrl": "https://sketchfab.com/hsm9099",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-z",
+        "up": "+y",
+        "lengthM": 4.426,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "centerX": -25,
+        "dropNodes": [
+          "audi logo",
+          "/Tube00[1-4]/",
+          "/Tube009/",
+          "/Tube01[0-2]/"
+        ],
+        "dropMaterials": [
+          "^blinn14$"
+        ],
+        "split": {
+          "blinn8": "z",
+          "blinn15": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  -225,
+                  -150,
+                  -350
+                ],
+                [
+                  -135,
+                  15,
+                  -190
+                ]
+              ],
+              "material": "^(blinn11|blinn12|lambert1|lambert2|lambert3)$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  135,
+                  -150,
+                  -350
+                ],
+                [
+                  225,
+                  15,
+                  -190
+                ]
+              ],
+              "material": "^(blinn11|blinn12|lambert1|lambert2|lambert3)$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  -225,
+                  -150,
+                  240
+                ],
+                [
+                  -135,
+                  15,
+                  400
+                ]
+              ],
+              "material": "^(blinn11|blinn12|lambert1|lambert2|lambert3)$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  135,
+                  -150,
+                  240
+                ],
+                [
+                  225,
+                  15,
+                  400
+                ]
+              ],
+              "material": "^(blinn11|blinn12|lambert1|lambert2|lambert3)$"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  -225,
+                  -150,
+                  -350
+                ],
+                [
+                  -135,
+                  15,
+                  -190
+                ]
+              ],
+              "material": "^blinn13$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  135,
+                  -150,
+                  -350
+                ],
+                [
+                  225,
+                  15,
+                  -190
+                ]
+              ],
+              "material": "^blinn13$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  -225,
+                  -150,
+                  240
+                ],
+                [
+                  -135,
+                  15,
+                  400
+                ]
+              ],
+              "material": "^blinn13$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  135,
+                  -150,
+                  240
+                ],
+                [
+                  225,
+                  15,
+                  400
+                ]
+              ],
+              "material": "^blinn13$"
+            }
+          ]
+        }
+      },
+      "file": "cars/audi-r8/car.glb",
+      "fileLite": "cars/audi-r8/car-lite.glb",
+      "baked": {
+        "bytes": 17658344,
+        "triangles": 3037090,
+        "sourceTriangles": 4078286,
+        "drawCalls": 40,
+        "liteTriangles": 445896,
+        "liteBytes": 2327792,
+        "materials": 21,
+        "textures": 0,
+        "size": [
+          4.426,
+          1.235,
+          2.05
+        ]
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4426,
+        "weight": 1555,
+        "layout": "Mid engine, all-wheel drive",
+        "power": "449 kW (610 PS)",
+        "engine": "5.2 L V10, naturally aspirated"
+      },
+      "runtime": {
+        "paintColor": "#9aa0a6",
+        "materials": {
+          "paint": [
+            "blinn1"
+          ],
+          "glass": [
+            "blinn2"
+          ]
+        },
+        "lights": {
+          "blinn15@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "blinn15@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "blinn8@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "blinn8@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.45,
+          0.98,
+          -0.36
+        ],
+        "engineProfile": "r8"
+      }
+    },
+    {
       "id": "bmw-m4-csl",
       "name": "BMW M4 CSL",
       "source": {

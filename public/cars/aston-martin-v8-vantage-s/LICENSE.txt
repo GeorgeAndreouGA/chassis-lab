@@ -1,0 +1,11 @@
+Model Information:
+* title:	2015 Aston Martin V8 Vantage S
+* source:	https://sketchfab.com/3d-models/2015-aston-martin-v8-vantage-s-89d84a0a54374530bac03965e05cf1aa
+* author:	Res1n (https://sketchfab.com/Res1n)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "2015 Aston Martin V8 Vantage S" (https://sketchfab.com/3d-models/2015-aston-martin-v8-vantage-s-89d84a0a54374530bac03965e05cf1aa) by Res1n (https://sketchfab.com/Res1n) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
