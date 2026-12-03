@@ -21,7 +21,8 @@
  *     moves (doors, lids, wheels, calipers, steering wheel) under named nodes. A box
  *     with `tri: true` cuts single triangles out of merged meshes (e.g. one mesh
  *     holding all four rims). A group named `drop` is deleted (logos cut out of
- *     shared meshes).
+ *     shared meshes). `turn` { group: degrees } straightens wheels modelled
+ *     steered.
  *  6. clean + join: dedup, prune, weld, then merge meshes sharing a material
  *     within each group (fewer draw calls). Simplify only above `maxTriangles`.
  *  7. textures: WebP, capped at `textureSize` (GPU memory on the Pi).
@@ -247,6 +248,20 @@ for (const node of path.keys()) {
   groupNode(g).addChild(node);
 }
 for (const g of groups) if (!g.node) console.warn(`group ${g.name}: nothing matched`);
+// `turn` { group: degrees }: turn a group about the vertical axis through its
+// centre, for sources modelled with the front wheels steered.
+for (const [name, deg] of Object.entries(cfg.turn ?? {})) {
+  const g = groups.find((gr) => gr.name === name);
+  if (!g?.node) {
+    console.warn(`turn: no group ${name}`);
+    continue;
+  }
+  const gb = getBounds(g.node);
+  const c = gb.min.map((v, i) => (v + gb.max[i]) / 2);
+  const r = axisAngle('+y', (deg * Math.PI) / 180);
+  const m = mul4([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, c[0], c[1], c[2], 1], mul4(r, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -c[0], -c[1], -c[2], 1]));
+  for (const child of g.node.listChildren()) transformMesh(child.getMesh(), m);
+}
 // The special group `drop` is deleted: for logos that share a mesh and material
 // with real parts (cut them out with `tri: true` boxes).
 for (const g of groups.filter((gr) => gr.name === 'drop' && gr.node)) {
@@ -266,20 +281,37 @@ if (tris > cfg.maxTriangles) {
 }
 
 // ---- mask: paint out logos baked into shared texture atlases ----------------
-// `maskTextures` { "<texture uri or name regex>": [[x0, y0, x1, y1], ...] } in UV
-// fractions (0..1, origin top left): each rectangle is filled with `maskColor`
-// (default black). For brand marks inside a screen or trim atlas that cannot be
-// dropped as a separate material.
-for (const [rx, rects] of Object.entries(cfg.maskTextures ?? {})) {
+// `maskTextures` { "<texture uri or name regex>": [area, ...] } where an area is
+// [x0, y0, x1, y1] in UV fractions (0..1, origin top left), filled with
+// `maskColor` (default black), or { rect: [x0, y0, x1, y1], from: '#rrggbb',
+// tolerance: 0..441, to: '#rrggbb' } that only recolours pixels close to `from`
+// (e.g. brand lettering on a tyre sidewall). For brand marks inside an atlas
+// that cannot be dropped as a separate material.
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+for (const [rx, areas] of Object.entries(cfg.maskTextures ?? {})) {
   const tex = doc.getRoot().listTextures().filter((t) => new RegExp(rx).test(t.getURI() || t.getName()));
   if (!tex.length) console.warn(`maskTextures: no texture matches ${rx}`);
   for (const t of tex) {
-    const img = sharp(Buffer.from(t.getImage()));
-    const { width, height } = await img.metadata();
-    const svg = `<svg width="${width}" height="${height}">${rects.map(([x0, y0, x1, y1]) =>
-      `<rect x="${x0 * width}" y="${y0 * height}" width="${(x1 - x0) * width}" height="${(y1 - y0) * height}" fill="${cfg.maskColor ?? '#000'}"/>`).join('')}</svg>`;
-    t.setImage(new Uint8Array(await img.composite([{ input: Buffer.from(svg) }]).png().toBuffer())).setMimeType('image/png');
-    console.log(`masked ${rects.length} area(s) in ${t.getURI() || t.getName()}`);
+    const { data, info } = await sharp(Buffer.from(t.getImage())).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { width: w, height: h } = info;
+    let n = 0;
+    for (const a of areas) {
+      const [x0, y0, x1, y1] = Array.isArray(a) ? a : a.rect;
+      const from = a.from ? hex(a.from) : null;
+      const to = hex(a.to ?? cfg.maskColor ?? '#000000');
+      const tol = a.tolerance ?? 90;
+      for (let y = Math.floor(y0 * h); y < Math.ceil(y1 * h); y++) {
+        for (let x = Math.floor(x0 * w); x < Math.ceil(x1 * w); x++) {
+          const i = (y * w + x) * 4;
+          if (from && Math.hypot(data[i] - from[0], data[i + 1] - from[1], data[i + 2] - from[2]) > tol) continue;
+          data.set(to, i);
+          n++;
+        }
+      }
+    }
+    const png = await sharp(data, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+    t.setImage(new Uint8Array(png)).setMimeType('image/png');
+    console.log(`masked ${n} px in ${t.getURI() || t.getName()}`);
   }
 }
 
