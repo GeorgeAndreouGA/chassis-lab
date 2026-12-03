@@ -2230,7 +2230,8 @@
         "dropNodes": [
           "/Text_108/",
           "/Circle\\.001_1/",
-          "/Circle\\.006_6/"
+          "/Circle\\.006_6/",
+          "/Circle\\.017_17/"
         ],
         "dropMaterials": [
           "^Metal\\.Ring_logo$"
@@ -2531,7 +2532,12 @@
         },
         "steeringWheel": {
           "group": "steeringWheel"
-        }
+        },
+        "driverEye": [
+          -0.26,
+          1,
+          -0.28
+        ]
       },
       "class": "Sports car",
       "specs": {
@@ -2544,12 +2550,12 @@
       "file": "cars/toyota-supra-mk4/car.glb",
       "fileLite": "cars/toyota-supra-mk4/car-lite.glb",
       "baked": {
-        "bytes": 6429116,
-        "triangles": 1015480,
+        "bytes": 6395860,
+        "triangles": 1012244,
         "sourceTriangles": 1037316,
         "drawCalls": 54,
-        "liteTriangles": 407955,
-        "liteBytes": 2556224,
+        "liteTriangles": 408275,
+        "liteBytes": 2558104,
         "materials": 40,
         "textures": 3,
         "size": [
@@ -2875,7 +2881,12 @@
         },
         "steeringWheel": {
           "group": "steeringWheel"
-        }
+        },
+        "driverEye": [
+          -0.46,
+          0.99,
+          0.4
+        ]
       },
       "class": "Sports car",
       "specs": {
@@ -3037,7 +3048,12 @@
             "metalness": 0,
             "roughness": 0.25
           }
-        }
+        },
+        "driverEye": [
+          -0.32,
+          1.04,
+          0.29
+        ]
       },
       "class": "Sports car",
       "specs": {
