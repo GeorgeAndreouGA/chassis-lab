@@ -17,7 +17,9 @@
  *  4. split: lamp materials shared by several lamps (`split`: { name: 'xz' }) are
  *     cut per triangle into "<name>@FL", "@FR", "@BL", "@BR" so each lamp can
  *     light on its own (indicators, brake vs. reverse).
- *  5. group: `groups` { name: [path regexes | boxes] } collects the parts the app
+ *  5. retag (`retag`): triangles of a material inside a box get their own material
+ *     (lamp lenses that share a material with trim).
+ *     group: `groups` { name: [path regexes | boxes] } collects the parts the app
  *     moves (doors, lids, wheels, calipers, steering wheel) under named nodes. A box
  *     with `tri: true` cuts single triangles out of merged meshes (e.g. one mesh
  *     holding all four rims).
@@ -270,6 +272,38 @@ const toCar = (v) => {
   const a = applyMat(rot, v);
   return applyMat(place, a);
 };
+
+// ---- 5a. retag: give the triangles of a shared material inside a box their own
+// material, e.g. the lamp lenses of a model whose lamps share "chrome" or
+// "clearglass" with the trim, so the lamp alone can light up.
+// `retag`: { newName: [{ box: [[x,y,z], [x,y,z]] (source coords), material: regex }] }
+for (const [newName, list] of Object.entries(cfg.retag ?? {})) {
+  let mat = null;
+  let n = 0;
+  for (const e of list) {
+    const a = toCar(e.box[0]);
+    const c = toCar(e.box[1]);
+    const min = a.map((v, i) => Math.min(v, c[i]));
+    const max = a.map((v, i) => Math.max(v, c[i]));
+    const mrx = new RegExp(e.material);
+    for (const node of path.keys()) {
+      const mesh = node.getMesh();
+      for (const prim of mesh.listPrimitives()) {
+        if (!mrx.test(prim.getMaterial()?.getName() ?? '')) continue;
+        const parts = new Map(cutPrimitive(prim, (p) => (p.every((v, i) => v >= min[i] && v <= max[i]) ? 'in' : 'out')));
+        if (!parts.has('in')) continue;
+        mat ??= prim.getMaterial().clone().setName(newName);
+        parts.get('in').setMaterial(mat);
+        for (const part of parts.values()) mesh.addPrimitive(part);
+        mesh.removePrimitive(prim);
+        prim.dispose();
+        n++;
+      }
+    }
+  }
+  console.log(`retag ${newName}: ${n} primitives`);
+}
+
 const groups = Object.entries(cfg.groups ?? {}).map(([name, list]) => {
   const rx = re(list.filter((e) => typeof e === 'string'));
   const boxes = list.filter((e) => typeof e === 'object').map((e) => {

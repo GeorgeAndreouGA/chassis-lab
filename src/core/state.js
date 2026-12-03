@@ -39,7 +39,7 @@ export const DEFAULTS = Object.freeze({
   engineSlowMo: 0.1, // engine animation speed as a fraction of real rpm (0.02..1)
 
   // Sound (src/audio/): engine + horn are synthesized live, see data/engineProfiles.js
-  engineProfile: 'gt3', // gt3 | gtr | huracan | c8 | supra | rx7 | gt500 | viper | vantage | r8 | w16 | koenigseggV8 | amgV12 | chassis
+  engineProfile: 'gt3', // an id from data/engineProfiles.js (each car sets its own on load)
   sound: true,
   soundVolume: 0.7, // 0..1
   revCounter: true, // rev counter overlay while the engine runs
