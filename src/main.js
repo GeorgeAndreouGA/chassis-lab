@@ -99,7 +99,7 @@ ui.section('Motion', 'Drive')
 
 ui.section('Inspect', 'Exploded view')
   .slider('explode', 'Explode', 0, 1, 0.01, (v) => `${Math.round(v * 100)}%`)
-  .note('Click or tap any part: it opens on its own with a 360° view and a description. ‹ › walk through every part.');
+  .note('Click or tap any part: it opens on its own with a 360° view and a description. ‹ › walk through every part. In the plain view a tap opens a door or lid; press and hold it for its card.');
 ui.section('Inspect', 'Render mode').segmented('renderMode', [
   ['realistic', 'Real'],
   ['xray', 'X-ray'],
@@ -127,17 +127,35 @@ const selBox = new THREE.Box3Helper(new THREE.Box3(), 0x4fc3ff);
 selBox.visible = false;
 scene.add(selBox);
 
-canvas.addEventListener('pointerdown', (e) => (downAt = [e.clientX, e.clientY]));
+// Plain view: a tap on a door, hood, trunk or engine cover opens or closes it; a
+// long press (or a tap in the exploded / x-ray / clay / blueprint views, where
+// you are taking the car apart) opens the part inspector instead.
+const OPENING = ['doorL', 'doorR', 'hood', 'trunk'];
+const LONG_PRESS_MS = 450;
+canvas.addEventListener('pointerdown', (e) => (downAt = [e.clientX, e.clientY, performance.now()]));
 canvas.addEventListener('pointerup', (e) => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
+  const long = performance.now() - downAt[2] > LONG_PRESS_MS;
+  downAt = null;
   if (inspector.solo) return; // solo view: only the part is on screen, taps just orbit
+  const part = pick(e);
+  const key = part && OPENING.find((k) => car.anchors[k] === part);
+  const plain = state.get('renderMode') === 'realistic' && state.get('explode') < 0.05;
+  if (key && plain && !long && car.model.openable?.has(key)) {
+    state.set(key, state.get(key) > 0.5 ? 0 : 1);
+    if (selection) bus.emit('part:select', null);
+    return;
+  }
+  bus.emit('part:select', part ? { id: part.userData.partId, object: part } : null);
+});
+canvas.addEventListener('contextmenu', (e) => e.preventDefault()); // long press on touch
+function pick(e) {
   const r = canvas.getBoundingClientRect();
   pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
   const hit = raycaster.intersectObject(car.anchors.root, true).find((h) => shown(h.object) && h.object.material?.visible !== false);
-  const part = hit ? parts.resolve(hit.object) : null;
-  bus.emit('part:select', part ? { id: part.userData.partId, object: part } : null);
-});
+  return hit ? parts.resolve(hit.object) : null;
+}
 /** visible on screen: the object and every ancestor (hidden layers are still raycastable) */
 function shown(o) {
   for (; o; o = o.parent) if (!o.visible) return false;
@@ -232,7 +250,10 @@ bus.on('car:loaded', (info) => {
   // only offer the panels this model can open
   for (const k of ['doorL', 'doorR', 'hood', 'trunk']) {
     const row = document.querySelector(`.panel .row[data-key="${k}"]`);
-    if (row) row.hidden = !car.model.openable?.has(k);
+    if (!row) continue;
+    row.hidden = !car.model.openable?.has(k);
+    const text = row.querySelector('.text');
+    if (text && car.model.labels?.[k]) text.textContent = car.model.labels[k];
   }
   loaderEl.classList.add('done');
   invalidate();

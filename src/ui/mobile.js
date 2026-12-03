@@ -217,7 +217,7 @@ export function createMobileUI(app, { audio, setView, carModel }) {
 
   // ---------- touch hint, once ----------
   const hint = document.querySelector('.hint');
-  hint.textContent = 'Drag to orbit · Pinch to zoom · Tap a part for info · Swipe from the left edge for cars';
+  hint.textContent = 'Drag to orbit · Pinch to zoom · Tap a door or lid to open it · Hold a part for info · Swipe from the left edge for cars';
   bus.on('car:loaded', () => setTimeout(() => hint.classList.add('gone'), 5000));
 
   // ---------- double-tap the scene: back to the framed view ----------

@@ -4,6 +4,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { carVariant } from '../core/device.js';
 import { PARTS } from '../data/parts.js';
 import { VIEWS } from '../core/cameraRig.js';
+import { cutPanels } from './panels.js';
 
 /**
  * REAL CAR MODEL — owner: body/integration thread.
@@ -25,7 +26,11 @@ import { VIEWS } from '../core/cameraRig.js';
  *   wheels      { FL, FR, RL, RR: group } spinning parts (tyre, rim, disc), moved
  *               into the corner spin groups; the corners move to the real centres
  *   brakes      { FL, ...: group } calipers: steer with the wheel but do not spin
- *   pivots      { doorL|doorR|hood|trunk: { group, hinge: 'front'|'rear'|[x,y,z] } }
+ *   pivots      { doorL|doorR|hood|trunk: { group?, hinge: 'front'|'rear'|[x,y,z],
+ *               style?, axis?, angle?, cut? } } opening panels. `cut` outlines a
+ *               panel that the bake left welded to the body (src/car/panels.js);
+ *               `style` is how a door opens: swing (default), scissor, butterfly,
+ *               dihedral or gullwing (see PANEL_STYLES).
  *   steeringWheel { group, axis?: [x,y,z] } (axis found from the rim if omitted)
  *   driverEye   [x, y, z] cabin camera (default: behind and above the wheel hub)
  *
@@ -52,6 +57,7 @@ export function createModel(ctx) {
 
   const lamps = createLamps(ctx);
   ctx.carModel = { ready: null, info: null };
+  const panels = {}; // key -> { style, hinge, axis (car space), angle } for animations.js
 
   // Level of detail: a light copy (car-lite.glb) loads first and is drawn while
   // the camera or the car moves; the full-detail car.glb takes over whenever
@@ -124,6 +130,11 @@ export function createModel(ctx) {
   };
 
   function install(model, rt, lod) {
+    // doors and lids welded into the body mesh: cut them out first (panels.js).
+    // The light copy is cut loosely: it only shows while the camera moves.
+    const t0 = performance.now();
+    const cut = cutPanels(model, rt.pivots, { loose: lod === 'lite' });
+    if (cut) console.info(`[car] ${lod}: ${cut} panel pieces cut in ${Math.round(performance.now() - t0)} ms`);
     const byName = new Map();
     model.traverse((o) => {
       if (!o.isMesh) return;
@@ -207,8 +218,8 @@ export function createModel(ctx) {
     // below. Give painted panel meshes a dark inner side (same geometry).
     // Pushed back in depth so it never fights with a panel's own inner faces.
     Object.assign(M.paintInner, { polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 4 });
-    for (const p of Object.values(rt.pivots ?? {})) {
-      const node = model.getObjectByName(p.group);
+    for (const [key, p] of Object.entries(rt.pivots ?? {})) {
+      const node = model.getObjectByName(p.group ?? key);
       const add = [];
       node?.traverse((o) => o.isMesh && o.material === M.paint && add.push(o));
       for (const o of add) {
@@ -222,33 +233,33 @@ export function createModel(ctx) {
     const openable = new Set();
     for (const [key, p] of Object.entries(rt.pivots ?? {})) {
       const pivot = anchors[key];
-      const node = model.getObjectByName(p.group);
+      const node = model.getObjectByName(p.group ?? key);
       if (!pivot || !node) continue;
       if (!first) {
         // the hinge is already placed; the panel must be closed while we attach
         const q = pivot.quaternion.clone();
-        const r = pivot.rotation.clone();
         pivot.quaternion.identity();
         pivot.updateMatrixWorld(true);
         pivot.attach(node);
         pivot.quaternion.copy(q);
-        pivot.rotation.copy(r);
         openable.add(key);
         continue;
       }
       box.setFromObject(node);
-      if (Array.isArray(p.hinge)) pivot.position.fromArray(p.hinge);
-      else if (key === 'hood' || key === 'trunk') {
-        pivot.position.set(p.hinge === 'front' ? box.max.x : box.min.x, box.max.y, 0);
-      } else {
-        const outer = key === 'doorL' ? box.min.z : box.max.z;
-        pivot.position.set(p.hinge === 'rear' ? box.min.x : box.max.x - 0.04, (box.min.y + box.max.y) / 2, outer * 0.97);
-      }
+      const motion = panelMotion(key, p, box);
+      pivot.position.copy(motion.hinge);
+      pivot.quaternion.identity();
       pivot.updateMatrixWorld(true);
       pivot.attach(node);
+      motion.axis = openAxis(motion, box);
+      panels[key] = motion;
       openable.add(key);
     }
-    if (first) ctx.carModel.openable = openable;
+    if (first) {
+      ctx.carModel.openable = openable;
+      ctx.carModel.panels = panels;
+      ctx.carModel.labels = panelLabels(ctx.carModel.info, rt);
+    }
 
     // ---- steering wheel (animations.js turns a group named steeringWheel about local X) ----
     const sw = rt.steeringWheel && model.getObjectByName(rt.steeringWheel.group);
@@ -338,6 +349,90 @@ export function createModel(ctx) {
 }
 
 // ---------------------------------------------------------------------------
+
+/**
+ * How each kind of door opens: the hinge axis direction (magnitudes per car
+ * axis; the signs are solved per panel so it rises and moves outwards), how far
+ * it turns, and where the hinge sits on the panel's bounds.
+ *   swing      ordinary door: near-vertical axis at the front edge
+ *   scissor    Lamborghini: turns up about a sideways axis at the front
+ *   butterfly  McLaren, LaFerrari, Nevera: up and out about an axis along the A-pillar
+ *   dihedral   Koenigsegg: swings out and rotates up to stand by the front wing
+ *   gullwing   hinged along the roof line
+ *   lid        bonnet / boot / engine cover: sideways axis at the hinge edge
+ */
+const PANEL_STYLES = {
+  swing: { axis: [0, 1, 0.06], angle: 66, want: [0, 0, 1] },
+  scissor: { axis: [0, 0.12, 1], angle: 78, want: [0, 1, 0.15] },
+  butterfly: { axis: [0.28, 0.5, 1], angle: 72, want: [0, 1, 0.6] },
+  dihedral: { axis: [0.25, 1, 0.95], angle: 92, want: [0, 1, 0.8] },
+  gullwing: { axis: [1, 0, 0], angle: 75, want: [0, 1, 0.5] },
+  lid: { axis: [0, 0, 1], angle: 57, want: [0, 1, 0] },
+};
+
+function panelMotion(key, p, box) {
+  const door = key === 'doorL' || key === 'doorR';
+  const style = door ? p.style ?? 'swing' : 'lid';
+  const def = PANEL_STYLES[style] ?? PANEL_STYLES.swing;
+  const out = key === 'doorL' ? -1 : 1; // left door is on −Z
+  const outer = out < 0 ? box.min.z : box.max.z;
+  const h = box.max.y - box.min.y;
+  const hinge = new THREE.Vector3();
+  if (Array.isArray(p.hinge)) hinge.fromArray(p.hinge);
+  else if (!door) hinge.set(p.hinge === 'front' ? box.max.x : box.min.x, box.max.y, 0);
+  else if (style === 'gullwing') hinge.set((box.min.x + box.max.x) / 2, box.max.y, out < 0 ? box.max.z : box.min.z);
+  else {
+    const front = p.hinge === 'rear' ? box.min.x : box.max.x - 0.04;
+    const y = { swing: 0.5, scissor: 0.4, butterfly: 0.85, dihedral: 0.35 }[style] ?? 0.5;
+    hinge.set(front, box.min.y + h * y, outer * 0.97);
+  }
+  const want = new THREE.Vector3(...def.want);
+  want.z *= out;
+  if (key === 'trunk' || key === 'hood') want.set(0, 1, 0);
+  return {
+    style,
+    hinge,
+    raw: new THREE.Vector3(...(p.axis ?? def.axis)),
+    want,
+    angle: THREE.MathUtils.degToRad(p.angle ?? (key === 'trunk' ? 60 : def.angle)),
+  };
+}
+
+/** Pick the signs of the axis so the panel's centre moves where `want` points. */
+function openAxis(m, box) {
+  const c = box.getCenter(new THREE.Vector3()).sub(m.hinge);
+  let best = null;
+  let bestScore = -Infinity;
+  const q = new THREE.Quaternion();
+  for (const sx of [1, -1]) {
+    for (const sy of [1, -1]) {
+      for (const sz of [1, -1]) {
+        const a = new THREE.Vector3(m.raw.x * sx, m.raw.y * sy, m.raw.z * sz).normalize();
+        q.setFromAxisAngle(a, m.angle);
+        const score = c.clone().applyQuaternion(q).sub(c).dot(m.want);
+        if (score > bestScore + 1e-6) {
+          bestScore = score;
+          best = a;
+        }
+      }
+    }
+  }
+  return best;
+}
+
+/** What to call the lids: a mid-engined car's front lid is a frunk, its rear one the engine cover. */
+function panelLabels(info, rt) {
+  const layout = info?.specs?.layout ?? '';
+  const engineBehind = /^(mid|rear)/i.test(layout);
+  const electric = /electric/i.test(layout);
+  return {
+    doorL: 'Left door',
+    doorR: 'Right door',
+    hood: engineBehind || electric ? 'Frunk' : 'Hood',
+    trunk: engineBehind ? 'Engine cover' : 'Trunk',
+    ...(rt.labels ?? {}),
+  };
+}
 
 /**
  * Steering column axis = the direction in which the wheel rim is thinnest: the
