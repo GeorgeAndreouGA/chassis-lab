@@ -23,6 +23,12 @@ export class PartRegistry {
     return object;
   }
 
+  /** Forgets a part (when a car's mechanical layer is rebuilt). */
+  unregister(object) {
+    const i = this.items.indexOf(object);
+    if (i >= 0) this.items.splice(i, 1);
+  }
+
   /** Walks up from a hit object to the registered part root, or null. */
   resolve(object) {
     let o = object;

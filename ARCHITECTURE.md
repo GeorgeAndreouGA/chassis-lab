@@ -80,10 +80,13 @@ and emits `car:loaded` (the manifest entry) on `ctx.bus`. On load it:
 - drives its lamp materials from the lights state (emissive only).
 
 `ctx.carModel` = `{ ready, info, factoryWheels, openable, wheelRadius }`. The
-procedural mechanical layer is hidden in the plain realistic view (it is a generic
-package that would poke through a real body) and shows in x-ray, clay, blueprint
-and the exploded view. `DIM` in `dimensions.js` still describes that generic
-package; per-car engineering layers are future work.
+procedural mechanical layer is hidden in the plain realistic view and shows in
+x-ray, clay, blueprint and the exploded view. It is built per car after the model
+loads (`car/mechanical.js` listens for `car:loaded`, measures the real wheel centres
+and body, then builds from `src/data/powertrains.js`; it emits `mechanical:built`).
+**Adding a car = adding its powertrain entry** too (engine type, bore/stroke, layout,
+gearbox position, drive, suspension, brakes); without one it gets a generic
+front-engine inline-4. `DIM` in `dimensions.js` is only the fallback package.
 
 Licences: only CC0, CC-BY and CC-BY-SA models (the fetch script enforces it).
 Logos and badges are dropped at bake time. Every model is credited in the app

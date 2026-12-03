@@ -1,113 +1,167 @@
 import * as THREE from 'three';
-import { DIM } from '../dimensions.js';
-import { Batch, cyl, rbox, box, sphere, rod, pipe, lathe, extrude, belt, orient, at, xform } from './build.js';
+import { Batch, cyl, rbox, box, sphere, rod, pipe, lathe, extrude, belt, at, xform } from './build.js';
+import { toCar } from './layout.js';
 
 /**
- * Longitudinal turbocharged inline-4 (2.0 L, 86 × 86 mm) with DOHC head, plus the
- * cooling pack and charge-air system in front of it.
+ * Parametric engine: builds THIS car's engine from its spec (src/data/powertrains.js
+ * via layout.js): flat-6, inline-4/6, V6, V8 (cross- or flat-plane), V10, V12, W16
+ * (two narrow-angle VR8 banks) with the right bore, stroke, bank angle, crank throws,
+ * valvetrain (DOHC / SOHC / pushrod), induction (NA, 1/2/4 turbos, supercharger,
+ * individual throttle bodies), wet or dry sump, water or air cooling; or a twin-rotor
+ * Wankel.
  *
- * Engine frame: crank axis along X at y = CRANK_Y, z = 0, block centred on
- * DIM.engineX. Cylinder 1 is at the front (+X).
+ * Everything is built in the ENGINE-LOCAL frame (layout.js): crank along X, timing
+ * end +X, flywheel end −X. Parts go into `kit.frame`, which layout places in the car.
+ * Cylinder banks are built along their own +Y and rotated about X by the bank angle.
+ *
+ * Returns the animation handles used by poseEngine().
  */
-export const CRANK_Y = 0.42;
-export const STROKE_R = 0.043; // crank throw (half the 86 mm stroke)
-export const ROD_L = 0.13; // conrod centre-to-centre
-const PITCH = 0.095; // bore spacing
-const EX = DIM.engineX;
-const DECK_Y = 0.63;
-const HEAD_TOP = 0.72;
-const CAM_Y = 0.745;
-const CAM_Z = 0.055;
-const FRONT_X = EX + 0.21; // front face of the block
-const REAR_X = EX - 0.21;
-/** Cylinder x positions, cylinder 1 first (front). */
-export const CYL_X = [1.5, 0.5, -0.5, -1.5].map((k) => EX + k * PITCH);
-/** Crank-pin phase per cylinder (1 & 4 together, 2 & 3 opposite). Firing 1-3-4-2. */
-export const CYL_PHASE = [0, Math.PI, Math.PI, 0];
+export function buildEngine(kit, L) {
+  if (L.eng.kind === 'rotary') return buildRotary(kit, L);
+  const { M, seg, frame } = kit;
+  const part = (id, explode, delay, build) => kit.part(id, explode, delay, build, frame);
+  const eng = L.eng;
+  const e = L.spec.engine;
+  const anim = { eng, cams: [], pulleys: [], turbos: [] };
+  const H = eng.len / 2;
+  const FRONT = H;
+  const REAR = -H;
+  const V = eng.banks.length > 1;
+  const flat = e.kind === 'flat';
+  const vr = e.kind === 'w';
+  const blockW = (vr ? eng.bore * 1.5 : eng.bore) + 0.042;
+  const top = eng.deckH + eng.headH;
+  const coverMat = kit.coverMat;
+  const rearEnd = -L.f * H; // engine-local x at the car's rear end of the engine
+  const toRear = -L.f; // engine-local x direction pointing to the back of the car
 
-export function buildEngine({ M, seg, part }) {
-  const anim = {};
+  // bank helpers: (x, y', z') in a bank's own frame → engine-local
+  const rot = (b, [x, y, z]) => {
+    const c = Math.cos(b.a);
+    const s = Math.sin(b.a);
+    return [x, y * c - z * s, y * s + z * c];
+  };
+  const inner = (b) => (V ? -Math.sign(b.a) : -1); // intake side (z' sign)
+  const bankX = (b) => [b.x0 - eng.bore / 2 - 0.022, b.x0 + (eng.nb - 1) * eng.step + eng.bore / 2 + 0.022];
+  const crankcaseW = flat ? 0.25 : V ? Math.max(0.26, 2 * Math.sin(Math.abs(eng.banks[1].a)) * 0.16 + 0.16) : 0.24;
+  const ccTop = flat ? 0.13 : 0.075;
+  const ccBot = flat ? -0.13 : -0.085;
 
   // ---------------- engine block ----------------
-  part('engine-block', [0, 0.3, 0], 0.25, (g) => {
+  part('engine-block', [0, 0.32, 0], 0.25, (g) => {
     const b = new Batch();
-    const profile = [[-0.17, 0.36], [0.17, 0.36], [0.17, 0.47], [0.135, DECK_Y], [-0.135, DECK_Y], [-0.17, 0.47]];
-    const main = extrude(profile, FRONT_X - REAR_X, 0.006);
-    main.rotateY(Math.PI / 2).translate(REAR_X, 0, 0);
-    b.add(M.castIron, main);
-    // bulkhead ribs and water-jacket bulges
-    for (let i = 0; i < 5; i++) {
-      const x = REAR_X + 0.02 + i * PITCH;
-      for (const s of [1, -1]) b.add(M.castIron, rbox(0.014, 0.1, 0.02, [x, 0.415, s * 0.175], 0.004));
+    // crankcase / lower block
+    b.add(M.aluminium, rbox(eng.len - 0.02, ccTop - ccBot, crankcaseW, [0, (ccTop + ccBot) / 2, 0], 0.02, 2));
+    for (const bk of eng.banks) {
+      const [x0, x1] = bankX(bk);
+      const yb = flat ? 0.1 : 0.06;
+      if (eng.air) {
+        // air-cooled: individual finned barrels instead of a water-jacketed block
+        for (const c of eng.cyls.filter((c) => eng.banks[c.bank] === bk)) {
+          const r0 = eng.bore / 2 + 0.006;
+          const prof = [[0, yb]];
+          for (let y = yb; y < eng.deckH - 0.008; y += 0.011) prof.push([r0, y], [r0 + 0.026, y + 0.002], [r0 + 0.026, y + 0.006], [r0, y + 0.008]);
+          prof.push([r0, eng.deckH], [0, eng.deckH]);
+          b.add(M.castIron, lathe(prof, seg(20), 'y', [c.x, 0, 0]).rotateX(bk.a));
+        }
+      } else {
+        b.add(M.aluminium, rbox(x1 - x0, eng.deckH - yb, blockW, [(x0 + x1) / 2, (eng.deckH + yb) / 2, 0], 0.012).rotateX(bk.a));
+        // water-jacket bulges + head-bolt bosses on both sides
+        for (const sz of [1, -1]) {
+          b.add(M.aluminium, rbox(x1 - x0 - 0.04, (eng.deckH - yb) * 0.5, 0.02, [(x0 + x1) / 2, eng.deckH * 0.72, sz * (blockW / 2 + 0.006)], 0.008).rotateX(bk.a));
+          for (let i = 0; i <= eng.nb; i++) {
+            const x = bk.x0 - eng.step / 2 + i * eng.step;
+            b.add(M.aluminium, cyl(0.009, (eng.deckH - yb) * 0.85, 8, 'y', [x, (eng.deckH + yb) / 2, sz * (blockW / 2 + 0.004)]).rotateX(bk.a));
+          }
+        }
+      }
+      // bores visible on the deck once the head is lifted
+      for (const c of eng.cyls.filter((c) => eng.banks[c.bank] === bk)) {
+        const bore = new THREE.CircleGeometry(eng.bore / 2, seg(28)).rotateX(-Math.PI / 2);
+        b.add(M.darkMetal, at(bore, c.x, eng.deckH + 0.0008, c.dz).rotateX(bk.a));
+      }
     }
-    for (const s of [1, -1]) b.add(M.castIron, rbox(0.4, 0.1, 0.03, [EX, 0.56, s * 0.142], 0.012));
-    // cylinder bores visible on the deck once the head is lifted
-    for (const x of CYL_X) {
-      const bore = new THREE.CircleGeometry(0.043, seg(28)).rotateX(-Math.PI / 2);
-      b.add(M.darkMetal, at(bore, x, DECK_Y + 0.0008, 0));
+    if (!flat && !eng.air) {
+      // ribbed main-bearing bulkheads on the crankcase sides
+      for (let i = 0; i < 6; i++) {
+        const x = REAR + 0.04 + (i * (eng.len - 0.08)) / 5;
+        for (const s of [1, -1]) b.add(M.aluminium, rbox(0.014, ccTop - ccBot, 0.02, [x, (ccTop + ccBot) / 2, s * (crankcaseW / 2 + 0.004)], 0.004));
+      }
     }
-    // oil filter (left side) and dipstick tube
-    b.add(M.darkMetal, xform(cyl(0.037, 0.09, seg(20), 'y'), { p: [EX + 0.05, 0.43, -0.215], r: [0.5, 0, 0] }));
-    b.add(M.darkMetal, rod([EX - 0.12, 0.45, -0.17], [EX - 0.12, 0.72, -0.2], 0.005, 6));
-    b.add(M.darkMetal, sphere(0.011, [EX - 0.12, 0.725, -0.2], 10));
-    // starter motor (right rear)
-    b.add(M.darkMetal, cyl(0.04, 0.13, seg(18), 'x', [REAR_X - 0.03, 0.39, 0.19]));
+    // oil filter and starter motor
+    b.add(M.darkMetal, xform(cyl(0.037, 0.09, seg(20), 'y'), { p: [FRONT - 0.12, ccBot + 0.02, -(crankcaseW / 2 + 0.05)], r: [0.5, 0, 0] }));
+    b.add(M.darkMetal, cyl(0.04, 0.13, seg(18), 'x', [REAR + 0.02, ccBot + 0.03, crankcaseW / 2 + 0.03]));
     b.build('engine-block', g);
   });
 
-  // ---------------- oil pan ----------------
-  part('oil-pan', [0, -0.12, 0], 0.3, (g) => {
+  // ---------------- oil pan / dry sump ----------------
+  part('oil-pan', [0, -0.16, 0], 0.3, (g) => {
     const b = new Batch();
-    b.add(M.aluminium, rbox(0.42, 0.018, 0.34, [EX, 0.36, 0], 0.006));
-    b.add(M.aluminium, rbox(0.22, 0.13, 0.26, [EX + 0.08, 0.3, 0], 0.025)); // deep sump at the front
-    b.add(M.aluminium, rbox(0.22, 0.07, 0.3, [EX - 0.1, 0.33, 0], 0.02));
-    for (let i = 0; i < 6; i++) b.add(M.aluminium, box(0.004, 0.06, 0.24, [EX + 0.0 + i * 0.032, 0.27, 0])); // cooling fins
-    b.add(M.aluminium, cyl(0.012, 0.01, 8, 'y', [EX + 0.1, 0.231, 0.05]));
+    const panW = Math.min(crankcaseW, 0.3);
+    if (e.sump === 'dry') {
+      // shallow scavenge pan + external pump + separate oil tank
+      b.add(M.aluminium, rbox(eng.len - 0.06, 0.05, panW, [0, ccBot - 0.025, 0], 0.012));
+      for (let i = 0; i < 8; i++) b.add(M.aluminium, box(0.004, 0.025, panW - 0.04, [REAR + 0.06 + (i * (eng.len - 0.12)) / 7, ccBot - 0.06, 0]));
+      b.add(M.aluminium, cyl(0.035, 0.24, seg(16), 'x', [0.02, ccBot - 0.01, -(panW / 2 + 0.04)])); // scavenge pump stack
+      const tz = -(eng.width / 2 + 0.07);
+      b.add(M.aluminium, lathe([[0, -0.13], [0.06, -0.13], [0.07, -0.11], [0.07, 0.11], [0.06, 0.13], [0, 0.13]], seg(22), 'y', [rearEnd + toRear * -0.12, 0.08, tz], true));
+      b.add(M.hose, pipe([[rearEnd + toRear * -0.12, -0.05, tz], [0, ccBot - 0.02, -(panW / 2 + 0.04)]], 0.012, seg(8), 10));
+    } else {
+      const deep = 0.14;
+      b.add(M.aluminium, rbox(eng.len - 0.06, 0.02, panW + 0.02, [0, ccBot - 0.01, 0], 0.006));
+      b.add(M.aluminium, rbox(eng.len * 0.5, deep, panW - 0.02, [L.f > 0 ? 0.15 * eng.len : -0.15 * eng.len, ccBot - deep / 2, 0], 0.025));
+      b.add(M.aluminium, rbox(eng.len * 0.45, deep * 0.5, panW, [L.f > 0 ? -0.22 * eng.len : 0.22 * eng.len, ccBot - deep / 4, 0], 0.02));
+      for (let i = 0; i < 6; i++) b.add(M.aluminium, box(0.004, deep * 0.6, panW - 0.06, [-0.1 + i * 0.03, ccBot - deep * 0.6, 0]));
+    }
     b.build('oil-pan', g);
   });
 
-  // ---------------- crankshaft (rotates about X) ----------------
-  part('crankshaft', [0, -0.05, 0], 0.32, (g) => {
+  // ---------------- crankshaft ----------------
+  part('crankshaft', [0, -0.06, 0], 0.32, (g) => {
     const pivot = new THREE.Group();
-    pivot.position.set(EX, CRANK_Y, 0);
     const b = new Batch();
-    // main journals at the 5 bulkheads
-    for (let i = 0; i < 5; i++) b.add(M.steel, cyl(0.026, 0.026, seg(18), 'x', [-0.19 + i * PITCH, 0, 0]));
-    CYL_X.forEach((cx, i) => {
-      const x = cx - EX;
-      const ph = CYL_PHASE[i];
-      const py = Math.cos(ph) * STROKE_R;
-      b.add(M.steel, cyl(0.023, 0.042, seg(18), 'x', [x, py, 0])); // crank pin
+    const r = eng.r;
+    // main journals between the throws
+    const xs = eng.pins.map((p) => p.x).sort((a, c) => a - c);
+    const mains = [xs[0] - eng.step / 2];
+    for (let i = 1; i < xs.length; i++) if (xs[i] - xs[i - 1] > 0.03) mains.push((xs[i] + xs[i - 1]) / 2);
+    mains.push(xs[xs.length - 1] + eng.step / 2);
+    for (const x of mains) b.add(M.steel, cyl(0.03, 0.026, seg(18), 'x', [x, 0, 0]));
+    for (const p of eng.pins) {
+      const w = p.w === 2 ? 0.052 : 0.026;
+      b.add(M.steel, cyl(0.024, w, seg(16), 'x', [p.x, Math.cos(p.phase) * r, Math.sin(p.phase) * r]));
       for (const s of [-1, 1]) {
-        const wx = x + s * 0.027;
-        const web = rbox(0.013, 0.1, 0.07, [wx, 0, 0], 0.01);
-        web.translate(0, Math.cos(ph) * 0.02, 0);
-        b.add(M.steel, web);
+        const wx = p.x + s * (w / 2 + 0.007);
+        b.add(M.steel, rbox(0.013, r + 0.06, 0.07, [wx, r / 2, 0], 0.01).rotateX(p.phase));
         // counterweight opposite the pin
-        const cw = new THREE.CylinderGeometry(0.07, 0.07, 0.013, seg(20), 1, false, ph === 0 ? 0 : Math.PI, Math.PI);
-        b.add(M.steel, at(orient(cw, 'x'), wx, 0, 0));
+        b.add(M.steel, rbox(0.013, 0.05, 0.13, [wx, -0.045, 0], 0.02).rotateX(p.phase));
       }
-    });
-    b.add(M.steel, cyl(0.02, 0.12, seg(16), 'x', [0.26, 0, 0])); // nose (timing sprocket + pulley)
-    b.add(M.steel, cyl(0.03, 0.02, seg(16), 'x', [0.24, 0, 0], 0.03)); // timing sprocket
-    b.add(M.steel, cyl(0.05, 0.02, seg(20), 'x', [-0.215, 0, 0])); // flywheel flange
+    }
+    b.add(M.steel, cyl(0.022, 0.12, seg(16), 'x', [FRONT + 0.03, 0, 0])); // nose: timing sprocket + damper
+    b.add(M.steel, cyl(0.05, 0.02, seg(20), 'x', [REAR - 0.005, 0, 0])); // flywheel flange
     b.build('crankshaft', pivot);
     g.add(pivot);
     anim.crank = pivot;
   });
 
-  // ---------------- pistons + connecting rods (instanced, animated) ----------------
-  part('pistons', [0, 0.12, 0], 0.3, (g) => {
-    const pistonGeo = lathe([[0, -0.024], [0.04, -0.024], [0.042, -0.018], [0.042, 0.004], [0.039, 0.006], [0.042, 0.008], [0.042, 0.013], [0.039, 0.015], [0.042, 0.017], [0.042, 0.022], [0.039, 0.024], [0.042, 0.026], [0.042, 0.03], [0.04, 0.036], [0, 0.036]], seg(28));
-    const pistons = new THREE.InstancedMesh(pistonGeo, M.aluminium, 4);
+  // ---------------- pistons + rods (instanced, slider-crank) ----------------
+  part('pistons', [0, 0.14, 0], 0.3, (g) => {
+    const R = eng.bore / 2 - 0.0005;
+    const pc = eng.pc;
+    const k = R / 0.042;
+    const prof = [[0, -0.024], [0.04, -0.024], [0.042, -0.018], [0.042, 0.004], [0.039, 0.006], [0.042, 0.008], [0.042, 0.013], [0.039, 0.015], [0.042, 0.017], [0.042, 0.022], [0.039, 0.024], [0.042, 0.026], [0.042, 0.03], [0.04, 0.036], [0, 0.036]]
+      .map(([rr, h]) => [rr * k, h < 0 ? h * k : (h / 0.036) * pc]);
+    const pistonGeo = lathe(prof, seg(26));
     const rb = new Batch();
     rb.add(M.steel,
-      cyl(0.03, 0.024, seg(18), 'x', [0, 0, 0]),
-      rbox(0.016, ROD_L - 0.03, 0.022, [0, ROD_L / 2, 0], 0.005),
-      cyl(0.016, 0.022, seg(14), 'x', [0, ROD_L, 0]),
+      cyl(0.03, 0.022, seg(16), 'x', [0, 0, 0]),
+      rbox(0.016, eng.rodL - 0.03, 0.022, [0, eng.rodL / 2, 0], 0.005),
+      cyl(0.016, 0.022, seg(12), 'x', [0, eng.rodL, 0]),
     );
     const rodGeo = rb.build('rod').children[0].geometry;
-    const rods = new THREE.InstancedMesh(rodGeo, M.steel, 4);
+    const n = eng.cyls.length;
+    const pistons = new THREE.InstancedMesh(pistonGeo, M.aluminium, n);
+    const rods = new THREE.InstancedMesh(rodGeo, M.steel, n);
     for (const m of [pistons, rods]) {
       m.frustumCulled = false;
       m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -118,271 +172,556 @@ export function buildEngine({ M, seg, part }) {
     anim.pistons = { pistons, rods };
   });
 
-  // ---------------- cylinder head ----------------
+  // ---------------- cylinder heads ----------------
   part('cylinder-head', [0, 0.55, 0], 0.2, (g) => {
     const b = new Batch();
-    b.add(M.steel, box(0.43, 0.004, 0.27, [EX, DECK_Y + 0.002, 0])); // head gasket
-    b.add(M.aluminium, rbox(0.44, HEAD_TOP - DECK_Y, 0.28, [EX, (DECK_Y + HEAD_TOP) / 2 + 0.002, 0], 0.012));
-    // ports: exhaust right (+Z), intake left (-Z)
-    for (const x of CYL_X) {
-      b.add(M.aluminium, rbox(0.06, 0.04, 0.03, [x, 0.675, 0.15], 0.008));
-      b.add(M.aluminium, rbox(0.06, 0.045, 0.03, [x, 0.675, -0.15], 0.008));
-      // valve buckets under the cams (2 intake + 2 exhaust)
-      for (const dx of [-0.018, 0.018]) for (const z of [CAM_Z, -CAM_Z]) b.add(M.steel, cyl(0.0135, 0.014, seg(14), 'y', [x + dx, HEAD_TOP + 0.007, z]));
+    for (const bk of eng.banks) {
+      const [x0, x1] = bankX(bk);
+      const si = inner(bk);
+      b.add(M.steel, box(x1 - x0, 0.004, blockW, [(x0 + x1) / 2, eng.deckH + 0.002, 0]).rotateX(bk.a)); // gasket
+      b.add(eng.air ? M.castIron : M.aluminium, rbox(x1 - x0 + 0.006, eng.headH, blockW + 0.02, [(x0 + x1) / 2, eng.deckH + eng.headH / 2 + 0.003, 0], 0.012).rotateX(bk.a));
+      for (const c of eng.cyls.filter((c) => eng.banks[c.bank] === bk)) {
+        const py = eng.deckH + eng.headH * 0.42;
+        b.add(M.aluminium, rbox(eng.bore * 0.6, 0.04, 0.03, [c.x, py, si * (blockW / 2 + 0.018)], 0.008).rotateX(bk.a)); // intake port
+        b.add(M.aluminium, rbox(eng.bore * 0.6, 0.04, 0.03, [c.x, py, -si * (blockW / 2 + 0.018)], 0.008).rotateX(bk.a)); // exhaust port
+        if (eng.air) {
+          for (let i = 0; i < 4; i++) b.add(M.castIron, box(eng.bore + 0.02, 0.004, blockW + 0.05, [c.x, eng.deckH + 0.015 + i * 0.018, 0]).rotateX(bk.a)); // head fins
+        }
+      }
+      if (eng.valvetrain === 'ohv') {
+        // pushrods from the cam in the V up to rocker arms
+        for (const c of eng.cyls.filter((c) => eng.banks[c.bank] === bk)) {
+          for (const dx of [-0.014, 0.014]) {
+            const a = rot(bk, [c.x + dx, eng.deckH + eng.headH * 0.9, si * eng.bore * 0.25]);
+            b.add(M.steel, rod([c.x + dx, 0.13, 0], a, 0.0035, 6));
+          }
+        }
+      }
     }
-    // cam bearing caps
-    for (let i = 0; i < 5; i++) {
-      for (const z of [CAM_Z, -CAM_Z]) b.add(M.aluminium, rbox(0.018, 0.03, 0.05, [REAR_X + 0.02 + i * PITCH, CAM_Y + 0.006, z], 0.006));
-    }
-    // thermostat housing at the front
-    b.add(M.aluminium, cyl(0.025, 0.05, seg(16), 'x', [FRONT_X + 0.01, 0.7, -0.07]));
     b.build('cylinder-head', g);
   });
 
-  // ---------------- camshafts (rotate at half crank speed) ----------------
-  part('camshafts', [0, 0.7, 0], 0.15, (g) => {
-    anim.cams = [];
-    for (const [z, offset] of [[CAM_Z, 0], [-CAM_Z, 1.9]]) {
+  // ---------------- camshafts (half crank speed) ----------------
+  part('camshafts', [0, 0.72, 0], 0.15, (g) => {
+    const shafts = [];
+    if (eng.valvetrain === 'ohv') shafts.push({ p: [0, 0.13, 0], len: eng.len - 0.04, cyls: eng.cyls, off: 0 });
+    else {
+      for (const bk of eng.banks) {
+        const [x0, x1] = bankX(bk);
+        const y = eng.deckH + eng.headH * 0.78;
+        const dz = vr ? eng.bore * 0.55 : eng.bore * 0.27;
+        const zs = eng.valvetrain === 'sohc' ? [0] : [dz, -dz];
+        zs.forEach((z, i) => shafts.push({ p: rot(bk, [(x0 + x1) / 2, y, z]), len: x1 - x0 - 0.01, cyls: eng.cyls.filter((c) => eng.banks[c.bank] === bk), off: i * 1.9 + bk.a }));
+      }
+    }
+    for (const s of shafts) {
       const pivot = new THREE.Group();
-      pivot.position.set(EX, CAM_Y, z);
+      pivot.position.fromArray(s.p);
       const b = new Batch();
-      b.add(M.steel, cyl(0.012, 0.44, seg(14), 'x', [0, 0, 0]));
-      CYL_X.forEach((cx, i) => {
-        // cam phase per cylinder for firing order 1-3-4-2 (crank 0, 540, 180, 360 deg)
-        const phase = [0, 3 * Math.PI / 2, Math.PI / 2, Math.PI][i];
-        for (const dx of [-0.018, 0.018]) {
-          const lobe = extrude(camLobe(0.017, 0.009, seg(24)), 0.011, 0.0);
-          lobe.translate(0, 0, -0.0055).rotateY(Math.PI / 2).rotateX(phase);
-          b.add(M.steel, at(lobe, cx - EX + dx, 0, 0));
+      b.add(M.steel, cyl(0.012, s.len, seg(12), 'x', [0, 0, 0]));
+      for (const c of s.cyls) {
+        for (const dx of eng.valvetrain === 'ohv' ? [-0.014, 0.014] : [-eng.bore * 0.2, eng.bore * 0.2]) {
+          const lobe = extrude(camLobe(0.017, 0.009, seg(20)), 0.011, 0);
+          lobe.translate(0, 0, -0.0055).rotateY(Math.PI / 2).rotateX(c.phase / 2);
+          b.add(M.steel, at(lobe, c.x + dx - s.p[0], 0, 0));
         }
-      });
-      b.add(M.steel, gear(0.045, 0.012, 30, seg, 0.24)); // timing sprocket
+      }
+      b.add(M.steel, gear(0.045, 0.012, 30, s.len / 2 + 0.02));
       b.build('camshaft', pivot);
-      pivot.userData.offset = offset;
+      pivot.userData.offset = s.off;
       g.add(pivot);
       anim.cams.push(pivot);
     }
   });
 
-  // ---------------- cam cover ----------------
-  part('cam-cover', [0, 0.85, 0], 0.12, (g) => {
+  // ---------------- cam covers (rocker covers) ----------------
+  part('cam-cover', [0, 0.88, 0], 0.12, (g) => {
     const b = new Batch();
-    b.add(M.darkMetal, rbox(0.42, 0.065, 0.26, [EX, HEAD_TOP + 0.04, 0], 0.025, 3));
-    // ribbed coil channel down the middle
-    b.add(M.darkMetal, rbox(0.4, 0.012, 0.075, [EX, HEAD_TOP + 0.075, 0], 0.005));
-    for (let i = 0; i < 9; i++) b.add(M.darkMetal, box(0.005, 0.004, 0.2, [REAR_X + 0.03 + i * 0.044, HEAD_TOP + 0.073, 0]));
-    b.add(M.darkMetal, cyl(0.022, 0.016, seg(16), 'y', [EX - 0.14, HEAD_TOP + 0.08, -0.085])); // oil filler cap
+    for (const bk of eng.banks) {
+      const [x0, x1] = bankX(bk);
+      const y = top + eng.coverH / 2;
+      b.add(coverMat, rbox(x1 - x0 - 0.01, eng.coverH, blockW * 0.94, [(x0 + x1) / 2, y, 0], 0.02, 3).rotateX(bk.a));
+      // ribs and a centre spine for the coils
+      b.add(coverMat, rbox(x1 - x0 - 0.04, 0.012, 0.06, [(x0 + x1) / 2, y + eng.coverH / 2, 0], 0.005).rotateX(bk.a));
+      const nr = Math.max(4, Math.round((x1 - x0) / 0.05));
+      for (let i = 0; i < nr; i++) b.add(coverMat, box(0.005, 0.004, blockW * 0.7, [x0 + 0.03 + (i * (x1 - x0 - 0.06)) / (nr - 1), y + eng.coverH / 2 - 0.002, 0]).rotateX(bk.a));
+    }
     b.build('cam-cover', g);
   });
 
-  // ---------------- ignition coils ----------------
-  part('ignition-coils', [0, 1.0, 0], 0.08, (g) => {
+  // ---------------- ignition coils / plug leads ----------------
+  part('ignition-coils', [0, 1.05, 0], 0.08, (g) => {
     const b = new Batch();
-    for (const x of CYL_X) {
-      b.add(M.blackPlastic, rbox(0.045, 0.03, 0.06, [x, HEAD_TOP + 0.097, 0], 0.008));
-      b.add(M.blackPlastic, cyl(0.011, 0.1, seg(10), 'y', [x, HEAD_TOP + 0.035, 0]));
-      b.add(M.blackPlastic, box(0.012, 0.012, 0.016, [x + 0.018, HEAD_TOP + 0.1, 0.02])); // connector
+    for (const c of eng.cyls) {
+      const bk = eng.banks[c.bank];
+      const y = top + eng.coverH;
+      b.add(M.blackPlastic, rbox(0.04, 0.028, 0.055, [c.x, y + 0.012, c.dz * 0.6], 0.008).rotateX(bk.a));
+      b.add(M.blackPlastic, cyl(0.01, eng.coverH + 0.04, seg(8), 'y', [c.x, top + 0.01, c.dz * 0.6]).rotateX(bk.a));
     }
     b.build('ignition-coils', g);
   });
 
-  // ---------------- timing chain + cover ----------------
-  part('timing-chain', [0.2, 0, 0], 0.22, (g) => {
+  // ---------------- timing drive + cover (timing end, +X) ----------------
+  const camPts = anim.cams.map((c) => ({ y: c.position.y, z: c.position.z, r: 0.047 }));
+  part('timing-chain', [0.25, 0, 0], 0.22, (g) => {
     const b = new Batch();
-    const chainX = FRONT_X + 0.03;
-    b.add(M.darkMetal, belt([
-      { y: CAM_Y, z: CAM_Z, r: 0.047 },
-      { y: CRANK_Y, z: 0, r: 0.033 },
-      { y: CAM_Y, z: -CAM_Z, r: 0.047 },
-    ], chainX, 0.012, 0.006, 12));
-    // tensioner guide
-    b.add(M.darkMetal, rbox(0.012, 0.2, 0.012, [chainX, 0.58, -0.085], 0.004));
+    const chainX = FRONT + 0.025;
+    // one chain per bank: crank sprocket + that bank's cams
+    const groups = eng.valvetrain === 'ohv' ? [[camPts[0]]] : eng.banks.map((bk) => camPts.filter((p) => Math.abs(Math.atan2(p.z, p.y) - bk.a) < 0.7));
+    for (const grp of groups) {
+      const pts = [{ y: 0, z: 0, r: 0.033 }, ...grp].filter(Boolean);
+      if (pts.length < 2) continue;
+      if (pts.length === 2) pts.push({ y: (pts[0].y + pts[1].y) / 2 + 0.03 * Math.sign(pts[1].z || 1), z: (pts[0].z + pts[1].z) / 2 - 0.04, r: 0.018 }); // guide
+      b.add(M.darkMetal, belt(hull(pts), chainX, 0.012, 0.006, 10));
+    }
     b.build('timing-chain', g);
   });
-  part('timing-cover', [0.3, 0.05, 0], 0.18, (g) => {
+  part('timing-cover', [0.36, 0.05, 0], 0.18, (g) => {
     const b = new Batch();
-    b.add(M.aluminium, rbox(0.035, 0.42, 0.25, [FRONT_X + 0.045, 0.565, 0], 0.03, 3));
-    b.add(M.aluminium, rbox(0.035, 0.2, 0.3, [FRONT_X + 0.045, 0.43, 0], 0.03, 3));
-    b.add(M.aluminium, cyl(0.05, 0.04, seg(20), 'x', [FRONT_X + 0.06, 0.58, 0])); // water pump boss
+    b.add(M.aluminium, rbox(0.035, ccTop - ccBot + 0.04, crankcaseW, [FRONT + 0.045, (ccTop + ccBot) / 2, 0], 0.03, 3));
+    for (const bk of eng.banks) {
+      b.add(M.aluminium, rbox(0.035, top - 0.05, blockW + 0.02, [FRONT + 0.045, (top + 0.05) / 2, 0], 0.03, 3).rotateX(bk.a));
+    }
+    b.add(M.aluminium, cyl(0.05, 0.04, seg(20), 'x', [FRONT + 0.06, flat ? 0.16 : 0.15, 0])); // water pump boss
     b.build('timing-cover', g);
   });
 
-  // ---------------- accessory drive (belt + pulleys) ----------------
-  const BX = FRONT_X + 0.1; // belt plane
+  // ---------------- accessory drive ----------------
+  const BX = FRONT + 0.11;
+  const wide = Math.min(0.24, crankcaseW / 2 + 0.07);
   const pulleys = [
-    { id: 'wp', y: 0.58, z: 0, r: 0.045 },
-    { id: 'ac', y: 0.38, z: 0.2, r: 0.05 },
-    { id: 'crank', y: CRANK_Y, z: 0, r: 0.075 },
-    { id: 'tens', y: 0.49, z: -0.12, r: 0.03 },
-    { id: 'alt', y: 0.61, z: -0.19, r: 0.03 },
+    { id: 'wp', y: 0.17, z: 0, r: 0.045 },
+    { id: 'ac', y: -0.02, z: wide, r: 0.05 },
+    { id: 'crank', y: 0, z: 0, r: 0.075 },
+    { id: 'tens', y: 0.08, z: -0.13, r: 0.03 },
+    { id: 'alt', y: 0.2, z: -wide + 0.03, r: 0.032 },
   ];
-  part('accessory-drive', [0.42, 0, 0], 0.2, (g) => {
+  part('accessory-drive', [0.48, 0, 0], 0.2, (g) => {
     const b = new Batch();
-    b.add(M.hose, belt(pulleys.map((p) => ({ ...p, r: p.r + 0.002 })), BX, 0.022, 0.005, 10));
+    b.add(M.hose, belt(hull(pulleys.map((p) => ({ ...p, r: p.r + 0.002 }))), BX, 0.022, 0.005, 10));
     b.build('belt', g);
-    anim.pulleys = [];
     for (const p of pulleys) {
       const pivot = new THREE.Group();
       pivot.position.set(BX, p.y, p.z);
       const pb = new Batch();
-      pb.add(M.steel, lathe([[0.008, -0.016], [p.r, -0.016], [p.r - 0.004, -0.012], [p.r, -0.008], [p.r - 0.004, -0.004], [p.r, 0.0], [p.r - 0.004, 0.004], [p.r, 0.008], [p.r - 0.004, 0.012], [p.r, 0.016], [0.008, 0.016]].map(([r, h]) => [r, h]), seg(28), 'x'));
-      // spokes / bolts so rotation reads
+      pb.add(M.steel, lathe([[0.008, -0.016], [p.r, -0.016], [p.r - 0.004, -0.01], [p.r, -0.004], [p.r - 0.004, 0.002], [p.r, 0.008], [p.r, 0.016], [0.008, 0.016]], seg(26), 'x'));
       const n = p.r > 0.04 ? 5 : 3;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
         pb.add(M.steel, cyl(p.r * 0.16, 0.036, 8, 'x', [0, Math.cos(a) * p.r * 0.55, Math.sin(a) * p.r * 0.55]));
       }
-      pb.add(M.steel, cyl(p.r * 0.22, 0.038, 10, 'x', [0, 0, 0]));
       pb.build(`pulley-${p.id}`, pivot);
       pivot.userData.ratio = 0.075 / p.r;
       g.add(pivot);
       anim.pulleys.push(pivot);
     }
   });
-
-  // ---------------- alternator + A/C compressor ----------------
-  part('alternator', [0.1, 0.2, -0.3], 0.18, (g) => {
+  part('alternator', [0.12, 0.22, -0.3], 0.18, (g) => {
     const b = new Batch();
-    b.add(M.aluminium, cyl(0.065, 0.11, seg(24), 'x', [FRONT_X + 0.005, 0.61, -0.19]));
+    const al = pulleys.find((p) => p.id === 'alt');
+    const ac = pulleys.find((p) => p.id === 'ac');
+    b.add(M.aluminium, cyl(0.062, 0.11, seg(22), 'x', [FRONT + 0.01, al.y, al.z]));
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2;
-      b.add(M.aluminium, box(0.1, 0.006, 0.01, [FRONT_X + 0.005, 0.61 + Math.cos(a) * 0.066, -0.19 + Math.sin(a) * 0.066]));
+      b.add(M.aluminium, box(0.1, 0.006, 0.01, [FRONT + 0.01, al.y + Math.cos(a) * 0.063, al.z + Math.sin(a) * 0.063]));
     }
-    b.add(M.aluminium, rod([FRONT_X + 0.03, 0.61, -0.19], [BX, 0.61, -0.19], 0.008, 8));
-    b.add(M.aluminium, rod([FRONT_X - 0.04, 0.58, -0.15], [FRONT_X - 0.06, 0.55, -0.135], 0.014, 8)); // mounting ear
-    // A/C compressor sits low on the right
-    b.add(M.aluminium, cyl(0.055, 0.12, seg(22), 'x', [FRONT_X + 0.0, 0.38, 0.2]));
-    b.add(M.aluminium, rod([FRONT_X + 0.06, 0.38, 0.2], [BX, 0.38, 0.2], 0.008, 8));
+    b.add(M.aluminium, rod([FRONT + 0.06, al.y, al.z], [BX, al.y, al.z], 0.008, 8));
+    b.add(M.aluminium, cyl(0.055, 0.12, seg(20), 'x', [FRONT + 0.0, ac.y, ac.z])); // A/C compressor
+    b.add(M.aluminium, rod([FRONT + 0.06, ac.y, ac.z], [BX, ac.y, ac.z], 0.008, 8));
     b.build('alternator', g);
   });
 
-  // ---------------- intake manifold ----------------
-  part('intake-manifold', [0, 0.25, -0.35], 0.16, (g) => {
-    const b = new Batch();
-    const plenumY = 0.6;
-    const plenumZ = -0.29;
-    b.add(M.aluminium, lathe([[0, -0.21], [0.03, -0.21], [0.05, -0.18], [0.05, 0.18], [0.035, 0.21], [0, 0.21]], seg(22), 'x', [EX, plenumY, plenumZ], true));
-    for (const x of CYL_X) {
-      b.add(M.aluminium, pipe([[x, 0.675, -0.16], [x, 0.7, -0.22], [x, 0.66, -0.29], [x, 0.62, -0.29]], 0.019, seg(12), 16));
-    }
-    // throttle body facing forward
-    b.add(M.aluminium, cyl(0.037, 0.06, seg(20), 'x', [EX + 0.24, plenumY, plenumZ]));
-    b.add(M.blackPlastic, rbox(0.04, 0.05, 0.04, [EX + 0.24, plenumY + 0.045, plenumZ], 0.008));
-    // fuel rail + injectors
-    b.add(M.aluminium, cyl(0.009, 0.4, 10, 'x', [EX, 0.7, -0.165]));
-    for (const x of CYL_X) b.add(M.blackPlastic, cyl(0.008, 0.04, 8, 'y', [x, 0.685, -0.165]));
-    b.build('intake-manifold', g);
+  // ---------------- intake ----------------
+  const intakePorts = eng.cyls.map((c) => {
+    const bk = eng.banks[c.bank];
+    return { c, bk, p: rot(bk, [c.x, eng.deckH + eng.headH * 0.42, inner(bk) * (blockW / 2 + 0.03)]) };
   });
+  let throttle; // engine-local point where air enters the intake (for air filter / charge pipes)
+  if (e.induction?.type === 'sc') {
+    // supercharger sits in the V: the intake manifold is its intercooler bricks under it
+    const scY = Math.max(...eng.banks.map((bk) => Math.cos(bk.a) * top)) + 0.02;
+    part('intake-manifold', [0, 0.35, 0], 0.16, (g) => {
+      const b = new Batch();
+      b.add(M.aluminium, rbox(eng.len - 0.1, 0.07, 0.3, [0, scY - 0.01, 0], 0.015));
+      for (let i = 0; i < 14; i++) b.add(M.darkMetal, box(0.006, 0.05, 0.28, [-eng.len / 2 + 0.08 + i * ((eng.len - 0.16) / 13), scY - 0.01, 0]));
+      for (const ip of intakePorts) b.add(M.aluminium, pipe([ip.p, [ip.p[0], scY - 0.04, ip.p[2] * 0.45]], 0.018, seg(10), 6));
+      b.build('intake-manifold', g);
+    });
+    part('supercharger', [0, 0.7, 0], 0.1, (g) => {
+      const b = new Batch();
+      const y = scY + 0.11;
+      b.add(M.darkMetal, rbox(eng.len - 0.14, 0.15, 0.24, [-0.02, y, 0], 0.04, 3));
+      for (let i = 0; i < 10; i++) b.add(M.darkMetal, box(0.006, 0.02, 0.22, [-eng.len / 2 + 0.12 + i * ((eng.len - 0.26) / 9), y + 0.08, 0]));
+      b.add(M.darkMetal, lathe([[0, 0], [0.06, 0], [0.05, 0.12], [0, 0.12]], seg(20), 'x', [eng.len / 2 - 0.09, y, 0])); // snout
+      b.add(M.steel, cyl(0.055, 0.03, seg(22), 'x', [eng.len / 2 + 0.05, y, 0])); // drive pulley
+      b.add(M.aluminium, cyl(0.06, 0.09, seg(22), 'x', [eng.len / 2 - 0.15, y + 0.06, 0.0])); // throttle body
+      b.build('supercharger', g);
+    });
+    throttle = [eng.len / 2 - 0.1, scY + 0.17, 0];
+  } else {
+    part('intake-manifold', [0, 0.32, -0.2], 0.16, (g) => {
+      const b = new Batch();
+      if (e.itb) {
+        // individual throttle bodies: one short trumpet per cylinder
+        for (const ip of intakePorts) {
+          const out = flat ? [ip.p[0], ip.p[1] + 0.12, ip.p[2] * 0.5] : [ip.p[0], ip.p[1] + 0.1, ip.p[2] * 0.4];
+          b.add(M.aluminium, pipe([ip.p, [ip.p[0], (ip.p[1] + out[1]) / 2 + 0.02, (ip.p[2] + out[2]) / 2], out], 0.02, seg(12), 10));
+          b.add(M.aluminium, lathe([[0.022, 0], [0.024, 0.04], [0.034, 0.07], [0.036, 0.074]], seg(16), 'y', out));
+          b.add(M.darkMetal, cyl(0.004, 0.06, 6, 'x', [out[0], out[1] - 0.01, out[2]])); // throttle spindle
+        }
+        // carbon airbox over the trumpets
+        const ys = intakePorts.map((ip) => ip.p[1]);
+        const yA = Math.max(...ys) + (flat ? 0.24 : 0.22);
+        b.add(M.blackPlastic, rbox(eng.len - 0.08, 0.07, flat ? 0.4 : 0.32, [0, yA, 0], 0.03, 3));
+        throttle = [FRONT - 0.04, yA, 0];
+      } else {
+        let plenum;
+        if (V) plenum = [0, Math.max(...eng.banks.map((bk) => Math.cos(bk.a) * top)) + 0.05, 0];
+        else if (flat) plenum = [0, 0.29, 0];
+        else plenum = [0, eng.deckH * 0.85, -(blockW / 2 + 0.16)];
+        const pr = V || flat ? 0.065 : 0.055;
+        b.add(M.aluminium, lathe([[0, -0.5], [0.6, -0.5], [1, -0.4], [1, 0.4], [0.7, 0.5], [0, 0.5]].map(([r, h]) => [r * pr, h * (eng.len - 0.06)]), seg(20), 'x', plenum, true));
+        for (const ip of intakePorts) {
+          const mid = V || flat ? [ip.p[0], (ip.p[1] + plenum[1]) / 2 + 0.03, ip.p[2] * 0.55] : [ip.p[0], ip.p[1] + 0.06, (ip.p[2] + plenum[2]) / 2];
+          b.add(M.aluminium, pipe([ip.p, mid, [ip.p[0], plenum[1] - (V || flat ? pr * 0.5 : 0), plenum[2] + (V || flat ? 0 : pr * 0.4)]], 0.018, seg(10), 12));
+        }
+        const tb = [FRONT - 0.02, plenum[1], plenum[2]];
+        b.add(M.aluminium, cyl(0.038, 0.07, seg(18), 'x', tb)); // throttle body
+        b.add(M.blackPlastic, rbox(0.04, 0.05, 0.04, [tb[0], tb[1] + 0.05, tb[2]], 0.008));
+        throttle = [FRONT + 0.03, plenum[1], plenum[2]];
+      }
+      // fuel rails + injectors
+      for (const bk of eng.banks) {
+        const [x0, x1] = bankX(bk);
+        b.add(M.aluminium, cyl(0.009, x1 - x0, 8, 'x', rot(bk, [(x0 + x1) / 2, eng.deckH + eng.headH * 0.75, inner(bk) * (blockW / 2 + 0.012)])));
+      }
+      b.build('intake-manifold', g);
+    });
+  }
 
-  // ---------------- exhaust manifold + turbo ----------------
-  const turbo = { x: EX - 0.03, y: 0.5, z: 0.3 };
-  part('exhaust-manifold', [0, 0.15, 0.3], 0.16, (g) => {
-    const b = new Batch();
-    for (const x of CYL_X) {
-      b.add(M.exhaust, pipe([[x, 0.675, 0.16], [x, 0.66, 0.21], [(x + turbo.x) / 2, 0.58, 0.24], [turbo.x - 0.02, turbo.y + 0.02, 0.25]], 0.019, seg(12), 18));
+  // ---------------- exhaust headers → collectors (and turbos) ----------------
+  const tCount = e.induction?.type === 'turbo' ? e.induction.count : 0;
+  const collectors = []; // engine-local exits, one per pipe that continues downstream
+  const outSide = (bk) => -inner(bk);
+  const bankOut = eng.banks.map((bk) => {
+    const ports = eng.cyls.filter((c) => eng.banks[c.bank] === bk).map((c) => ({ c, p: rot(bk, [c.x, eng.deckH + eng.headH * 0.42, outSide(bk) * (blockW / 2 + 0.03)]) }));
+    const out = rot(bk, [0, 0, outSide(bk)]);
+    const side = V ? Math.sign(out[2]) : 1;
+    return { bk, ports, side };
+  });
+  const turbos = [];
+  if (tCount) {
+    if (!V) {
+      // inline: all on the exhaust (right) side, split front / rear
+      const z = blockW / 2 + 0.17;
+      if (tCount === 1) turbos.push({ p: [0, eng.deckH * 0.55, z], feeds: [bankOut[0].ports] });
+      else {
+        const half = Math.ceil(bankOut[0].ports.length / 2);
+        turbos.push({ p: [-eng.len * 0.22, eng.deckH * 0.5, z], feeds: [bankOut[0].ports.slice(0, half)] });
+        turbos.push({ p: [eng.len * 0.22, eng.deckH * 0.5, z], feeds: [bankOut[0].ports.slice(half)] });
+      }
+    } else if (tCount === 1) {
+      // 930: single turbo behind the engine, fed by both banks
+      turbos.push({ p: [rearEnd + toRear * 0.16, -0.02, 0.18 * L.f], feeds: bankOut.map((o) => o.ports) });
+    } else {
+      for (const o of bankOut) {
+        const z = o.side * (eng.width / 2 + 0.06);
+        const per = tCount / 2;
+        for (let k = 0; k < per; k++) {
+          const x = per === 1 ? rearEnd - toRear * eng.len * 0.18 : rearEnd - toRear * (eng.len * 0.15 + k * eng.len * 0.4);
+          const ports = per === 1 ? o.ports : o.ports.filter((_, i) => (i < o.ports.length / 2) === (k === 1));
+          turbos.push({ p: [x, flat ? -0.08 : 0.05, z], feeds: [ports] });
+        }
+      }
     }
-    b.add(M.exhaust, rbox(0.42, 0.04, 0.012, [EX, 0.675, 0.165], 0.004)); // flange
-    b.add(M.aluminium, rbox(0.36, 0.1, 0.008, [EX, 0.62, 0.235], 0.004)); // heat shield
+  }
+  part('exhaust-manifold', [0, 0.1, 0.32], 0.16, (g) => {
+    const b = new Batch();
+    if (turbos.length) {
+      for (const t of turbos) {
+        for (const ports of t.feeds) {
+          for (const { p } of ports) {
+            const mid = [p[0] * 0.7 + t.p[0] * 0.3, (p[1] + t.p[1]) / 2, p[2] + (t.p[2] - p[2]) * 0.6];
+            b.add(M.exhaust, pipe([p, [p[0], p[1] - 0.02, p[2] + Math.sign(p[2] || 1) * 0.04], mid, [t.p[0] + 0.03, t.p[1] + 0.03, t.p[2]]], 0.018, seg(10), 16));
+          }
+        }
+        collectors.push([t.p[0] + toRear * 0.12, t.p[1] - 0.02, t.p[2]]);
+      }
+    } else {
+      // tuned headers: equal-length primaries into one collector per bank
+      for (const o of bankOut) {
+        const z = (V || flat ? o.side : 1) * (eng.width / 2 + 0.06);
+        const col = [rearEnd - toRear * 0.06, flat ? -0.14 : -0.06, z];
+        for (const { p } of o.ports) {
+          b.add(M.exhaust, pipe([p, [p[0], p[1] - 0.02, p[2] + Math.sign(p[2] || 1) * 0.05], [p[0] * 0.6 + col[0] * 0.4, (p[1] + col[1]) / 2, col[2]], col], 0.018, seg(10), 18));
+        }
+        b.add(M.exhaust, lathe([[0.03, 0], [0.045, 0.06], [0.03, 0.1]], seg(16), 'x', [col[0] - (toRear > 0 ? 0 : 0.1), col[1], col[2]]));
+        collectors.push([col[0] + toRear * 0.1, col[1], col[2]]);
+      }
+    }
+    // heat shields
+    for (const o of bankOut) {
+      if (!o.ports.length) continue;
+      const p0 = o.ports[0].p;
+      b.add(M.aluminium, rbox(eng.len * 0.8, 0.08, 0.008, [0, p0[1] - 0.05, p0[2] + Math.sign(p0[2] || 1) * 0.07], 0.004));
+    }
     b.build('exhaust-manifold', g);
   });
-  part('turbocharger', [0, 0.3, 0.45], 0.1, (g) => {
-    const b = new Batch();
-    // turbine housing (hot side, rear) — volute approximated by a torus + core
-    b.add(M.castIron, xform(new THREE.TorusGeometry(0.048, 0.026, seg(10), seg(24)), { p: [turbo.x - 0.02, turbo.y, turbo.z], r: [0, Math.PI / 2, 0] }));
-    b.add(M.castIron, cyl(0.05, 0.06, seg(22), 'x', [turbo.x - 0.02, turbo.y, turbo.z]));
-    b.add(M.castIron, cyl(0.035, 0.05, seg(18), 'x', [turbo.x - 0.07, turbo.y, turbo.z])); // outlet
-    // centre cartridge
-    b.add(M.aluminium, cyl(0.03, 0.05, seg(18), 'x', [turbo.x + 0.03, turbo.y, turbo.z]));
-    // compressor housing (cold side, front) with open inlet so the wheel shows
-    b.add(M.aluminium, xform(new THREE.TorusGeometry(0.05, 0.024, seg(10), seg(24)), { p: [turbo.x + 0.08, turbo.y, turbo.z], r: [0, Math.PI / 2, 0] }));
-    b.add(M.aluminium, cyl(0.036, 0.07, seg(22), 'x', [turbo.x + 0.13, turbo.y, turbo.z], 0.04, true));
-    b.add(M.aluminium, lathe([[0.036, 0.0], [0.044, 0.0], [0.044, 0.005], [0.036, 0.005]], seg(22), 'x', [turbo.x + 0.165, turbo.y, turbo.z]));
-    b.add(M.aluminium, pipe([[turbo.x + 0.08, turbo.y + 0.06, turbo.z], [turbo.x + 0.1, turbo.y + 0.08, turbo.z - 0.02]], 0.022, seg(12), 4));
-    b.add(M.castIron, cyl(0.013, 0.05, 10, 'y', [turbo.x - 0.04, turbo.y + 0.06, turbo.z + 0.03])); // wastegate
-    b.build('turbocharger', g);
-    // compressor wheel (spins)
-    const wheel = new THREE.Group();
-    wheel.position.set(turbo.x + 0.11, turbo.y, turbo.z);
-    const wb = new Batch();
-    wb.add(M.aluminium, cyl(0.008, 0.06, 10, 'x', [0, 0, 0], 0.016));
-    for (let i = 0; i < 7; i++) wb.add(M.aluminium, box(0.045, 0.002, 0.06).rotateX((i / 7) * Math.PI * 2));
-    wb.build('compressor-wheel', wheel);
-    g.add(wheel);
-    anim.turbo = wheel;
-  });
+
+  if (turbos.length) {
+    part('turbocharger', [0, 0.32, 0.45], 0.1, (g) => {
+      for (const t of turbos) {
+        const b = new Batch();
+        const [x, y, z] = t.p;
+        const s = toRear; // turbine (hot side) towards the back of the car
+        b.add(M.castIron, xform(new THREE.TorusGeometry(0.045, 0.024, seg(10), seg(22)), { p: [x + s * 0.03, y, z], r: [0, Math.PI / 2, 0] }));
+        b.add(M.castIron, cyl(0.048, 0.06, seg(20), 'x', [x + s * 0.03, y, z]));
+        b.add(M.castIron, cyl(0.033, 0.06, seg(16), 'x', [x + s * 0.08, y, z])); // outlet
+        b.add(M.aluminium, cyl(0.03, 0.05, seg(16), 'x', [x - s * 0.02, y, z])); // bearing housing
+        b.add(M.aluminium, xform(new THREE.TorusGeometry(0.048, 0.022, seg(10), seg(22)), { p: [x - s * 0.07, y, z], r: [0, Math.PI / 2, 0] }));
+        b.add(M.aluminium, cyl(0.034, 0.07, seg(20), 'x', [x - s * 0.11, y, z], 0.04, true)); // inlet
+        b.add(M.castIron, cyl(0.012, 0.05, 8, 'y', [x + s * 0.04, y + 0.06, z])); // wastegate actuator
+        b.build('turbocharger', g);
+        const wheel = new THREE.Group();
+        wheel.position.set(x - s * 0.09, y, z);
+        const wb = new Batch();
+        wb.add(M.aluminium, cyl(0.008, 0.05, 10, 'x', [0, 0, 0], 0.016));
+        for (let i = 0; i < 7; i++) wb.add(M.aluminium, box(0.04, 0.002, 0.058).rotateX((i / 7) * Math.PI * 2));
+        wb.build('compressor-wheel', wheel);
+        g.add(wheel);
+        anim.turbos.push(wheel);
+        t.cold = [x - s * 0.07, y + 0.06, z]; // compressor outlet
+        t.inlet = [x - s * 0.15, y, z];
+      }
+    });
+  }
 
   // ---------------- engine mounts ----------------
-  part('engine-mounts', [0, -0.08, 0], 0.35, (g) => {
+  part('engine-mounts', [0, -0.1, 0], 0.35, (g) => {
     const b = new Batch();
+    const mz = crankcaseW / 2 + 0.03;
     for (const s of [1, -1]) {
-      b.add(M.darkMetal, rbox(0.08, 0.06, 0.04, [EX + 0.02, 0.42, s * 0.19], 0.008));
-      b.add(M.darkMetal, cyl(0.03, 0.05, seg(16), 'y', [EX + 0.02, 0.34, s * 0.25]));
-      b.add(M.darkMetal, rod([EX + 0.02, 0.41, s * 0.2], [EX + 0.02, 0.36, s * 0.25], 0.012, 8));
-      b.add(M.darkMetal, rbox(0.09, 0.012, 0.07, [EX + 0.02, 0.31, s * 0.27], 0.004));
+      b.add(M.darkMetal, rbox(0.08, 0.06, 0.04, [0.05, ccBot + 0.02, s * mz], 0.008));
+      b.add(M.darkMetal, cyl(0.03, 0.05, seg(14), 'y', [0.05, ccBot - 0.06, s * (mz + 0.05)]));
+      b.add(M.darkMetal, rod([0.05, ccBot + 0.01, s * mz], [0.05, ccBot - 0.04, s * (mz + 0.05)], 0.012, 8));
     }
     b.build('engine-mounts', g);
   });
 
-  // ================= air & cooling =================
-  const RAD_X = 1.97;
-  part('radiator', [0.65, 0.05, 0], 0.08, (g) => {
-    const b = new Batch();
-    b.add(M.darkMetal, box(0.03, 0.34, 0.76, [RAD_X, 0.48, 0])); // core
-    // fin texture: fine aluminium bars across the core
-    for (let i = 0; i < 18; i++) b.add(M.aluminium, box(0.032, 0.004, 0.76, [RAD_X, 0.32 + i * 0.019, 0]));
-    for (const s of [1, -1]) b.add(M.hose, rbox(0.05, 0.38, 0.045, [RAD_X, 0.48, s * 0.4], 0.01)); // end tanks
-    b.add(M.hose, cyl(0.016, 0.04, 10, 'y', [RAD_X, 0.68, 0.36])); // filler
-    // hoses (upper from thermostat, lower to water pump)
-    b.add(M.hose, pipe([[FRONT_X + 0.02, 0.7, -0.07], [1.62, 0.72, -0.18], [1.82, 0.66, -0.3], [RAD_X - 0.02, 0.62, -0.38]], 0.02, seg(12), 24));
-    b.add(M.hose, pipe([[FRONT_X + 0.08, 0.52, 0.04], [1.65, 0.4, 0.12], [1.82, 0.35, 0.28], [RAD_X - 0.02, 0.34, 0.38]], 0.02, seg(12), 24));
-    b.build('radiator', g);
-  });
-  part('cooling-fan', [0.42, 0.05, 0], 0.1, (g) => {
-    const b = new Batch();
-    b.add(M.blackPlastic, rbox(0.02, 0.36, 0.7, [RAD_X - 0.035, 0.48, 0], 0.01));
-    b.add(M.blackPlastic, lathe([[0.17, -0.025], [0.18, -0.025], [0.18, 0.02], [0.17, 0.02]], seg(32), 'x', [RAD_X - 0.06, 0.48, 0]));
-    for (let i = 0; i < 4; i++) {
-      const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
-      b.add(M.blackPlastic, xform(box(0.01, 0.17, 0.012), { p: [RAD_X - 0.07, 0.48 + Math.cos(a) * 0.09, Math.sin(a) * 0.09], r: [-a, 0, 0] }));
+  anim.collectors = collectors;
+  anim.turbosSpec = turbos;
+  anim.throttle = throttle;
+  return anim;
+}
+
+// ---------------------------------------------------------------------------
+// Wankel rotary (Mazda 13B-REW)
+// ---------------------------------------------------------------------------
+function buildRotary(kit, L) {
+  const { M, seg, frame } = kit;
+  const part = (id, explode, delay, build) => kit.part(id, explode, delay, build, frame);
+  const eng = L.eng;
+  const anim = { eng, rotors: [], pulleys: [], turbos: [], cams: [] };
+  const H = eng.len / 2;
+  const e = eng.rotorE;
+  const R = eng.rotorR;
+  const wall = 0.035;
+  const plate = 0.025;
+  // housing / plate x positions from the rear: plate, housing, plate, housing, plate
+  const xs = [];
+  let x = -H + 0.03;
+  for (let i = 0; i < 5; i++) {
+    const w = i % 2 ? eng.housingW : plate;
+    xs.push({ x: x + w / 2, w, housing: i % 2 === 1 });
+    x += w;
+  }
+  const trochoid = (scale = 1, grow = 0, n = 72) => {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const t = (i / n) * Math.PI * 2;
+      const y = e * Math.cos(3 * t) + R * Math.cos(t);
+      const z = e * Math.sin(3 * t) + R * Math.sin(t);
+      const k = Math.hypot(y, z);
+      pts.push([(y / k) * (k * scale + grow), (z / k) * (k * scale + grow)]);
     }
-    b.add(M.blackPlastic, cyl(0.045, 0.05, seg(20), 'x', [RAD_X - 0.085, 0.48, 0])); // motor
-    b.build('fan-shroud', g);
-    const fan = new THREE.Group();
-    fan.position.set(RAD_X - 0.12, 0.48, 0);
-    const fb = new Batch();
-    fb.add(M.blackPlastic, cyl(0.035, 0.03, seg(18), 'x', [0, 0, 0]));
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2;
-      const blade = xform(rbox(0.006, 0.13, 0.05, [0, 0.095, 0], 0.003), { r: [0, 0.45, 0] });
-      fb.add(M.blackPlastic, blade.rotateX(a));
+    return pts;
+  };
+  // rotor housings are taller (along y) than wide: trochoid long axis vertical
+  const housingGeo = (w) => {
+    const shape = new THREE.Shape(trochoid(1, wall + 0.02, 48).map(([u, v]) => new THREE.Vector2(u, v)));
+    shape.holes.push(new THREE.Path(trochoid(1, 0, 72).reverse().map(([u, v]) => new THREE.Vector2(u, v))));
+    const g = new THREE.ExtrudeGeometry(shape, { depth: w, bevelEnabled: false, curveSegments: 4 });
+    // shape (u, v) → engine (y, z); extrusion along +Z → engine +X
+    g.translate(0, 0, -w / 2).rotateY(Math.PI / 2);
+    return g;
+  };
+
+  part('rotor-housings', [0, 0.36, 0], 0.25, (g) => {
+    const b = new Batch();
+    for (const s of xs) {
+      if (s.housing) {
+        b.add(M.aluminium, housingGeo(s.w).translate(s.x, 0, 0));
+        // spark plugs (leading + trailing) on the intake-free side
+        for (const dy of [-0.04, 0.03]) b.add(M.steel, cyl(0.008, 0.05, 8, 'z', [s.x, dy, -(R + e + 0.055)]));
+      } else {
+        b.add(M.castIron, rbox(s.w, 2 * (R + e) + 0.09, 2 * (R - e) + 0.12, [s.x, 0, 0], 0.03));
+      }
     }
-    fb.build('fan', fan);
-    g.add(fan);
-    anim.fan = fan;
-  });
-  part('intercooler', [0.85, -0.05, 0], 0.05, (g) => {
-    const b = new Batch();
-    b.add(M.aluminium, box(0.05, 0.13, 0.7, [2.075, 0.305, 0]));
-    for (let i = 0; i < 10; i++) b.add(M.darkMetal, box(0.052, 0.005, 0.7, [2.075, 0.25 + i * 0.012, 0]));
-    for (const s of [1, -1]) b.add(M.aluminium, rbox(0.055, 0.15, 0.05, [2.075, 0.305, s * 0.375], 0.012));
-    b.build('intercooler', g);
-  });
-  part('charge-pipes', [0.5, 0.2, 0], 0.07, (g) => {
-    const b = new Batch();
-    const r = 0.026;
-    b.add(M.aluminium, pipe([[turbo.x + 0.1, turbo.y + 0.08, turbo.z - 0.02], [turbo.x + 0.16, 0.62, 0.26], [1.62, 0.62, 0.28], [1.86, 0.45, 0.33], [1.99, 0.31, 0.37], [2.05, 0.31, 0.37]], r, seg(14), 40));
-    b.add(M.aluminium, pipe([[2.05, 0.31, -0.37], [1.99, 0.31, -0.37], [1.86, 0.45, -0.33], [1.62, 0.62, -0.3], [EX + 0.27, 0.6, -0.29]], r, seg(14), 40));
-    b.build('charge-pipes', g);
-  });
-  part('air-filter', [0.35, 0.35, 0.1], 0.06, (g) => {
-    const b = new Batch();
-    b.add(M.blackPlastic, rbox(0.2, 0.11, 0.18, [1.8, 0.62, 0.3], 0.025, 3));
-    b.add(M.blackPlastic, rbox(0.21, 0.015, 0.19, [1.8, 0.62, 0.3], 0.006));
-    b.add(M.blackPlastic, pipe([[1.7, 0.62, 0.3], [1.55, 0.58, 0.31], [turbo.x + 0.22, 0.52, 0.3], [turbo.x + 0.17, turbo.y, turbo.z]], 0.034, seg(14), 24));
-    b.build('air-filter', g);
+    // tension bolts through the stack
+    for (const [y, z] of [[0.16, 0.08], [0.16, -0.08], [-0.16, 0.08], [-0.16, -0.08], [0, 0.12], [0, -0.12]]) b.add(M.steel, cyl(0.006, eng.len - 0.05, 8, 'x', [0, y, z]));
+    b.build('rotor-housings', g);
   });
 
+  part('rotors', [0, 0.1, -0.5], 0.3, (g) => {
+    // Reuleaux-like rotor with three flanks and a recess in each face
+    const n = seg(36);
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const t = (i / n) * Math.PI * 2;
+      // apices at 0, 120, 240 degrees
+      const k = Math.cos(3 * t);
+      const r = R - e * 2.2 * (1 - k) * 0.5 - 0.003;
+      pts.push([Math.cos(t) * r, Math.sin(t) * r]);
+    }
+    for (const [i, s] of xs.filter((s) => s.housing).entries()) {
+      const pivot = new THREE.Group();
+      pivot.position.set(s.x, 0, 0);
+      const b = new Batch();
+      const geo = extrude(pts, s.w - 0.004, 0.003);
+      geo.translate(0, 0, -(s.w - 0.004) / 2).rotateY(Math.PI / 2);
+      b.add(M.castIron, geo);
+      b.add(M.steel, cyl(0.06, s.w + 0.004, seg(24), 'x', [0, 0, 0])); // internal gear
+      b.build('rotor', pivot);
+      pivot.userData.phase = i * Math.PI;
+      g.add(pivot);
+      anim.rotors.push(pivot);
+    }
+  });
+
+  part('eccentric-shaft', [0, -0.06, 0], 0.32, (g) => {
+    const pivot = new THREE.Group();
+    const b = new Batch();
+    b.add(M.steel, cyl(0.022, eng.len + 0.16, seg(16), 'x', [0.04, 0, 0]));
+    for (const [i, s] of xs.filter((s) => s.housing).entries()) {
+      const ph = i * Math.PI;
+      b.add(M.steel, cyl(0.05, s.w * 0.8, seg(22), 'x', [s.x, Math.cos(ph) * e, Math.sin(ph) * e])); // eccentric lobe
+    }
+    b.add(M.steel, cyl(0.05, 0.02, seg(20), 'x', [-H - 0.005, 0, 0]));
+    b.build('eccentric-shaft', pivot);
+    g.add(pivot);
+    anim.crank = pivot;
+  });
+
+  part('oil-pan', [0, -0.15, 0], 0.3, (g) => {
+    const b = new Batch();
+    b.add(M.aluminium, rbox(eng.len - 0.04, 0.1, 0.24, [0, -(R + e) - 0.09, 0], 0.02));
+    b.build('oil-pan', g);
+  });
+
+  const BX = H + 0.08;
+  const pulleys = [
+    { id: 'crank', y: 0, z: 0, r: 0.07 },
+    { id: 'wp', y: 0.17, z: 0.04, r: 0.045 },
+    { id: 'alt', y: 0.2, z: -0.16, r: 0.032 },
+    { id: 'ac', y: -0.05, z: 0.21, r: 0.05 },
+  ];
+  part('accessory-drive', [0.45, 0, 0], 0.2, (g) => {
+    const b = new Batch();
+    b.add(M.hose, belt(hull(pulleys.map((p) => ({ ...p, r: p.r + 0.002 }))), BX, 0.02, 0.005, 10));
+    b.build('belt', g);
+    for (const p of pulleys) {
+      const pivot = new THREE.Group();
+      pivot.position.set(BX, p.y, p.z);
+      const pb = new Batch();
+      pb.add(M.steel, lathe([[0.008, -0.014], [p.r, -0.014], [p.r, 0.014], [0.008, 0.014]], seg(24), 'x'));
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2;
+        pb.add(M.steel, cyl(p.r * 0.15, 0.032, 8, 'x', [0, Math.cos(a) * p.r * 0.55, Math.sin(a) * p.r * 0.55]));
+      }
+      pb.build(`pulley-${p.id}`, pivot);
+      pivot.userData.ratio = 0.07 / p.r;
+      g.add(pivot);
+      anim.pulleys.push(pivot);
+    }
+  });
+  part('alternator', [0.12, 0.2, -0.3], 0.18, (g) => {
+    const b = new Batch();
+    b.add(M.aluminium, cyl(0.06, 0.1, seg(22), 'x', [H - 0.02, 0.2, -0.16]));
+    b.add(M.aluminium, cyl(0.055, 0.11, seg(20), 'x', [H - 0.02, -0.05, 0.21]));
+    b.build('alternator', g);
+  });
+
+  // intake: long runners over the top (left), exhaust ports to sequential turbos on the right
+  part('intake-manifold', [0, 0.35, -0.2], 0.16, (g) => {
+    const b = new Batch();
+    const plenum = [0.02, R + e + 0.12, -0.05];
+    b.add(M.aluminium, rbox(eng.len + 0.06, 0.09, 0.2, plenum, 0.03, 3));
+    for (const s of xs.filter((s) => s.housing)) {
+      for (const dz of [-0.03, 0.03]) b.add(M.aluminium, pipe([[s.x + dz, plenum[1] - 0.04, plenum[2] - 0.06], [s.x + dz, 0.1, -(R + e + 0.03)], [s.x + dz, 0.02, -(R + e + 0.03)]], 0.017, seg(10), 14));
+    }
+    b.add(M.aluminium, cyl(0.035, 0.07, seg(18), 'x', [H + 0.03, plenum[1], plenum[2]])); // throttle body
+    b.build('intake-manifold', g);
+    anim.throttle = [H + 0.07, plenum[1], plenum[2]];
+  });
+  const turbos = [
+    { p: [-0.05, -0.02, R + e + 0.16] },
+    { p: [0.12, 0.1, R + e + 0.14] },
+  ];
+  const collectors = [];
+  part('exhaust-manifold', [0, 0.1, 0.32], 0.16, (g) => {
+    const b = new Batch();
+    for (const s of xs.filter((s) => s.housing)) {
+      for (const t of turbos) b.add(M.exhaust, pipe([[s.x, -0.04, R + e + 0.03], [s.x, -0.02, R + e + 0.09], [t.p[0] + 0.03, t.p[1], t.p[2]]], 0.02, seg(10), 12));
+    }
+    b.build('exhaust-manifold', g);
+    collectors.push([-H - 0.06, -0.08, R + e + 0.12]);
+  });
+  part('turbocharger', [0, 0.32, 0.45], 0.1, (g) => {
+    for (const t of turbos) {
+      const b = new Batch();
+      const [x, y, z] = t.p;
+      b.add(M.castIron, xform(new THREE.TorusGeometry(0.04, 0.02, seg(10), seg(20)), { p: [x - 0.03, y, z], r: [0, Math.PI / 2, 0] }));
+      b.add(M.castIron, cyl(0.042, 0.05, seg(18), 'x', [x - 0.03, y, z]));
+      b.add(M.aluminium, cyl(0.026, 0.04, seg(14), 'x', [x + 0.01, y, z]));
+      b.add(M.aluminium, xform(new THREE.TorusGeometry(0.042, 0.02, seg(10), seg(20)), { p: [x + 0.05, y, z], r: [0, Math.PI / 2, 0] }));
+      b.add(M.aluminium, cyl(0.03, 0.05, seg(18), 'x', [x + 0.09, y, z], 0.034, true));
+      b.build('turbocharger', g);
+      const wheel = new THREE.Group();
+      wheel.position.set(x + 0.08, y, z);
+      const wb = new Batch();
+      for (let i = 0; i < 7; i++) wb.add(M.aluminium, box(0.035, 0.002, 0.05).rotateX((i / 7) * Math.PI * 2));
+      wb.build('compressor-wheel', wheel);
+      g.add(wheel);
+      anim.turbos.push(wheel);
+      t.cold = [x + 0.05, y + 0.05, z];
+      t.inlet = [x + 0.13, y, z];
+    }
+  });
+  part('engine-mounts', [0, -0.1, 0], 0.35, (g) => {
+    const b = new Batch();
+    for (const s of [1, -1]) {
+      b.add(M.darkMetal, rbox(0.08, 0.06, 0.04, [0, -0.08, s * 0.2], 0.008));
+      b.add(M.darkMetal, cyl(0.03, 0.05, seg(14), 'y', [0, -0.16, s * 0.25]));
+    }
+    b.build('engine-mounts', g);
+  });
+
+  anim.collectors = collectors;
+  anim.turbosSpec = turbos;
   return anim;
+}
+
+// ---------------------------------------------------------------------------
+
+/** Sort pulley/sprocket centres counter-clockwise (as seen from +X) for belt(). */
+function hull(pts) {
+  const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+  const cz = pts.reduce((s, p) => s + p.z, 0) / pts.length;
+  const ang = (p) => {
+    const a = Math.atan2(p.z - cz, p.y - cy);
+    return a < 0 ? a + Math.PI * 2 : a;
+  };
+  return [...pts].sort((a, b) => ang(a) - ang(b));
 }
 
 /** Egg-shaped cam lobe outline: base circle + lift nose (pointing +X). */
@@ -398,7 +737,7 @@ function camLobe(base, lift, n) {
 }
 
 /** Sprocket: toothed disc in the YZ plane at local x. */
-function gear(r, w, teeth, seg, x) {
+function gear(r, w, teeth, x) {
   const pts = [];
   const n = teeth * 2;
   for (let i = 0; i < n; i++) {
@@ -412,8 +751,9 @@ function gear(r, w, teeth, seg, x) {
 }
 
 /**
- * Poses pistons and rods for crank angle `theta` (radians, rotation about +X).
- * Slider-crank: pin at (r cos φ, r sin φ) in (y, z); piston pin straight above.
+ * Poses the moving engine parts for crank angle `theta` (radians, about +X).
+ * Piston engines: slider-crank per cylinder in its bank's frame (with the VR row
+ * offset). Wankel: rotors orbit the eccentric at shaft speed and turn at 1/3 of it.
  */
 const _m4 = new THREE.Matrix4();
 const _p = new THREE.Vector3();
@@ -421,21 +761,41 @@ const _qq = new THREE.Quaternion();
 const _e = new THREE.Euler();
 const _one = new THREE.Vector3(1, 1, 1);
 export function poseEngine(anim, theta) {
+  if (!anim) return;
   if (anim.crank) anim.crank.rotation.x = theta;
-  const { pistons, rods } = anim.pistons;
-  CYL_X.forEach((x, i) => {
-    const a = theta + CYL_PHASE[i];
-    const py = Math.cos(a) * STROKE_R;
-    const pz = Math.sin(a) * STROKE_R;
-    const pinY = CRANK_Y + py + Math.sqrt(ROD_L * ROD_L - pz * pz);
-    _m4.compose(_p.set(x, pinY, 0), _qq.identity(), _one);
-    pistons.setMatrixAt(i, _m4);
-    const beta = Math.atan2(-pz, pinY - (CRANK_Y + py));
-    _m4.compose(_p.set(x, CRANK_Y + py, pz), _qq.setFromEuler(_e.set(beta, 0, 0)), _one);
-    rods.setMatrixAt(i, _m4);
-  });
-  pistons.instanceMatrix.needsUpdate = true;
-  rods.instanceMatrix.needsUpdate = true;
+  const eng = anim.eng;
+  if (anim.rotors) {
+    for (const r of anim.rotors) {
+      const a = theta + r.userData.phase;
+      r.position.y = Math.cos(a) * eng.rotorE;
+      r.position.z = Math.sin(a) * eng.rotorE;
+      r.rotation.x = a / 3;
+    }
+  }
+  if (anim.pistons) {
+    const { pistons, rods } = anim.pistons;
+    const R = eng.r;
+    const Lr = eng.rodL;
+    eng.cyls.forEach((c, i) => {
+      const a = eng.banks[c.bank].a;
+      const ca = Math.cos(a);
+      const sa = Math.sin(a);
+      const ang = theta + c.phase - a;
+      const py = Math.cos(ang) * R;
+      const pz = Math.sin(ang) * R;
+      const dz = c.dz - pz;
+      const pistonY = py + Math.sqrt(Math.max(1e-6, Lr * Lr - dz * dz));
+      _m4.compose(_p.set(c.x, pistonY * ca - c.dz * sa, pistonY * sa + c.dz * ca), _qq.setFromEuler(_e.set(a, 0, 0)), _one);
+      pistons.setMatrixAt(i, _m4);
+      const beta = Math.atan2(dz, pistonY - py);
+      _m4.compose(_p.set(c.x, py * ca - pz * sa, py * sa + pz * ca), _qq.setFromEuler(_e.set(a + beta, 0, 0)), _one);
+      rods.setMatrixAt(i, _m4);
+    });
+    pistons.instanceMatrix.needsUpdate = true;
+    rods.instanceMatrix.needsUpdate = true;
+  }
   for (const c of anim.cams ?? []) c.rotation.x = theta / 2 + c.userData.offset;
   for (const p of anim.pulleys ?? []) p.rotation.x = theta * p.userData.ratio;
 }
+
+export { toCar };
