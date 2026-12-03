@@ -1,0 +1,11 @@
+Model Information:
+* title:	Pagani Huayra Roadster 2020
+* source:	https://sketchfab.com/3d-models/pagani-huayra-roadster-2020-de2f9f75b8e5489a9f84c6425c19b76c
+* author:	Cargenhub (https://sketchfab.com/Cargenhub)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Pagani Huayra Roadster 2020" (https://sketchfab.com/3d-models/pagani-huayra-roadster-2020-de2f9f75b8e5489a9f84c6425c19b76c) by Cargenhub (https://sketchfab.com/Cargenhub) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
