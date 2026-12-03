@@ -3,11 +3,10 @@
 A real-time 3D car anatomy explorer for **engineering and education**. It runs in
 the browser and is tuned to look as good as the **Raspberry Pi 5 (8 GB)** GPU allows.
 
-You can walk around real sports cars (Porsche 911 GT3, 911 Turbo (930) and Carrera GT,
-Ferrari SF90 Stradale, F40, LaFerrari, Lamborghini Revuelto and Centenario, McLaren
-720S Spider, P1 and Senna, Ford Mustang Shelby GT500, Dodge Viper SRT, Aston Martin
-V8 Vantage S, Audi R8, BMW M4 CSL, the electric Rimac Nevera, Bugatti Chiron Sport,
-Koenigsegg One:1, Pagani Zonda C12 and Nissan GT-R Nismo so far; pick one from the
+You can walk around real sports cars (Porsche 911 Turbo (930) and Carrera GT,
+Ferrari SF90 Stradale and LaFerrari, Lamborghini Revuelto and Centenario, McLaren
+720S Spider, P1 and Senna, Ford Mustang Shelby GT500, Audi R8, BMW M4 CSL,
+Koenigsegg One:1 and Pagani Zonda C12 so far; pick one from the
 **Car** menu), sit in the
 driver's seat, open the doors and front lid, start the engine and watch the pistons
 move, then pull the whole car apart in an exploded view. Click any part to see what
@@ -151,8 +150,8 @@ The app is built around the Pi 5's VideoCore VII (WebGL2):
   ray-traced or shadow-mapped.
 - **No real-time lamps.** Headlights and tail lights are emissive materials.
 - **Models are baked offline.** Logos stripped, meshes merged per material,
-  meshopt-compressed. The 911 GT3 keeps its full 2.5M-triangle detail (39 MB,
-  about 120 draw calls).
+  meshopt-compressed. The Audi R8 keeps 3M triangles (18 MB,
+  about 45 draw calls).
 - **Two levels of detail.** A light copy (about 480k triangles, 4 MB) loads first
   and is drawn while the camera or car moves on the medium and low tiers. The
   full-detail model takes over as soon as everything is still, so every still
@@ -220,12 +219,17 @@ CI builds the app and the `linux/arm64` Docker image on every push and pull requ
    merged meshes, e.g. one mesh holding all four rims), and `liteTriangles` for the moving-camera copy) and
    its `runtime` block (which materials are paint, glass, lamps, `driverEye` when
    the model has no separate steering wheel, `engineProfile` = the car's sound from
-   [`src/data/engineProfiles.js`](src/data/engineProfiles.js)...). The Porsche entry is a full
-   example; the F40 shows the per-triangle wheel boxes. Open `/?car=<id>` to check it.
+   [`src/data/engineProfiles.js`](src/data/engineProfiles.js)...). The Mustang entry is a full
+   example (doors, lids, steering wheel); the Revuelto shows the per-triangle wheel boxes. Open `/?car=<id>` to check it.
 4. `npm run car:bake -- <id>` writes `public/cars/<id>/car.glb` and copies the
    archive's licence text next to it. Add the car to [CREDITS.md](CREDITS.md).
    Skip models that look ripped from a racing game (part names like `_lodA`,
    `ManufacturerPlate`): their CC licence label is not one the uploader could give.
+   Also skip re-uploads: check the uploader's profile (some say outright they did not
+   make their models), whether the same model (same triangle count) was posted
+   earlier by someone else, and whether the account posts hundreds of unrelated
+   cars. Removed for this reason so far: 911 GT3, Rimac Nevera, F40, Viper SRT,
+   V8 Vantage S, Chiron Sport, GT-R Nismo.
 
 The code is split into independent modules. Each one is a `createX(ctx)` function
 that attaches to shared anchors and only reports when it needs a new frame. See
