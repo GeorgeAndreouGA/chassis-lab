@@ -21,7 +21,7 @@ import './partInspector.css';
  * scene (the part's ancestors are forced visible, their other children hidden), and is
  * re-applied every frame (`apply()`), so modules that toggle visibility themselves
  * (render modes, the mechanical layer, LOD swaps inside the part) cannot break it.
- * Cost while solo: one part is drawn and the floor mirror pass is skipped, so it is
+ * Cost while solo: only one part is drawn, so it is
  * cheaper than the normal view on the Raspberry Pi.
  *
  * Text: PARTS (data/parts.js) + optional PART_DETAILS (data/partDetails.js).

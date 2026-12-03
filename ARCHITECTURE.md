@@ -42,6 +42,11 @@ Each car has a description file `src/data/cars/<id>.json` (history, engine, powe
 speed, weight...) shown by the About button (`ui/carInfo.js`). **Adding a car = adding its file**;
 `npm run check:cars` lists cars without one. Format: [`src/data/cars/README.md`](src/data/cars/README.md).
 
+Cars are picked in the car hub (`ui/carHub.js`), a drawer that slides in from the left
+(Cars tab on the left edge, the car name in the top bar, `G`, or an edge swipe). It reads
+the manifest plus the description files, and shows `public/cars/<id>/thumb.webp` for each
+car: a new car also needs `npm run car:thumbs -- <id>`. Picking reloads with `?car=<id>`.
+
 ## Ownership (parallel work)
 
 | area | files | owner |
@@ -52,7 +57,7 @@ speed, weight...) shown by the About button (`ui/carInfo.js`). **Adding a car = 
 | Animations | `car/animations.js` | lights & animations |
 | Engine sound, horn, rev counter | `audio/*`, `data/engineProfiles.js` | sound |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
-| Garage environment, floor reflections | `core/environment.js`, `core/garage.js`, `core/floorReflection.js` | environment |
+| Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 
 Shared files (`dimensions.js`, `materials.js`, `state.js`, `data/parts.js`,
 `events.js`): add to them, do not rename or remove existing keys. Keep changes
@@ -104,8 +109,8 @@ back on portrait screens.
 - Draw calls: keep the whole car under ~350. Share geometry and materials.
 - No real-time point/spot lights on the car: fake them with emissive materials and
   floor decals. Lighting comes from a pre-filtered environment map (baked once,
-  captured inside the garage in `core/garage.js`). The floor's mirror pass hides the
-  objects named `lightFloorFx` and `rollingRoad`; keep those names for floor decals.
+  captured inside the garage in `core/garage.js`). The garage floor is matte and
+  reflects nothing (no mirror pass, no box-projected reflections).
 - Shadows: baked contact shadow by default; shadow maps only on `high`/`ultra`.
 - MSAA from the WebGL context (cheap on tile-based GPUs); post-processing only on `ultra`.
 - Avoid `transmission`, `backdrop-filter`, and per-frame geometry rebuilds.
