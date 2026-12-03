@@ -29,6 +29,10 @@
  *  - pops                    overrun crackle amount 0..1
  *  - gain                    loudness trim
  *  - horn                    [low Hz, high Hz] dual-tone horn, `hornTone` brightness 0..1
+ *  - electric, motor         electric drive unit instead of an engine (see EngineSynth):
+ *                            motor.orders [[multiple of shaft speed, gain]], gear mesh
+ *                            (gearTeeth, gearRatio, gearGain), inverter carrier [Hz, Hz]
+ *                            + inverterGain, road (tyre/wind noise level)
  */
 export const ENGINE_PROFILES = {
   gt3: {
@@ -215,6 +219,130 @@ export const ENGINE_PROFILES = {
     gain: 0.85,
     horn: [440, 525],
     hornTone: 0.55,
+  },
+
+  m4csl: {
+    name: 'BMW M4 CSL',
+    engine: '3.0 L twin-turbo inline-6 (S58)',
+    firings: 6,
+    cycleRevs: 2,
+    idle: 800,
+    redline: 7200,
+    limiter: 7300,
+    revUp: 9500,
+    revDown: 6500,
+    gears: [5.0, 3.2, 2.14, 1.72, 1.31, 1.0, 0.82, 0.64],
+    finalDrive: 3.15,
+    tyreRadius: 0.35,
+    tone: {
+      rolloff: 0.95,
+      uneven: 0.08,
+      halfOrder: 0.05,
+      drive: 0.6,
+      lp: [1100, 7500],
+      q: 1.3,
+      formant: [1000, 5, 1.1],
+      noise: 0.25,
+      intake: 0.35,
+    },
+    turbo: { whine: [2600, 7000], gain: 0.045, spool: 0.5, bov: 0.5 },
+    pops: 0.55,
+    gain: 0.9,
+    horn: [400, 500],
+    hornTone: 0.55,
+  },
+
+  turbo930: {
+    name: 'Porsche 911 Turbo (930)',
+    engine: '3.3 L turbocharged flat-6, air-cooled',
+    firings: 6,
+    cycleRevs: 2,
+    idle: 900,
+    redline: 6800,
+    limiter: 7000,
+    revUp: 8000,
+    revDown: 5500,
+    gears: [3.18, 1.83, 1.26, 0.89],
+    finalDrive: 4.22,
+    tyreRadius: 0.32,
+    tone: {
+      rolloff: 0.9,
+      uneven: 0.22,
+      halfOrder: 0.15,
+      drive: 0.6,
+      lp: [1000, 6500],
+      q: 1.5,
+      formant: [800, 6, 1.0],
+      noise: 0.4, // air-cooled: no water jacket, a lot of mechanical clatter
+      intake: 0.3,
+    },
+    turbo: { whine: [1800, 6500], gain: 0.07, spool: 1.4, bov: 0.9 }, // big single turbo, famous lag
+    pops: 0.35,
+    gain: 0.9,
+    horn: [380, 470],
+    hornTone: 0.4,
+  },
+
+  cgt: {
+    name: 'Porsche Carrera GT',
+    engine: '5.7 L V10, naturally aspirated',
+    firings: 10,
+    cycleRevs: 2,
+    idle: 1000,
+    redline: 8400,
+    limiter: 8500,
+    revUp: 15000, // tiny carbon clutch and light flywheel: famously fast revving
+    revDown: 9000,
+    gears: [3.82, 2.37, 1.73, 1.36, 1.12, 0.94],
+    finalDrive: 4.44,
+    tyreRadius: 0.35,
+    tone: {
+      rolloff: 0.75,
+      uneven: 0.12,
+      halfOrder: 0.12,
+      drive: 0.65,
+      lp: [1500, 11000],
+      q: 1.7,
+      formant: [1400, 7, 1.1],
+      noise: 0.25,
+      intake: 0.5,
+    },
+    turbo: null,
+    pops: 0.4,
+    gain: 0.85,
+    horn: [430, 540],
+    hornTone: 0.65,
+  },
+
+  nevera: {
+    name: 'Rimac Nevera',
+    engine: 'Four electric motors, 1408 kW',
+    electric: true,
+    firings: 1,
+    cycleRevs: 1,
+    idle: 0,
+    redline: 21000,
+    limiter: 21000,
+    revUp: 14000,
+    revDown: 9000,
+    gears: [1],
+    finalDrive: 7.0, // single reduction gear per motor (motor rpm at 412 km/h ~ 20k)
+    tyreRadius: 0.36,
+    motor: {
+      orders: [[8, 1], [16, 0.35], [24, 0.25]], // 4 pole pairs × 2 → strongest at 8× shaft speed
+      gearTeeth: 29, // mesh frequency = teeth × input shaft speed / ratio of this stage
+      gearRatio: 1,
+      gearGain: 0.18,
+      inverter: [1600, 2400], // carrier steps (Hz) heard at low speed
+      inverterGain: 0.05,
+      road: 0.25,
+    },
+    tone: { rolloff: 1, uneven: 0, halfOrder: 0, drive: 0, lp: [3000, 12000], q: 0.7, formant: [1000, 0, 1], noise: 0, intake: 0 },
+    turbo: null,
+    pops: 0,
+    gain: 0.8,
+    horn: [450, 560],
+    hornTone: 0.6,
   },
 
   chassis: {

@@ -1366,6 +1366,966 @@
         "power": "747 kW (1015 PS) combined",
         "engine": "6.5 L V12 + three electric motors"
       }
+    },
+    {
+      "id": "bmw-m4-csl",
+      "name": "BMW M4 CSL",
+      "source": {
+        "sketchfabUid": "f7736ee404e442b7aecbe010869dc9ba",
+        "title": "BMW M4csl",
+        "url": "https://sketchfab.com/3d-models/bmw-m4csl-f7736ee404e442b7aecbe010869dc9ba",
+        "author": "dannzjs",
+        "authorUrl": "https://sketchfab.com/dannzjs",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+x",
+        "up": "+y",
+        "lengthM": 4.801,
+        "centerX": 0.095,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "/Object_(4|6|10|12|14|16|18|20|24|105|109|113|117|121|125|127|129|131|133|188|190|194|196|291|361|363|365|367|369)$"
+        ],
+        "dropMaterials": [
+          "^logo$"
+        ],
+        "split": {
+          "lightt": "z",
+          "Red_Light": "z"
+        },
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  1.1,
+                  0,
+                  -1
+                ],
+                [
+                  1.95,
+                  0.72,
+                  -0.6
+                ]
+              ],
+              "material": "(Material_2125659012|Material_1112|Material_2125696012|Material_2125696013|black\\.002)"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  1.1,
+                  0,
+                  0.6
+                ],
+                [
+                  1.95,
+                  0.72,
+                  1
+                ]
+              ],
+              "material": "(Material_2125659012|Material_1112|Material_2125696012|Material_2125696013|black\\.002)"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  -1.75,
+                  0,
+                  -1
+                ],
+                [
+                  -0.9,
+                  0.72,
+                  -0.6
+                ]
+              ],
+              "material": "(Material_2125659012|Material_1112|Material_2125696012|Material_2125696013|black\\.002)"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.75,
+                  0,
+                  0.6
+                ],
+                [
+                  -0.9,
+                  0.72,
+                  1
+                ]
+              ],
+              "material": "(Material_2125659012|Material_1112|Material_2125696012|Material_2125696013|black\\.002)"
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  1.1,
+                  0,
+                  -1
+                ],
+                [
+                  1.95,
+                  0.72,
+                  -0.6
+                ]
+              ]
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  1.1,
+                  0,
+                  0.6
+                ],
+                [
+                  1.95,
+                  0.72,
+                  1
+                ]
+              ]
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  -1.75,
+                  0,
+                  -1
+                ],
+                [
+                  -0.9,
+                  0.72,
+                  -0.6
+                ]
+              ]
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.75,
+                  0,
+                  0.6
+                ],
+                [
+                  -0.9,
+                  0.72,
+                  1
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#e9b800",
+        "materials": {
+          "paint": [
+            "material_1"
+          ],
+          "glass": [
+            "Glass.001"
+          ]
+        },
+        "overrides": {
+          "material_1": {
+            "map": null
+          },
+          "glasss2222": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.15,
+            "transparent": true,
+            "depthWrite": false
+          },
+          "lightt": {
+            "color": "#ffffff"
+          }
+        },
+        "lights": {
+          "lightt@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "lightt@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "Red_Light@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "Red_Light@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.35,
+          1.15,
+          -0.38
+        ],
+        "engineProfile": "m4csl"
+      },
+      "class": "Sports coupé",
+      "specs": {
+        "length": 4801,
+        "weight": 1625,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "405 kW (550 PS)",
+        "engine": "3.0 L twin-turbo inline-6 (S58)"
+      },
+      "file": "cars/bmw-m4-csl/car.glb",
+      "fileLite": "cars/bmw-m4-csl/car-lite.glb",
+      "baked": {
+        "bytes": 6518128,
+        "triangles": 939458,
+        "sourceTriangles": 988496,
+        "drawCalls": 59,
+        "liteTriangles": 439032,
+        "liteBytes": 3025800,
+        "materials": 36,
+        "textures": 4,
+        "size": [
+          4.801,
+          1.403,
+          2.062
+        ]
+      }
+    },
+    {
+      "id": "porsche-930-turbo",
+      "name": "Porsche 911 Turbo (930)",
+      "source": {
+        "sketchfabUid": "d792213008744efa9253a9147523ca2d",
+        "title": "Porsche 911 Turbo 1980",
+        "url": "https://sketchfab.com/3d-models/porsche-911-turbo-1980-d792213008744efa9253a9147523ca2d",
+        "author": "Maarten Leys",
+        "authorUrl": "https://sketchfab.com/LeysMaarten",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-z",
+        "up": "+y",
+        "lengthM": 4.291,
+        "centerX": -118,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "(^|/)(NUMMERPLAAT|NUMMERPLAAT001|TURBO)(/|$)"
+        ],
+        "split": {
+          "Material_5_2": "z",
+          "interior": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            "(^|/)(Cylinder001|Tube001|ruiten003)(/|$)"
+          ],
+          "wheelFR": [
+            "(^|/)(Cylinder007|Tube011|ruiten009)(/|$)"
+          ],
+          "wheelRL": [
+            "(^|/)(Cylinder005|Tube009|ruiten007)(/|$)"
+          ],
+          "wheelRR": [
+            "(^|/)(Cylinder006|Tube010|ruiten008)(/|$)"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#b5121b",
+        "materials": {
+          "paint": [
+            "Default"
+          ],
+          "glass": [
+            "Material_101"
+          ]
+        },
+        "overrides": {
+          "Material_101_0": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.15,
+            "transparent": true,
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "Material_5_2@L": [
+            "head",
+            "drl"
+          ],
+          "Material_5_2@R": [
+            "head",
+            "drl"
+          ],
+          "interior@FL": [
+            "indicatorL"
+          ],
+          "interior@FR": [
+            "indicatorR"
+          ],
+          "interior@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "interior@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.28,
+          1.08,
+          -0.36
+        ],
+        "engineProfile": "turbo930"
+      },
+      "class": "Classic sports car",
+      "specs": {
+        "length": 4291,
+        "weight": 1300,
+        "layout": "Rear engine, rear-wheel drive",
+        "power": "221 kW (300 PS)",
+        "engine": "3.3 L turbocharged flat-six, air-cooled"
+      },
+      "file": "cars/porsche-930-turbo/car.glb",
+      "fileLite": "cars/porsche-930-turbo/car-lite.glb",
+      "baked": {
+        "bytes": 6976168,
+        "triangles": 1084606,
+        "sourceTriangles": 1113854,
+        "drawCalls": 38,
+        "liteTriangles": 446206,
+        "liteBytes": 3339936,
+        "materials": 38,
+        "textures": 2,
+        "size": [
+          4.291,
+          1.298,
+          2.048
+        ]
+      }
+    },
+    {
+      "id": "porsche-carrera-gt",
+      "name": "Porsche Carrera GT",
+      "source": {
+        "sketchfabUid": "90d32f48d4964bc9b5a9df88fcc3aa3d",
+        "title": "Porsche Carrara GT",
+        "url": "https://sketchfab.com/3d-models/porsche-carrara-gt-90d32f48d4964bc9b5a9df88fcc3aa3d",
+        "author": "No Limits",
+        "authorUrl": "https://sketchfab.com/nolimitsofficial",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.613,
+        "centerX": -61.4,
+        "maxTriangles": 3000000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^Meshpart17Mtl$"
+        ],
+        "split": {
+          "F1Mtl": "z",
+          "L1Mtl": "xz",
+          "L4Mtl": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  -105,
+                  0,
+                  -58
+                ],
+                [
+                  -102.5,
+                  3,
+                  -53.8
+                ]
+              ],
+              "material": "^31Mtl$"
+            },
+            {
+              "box": [
+                [
+                  -105,
+                  0,
+                  -58
+                ],
+                [
+                  -102.5,
+                  3,
+                  -53.8
+                ]
+              ],
+              "material": "^Tire1Mtl$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -111,
+                  0,
+                  -58
+                ],
+                [
+                  -108.6,
+                  3,
+                  -53.8
+                ]
+              ],
+              "material": "^31Mtl$"
+            },
+            {
+              "box": [
+                [
+                  -111,
+                  0,
+                  -58
+                ],
+                [
+                  -108.6,
+                  3,
+                  -53.8
+                ]
+              ],
+              "material": "^Tire1Mtl$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  -105,
+                  0,
+                  -69
+                ],
+                [
+                  -102.5,
+                  3,
+                  -64.5
+                ]
+              ],
+              "material": "^31Mtl$"
+            },
+            {
+              "box": [
+                [
+                  -105,
+                  0,
+                  -69
+                ],
+                [
+                  -102.5,
+                  3,
+                  -64.5
+                ]
+              ],
+              "material": "^Tire1Mtl$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -111,
+                  0,
+                  -69
+                ],
+                [
+                  -108.6,
+                  3,
+                  -64.5
+                ]
+              ],
+              "material": "^31Mtl$"
+            },
+            {
+              "box": [
+                [
+                  -111,
+                  0,
+                  -69
+                ],
+                [
+                  -108.6,
+                  3,
+                  -64.5
+                ]
+              ],
+              "material": "^Tire1Mtl$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#c9ccce",
+        "materials": {
+          "paint": [
+            "11Mtl"
+          ],
+          "glass": [
+            "Meshpart10Mtl",
+            "Meshpart11Mtl",
+            "Meshpart1Mtl"
+          ]
+        },
+        "overrides": {
+          "Meshpart34Mtl": {
+            "color": "#ffffff",
+            "metalness": 0,
+            "roughness": 0.02,
+            "opacity": 0.15,
+            "transparent": true,
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "F1Mtl@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "F1Mtl@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "L1Mtl@FL": [
+            "head"
+          ],
+          "L1Mtl@FR": [
+            "head"
+          ],
+          "L1Mtl@BL": [
+            "reverse"
+          ],
+          "L1Mtl@BR": [
+            "reverse"
+          ],
+          "L4Mtl@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "L4Mtl@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.03,
+          1,
+          -0.38
+        ],
+        "engineProfile": "cgt"
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4613,
+        "weight": 1380,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "450 kW (612 PS)",
+        "engine": "5.7 L V10, naturally aspirated"
+      },
+      "file": "cars/porsche-carrera-gt/car.glb",
+      "baked": {
+        "bytes": 1408416,
+        "triangles": 172459,
+        "sourceTriangles": 172481,
+        "drawCalls": 32,
+        "materials": 26,
+        "textures": 0,
+        "size": [
+          4.613,
+          1.137,
+          1.944
+        ]
+      }
+    },
+    {
+      "id": "rimac-nevera",
+      "name": "Rimac Nevera",
+      "source": {
+        "sketchfabUid": "dce6df46393244f2a8408df7ec15dad6",
+        "title": "2020 | Rimac Nevera",
+        "url": "https://sketchfab.com/3d-models/2020-rimac-nevera-dce6df46393244f2a8408df7ec15dad6",
+        "author": "kevin (ケビン)",
+        "authorUrl": "https://sketchfab.com/sohyalebret",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.75,
+        "centerX": -0.13,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "/Object_47$"
+        ],
+        "dropMaterials": [
+          "^detail$"
+        ],
+        "retag": {
+          "headL": [
+            {
+              "box": [
+                [
+                  0.2,
+                  0.45,
+                  1.6
+                ],
+                [
+                  0.95,
+                  0.78,
+                  2.15
+                ]
+              ],
+              "material": "^chrome$"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -0.95,
+                  0.45,
+                  1.6
+                ],
+                [
+                  -0.2,
+                  0.78,
+                  2.15
+                ]
+              ],
+              "material": "^chrome$"
+            }
+          ],
+          "tailL": [
+            {
+              "box": [
+                [
+                  0,
+                  0.6,
+                  -2.3
+                ],
+                [
+                  0.8,
+                  0.85,
+                  -1.9
+                ]
+              ],
+              "material": "^redglass$"
+            }
+          ],
+          "tailR": [
+            {
+              "box": [
+                [
+                  -0.8,
+                  0.6,
+                  -2.3
+                ],
+                [
+                  0,
+                  0.85,
+                  -1.9
+                ]
+              ],
+              "material": "^redglass$"
+            }
+          ]
+        },
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  0,
+                  0.75
+                ],
+                [
+                  1.1,
+                  0.75,
+                  1.75
+                ]
+              ],
+              "material": "^material$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  0.75
+                ],
+                [
+                  -0.55,
+                  0.75,
+                  1.75
+                ]
+              ],
+              "material": "^material$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  0,
+                  -2
+                ],
+                [
+                  1.1,
+                  0.75,
+                  -0.95
+                ]
+              ],
+              "material": "^material$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  -2
+                ],
+                [
+                  -0.55,
+                  0.75,
+                  -0.95
+                ]
+              ],
+              "material": "^material$",
+              "tri": true
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  0,
+                  0.75
+                ],
+                [
+                  1.1,
+                  0.75,
+                  1.75
+                ]
+              ],
+              "material": "^(Tyre|rim2|brakedisc)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  0.75
+                ],
+                [
+                  -0.55,
+                  0.75,
+                  1.75
+                ]
+              ],
+              "material": "^(Tyre|rim2|brakedisc)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  0,
+                  -2
+                ],
+                [
+                  1.1,
+                  0.75,
+                  -0.95
+                ]
+              ],
+              "material": "^(Tyre|rim2|brakedisc)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  -2
+                ],
+                [
+                  -0.55,
+                  0.75,
+                  -0.95
+                ]
+              ],
+              "material": "^(Tyre|rim2|brakedisc)$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#1f3f66",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "windowglass",
+            "clearglass"
+          ]
+        },
+        "lights": {
+          "headL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "headR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "tailL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "tailR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.12,
+          1.02,
+          -0.38
+        ],
+        "engineProfile": "nevera"
+      },
+      "class": "Electric hypercar",
+      "specs": {
+        "length": 4750,
+        "weight": 2150,
+        "layout": "Four electric motors, all-wheel drive with torque vectoring",
+        "power": "1408 kW (1914 PS)",
+        "engine": "Four permanent-magnet electric motors, 120 kWh battery"
+      },
+      "file": "cars/rimac-nevera/car.glb",
+      "fileLite": "cars/rimac-nevera/car-lite.glb",
+      "baked": {
+        "bytes": 4921460,
+        "triangles": 722303,
+        "sourceTriangles": 734503,
+        "drawCalls": 43,
+        "liteTriangles": 336270,
+        "liteBytes": 2349928,
+        "materials": 31,
+        "textures": 5,
+        "size": [
+          4.75,
+          1.196,
+          2.159
+        ]
+      }
     }
   ]
 }
