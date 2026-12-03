@@ -112,11 +112,49 @@ export function createMobileUI(app, { audio, setView, carModel }) {
     menu.classList.remove('active');
   });
   panel.prepend(grab);
+  // a clear close button at the end of the tab row (the grab handle alone is easy to miss)
+  const closeSheet = document.createElement('button');
+  closeSheet.className = 'sheet-close';
+  closeSheet.setAttribute('aria-label', 'Close settings');
+  closeSheet.innerHTML = '×';
+  closeSheet.addEventListener('click', () => panel.classList.add('collapsed'));
+  panel.querySelector('.panel-tabs').append(closeSheet);
   // the panel folds when its open tab is tapped again: keep the button in sync
   new MutationObserver(() => menu.classList.toggle('active', !panel.classList.contains('collapsed'))).observe(panel, {
     attributes: true,
     attributeFilter: ['class'],
   });
+
+  // ---------- one menu at a time ----------
+  // On a phone every menu is a sheet over the car: opening one closes the others, so
+  // they never stack up and cover the whole screen. Each keeps its own close button.
+  const menus = [
+    { el: panel, open: () => !panel.classList.contains('collapsed'), close: () => panel.classList.add('collapsed') },
+    { sel: '.car-card', open: (el) => !el.hidden, close: (el) => el.querySelector('.car-close, .info-close, button[aria-label^="Close"]')?.click() ?? (el.hidden = true) },
+    { sel: '.credits-card', open: (el) => !el.hidden, close: (el) => (el.hidden = true) },
+    { sel: '.info-card', open: (el) => !el.hidden, close: () => bus.emit('part:select', null) },
+  ];
+  const elOf = (m) => m.el ?? document.querySelector(m.sel);
+  let wasOpen = new Set();
+  const exclusive = () => {
+    const nowOpen = new Set(menus.filter((m) => elOf(m) && m.open(elOf(m))));
+    const fresh = [...nowOpen].find((m) => !wasOpen.has(m));
+    if (fresh) for (const m of nowOpen) if (m !== fresh) m.close(elOf(m));
+    wasOpen = new Set(menus.filter((m) => elOf(m) && m.open(elOf(m))));
+  };
+  const watch = new MutationObserver(exclusive);
+  const observeAll = () => {
+    for (const m of menus) {
+      const el = elOf(m);
+      if (el && !el.dataset.watched) {
+        el.dataset.watched = '1';
+        watch.observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] });
+      }
+    }
+  };
+  observeAll();
+  setTimeout(observeAll); // cards created after this module runs (main.js order)
+  bus.on('car:loaded', observeAll);
   // tapping the scene closes the sheet on phones (it covers half the screen there)
   renderer.domElement.addEventListener('pointerdown', () => {
     if (device.phone && !panel.classList.contains('collapsed')) panel.classList.add('collapsed');
