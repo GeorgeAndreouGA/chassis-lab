@@ -9,7 +9,7 @@
         "sketchfabUid": "39df8be273464c6980171f5758bfde97",
         "title": "Porsche 911 GT3 2022",
         "url": "https://sketchfab.com/3d-models/porsche-911-gt3-2022-39df8be273464c6980171f5758bfde97",
-        "author": "kevin (\u30b1\u30d3\u30f3)",
+        "author": "kevin (ケビン)",
         "authorUrl": "https://sketchfab.com/sohyalebret",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
@@ -1154,9 +1154,9 @@
       "name": "Lamborghini Revuelto",
       "source": {
         "sketchfabUid": "669d08892c9048e0897b053ab3f8e251",
-        "title": "Revuelto 3.0\u2122\ufe0f",
+        "title": "Revuelto 3.0™️",
         "url": "https://sketchfab.com/3d-models/revuelto-30tm-669d08892c9048e0897b053ab3f8e251",
-        "author": "SDC PERFORMANCE\u2122\ufe0f",
+        "author": "SDC PERFORMANCE™️",
         "authorUrl": "https://sketchfab.com/Lambo_SC04",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
@@ -3602,7 +3602,7 @@
         ],
         "engineProfile": "m4csl"
       },
-      "class": "Sports coup\u00e9",
+      "class": "Sports coupé",
       "specs": {
         "length": 4801,
         "weight": 1625,
@@ -4034,7 +4034,7 @@
         "sketchfabUid": "dce6df46393244f2a8408df7ec15dad6",
         "title": "2020 | Rimac Nevera",
         "url": "https://sketchfab.com/3d-models/2020-rimac-nevera-dce6df46393244f2a8408df7ec15dad6",
-        "author": "kevin (\u30b1\u30d3\u30f3)",
+        "author": "kevin (ケビン)",
         "authorUrl": "https://sketchfab.com/sohyalebret",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
@@ -5831,6 +5831,12 @@
           1.215,
           1.924
         ]
+      },
+      "fileMobile": "cars/toyota-supra-mk4/car-mobile.glb",
+      "mobile": {
+        "bytes": 3324072,
+        "triangles": 451409,
+        "textureSize": 1024
       }
     },
     {
@@ -6180,6 +6186,12 @@
           1.232,
           1.903
         ]
+      },
+      "fileMobile": "cars/toyota-gr-supra/car-mobile.glb",
+      "mobile": {
+        "bytes": 3616576,
+        "triangles": 400115,
+        "textureSize": 1024
       }
     },
     {
@@ -6344,6 +6356,12 @@
           1.265,
           2.027
         ]
+      },
+      "fileMobile": "cars/mazda-rx7/car-mobile.glb",
+      "mobile": {
+        "bytes": 2945140,
+        "triangles": 361450,
+        "textureSize": 1024
       }
     },
     {
@@ -6541,6 +6559,12 @@
           1.187,
           2.143
         ]
+      },
+      "fileMobile": "cars/chevrolet-corvette-c8/car-mobile.glb",
+      "mobile": {
+        "bytes": 3801012,
+        "triangles": 262228,
+        "textureSize": 1024
       }
     },
     {
@@ -6550,7 +6574,7 @@
         "sketchfabUid": "3df2bb2b7c464b0c807613632647f54d",
         "title": "Aston Martin V12 Vantage 2022",
         "url": "https://sketchfab.com/3d-models/aston-martin-v12-vantage-2022-3df2bb2b7c464b0c807613632647f54d",
-        "author": "kevin (\u30b1\u30d3\u30f3)",
+        "author": "kevin (ケビン)",
         "authorUrl": "https://sketchfab.com/sohyalebret",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
