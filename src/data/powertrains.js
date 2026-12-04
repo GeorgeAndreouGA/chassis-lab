@@ -385,6 +385,16 @@ export const POWERTRAINS = {
     brakes: { front: [242, 1], rear: [258, 1], ceramic: false },
     radiators: 'front',
   },
+  'subaru-impreza-wrx-sti': {
+    engine: { kind: 'flat', cyl: 4, bore: 99.5, stroke: 79, cc: 2457, valvetrain: 'dohc', induction: { type: 'turbo', count: 1, note: 'single turbo with a top-mounted intercooler fed by the bonnet scoop' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '2.5 L turbo flat-4 boxer (EJ257)', power: '221 kW (300 PS) at 6,000 rpm', torque: '407 Nm at 4,000 rpm', redline: 6700 },
+    layout: 'front',
+    gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed manual, longitudinal engine' },
+    drive: 'AWD',
+    awd: 'prop',
+    susp: { front: 'macpherson', rear: 'multilink', note: 'DCCD driver-controlled centre differential' },
+    brakes: { front: [340, 4], rear: [330, 2], ceramic: false },
+    radiators: 'front',
+  },
 };
 
 /** Fallback when a car has no entry yet: a generic front-engine turbo inline-4. */

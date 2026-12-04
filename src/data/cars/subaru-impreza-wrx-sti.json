@@ -1,0 +1,32 @@
+{
+  "id": "subaru-impreza-wrx-sti",
+  "name": "Subaru Impreza WRX STI (GR)",
+  "maker": "Subaru",
+  "country": "Japan",
+  "years": "2008–2014",
+  "class": "Rally-bred hot hatch",
+  "tagline": "A five-door hatchback with a turbocharged boxer engine and permanent all-wheel drive, tuned by Subaru's motorsport arm.",
+  "specs": {
+    "engine": "2.5 L turbocharged flat-4 boxer (EJ257)",
+    "power": "300 PS (221 kW)",
+    "torque": "407 Nm",
+    "zeroTo100": "about 5.2 s",
+    "topSpeed": "about 255 km/h",
+    "weight": "about 1,500 kg",
+    "layout": "Front engine (longitudinal), all-wheel drive",
+    "transmission": "6-speed manual",
+    "chassis": "Steel monocoque hatchback with widened wings"
+  },
+  "history": [
+    "STI (Subaru Tecnica International) is Subaru's motorsport division. The Impreza won three World Rally Championship drivers' titles (Colin McRae, Richard Burns, Petter Solberg) and three manufacturers' titles.",
+    "The third-generation (GR) STI of 2008 switched from a saloon to a hatchback body to shorten the rear overhang for rallying."
+  ],
+  "highlights": [
+    "The boxer engine sits low and flat, which lowers the centre of gravity and keeps the drivetrain symmetrical.",
+    "DCCD (Driver Controlled Centre Differential) lets the driver choose how much the centre differential locks.",
+    "The top-mounted intercooler is fed with air through the bonnet scoop."
+  ],
+  "facts": [
+    "The famous off-beat \"boxer rumble\" comes from unequal-length exhaust headers, which make the exhaust pulses arrive unevenly."
+  ]
+}
