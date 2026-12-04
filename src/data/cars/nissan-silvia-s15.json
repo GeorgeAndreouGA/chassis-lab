@@ -1,0 +1,31 @@
+{
+  "id": "nissan-silvia-s15",
+  "name": "Nissan Silvia S15 Spec-R",
+  "maker": "Nissan",
+  "country": "Japan",
+  "years": "1999–2002",
+  "class": "Sports coupe",
+  "tagline": "The last Silvia: a light, front-engined, rear-drive turbo coupe that became a favourite of drifters. This one wears a film-car body kit and wing.",
+  "specs": {
+    "engine": "2.0 L turbocharged inline-4 (SR20DET)",
+    "power": "250 PS (184 kW)",
+    "torque": "275 Nm",
+    "zeroTo100": "about 5.5 s",
+    "topSpeed": "about 250 km/h",
+    "weight": "about 1,250 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "6-speed manual",
+    "chassis": "Steel monocoque coupe (S platform)"
+  },
+  "history": [
+    "The S15 was the seventh and final generation of the Silvia, sold only in Japan, Australia and New Zealand.",
+    "Its balance, simple turbo four and rear-wheel drive made the S chassis a staple of drifting and grassroots motorsport."
+  ],
+  "highlights": [
+    "The SR20DET received a larger ball-bearing turbo for the S15, raising power to 250 PS.",
+    "Spec-R models have a 6-speed gearbox and a helical limited-slip differential."
+  ],
+  "facts": [
+    "This model is a tuned car with a wide body kit, roll cage, bucket seats and a big rear wing."
+  ]
+}

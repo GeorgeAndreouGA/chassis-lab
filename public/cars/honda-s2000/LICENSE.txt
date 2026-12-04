@@ -1,0 +1,11 @@
+Model Information:
+* title:	1999 Honda S2000 AP1
+* source:	https://sketchfab.com/3d-models/1999-honda-s2000-ap1-737fd0a261fd4f32b431c838dcc57c0f
+* author:	mc010699 (https://sketchfab.com/mc010699)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "1999 Honda S2000 AP1" (https://sketchfab.com/3d-models/1999-honda-s2000-ap1-737fd0a261fd4f32b431c838dcc57c0f) by mc010699 (https://sketchfab.com/mc010699) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

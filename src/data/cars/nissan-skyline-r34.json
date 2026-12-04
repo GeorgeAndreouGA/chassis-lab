@@ -1,0 +1,32 @@
+{
+  "id": "nissan-skyline-r34",
+  "name": "Nissan Skyline GT-R V-Spec (R34)",
+  "maker": "Nissan",
+  "country": "Japan",
+  "years": "1999–2002",
+  "class": "Sports coupe",
+  "tagline": "The last Skyline GT-R, with a twin-turbo straight-six and computer-controlled all-wheel drive. This one is tuned with a carbon bonnet and wing.",
+  "specs": {
+    "engine": "2.6 L twin-turbo inline-6 (RB26DETT)",
+    "power": "280 PS (206 kW), officially",
+    "torque": "392 Nm",
+    "zeroTo100": "about 4.9 s",
+    "topSpeed": "about 250 km/h (limited)",
+    "weight": "about 1,560 kg",
+    "layout": "Front engine, all-wheel drive",
+    "transmission": "6-speed Getrag manual",
+    "chassis": "Steel monocoque coupe"
+  },
+  "history": [
+    "The R34 was the final GT-R to carry the Skyline name; its successor, the R35 of 2007, is simply the Nissan GT-R.",
+    "Japanese makers agreed to quote no more than 280 PS at the time; the RB26DETT was widely believed to make more."
+  ],
+  "highlights": [
+    "ATTESA E-TS Pro sends torque to the front wheels as needed and uses an active rear limited-slip differential.",
+    "Super-HICAS steers the rear wheels slightly for stability.",
+    "A multi-function display in the dash shows boost, temperatures and g-forces."
+  ],
+  "facts": [
+    "V-Spec models added a carbon rear diffuser and stiffer suspension."
+  ]
+}
