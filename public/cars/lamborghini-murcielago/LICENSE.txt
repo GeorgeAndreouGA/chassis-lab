@@ -1,0 +1,11 @@
+Model Information:
+* title:	Lamborghini Murciélago LP 640 Coupe
+* source:	https://sketchfab.com/3d-models/lamborghini-murcielago-lp-640-coupe-357287d8506249769af9d19a5ba5a005
+* author:	Mona x Supercars (https://sketchfab.com/Car2022)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Lamborghini Murciélago LP 640 Coupe" (https://sketchfab.com/3d-models/lamborghini-murcielago-lp-640-coupe-357287d8506249769af9d19a5ba5a005) by Mona x Supercars (https://sketchfab.com/Car2022) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

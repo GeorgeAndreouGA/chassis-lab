@@ -1,0 +1,33 @@
+{
+  "id": "aston-martin-db5",
+  "name": "Aston Martin DB5 Vantage",
+  "maker": "Aston Martin",
+  "country": "United Kingdom",
+  "years": "1963–1965",
+  "class": "Classic grand tourer",
+  "tagline": "The most famous British GT of all, made a film star by its gadgets but built as a fast, hand-made touring car.",
+  "specs": {
+    "engine": "4.0 L inline-6, twin overhead cams, three Weber carburettors (Vantage)",
+    "power": "318 PS (235 kW) at 5,750 rpm (Vantage)",
+    "torque": "390 Nm at 4,500 rpm",
+    "zeroTo100": "about 8 s",
+    "topSpeed": "about 240 km/h",
+    "weight": "1,465 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "ZF 5-speed manual",
+    "chassis": "Steel platform with Superleggera tube frame and aluminium body",
+    "production": "1,059 cars (65 Vantages)"
+  },
+  "history": [
+    "The DB5 replaced the DB4 in 1963 with a larger 4.0-litre engine and a five-speed ZF gearbox. Its body was built in Italian Carrozzeria Touring's Superleggera way: a cage of thin steel tubes covered with hand-shaped aluminium panels.",
+    "A silver birch DB5 with machine guns and an ejector seat appeared in Goldfinger in 1964, which made it one of the most famous cars ever."
+  ],
+  "highlights": [
+    "Twin-cam straight-six designed by Tadek Marek, an all-aluminium engine.",
+    "Superleggera body construction: a light tube frame skinned in aluminium.",
+    "Covered headlamps in faired nacelles, a Touring design signature."
+  ],
+  "facts": [
+    "DB stands for David Brown, the industrialist who owned Aston Martin from 1947."
+  ]
+}

@@ -32,7 +32,7 @@ has its own engine sound, horn and description.
 
 | Make | Cars |
 | --- | --- |
-| Aston Martin | V8 Vantage S, V12 Vantage |
+| Aston Martin | DB5 Vantage, V8 Vantage S, V12 Vantage |
 | Audi | R8 |
 | BMW | M1, M3 CSL (E46), M4 CSL |
 | Bugatti | Chiron Sport |
@@ -42,12 +42,13 @@ has its own engine sound, horn and description.
 | Ford | GT, Mustang Shelby GT500 |
 | Honda | NSX (NC1) |
 | Koenigsegg | One:1, Jesko |
-| Lamborghini | Miura P400 SV, Countach LP5000 QV, Huracán STO, Centenario, Revuelto |
+| Lamborghini | Miura P400 SV, Countach LP5000 QV, Murciélago LP 640, Huracán STO, Centenario, Revuelto |
 | Lexus | LFA |
 | Lotus | Emira |
 | Mazda | RX-7 |
 | McLaren | 720S Spider, P1, Senna |
 | Mercedes-AMG | GT Black Series |
+| Mercedes-Benz | 300 SL Gullwing |
 | Mitsubishi | Lancer Evolution IX |
 | Nissan | GT-R Nismo (R35) |
 | Pagani | Zonda C12, Huayra Roadster |

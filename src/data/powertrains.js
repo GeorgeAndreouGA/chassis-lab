@@ -497,6 +497,35 @@ export const POWERTRAINS = {
     brakes: { front: [390, 6], rear: [365, 4], ceramic: false },
     radiators: 'front',
   },
+  'mercedes-300sl': {
+    engine: { kind: 'inline', cyl: 6, bore: 85, stroke: 88, cc: 2996, valvetrain: 'sohc', induction: { type: 'na', note: 'Bosch mechanical direct fuel injection' }, sump: 'dry', cooling: W, cover: '#6d7076', code: '3.0 L inline-6 (M198), canted 50° to the left', power: '158 kW (215 PS) at 5,800 rpm', torque: '274 Nm at 4,600 rpm', redline: 6200 },
+    layout: 'front',
+    gearbox: { type: 'manual', gears: 4, pos: 'behind', name: '4-speed manual' },
+    drive: 'RWD',
+    susp: { front: 'wishbone', rear: 'trailing', note: 'swing axle rear on coil springs' },
+    brakes: { front: [260, 2], rear: [260, 2], ceramic: false },
+    radiators: 'front',
+  },
+  'aston-martin-db5': {
+    engine: { kind: 'inline', cyl: 6, bore: 96, stroke: 92, cc: 3995, valvetrain: 'dohc', induction: { type: 'na', note: 'three Weber 45 DCOE carburettors (Vantage)' }, sump: 'wet', cooling: W, cover: '#7a7d82', code: '4.0 L inline-6 (Tadek Marek)', power: '235 kW (318 PS) at 5,750 rpm', torque: '390 Nm at 4,500 rpm', redline: 6000 },
+    layout: 'front',
+    gearbox: { type: 'manual', gears: 5, pos: 'behind', name: 'ZF 5-speed manual' },
+    drive: 'RWD',
+    susp: { front: 'wishbone', rear: 'trailing', note: 'live rear axle with Watt linkage' },
+    brakes: { front: [292, 2], rear: [276, 2], ceramic: false },
+    radiators: 'front',
+  },
+  'lamborghini-murcielago': {
+    engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 88, stroke: 89, cc: 6496, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#1c1d20', code: '6.5 L V12 (L535)', power: '471 kW (640 PS) at 8,000 rpm', torque: '660 Nm at 6,000 rpm', redline: 8000 },
+    layout: 'mid',
+    reversed: true,
+    gearbox: { type: 'manual', gears: 6, pos: 'ahead', name: '6-speed manual (e-gear optional)' },
+    drive: 'AWD',
+    awd: 'prop',
+    susp: { front: 'wishbone', rear: 'wishbone' },
+    brakes: { front: [380, 6], rear: [355, 4], ceramic: false },
+    radiators: 'side',
+  },
 };
 
 /** Fallback when a car has no entry yet: a generic front-engine turbo inline-4. */

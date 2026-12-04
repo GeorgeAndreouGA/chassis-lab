@@ -1,0 +1,33 @@
+{
+  "id": "lamborghini-murcielago",
+  "name": "Lamborghini Murciélago LP 640",
+  "maker": "Lamborghini",
+  "country": "Italy",
+  "years": "2006–2010 (Murciélago 2001–2010)",
+  "class": "Supercar",
+  "tagline": "The last of the old-school Lamborghini V12s: scissor doors, a manual gate and a bellowing 6.5-litre engine.",
+  "specs": {
+    "engine": "6.5 L V12, naturally aspirated",
+    "power": "640 PS (471 kW) at 8,000 rpm",
+    "torque": "660 Nm at 6,000 rpm",
+    "zeroTo100": "3.4 s",
+    "topSpeed": "340 km/h",
+    "weight": "1,665 kg",
+    "layout": "Longitudinal mid engine, all-wheel drive",
+    "transmission": "6-speed manual or e-gear automated",
+    "chassis": "Steel tube frame with carbon-fibre body panels",
+    "production": "about 4,099 Murciélagos in total"
+  },
+  "history": [
+    "The Murciélago was the first new Lamborghini developed under Audi ownership, launched in 2001 to replace the Diablo. Belgian designer Luc Donckerwolke drew it, keeping the wedge shape and the scissor doors.",
+    "The 2006 LP 640 got a bigger 6.5-litre V12 and restyled intakes. The model ended in 2010 with the LP 670-4 SuperVeloce."
+  ],
+  "highlights": [
+    "Engine turned round with the gearbox in front of it, like the Countach, and a propshaft running forward to the front differential for all-wheel drive.",
+    "Variable air intakes on the shoulders open with speed and temperature to feed the radiators.",
+    "Active rear wing rises at speed."
+  ],
+  "facts": [
+    "Murciélago (bat) was a fighting bull that survived 24 sword strokes in 1879 and was spared."
+  ]
+}

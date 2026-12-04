@@ -1,0 +1,11 @@
+Model Information:
+* title:	1954 Mercedes-Benz 300SL Gullwing
+* source:	https://sketchfab.com/3d-models/1954-mercedes-benz-300sl-gullwing-0cd238989fb04ea58beb25552a4cdb95
+* author:	OUTPISTON (https://sketchfab.com/outpiston)
+
+Model License:
+* license type:	CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+* requirements:	Author must be credited. No commercial use. Modified versions must have the same license.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "1954 Mercedes-Benz 300SL Gullwing" (https://sketchfab.com/3d-models/1954-mercedes-benz-300sl-gullwing-0cd238989fb04ea58beb25552a4cdb95) by OUTPISTON (https://sketchfab.com/outpiston) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
