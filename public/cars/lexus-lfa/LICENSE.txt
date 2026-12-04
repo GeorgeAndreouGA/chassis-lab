@@ -1,0 +1,11 @@
+Model Information:
+* title:	Lexus LFA
+* source:	https://sketchfab.com/3d-models/lexus-lfa-a8c17cf7515d493a9cac60c70763bcfc
+* author:	DR1KING100K (https://sketchfab.com/DR1KING100K)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Lexus LFA" (https://sketchfab.com/3d-models/lexus-lfa-a8c17cf7515d493a9cac60c70763bcfc) by DR1KING100K (https://sketchfab.com/DR1KING100K) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

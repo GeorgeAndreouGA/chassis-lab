@@ -40,15 +40,18 @@ has its own engine sound, horn and description.
 | Dodge | Challenger SRT Hellcat Widebody, Viper SRT |
 | Ferrari | F40, 488 Pista, LaFerrari, SF90 Stradale, SF90 XX Stradale, 296 GTB |
 | Ford | GT, Mustang Shelby GT500 |
+| Honda | NSX (NC1) |
 | Koenigsegg | One:1, Jesko |
 | Lamborghini | Huracán STO, Centenario, Revuelto |
+| Lexus | LFA |
 | Mazda | RX-7 |
 | McLaren | 720S Spider, P1, Senna |
+| Mitsubishi | Lancer Evolution IX |
 | Nissan | GT-R Nismo (R35) |
 | Pagani | Zonda C12, Huayra Roadster |
 | Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT |
 | Rimac | Nevera (electric) |
-| Toyota | Supra Mk4, GR Supra |
+| Toyota | AE86 Sprinter Trueno, Supra Mk4, GR Supra |
 
 The list is generated from [`public/cars/manifest.json`](public/cars/manifest.json).
 There is one model per car, at the highest detail the source offers; the colour is
