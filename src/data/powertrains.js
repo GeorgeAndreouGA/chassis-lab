@@ -319,6 +319,33 @@ export const POWERTRAINS = {
     brakes: { front: [345, 4], rear: [350, 4], ceramic: false },
     radiators: 'both',
   },
+  'dodge-challenger-hellcat': {
+    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 103.9, stroke: 90.9, cc: 6166, valvetrain: 'ohv', induction: { type: 'sc', count: 1, note: '2.4 L IHI twin-screw supercharger on top of the V' }, sump: 'wet', cooling: W, cover: '#c8102e', code: '6.2 L supercharged HEMI V8 ("Hellcat")', power: '535 kW (727 PS) at 6,300 rpm', torque: '881 Nm at 4,800 rpm', redline: 6200 },
+    layout: 'front',
+    gearbox: { type: 'auto', gears: 8, pos: 'behind', name: '8-speed ZF 8HP90 automatic' },
+    drive: 'RWD',
+    susp: { front: 'wishbone', rear: 'multilink', note: 'Bilstein adaptive dampers' },
+    brakes: { front: [390, 6], rear: [350, 4], ceramic: false },
+    radiators: 'front',
+  },
+  'ford-gt': {
+    engine: { kind: 'v', cyl: 6, vAngle: 60, bore: 92.5, stroke: 86.7, cc: 3497, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin turbos, port and direct injection' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '3.5 L twin-turbo V6 (EcoBoost)', power: '476 kW (647 PS) at 6,250 rpm', torque: '746 Nm at 5,900 rpm', redline: 7000 },
+    layout: 'mid',
+    gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed Getrag dual-clutch' },
+    drive: 'RWD',
+    susp: { front: 'pushrod', rear: 'pushrod', note: 'torsion bars, hydraulic ride height (Track mode drops 50 mm)' },
+    brakes: { front: [394, 6], rear: [360, 4], ceramic: true },
+    radiators: 'side',
+  },
+  'chevrolet-camaro-zl1': {
+    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 103.25, stroke: 92, cc: 6162, valvetrain: 'ohv', induction: { type: 'sc', count: 1, note: '1.7 L Eaton supercharger in the V' }, sump: 'dry', cooling: W, cover: '#1d1e21', code: '6.2 L supercharged V8 (LT4), pushrod', power: '485 kW (659 PS) at 6,400 rpm', torque: '881 Nm at 3,600 rpm', redline: 6500 },
+    layout: 'front',
+    gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed Tremec TR6060 manual' },
+    drive: 'RWD',
+    susp: { front: 'macpherson', rear: 'multilink', note: 'Multimatic DSSV spool-valve dampers' },
+    brakes: { front: [390, 6], rear: [365, 4], ceramic: false },
+    radiators: 'front',
+  },
 };
 
 /** Fallback when a car has no entry yet: a generic front-engine turbo inline-4. */
