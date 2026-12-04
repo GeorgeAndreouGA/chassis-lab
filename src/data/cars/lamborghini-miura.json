@@ -1,0 +1,34 @@
+{
+  "id": "lamborghini-miura",
+  "name": "Lamborghini Miura P400 SV",
+  "maker": "Lamborghini",
+  "country": "Italy",
+  "years": "1971–1973 (Miura 1966–1973)",
+  "class": "Classic supercar",
+  "tagline": "The car that invented the mid-engined supercar: a racing layout wrapped in one of the most beautiful bodies ever made.",
+  "specs": {
+    "engine": "3.9 L V12, mounted across the car, four triple-choke Weber carburettors",
+    "power": "385 PS (283 kW) at 7,850 rpm",
+    "torque": "400 Nm at 5,750 rpm",
+    "zeroTo100": "about 6 s",
+    "topSpeed": "about 290 km/h",
+    "weight": "1,245 kg",
+    "layout": "Transverse mid engine, rear-wheel drive",
+    "transmission": "5-speed manual, sharing the engine's oil until late SVs",
+    "chassis": "Steel platform chassis with steel and aluminium body",
+    "production": "about 150 SVs (764 Miuras in total)"
+  },
+  "history": [
+    "Three young engineers at Lamborghini built a rolling chassis in their spare time in 1965, with the V12 mounted sideways behind the seats like a racing car. Bertone's 25-year-old designer Marcello Gandini then gave it its body.",
+    "Shown at Geneva in 1966, the Miura made the front-engined GT cars of the day look old overnight. The SV of 1971 was the final, most powerful version, with wider rear arches and no 'eyelashes' around the headlights."
+  ],
+  "highlights": [
+    "Transverse V12 with the gearbox cast into the same block, so the whole drivetrain fits between the cabin and the rear axle.",
+    "Front and rear clamshells hinge open in one piece, exposing the spare wheel and radiator in front and the engine behind.",
+    "The louvred engine cover sits just behind the occupants' heads, so the cabin is full of induction noise."
+  ],
+  "facts": [
+    "The Miura is named after a famous breeder of Spanish fighting bulls, starting Lamborghini's bull-name tradition.",
+    "Early cars could lift their nose at high speed, because the body was shaped for looks, not downforce."
+  ]
+}

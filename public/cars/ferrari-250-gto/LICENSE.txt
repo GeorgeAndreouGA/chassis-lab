@@ -1,0 +1,11 @@
+Model Information:
+* title:	Ferrari 250 GTO HQ Interior
+* source:	https://sketchfab.com/3d-models/ferrari-250-gto-hq-interior-412c359033ff44bb8fe69953b39b8538
+* author:	Nieve5677 (https://sketchfab.com/iori308408)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Ferrari 250 GTO HQ Interior" (https://sketchfab.com/3d-models/ferrari-250-gto-hq-interior-412c359033ff44bb8fe69953b39b8538) by Nieve5677 (https://sketchfab.com/iori308408) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
