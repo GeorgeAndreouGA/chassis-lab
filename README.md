@@ -40,14 +40,14 @@ has its own engine sound, horn and description.
 | Dodge | Challenger SRT Hellcat Widebody, Viper SRT |
 | Ferrari | F40, LaFerrari, SF90 Stradale, SF90 XX Stradale |
 | Ford | GT, Mustang Shelby GT500 |
-| Honda | NSX (NC1) |
+| Honda | NSX (NC1), S2000 |
 | Koenigsegg | One:1, Jesko |
 | Lamborghini | Centenario, Revuelto |
 | Lexus | LFA |
 | Mazda | RX-7 |
 | McLaren | 720S Spider, P1, Senna |
 | Mitsubishi | Lancer Evolution IX |
-| Nissan | GT-R Nismo (R35) |
+| Nissan | 350Z, GT-R Nismo (R35), Silvia S15, Skyline GT-R R34 |
 | Pagani | Zonda C12, Huayra Roadster |
 | Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT |
 | Rimac | Nevera (electric) |

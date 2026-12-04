@@ -1,0 +1,32 @@
+{
+  "id": "honda-s2000",
+  "name": "Honda S2000 (AP1)",
+  "maker": "Honda",
+  "country": "Japan",
+  "years": "1999–2003",
+  "class": "Roadster",
+  "tagline": "Honda's 50th-anniversary roadster, with a 2.0 L four that revs to 9,000 rpm.",
+  "specs": {
+    "engine": "2.0 L naturally aspirated inline-4 with VTEC (F20C)",
+    "power": "240 PS (177 kW, JDM)",
+    "torque": "208 Nm",
+    "zeroTo100": "about 6.2 s",
+    "topSpeed": "about 240 km/h",
+    "weight": "about 1,260 kg",
+    "layout": "Front-mid engine, rear-wheel drive",
+    "transmission": "6-speed manual",
+    "chassis": "Steel monocoque with an X-bone frame for open-top stiffness"
+  },
+  "history": [
+    "Honda built the S2000 to celebrate its 50th anniversary, reviving the S-series name from its 1960s roadsters.",
+    "The F20C made about 120 PS per litre, one of the highest specific outputs of any naturally aspirated production engine at the time."
+  ],
+  "highlights": [
+    "The engine sits fully behind the front axle line for a near 50:50 weight balance.",
+    "Double-wishbone suspension at all four corners.",
+    "An electric soft top folds in about six seconds."
+  ],
+  "facts": [
+    "The digital dashboard shows revs as a bar graph that sweeps across the top of the display."
+  ]
+}

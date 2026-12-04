@@ -1,0 +1,31 @@
+{
+  "id": "nissan-350z",
+  "name": "Nissan 350Z (Z33)",
+  "maker": "Nissan",
+  "country": "Japan",
+  "years": "2002–2009",
+  "class": "Sports coupe",
+  "tagline": "A two-seat front-mid-engine coupe that revived the Z car with a big V6 and rear-wheel drive.",
+  "specs": {
+    "engine": "3.5 L naturally aspirated V6 (VQ35DE)",
+    "power": "280 PS (206 kW)",
+    "torque": "363 Nm",
+    "zeroTo100": "about 5.9 s",
+    "topSpeed": "about 250 km/h (limited)",
+    "weight": "about 1,430 kg",
+    "layout": "Front-mid engine, rear-wheel drive",
+    "transmission": "6-speed manual",
+    "chassis": "Steel monocoque on the FM (front-midship) platform"
+  },
+  "history": [
+    "The 350Z brought the Z name back after a six-year gap, sold as the Fairlady Z in Japan.",
+    "Its FM platform places the engine behind the front axle, shared with the Skyline V35 coupe."
+  ],
+  "highlights": [
+    "The VQ engine family was on Ward's 10 Best Engines list many years in a row.",
+    "A carbon-fibre driveshaft was fitted to many versions."
+  ],
+  "facts": [
+    "The instrument pod is fixed to the steering column, so it moves with the wheel when you adjust it."
+  ]
+}
