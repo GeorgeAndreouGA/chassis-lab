@@ -5,7 +5,8 @@
 The Licence column is the label each uploader chose on Sketchfab. Several of these
 uploads are re-uploads of other people's work or rips from racing games, so that
 label may not be valid. The models are kept in this private repository for personal
-use only and must not be redistributed.
+use only and must not be redistributed. Models marked CC BY-NC-SA allow non-commercial
+use only.
 
 | Car | Model | Author | Licence | Changes |
 | --- | --- | --- | --- | --- |
@@ -38,6 +39,11 @@ use only and must not be redistributed.
 | Toyota GR Supra | [“Toyota Supra MK5 A90”](https://sketchfab.com/3d-models/toyota-supra-mk5-a90-30528ef37af844919074498f979b9515) | [lbrtwlk](https://sketchfab.com/lbrtwlk) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Straightened and scaled to real size, badges, rear script and the logo on the cluster screen removed, meshes merged and compressed, a simplified copy added for motion, lamp, paint, glass, wheel and steering-wheel rigging for the app |
 | Mazda RX-7 | [“Mazda RX-7”](https://sketchfab.com/3d-models/mazda-rx-7-45cb02e634ed477a9a04bb19813443f2) | [wallon](https://sketchfab.com/realwallon) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Re-oriented and scaled to real size, front wheels straightened, tyre brand lettering removed, meshes merged and compressed, lamp, paint, glass, wheel and steering-wheel rigging for the app |
 | Chevrolet Corvette C8 Stingray | [“2019 Chevrolet Corvette C8 Stingray”](https://sketchfab.com/3d-models/2019-chevrolet-corvette-c8-stingray-790c40ccff6843eab0b7b4bd18421ff8) | [Hari Prasath R](https://sketchfab.com/Haris3D) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Re-oriented and scaled to real size, badges and plates removed, meshes merged and compressed, lamp, paint, glass, wheel, door, lid and steering-wheel rigging for the app |
+| Lamborghini Countach LP5000 QV | [“1985 Lamborghini Countach LP5000 QV”](https://sketchfab.com/3d-models/1985-lamborghini-countach-lp5000-qv-1bd6795f12ea4476bf8afe1b3d988ed7) | [OUTPISTON](https://sketchfab.com/outpiston) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Re-oriented and scaled to real size, logos, badges and plates removed, meshes merged and compressed, a simplified copy added for motion, lamp, paint, glass, wheel, door and lid rigging for the app |
+| Lamborghini Miura P400 SV | [“1971 Lamborghini Miura SV”](https://sketchfab.com/3d-models/1971-lamborghini-miura-sv-6f6a421c3c6e4454aa625072d454edab) | [Ddiaz Design](https://sketchfab.com/ddiaz-design) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Re-oriented and scaled to real size, logos, badges and plates removed, meshes merged and compressed, a simplified copy added for motion, lamp, paint, glass, wheel, door and lid rigging for the app |
+| Ferrari 250 GTO | [“Ferrari 250 GTO HQ Interior”](https://sketchfab.com/3d-models/ferrari-250-gto-hq-interior-412c359033ff44bb8fe69953b39b8538) | [Nieve5677](https://sketchfab.com/niev) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Re-oriented and scaled to real size, logos, badges and plates removed, meshes merged and compressed, a simplified copy added for motion, lamp, paint, glass, wheel, door and lid rigging for the app |
+| Ferrari Testarossa | [“Ferrari Testarossa”](https://sketchfab.com/3d-models/ferrari-testarossa-96903d27a2804fea8fef132c6013f230) | [Nieve5677](https://sketchfab.com/niev) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Re-oriented and scaled to real size, logos, badges and plates removed, meshes merged and compressed, a simplified copy added for motion, lamp, paint, glass, wheel, door and lid rigging for the app |
+| BMW M1 | [“BMW M1”](https://sketchfab.com/3d-models/bmw-m1-e6b7ccc834554640b530d98d103fcbce) | [Nieve5677](https://sketchfab.com/niev) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Re-oriented and scaled to real size, logos, badges and plates removed, meshes merged and compressed, a simplified copy added for motion, lamp, paint, glass, wheel, door and lid rigging for the app |
 
 Each model's original licence text is next to it: `public/cars/<id>/LICENSE.txt`.
 
