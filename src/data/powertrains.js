@@ -385,6 +385,43 @@ export const POWERTRAINS = {
     brakes: { front: [242, 1], rear: [258, 1], ceramic: false },
     radiators: 'front',
   },
+  'ferrari-296-gtb': {
+    engine: { kind: 'v', cyl: 6, vAngle: 120, bore: 88, stroke: 82, cc: 2992, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin IHI turbos inside the 120° vee ("hot vee")' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '3.0 L twin-turbo V6 (F163)', power: '488 kW (663 cv) at 8,000 rpm + 122 kW electric, 610 kW total', torque: '740 Nm', redline: 8500 },
+    layout: 'mid',
+    gearbox: { type: 'dct', gears: 8, pos: 'transaxle', name: '8-speed dual-clutch' },
+    drive: 'RWD',
+    hybrid: { motor: 'MGU-K between engine and gearbox', battery: 7.45, batteryPos: 'floor' },
+    susp: { front: 'wishbone', rear: 'multilink' },
+    brakes: { front: [398, 6], rear: [360, 4], ceramic: true },
+    radiators: 'front',
+  },
+  'ferrari-488-pista': {
+    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 86.5, stroke: 83, cc: 3902, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin IHI turbos with rev sensors' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '3.9 L twin-turbo V8 (F154CD)', power: '530 kW (720 cv) at 8,000 rpm', torque: '770 Nm at 3,000 rpm', redline: 8000 },
+    layout: 'mid',
+    gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch' },
+    drive: 'RWD',
+    susp: { front: 'wishbone', rear: 'multilink', note: 'Side Slip Control 6.0 with Ferrari Dynamic Enhancer' },
+    brakes: { front: [398, 6], rear: [360, 4], ceramic: true },
+    radiators: 'front',
+  },
+  'bmw-m3-e46-csl': {
+    engine: { kind: 'inline', cyl: 6, bore: 87, stroke: 91, cc: 3246, valvetrain: 'dohc', induction: { type: 'na', note: 'carbon-fibre intake plenum' }, itb: true, sump: 'wet', cooling: W, cover: '#8a8e94', code: '3.2 L inline-6 (S54B32)', power: '265 kW (360 PS) at 7,900 rpm', torque: '370 Nm at 4,900 rpm', redline: 8000 },
+    layout: 'front',
+    gearbox: { type: 'amt', gears: 6, pos: 'behind', name: '6-speed SMG II automated manual' },
+    drive: 'RWD',
+    susp: { front: 'macpherson', rear: 'multilink' },
+    brakes: { front: [345, 1], rear: [328, 1], ceramic: false },
+    radiators: 'front',
+  },
+  'lamborghini-huracan-sto': {
+    engine: { kind: 'v', cyl: 10, vAngle: 90, bore: 84.5, stroke: 92.8, cc: 5204, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#1c1d20', code: '5.2 L V10 (DGF)', power: '470 kW (640 CV) at 8,000 rpm', torque: '565 Nm at 6,500 rpm', redline: 8500 },
+    layout: 'mid',
+    gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed LDF dual-clutch' },
+    drive: 'RWD',
+    susp: { front: 'wishbone', rear: 'wishbone', note: 'MagneRide dampers, rear-wheel steering' },
+    brakes: { front: [390, 6], rear: [360, 4], ceramic: true },
+    radiators: 'front',
+  },
 };
 
 /** Fallback when a car has no entry yet: a generic front-engine turbo inline-4. */

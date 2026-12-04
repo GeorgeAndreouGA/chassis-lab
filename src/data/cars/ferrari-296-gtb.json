@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-296-gtb",
+  "name": "Ferrari 296 GTB",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2022–present",
+  "class": "Plug-in hybrid mid-engine berlinetta",
+  "tagline": "Ferrari's first road car with a V6 since the Dino, paired with an electric motor for 830 PS from a car smaller than the F8.",
+  "specs": {
+    "engine": "3.0 L twin-turbo 120° V6 (F163) + electric motor",
+    "power": "830 cv (610 kW) combined",
+    "torque": "740 Nm",
+    "zeroTo100": "2.9 s",
+    "topSpeed": "330 km/h",
+    "weight": "1,470 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive, plug-in hybrid",
+    "transmission": "8-speed dual-clutch",
+    "chassis": "Aluminium spaceframe",
+    "production": "In production"
+  },
+  "history": [
+    "Shown in June 2021, the 296 GTB (296 = 2.9 litres, 6 cylinders; Gran Turismo Berlinetta) replaced the V8 as the heart of Ferrari's mid-engine range. It is the first Ferrari road car with a six-cylinder engine since the 1960s Dino 246.",
+    "The electric motor sits between the engine and the gearbox and can drive the car alone for about 25 km, so it leaves town silently and switches to the V6 on the open road."
+  ],
+  "highlights": [
+    "The 120° vee leaves room for both turbochargers inside it: a 'hot vee' layout that shortens the exhaust path and sharpens throttle response.",
+    "The engine makes 221 cv per litre, a record for a production road car at its launch.",
+    "An active rear spoiler hidden in the bodywork adds up to 360 kg of downforce at 250 km/h with the Assetto Fiorano pack."
+  ],
+  "facts": [
+    "Ferrari engineers nicknamed the V6 the 'piccolo V12' because its even firing gives it a high, smooth note."
+  ]
+}

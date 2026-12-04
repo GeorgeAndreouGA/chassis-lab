@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-488-pista",
+  "name": "Ferrari 488 Pista",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2018–2020",
+  "class": "Track-focused mid-engine supercar",
+  "tagline": "The most powerful V8 Ferrari had ever put in a road car, with racing-car parts from the 488 Challenge and GTE.",
+  "specs": {
+    "engine": "3.9 L twin-turbo V8 (F154CD), flat-plane crank",
+    "power": "720 cv (530 kW) at 8,000 rpm",
+    "torque": "770 Nm",
+    "zeroTo100": "2.85 s",
+    "topSpeed": "340 km/h",
+    "weight": "1,385 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Aluminium spaceframe",
+    "production": "About 3,500 coupés (estimate)"
+  },
+  "history": [
+    "'Pista' means 'track' in Italian. The car was unveiled at the 2018 Geneva motor show as the hardcore version of the 488 GTB, following the 360 Challenge Stradale, 430 Scuderia and 458 Speciale.",
+    "About half of its engine parts are new: titanium connecting rods, Inconel exhaust manifolds and a lighter crankshaft and flywheel, taken from the 488 Challenge race car."
+  ],
+  "highlights": [
+    "The S-Duct in the nose sends air from under the bumper up through the bonnet, pressing the front down.",
+    "Optional one-piece carbon-fibre wheels save about 40 % of the weight of standard rims.",
+    "It is 90 kg lighter than the 488 GTB."
+  ],
+  "facts": [
+    "The blue-and-white racing stripe running over the car is a classic option inspired by Ferrari's competition liveries."
+  ]
+}
