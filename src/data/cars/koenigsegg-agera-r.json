@@ -1,0 +1,33 @@
+{
+  "id": "koenigsegg-agera-r",
+  "name": "Koenigsegg Agera R",
+  "maker": "Koenigsegg",
+  "country": "Sweden",
+  "years": "2011–2014",
+  "class": "Hypercar",
+  "tagline": "Koenigsegg's own twin-turbo V8 on E85 biofuel: 1,140 PS, a removable roof and dihedral doors that swing up and forward.",
+  "specs": {
+    "engine": "5.0 L twin-turbo V8",
+    "power": "1,140 PS (838 kW) on E85",
+    "torque": "1,200 Nm",
+    "zeroTo100": "2.8 s",
+    "topSpeed": "over 400 km/h (theoretical)",
+    "weight": "about 1,435 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Carbon-fibre monocoque",
+    "production": "18 cars"
+  },
+  "history": [
+    "The Agera R appeared at Geneva in 2011 as a stronger Agera tuned for E85, and later received the Agera S and RS updates.",
+    "In 2011 it set six speed records, including 0–300–0 km/h in 21.19 seconds."
+  ],
+  "highlights": [
+    "The hollow-spoke carbon wheels save weight and were a first for a production car.",
+    "The rear wing changes its angle on its own as speed rises, with no motors or hydraulics.",
+    "The roof panel can be removed and stored under the front lid."
+  ],
+  "facts": [
+    "The name Agera comes from a Swedish verb meaning 'to act'."
+  ]
+}

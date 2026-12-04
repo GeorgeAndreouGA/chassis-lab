@@ -1,0 +1,33 @@
+{
+  "id": "mercedes-amg-one",
+  "name": "Mercedes-AMG One",
+  "maker": "Mercedes-AMG",
+  "country": "Germany",
+  "years": "2022–2024",
+  "class": "Hypercar",
+  "tagline": "A road car built around the power unit of a Formula 1 car: a 1.6 L turbo V6 that revs to 11,000 rpm, plus four electric motors.",
+  "specs": {
+    "engine": "1.6 L turbo V6 + four electric motors (hybrid)",
+    "power": "1,063 PS (782 kW) combined",
+    "torque": "not published",
+    "zeroTo100": "2.9 s",
+    "topSpeed": "352 km/h",
+    "weight": "about 1,695 kg",
+    "layout": "Mid engine, all-wheel drive",
+    "transmission": "7-speed automated manual",
+    "chassis": "Carbon-fibre monocoque",
+    "production": "275 cars"
+  },
+  "history": [
+    "Mercedes-AMG showed the car as Project One in 2017; making an F1 engine pass road emissions rules delayed it until 2022.",
+    "In 2022 it set a Nürburgring Nordschleife record for road cars of 6:35.18."
+  ],
+  "highlights": [
+    "The engine is derived from the one in Mercedes' 2016 championship-winning F1 car.",
+    "An MGU-H on the turbo removes lag and recovers energy, as in F1.",
+    "The front wheels are driven by two electric motors; the car can drive on electricity alone."
+  ],
+  "facts": [
+    "At idle the engine sits at about 1,250 rpm, and the car must warm its fluids before it can be driven."
+  ]
+}

@@ -32,7 +32,7 @@ has its own engine sound, horn and description.
 
 | Make | Cars |
 | --- | --- |
-| Aston Martin | V8 Vantage S, V12 Vantage |
+| Aston Martin | V8 Vantage S, V12 Vantage, Valkyrie AMR Pro |
 | Audi | R8 |
 | BMW | M4 CSL |
 | Bugatti | Veyron 16.4, Chiron Sport |
@@ -40,10 +40,12 @@ has its own engine sound, horn and description.
 | Dodge | Viper SRT |
 | Ferrari | F40, Enzo, LaFerrari, SF90 Stradale, SF90 XX Stradale |
 | Ford | Mustang Shelby GT500 |
-| Koenigsegg | One:1, Jesko |
+| Koenigsegg | Agera R, One:1, Jesko |
 | Lamborghini | Aventador SVJ Roadster, Centenario, Revuelto |
 | Mazda | RX-7 |
-| McLaren | 720S Spider, P1, Senna |
+| Lotus | Evija (electric) |
+| McLaren | 720S Spider, 765LT, P1, Senna |
+| Mercedes-AMG | One |
 | Nissan | GT-R Nismo (R35) |
 | Pagani | Zonda C12, Huayra Roadster |
 | Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT, 918 Spyder |
