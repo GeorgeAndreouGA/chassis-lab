@@ -1,0 +1,33 @@
+{
+  "id": "dodge-challenger-hellcat",
+  "name": "Dodge Challenger SRT Hellcat Widebody",
+  "maker": "Dodge",
+  "country": "United States",
+  "years": "2015–2023 (Widebody from 2018)",
+  "class": "Muscle car",
+  "tagline": "A full-size two-door coupe with a supercharged HEMI V8 and more power than most supercars of its day.",
+  "specs": {
+    "engine": "6.2 L supercharged V8 (Hellcat HEMI)",
+    "power": "717 hp (727 PS, 535 kW) at 6,300 rpm (2019 on)",
+    "torque": "881 Nm (650 lb-ft) at 4,800 rpm",
+    "zeroTo100": "about 3.7 s",
+    "topSpeed": "315 km/h (196 mph)",
+    "weight": "about 2,020 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "8-speed ZF automatic (6-speed manual on the narrow-body car)",
+    "chassis": "Steel unibody (LX platform, descended from the Mercedes E-Class W211)"
+  },
+  "history": [
+    "Dodge brought the Challenger name back in 2008 as a modern take on its 1970 coupe. In 2015 the SRT Hellcat arrived with a 707 hp supercharged V8, then the most powerful production engine ever offered by an American carmaker.",
+    "The Widebody version (2018) adds bolted-on flares 89 mm wider in total, wider tyres and a retuned chassis, which cut its lap time on Dodge's test track by two seconds without changing the engine."
+  ],
+  "highlights": [
+    "2.4 L twin-screw supercharger pushing up to 0.8 bar (11.6 psi) of boost through an air-to-liquid intercooler.",
+    "Forged steel crankshaft, forged pistons and sodium-filled exhaust valves to survive the boost.",
+    "Two key fobs: the black key limits the engine to about 500 hp, the red key unlocks all of it.",
+    "305/35 R20 tyres on all four corners of the Widebody, and six-piston Brembo calipers on 390 mm front discs."
+  ],
+  "facts": [
+    "The inner driver-side headlamp on the Hellcat is hollow: it is the \"Air Catcher\" intake that feeds cold air to the supercharger."
+  ]
+}

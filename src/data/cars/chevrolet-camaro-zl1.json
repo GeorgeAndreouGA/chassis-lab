@@ -1,0 +1,33 @@
+{
+  "id": "chevrolet-camaro-zl1",
+  "name": "Chevrolet Camaro ZL1 1LE",
+  "maker": "Chevrolet",
+  "country": "United States",
+  "years": "2018–2024",
+  "class": "Muscle car",
+  "tagline": "The track-focused Camaro: the Corvette Z06's supercharged V8 plus race-style adjustable dampers and a big carbon wing.",
+  "specs": {
+    "engine": "6.2 L supercharged V8 (LT4)",
+    "power": "650 hp (659 PS, 485 kW) at 6,400 rpm",
+    "torque": "881 Nm (650 lb-ft) at 3,600 rpm",
+    "zeroTo100": "about 3.7 s",
+    "topSpeed": "about 270 km/h (aero limited)",
+    "weight": "about 1,744 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "6-speed manual",
+    "chassis": "Steel and aluminium unibody (GM Alpha platform)"
+  },
+  "history": [
+    "The ZL1 name comes from a 1969 Camaro built in only 69 copies with an all-aluminium racing V8. Chevrolet revived it in 2012, and the sixth-generation ZL1 arrived in 2017.",
+    "The 1LE package (2018) turned it into a track car: Multimatic spool-valve dampers, a carbon rear wing, a larger front splitter and sticky Goodyear Eagle F1 Supercar 3R tyres. It lapped the Nürburgring in 7:16."
+  ],
+  "highlights": [
+    "LT4 V8 with a 1.7 L Eaton supercharger, the same engine as the C7 Corvette Z06.",
+    "Front dampers adjustable for ride height, camber and spring seat; rear dampers adjustable for rebound and compression.",
+    "Carbon rear wing makes about 136 kg of downforce at speed with the splitter and dive planes.",
+    "Lighter forged wheels and a fixed-glass rear window cut about 27 kg from the regular ZL1."
+  ],
+  "facts": [
+    "The 1LE drops the ZL1's 10-speed automatic option: it was offered only with a six-speed manual."
+  ]
+}
