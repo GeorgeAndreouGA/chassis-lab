@@ -11191,6 +11191,833 @@
           }
         }
       }
+    },
+    {
+      "id": "ferrari-296-gtb",
+      "name": "Ferrari 296 GTB",
+      "source": {
+        "sketchfabUid": "9bf45e6115f24b2ca23813b76df16b11",
+        "title": "Ferrari 296 GTB",
+        "url": "https://sketchfab.com/3d-models/ferrari-296-gtb-9bf45e6115f24b2ca23813b76df16b11",
+        "author": "saba.tchanturia1",
+        "authorUrl": "https://sketchfab.com/saba.tchanturia1",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.565,
+        "centerX": -0.23,
+        "maxTriangles": 1200000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "RIM_logo",
+          "Fronty_logo",
+          "Back_logo",
+          "Side_logo_0",
+          "Crocobet"
+        ],
+        "split": {
+          "Led_Lights": "z",
+          "Glass_red": "z",
+          "back_glass_red": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            "/Tire_3/",
+            {
+              "box": [
+                [
+                  0.5,
+                  0,
+                  0.55
+                ],
+                [
+                  1.1,
+                  0.72,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^(material|Brake_disk)$"
+            }
+          ],
+          "wheelFR": [
+            "/Tire_4/",
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  0.55
+                ],
+                [
+                  -0.5,
+                  0.72,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^(material|Brake_disk)$"
+            }
+          ],
+          "wheelRL": [
+            "/Tire/",
+            {
+              "box": [
+                [
+                  0.5,
+                  0,
+                  -2
+                ],
+                [
+                  1.1,
+                  0.72,
+                  -1.05
+                ]
+              ],
+              "tri": true,
+              "material": "^(material|Brake_disk)$"
+            }
+          ],
+          "wheelRR": [
+            "/Tire_2/",
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  -2
+                ],
+                [
+                  -0.5,
+                  0.72,
+                  -1.05
+                ]
+              ],
+              "tri": true,
+              "material": "^(material|Brake_disk)$"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.5,
+                  0,
+                  0.55
+                ],
+                [
+                  1.1,
+                  0.72,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^brakes$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  0.55
+                ],
+                [
+                  -0.5,
+                  0.72,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^brakes$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.5,
+                  0,
+                  -2
+                ],
+                [
+                  1.1,
+                  0.72,
+                  -1.05
+                ]
+              ],
+              "tri": true,
+              "material": "^brakes$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  -2
+                ],
+                [
+                  -0.5,
+                  0.72,
+                  -1.05
+                ]
+              ],
+              "tri": true,
+              "material": "^brakes$"
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#b3121f",
+        "materials": {
+          "paint": [
+            "Body"
+          ],
+          "glass": [
+            "Glass"
+          ]
+        },
+        "overrides": {
+          "Glass_headlights": {
+            "color": "#ffffff",
+            "opacity": 0.12,
+            "transparent": true,
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "Led_Lights@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "Led_Lights@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "Glass_red@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "Glass_red@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "back_glass_red@L": [
+            "tail",
+            "brake"
+          ],
+          "back_glass_red@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "engineProfile": "f296",
+        "driverEye": [
+          -0.12,
+          0.95,
+          -0.33
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.2
+                  ],
+                  [
+                    0.9,
+                    0.95
+                  ],
+                  [
+                    0.66,
+                    1.14
+                  ],
+                  [
+                    -0.33,
+                    1.14
+                  ],
+                  [
+                    -0.42,
+                    0.95
+                  ],
+                  [
+                    -0.42,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  -1.25,
+                  -0.55
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.2
+                  ],
+                  [
+                    0.9,
+                    0.95
+                  ],
+                  [
+                    0.66,
+                    1.14
+                  ],
+                  [
+                    -0.33,
+                    1.14
+                  ],
+                  [
+                    -0.42,
+                    0.95
+                  ],
+                  [
+                    -0.42,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  0.55,
+                  1.25
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    1.03,
+                    0.5,
+                    -0.86
+                  ],
+                  [
+                    2.31,
+                    0.85,
+                    0.86
+                  ]
+                ],
+                "mat": "^(Body|patkrelnikebi)$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -1.75,
+                    0.84,
+                    -0.6
+                  ],
+                  [
+                    -0.6,
+                    0.98,
+                    0.6
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front"
+          }
+        }
+      },
+      "file": "cars/ferrari-296-gtb/car.glb",
+      "fileLite": "cars/ferrari-296-gtb/car-lite.glb",
+      "baked": {
+        "bytes": 9501236,
+        "triangles": 1066512,
+        "sourceTriangles": 1107154,
+        "drawCalls": 40,
+        "liteTriangles": 448882,
+        "liteBytes": 4879272,
+        "materials": 28,
+        "textures": 1,
+        "size": [
+          4.565,
+          1.193,
+          2.313
+        ]
+      },
+      "fileMobile": "cars/ferrari-296-gtb/car-mobile.glb",
+      "mobile": {
+        "bytes": 3913280,
+        "triangles": 400409,
+        "textureSize": 1024
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4565,
+        "weight": 1470,
+        "layout": "Mid engine, rear-wheel drive, plug-in hybrid",
+        "power": "610 kW (830 PS) combined",
+        "engine": "3.0 L twin-turbo V6 + electric motor"
+      }
+    },
+    {
+      "id": "ferrari-488-pista",
+      "name": "Ferrari 488 Pista",
+      "source": {
+        "sketchfabUid": "88553964262c439f8b7774b4ae48ec71",
+        "title": "2018 Ferrari 488 Pista",
+        "url": "https://sketchfab.com/3d-models/2018-ferrari-488-pista-88553964262c439f8b7774b4ae48ec71",
+        "author": "Maroi Mister Let Me Think Official 3D Studio",
+        "authorUrl": "https://sketchfab.com/homicivan53",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.605,
+        "centerX": -0.0025,
+        "maxTriangles": 400000,
+        "liteTriangles": 120000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "BadgeA$"
+        ],
+        "split": {
+          "Ferrari_488Pista_2019_Modified__CSB_Lights": "xz",
+          "Ferrari_488Pista_2019_Modified__CSB_GlassRedMtl": "z"
+        },
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.002,
+                  0.01
+                ],
+                [
+                  0.02,
+                  0.012,
+                  0.027
+                ]
+              ],
+              "material": "PaintCaliper|ColouredMtl"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -0.02,
+                  -0.002,
+                  0.01
+                ],
+                [
+                  -0.006,
+                  0.012,
+                  0.027
+                ]
+              ],
+              "material": "PaintCaliper|ColouredMtl"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.002,
+                  -0.032
+                ],
+                [
+                  0.02,
+                  0.012,
+                  -0.015
+                ]
+              ],
+              "material": "PaintCaliper|ColouredMtl"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -0.02,
+                  -0.002,
+                  -0.032
+                ],
+                [
+                  -0.006,
+                  0.012,
+                  -0.015
+                ]
+              ],
+              "material": "PaintCaliper|ColouredMtl"
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.002,
+                  0.01
+                ],
+                [
+                  0.02,
+                  0.012,
+                  0.027
+                ]
+              ],
+              "material": "Wheel|Rims"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.02,
+                  -0.002,
+                  0.01
+                ],
+                [
+                  -0.006,
+                  0.012,
+                  0.027
+                ]
+              ],
+              "material": "Wheel|Rims"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.002,
+                  -0.032
+                ],
+                [
+                  0.02,
+                  0.012,
+                  -0.015
+                ]
+              ],
+              "material": "Wheel|Rims"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.02,
+                  -0.002,
+                  -0.032
+                ],
+                [
+                  -0.006,
+                  0.012,
+                  -0.015
+                ]
+              ],
+              "material": "Wheel|Rims"
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#d0101a",
+        "materials": {
+          "paint": [
+            "Ferrari_488Pista_2019_Modified__CSB_Paint1"
+          ],
+          "glass": [
+            "Ferrari_488Pista_2019_Modified__CSB_GlassMtl",
+            "Ferrari_488Pista_2019_Modified__CSB_GlassDarkMtl"
+          ]
+        },
+        "lights": {
+          "Ferrari_488Pista_2019_Modified__CSB_Lights@FL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_Lights@FR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_Lights@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_Lights@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_GlassRedMtl@L": [
+            "tail",
+            "brake"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_GlassRedMtl@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "engineProfile": "f488pista",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.16
+                  ],
+                  [
+                    0.9,
+                    0.87
+                  ],
+                  [
+                    0.72,
+                    1.11
+                  ],
+                  [
+                    -0.31,
+                    1.11
+                  ],
+                  [
+                    -0.42,
+                    0.87
+                  ],
+                  [
+                    -0.42,
+                    0.16
+                  ]
+                ],
+                "z": [
+                  -1.2,
+                  -0.5
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.16
+                  ],
+                  [
+                    0.9,
+                    0.87
+                  ],
+                  [
+                    0.72,
+                    1.11
+                  ],
+                  [
+                    -0.31,
+                    1.11
+                  ],
+                  [
+                    -0.42,
+                    0.87
+                  ],
+                  [
+                    -0.42,
+                    0.16
+                  ]
+                ],
+                "z": [
+                  0.5,
+                  1.2
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.07,
+                    -0.6
+                  ],
+                  [
+                    1.7,
+                    -0.6
+                  ],
+                  [
+                    2.1,
+                    -0.38
+                  ],
+                  [
+                    2.1,
+                    0.38
+                  ],
+                  [
+                    1.7,
+                    0.6
+                  ],
+                  [
+                    1.07,
+                    0.6
+                  ]
+                ],
+                "y": [
+                  0.544,
+                  2.5
+                ],
+                "cut": "Paint1|Paint3|Paint5",
+                "not": "Lights|Glass|Base1|Grille"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -1.67,
+                    0.8,
+                    -0.57
+                  ],
+                  [
+                    -0.49,
+                    1.14,
+                    0.57
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front"
+          }
+        },
+        "driverEye": [
+          -0.1,
+          0.98,
+          -0.36
+        ]
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4605,
+        "weight": 1385,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "530 kW (720 PS)",
+        "engine": "3.9 L twin-turbo V8 (F154CD)"
+      },
+      "file": "cars/ferrari-488-pista/car.glb",
+      "fileLite": "cars/ferrari-488-pista/car-lite.glb",
+      "baked": {
+        "bytes": 2786064,
+        "triangles": 174935,
+        "sourceTriangles": 175551,
+        "drawCalls": 58,
+        "liteTriangles": 120987,
+        "liteBytes": 1484864,
+        "materials": 44,
+        "textures": 21,
+        "size": [
+          4.605,
+          1.186,
+          2.256
+        ]
+      },
+      "fileMobile": "cars/ferrari-488-pista/car-mobile.glb",
+      "mobile": {
+        "bytes": 2764732,
+        "triangles": 174935,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "bmw-m3-e46-csl",
+      "name": "BMW M3 CSL (E46)",
+      "source": {
+        "sketchfabUid": "602369fdf95b4b70bc8e2485e4fdc8d3",
+        "title": "BMW M3 E46 CSL",
+        "url": "https://sketchfab.com/3d-models/bmw-m3-e46-csl-602369fdf95b4b70bc8e2485e4fdc8d3",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y"
+      },
+      "runtime": {}
+    },
+    {
+      "id": "lamborghini-huracan-sto",
+      "name": "Lamborghini Huracán STO",
+      "source": {
+        "sketchfabUid": "711ebe61062646508dc6cf4deeff0c97",
+        "title": "2021 Lamborghini Huracán STO",
+        "url": "https://sketchfab.com/3d-models/2021-lamborghini-huracan-sto-711ebe61062646508dc6cf4deeff0c97",
+        "author": "DisneyCars",
+        "authorUrl": "https://sketchfab.com/supercarmodels",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y"
+      },
+      "runtime": {}
     }
   ]
 }
