@@ -422,6 +422,35 @@ export const POWERTRAINS = {
     brakes: { front: [390, 6], rear: [360, 4], ceramic: true },
     radiators: 'front',
   },
+  'lotus-emira': {
+    engine: { kind: 'v', cyl: 6, vAngle: 60, bore: 94, stroke: 83, cc: 3456, valvetrain: 'dohc', induction: { type: 'sc', count: 1, note: 'Edelbrock supercharger with water-to-air charge cooler' }, sump: 'wet', cooling: W, cover: '#2b2d31', code: '3.5 L supercharged V6 (2GR-FE based)', power: '298 kW (405 PS) at 6,800 rpm', torque: '420 Nm (manual) / 430 Nm (auto)', redline: 7000 },
+    layout: 'mid',
+    gearbox: { type: 'manual', gears: 6, pos: 'transaxle', name: '6-speed manual with open gate' },
+    drive: 'RWD',
+    susp: { front: 'wishbone', rear: 'wishbone' },
+    brakes: { front: [370, 4], rear: [350, 2], ceramic: false },
+    radiators: 'front',
+  },
+  'mercedes-amg-gt-black-series': {
+    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 83, stroke: 92, cc: 3982, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'two larger twin-scroll turbos inside the vee' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '4.0 L twin-turbo V8 (M178 LS2)', power: '537 kW (730 PS) at 6,700 rpm', torque: '800 Nm at 2,000–6,000 rpm', redline: 7200 },
+    layout: 'front-mid',
+    gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed AMG Speedshift DCT, rear transaxle' },
+    drive: 'RWD',
+    susp: { front: 'wishbone', rear: 'wishbone', note: 'manually adjustable coil-overs and anti-roll bars' },
+    brakes: { front: [402, 6], rear: [360, 1], ceramic: true },
+    radiators: 'front',
+  },
+  'tesla-roadster': {
+    engine: { kind: 'electric', cyl: 3, cover: '#2b2d31', code: 'Three electric motors (announced)', power: 'Not published', torque: '10,000 Nm at the wheels (announced)', redline: 20000 },
+    layout: 'mid',
+    gearbox: { type: 'single', gears: 1, pos: 'none', name: 'Single-speed reduction gear per motor (one front, two rear)' },
+    drive: 'AWD',
+    awd: 'motors',
+    hybrid: { battery: 200, batteryPos: 'floor' },
+    susp: { front: 'wishbone', rear: 'multilink' },
+    brakes: { front: [390, 6], rear: [365, 4], ceramic: false },
+    radiators: 'front',
+  },
 };
 
 /** Fallback when a car has no entry yet: a generic front-engine turbo inline-4. */

@@ -1,0 +1,33 @@
+{
+  "id": "mercedes-amg-gt-black-series",
+  "name": "Mercedes-AMG GT Black Series",
+  "maker": "Mercedes-AMG",
+  "country": "Germany",
+  "years": "2020–2022",
+  "class": "Track-focused grand tourer",
+  "tagline": "AMG's most powerful V8 at its launch, with a flat-plane crank, an adjustable rear wing and a Nürburgring record for road cars.",
+  "specs": {
+    "engine": "4.0 L twin-turbo V8 (M178 LS2), flat-plane crank",
+    "power": "730 PS (537 kW) at 6,700–6,900 rpm",
+    "torque": "800 Nm",
+    "zeroTo100": "3.2 s",
+    "topSpeed": "325 km/h",
+    "weight": "1,520 kg (DIN)",
+    "layout": "Front-mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch transaxle",
+    "chassis": "Aluminium spaceframe with carbon-fibre roof, bonnet and rear wing",
+    "production": "Limited series"
+  },
+  "history": [
+    "The Black Series name marks AMG's most extreme road cars, starting with the SLK 55 AMG Black Series in 2006. This one is the sixth.",
+    "In November 2020 it lapped the Nürburgring Nordschleife in 6:43.6, the fastest time ever for a production road car at that moment."
+  ],
+  "highlights": [
+    "Unlike the other AMG GT V8s, its crankshaft is flat-plane: the crank pins are 180° apart, which lets the engine rev more freely and changes its sound.",
+    "The two-piece rear wing and an extendable front splitter can be set for the track, adding more than 400 kg of downforce at 250 km/h.",
+    "The coil-over suspension and anti-roll bars can be adjusted by hand, as on a race car."
+  ],
+  "facts": [
+    "The engine is assembled by a single technician at Affalterbach, who signs a plate on top of it (\"one man, one engine\")."
+  ]
+}
