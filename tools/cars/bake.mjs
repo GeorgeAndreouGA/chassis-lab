@@ -9,8 +9,12 @@
  * the car's `bake` block in public/cars/manifest.json:
  *
  *  1. flatten: every mesh to the scene root with its transform baked in.
+ *     `mirror` rebuilds a part the source modelled open from its closed twin on the
+ *     other side; `pose` turns a part (a raised engine cover) shut about a pivot.
  *  2. drop: nodes (`dropNodes`) and materials (`dropMaterials`) matching these
  *     regexes: logos, badges, stickers, damage variants, studio floors. No trademarks ship.
+ *     Then `restyle` recolours sources exported without their colours and `opaque`
+ *     fixes exports that marked every material see-through.
  *  3. orient: rotate so the nose points +X and the roof +Y (car space, see
  *     src/car/dimensions.js; source axes in `forward` / `up`, turned by `yawDeg`), scale so the body
  *     is `lengthM` long, tyres on y = 0, wheelbase centre at x = 0 (`centerX`).
@@ -111,6 +115,53 @@ for (const node of meshNodes) {
 }
 for (const node of doc.getRoot().listNodes()) if (!node.getMesh()) node.dispose();
 
+// ---- 1b. mirror: replace parts the source modelled open with mirrored copies of
+// their closed twin on the other side. `mirror`: [{ drop: regex, from: regex,
+// axis: 'x' | 'y' | 'z' (source axis across the car, default 'x'), at: 0 }]: nodes
+// whose path matches `drop` go, every node matching `from` is copied, mirrored
+// across the plane axis = at, and takes the dropped part's place.
+for (const mr of cfg.mirror ?? []) {
+  const drop = new RegExp(mr.drop);
+  const from = new RegExp(mr.from);
+  const k = 'xyz'.indexOf(mr.axis ?? 'x');
+  const m = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  m[k * 5] = -1;
+  m[12 + k] = 2 * (mr.at ?? 0);
+  let n = 0;
+  for (const node of [...path.keys()]) {
+    if (!drop.test(path.get(node))) continue;
+    node.dispose();
+    path.delete(node);
+  }
+  for (const node of [...path.keys()]) {
+    const p = path.get(node);
+    if (!from.test(p)) continue;
+    const copy = doc.createNode().setMesh(node.getMesh().clone());
+    scene.addChild(copy);
+    transformMesh(copy.getMesh(), m);
+    path.set(copy, `${p}#mirror`);
+    n++;
+  }
+  console.log(`mirror ${mr.from} → ${n} nodes (dropped ${mr.drop})`);
+}
+
+// ---- 1c. pose: turn parts the source modelled open (a raised engine cover) shut.
+// `pose`: [{ node: regex, axis: 'x' | 'y' | 'z' (source axis), deg, pivot: [x, y, z] }]
+// in SOURCE coordinates (before orient/scale).
+for (const ps of cfg.pose ?? []) {
+  const rx = new RegExp(ps.node);
+  const [px, py, pz] = ps.pivot;
+  const r = axisAngle(`+${ps.axis}`, (ps.deg * Math.PI) / 180);
+  const m = mul4([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, px, py, pz, 1], mul4(r, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -px, -py, -pz, 1]));
+  let n = 0;
+  for (const node of path.keys()) {
+    if (!rx.test(path.get(node))) continue;
+    transformMesh(node.getMesh(), m);
+    n++;
+  }
+  console.log(`pose ${ps.node}: ${n} nodes turned ${ps.deg}° about ${ps.axis}`);
+}
+
 // ---- 2. drop logos, decals, duplicates and studio props (before sizing, so a
 // display floor or backdrop never counts towards the car's bounds) ----
 const re = (list) => (list?.length ? new RegExp(list.join('|')) : null);
@@ -132,6 +183,38 @@ for (const node of [...path.keys()]) {
   }
 }
 console.log(`dropped ${dropped} nodes/primitives`);
+
+// `restyle`: { "<material regex>": { color: '#rrggbb', metallic, roughness, alpha } }
+// for sources exported without their colours (every material plain grey). Every
+// matching entry applies, in order; a material with a base colour texture keeps
+// its colour unless the entry says `textured: true`.
+for (const [rx, st] of Object.entries(cfg.restyle ?? {})) {
+  const r = new RegExp(rx);
+  for (const m of doc.getRoot().listMaterials()) {
+    if (!r.test(m.getName())) continue;
+    if (st.color && (!m.getBaseColorTexture() || st.textured)) {
+      const rgb = [1, 3, 5].map((i) => (parseInt(st.color.slice(i, i + 2), 16) / 255) ** 2.2);
+      m.setBaseColorFactor([...rgb, st.alpha ?? 1]);
+    } else if (st.alpha != null) {
+      const c = m.getBaseColorFactor();
+      m.setBaseColorFactor([c[0], c[1], c[2], st.alpha]);
+    }
+    if (st.alpha != null) m.setAlphaMode(st.alpha < 1 ? 'BLEND' : 'OPAQUE');
+    if (st.metallic != null) m.setMetallicFactor(st.metallic);
+    if (st.roughness != null) m.setRoughnessFactor(st.roughness);
+  }
+}
+
+// `opaque`: [material regexes] made fully opaque. Some exports mark every material
+// as alpha-blended at 25 % (a whole car seen as a ghost); glass keeps its own entry.
+const opaqueMat = re(cfg.opaque);
+if (opaqueMat) {
+  for (const m of doc.getRoot().listMaterials()) {
+    if (!opaqueMat.test(m.getName())) continue;
+    const c = m.getBaseColorFactor();
+    m.setAlphaMode('OPAQUE').setBaseColorFactor([c[0], c[1], c[2], 1]);
+  }
+}
 
 // ---- 3. orient + scale + place: car space, nose +X, roof +Y, tyres on y = 0 ----
 const rot = new Float32Array(16);

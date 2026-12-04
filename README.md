@@ -34,21 +34,24 @@ has its own engine sound, horn and description.
 | --- | --- |
 | Aston Martin | V8 Vantage S, V12 Vantage |
 | Audi | R8 |
-| BMW | M1, M4 CSL |
+| BMW | M1, M3 CSL (E46), M4 CSL |
 | Bugatti | Chiron Sport |
-| Chevrolet | Corvette C8 Stingray |
-| Dodge | Viper SRT |
-| Ferrari | 250 GTO, Testarossa, F40, LaFerrari, SF90 Stradale, SF90 XX Stradale |
-| Ford | Mustang Shelby GT500 |
+| Chevrolet | Camaro ZL1 1LE, Corvette C8 Stingray |
+| Dodge | Challenger SRT Hellcat Widebody, Viper SRT |
+| Ferrari | 250 GTO, Testarossa, F40, 488 Pista, LaFerrari, SF90 Stradale, SF90 XX Stradale, 296 GTB |
+| Ford | GT, Mustang Shelby GT500 |
+| Honda | NSX (NC1) |
 | Koenigsegg | One:1, Jesko |
-| Lamborghini | Miura P400 SV, Countach LP5000 QV, Centenario, Revuelto |
+| Lamborghini | Miura P400 SV, Countach LP5000 QV, Huracán STO, Centenario, Revuelto |
+| Lexus | LFA |
 | Mazda | RX-7 |
 | McLaren | 720S Spider, P1, Senna |
+| Mitsubishi | Lancer Evolution IX |
 | Nissan | GT-R Nismo (R35) |
 | Pagani | Zonda C12, Huayra Roadster |
 | Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT |
 | Rimac | Nevera (electric) |
-| Toyota | Supra Mk4, GR Supra |
+| Toyota | AE86 Sprinter Trueno, Supra Mk4, GR Supra |
 
 The list is generated from [`public/cars/manifest.json`](public/cars/manifest.json).
 There is one model per car, at the highest detail the source offers; the colour is

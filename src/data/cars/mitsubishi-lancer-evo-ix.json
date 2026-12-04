@@ -1,0 +1,32 @@
+{
+  "id": "mitsubishi-lancer-evo-ix",
+  "name": "Mitsubishi Lancer Evolution IX MR GSR",
+  "maker": "Mitsubishi",
+  "country": "Japan",
+  "years": "2005–2007",
+  "class": "Rally-bred sports saloon",
+  "tagline": "A four-door family saloon turned into a road-going rally car, with clever differentials that steer it with torque.",
+  "specs": {
+    "engine": "2.0 L turbocharged inline-4 (4G63) with MIVEC variable valve timing",
+    "power": "280 PS (206 kW)",
+    "torque": "400 Nm",
+    "zeroTo100": "about 4.5 s",
+    "topSpeed": "about 250 km/h",
+    "weight": "about 1,400 kg",
+    "layout": "Front engine (transverse), all-wheel drive",
+    "transmission": "6-speed manual (MR)",
+    "chassis": "Steel monocoque with an aluminium roof, bonnet and front wings"
+  },
+  "history": [
+    "Mitsubishi built the Evolution to homologate the Lancer for the World Rally Championship: Tommi Mäkinen won four drivers' titles in a row (1996–1999) in Evolution models.",
+    "The IX was the last Evolution with the iron-block 4G63, an engine first used in 1980s Mitsubishis. The MR (Mitsubishi Racing) version added Bilstein dampers, a 6-speed gearbox and BBS wheels."
+  ],
+  "highlights": [
+    "Active Centre Differential (ACD) shares torque between the front and rear axles.",
+    "Super AYC (Active Yaw Control) in the rear differential sends more torque to the outside rear wheel, helping the car turn into corners.",
+    "The MIVEC system varies intake valve timing, making the turbo spool faster than in the VIII."
+  ],
+  "facts": [
+    "The bonnet, roof and front wings are aluminium to lower the centre of gravity."
+  ]
+}

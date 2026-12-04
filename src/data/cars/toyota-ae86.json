@@ -1,0 +1,32 @@
+{
+  "id": "toyota-ae86",
+  "name": "Toyota AE86 Sprinter Trueno",
+  "maker": "Toyota",
+  "country": "Japan",
+  "years": "1983–1987",
+  "class": "Lightweight sports coupé",
+  "tagline": "A simple, light, rear-wheel-drive Corolla with a high-revving twin-cam engine that became a drifting legend.",
+  "specs": {
+    "engine": "1.6 L naturally aspirated inline-4, 16 valves (4A-GEU)",
+    "power": "130 PS gross (96 kW)",
+    "torque": "149 Nm",
+    "zeroTo100": "about 8.5 s",
+    "topSpeed": "about 200 km/h",
+    "weight": "about 940 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Steel monocoque, live rear axle"
+  },
+  "history": [
+    "The fifth-generation Corolla moved to front-wheel drive in 1983, but the sporty coupés (Levin and Sprinter Trueno, chassis code AE86) kept rear-wheel drive. The Trueno has pop-up headlights; the Levin has fixed ones.",
+    "Light weight and balance made it a favourite of club racers and drifters such as Keiichi Tsuchiya, and later the hero car of the manga Initial D."
+  ],
+  "highlights": [
+    "The 4A-GE was Toyota's first mass-produced 16-valve twin-cam engine, with a variable-length intake (T-VIS).",
+    "Many came with a limited-slip differential, which made it predictable when sliding.",
+    "The 'kouki' (late) version shown here has updated tail lights and bumpers."
+  ],
+  "facts": [
+    "In Japanese, 'hachi-roku' means 'eight-six', the car's nickname."
+  ]
+}

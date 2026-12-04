@@ -1,0 +1,11 @@
+Model Information:
+* title:	Dodge Challenger SRT Hellcat
+* source:	https://sketchfab.com/3d-models/dodge-challenger-srt-hellcat-47e0ba197ce44f62b0c9d8dcf733ebc0
+* author:	VTDAT23 (https://sketchfab.com/VTDAT23)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Dodge Challenger SRT Hellcat" (https://sketchfab.com/3d-models/dodge-challenger-srt-hellcat-47e0ba197ce44f62b0c9d8dcf733ebc0) by VTDAT23 (https://sketchfab.com/VTDAT23) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

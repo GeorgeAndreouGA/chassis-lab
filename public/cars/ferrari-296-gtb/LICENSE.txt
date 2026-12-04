@@ -1,0 +1,11 @@
+Model Information:
+* title:	Ferrari 296 GTB
+* source:	https://sketchfab.com/3d-models/ferrari-296-gtb-9bf45e6115f24b2ca23813b76df16b11
+* author:	saba.tchanturia1 (https://sketchfab.com/saba.tchanturia1)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Ferrari 296 GTB" (https://sketchfab.com/3d-models/ferrari-296-gtb-9bf45e6115f24b2ca23813b76df16b11) by saba.tchanturia1 (https://sketchfab.com/saba.tchanturia1) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
