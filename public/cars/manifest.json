@@ -11191,6 +11191,560 @@
           }
         }
       }
+    },
+    {
+      "id": "chevrolet-camaro-zl1",
+      "name": "Chevrolet Camaro ZL1 1LE",
+      "source": {
+        "sketchfabUid": "9b5681a56be3415282ac985153f04ad8",
+        "title": "2019 Chevrolet Camaro ZL1",
+        "url": "https://sketchfab.com/3d-models/2019-chevrolet-camaro-zl1-9b5681a56be3415282ac985153f04ad8",
+        "author": "Ddiaz Design",
+        "authorUrl": "https://sketchfab.com/ddiaz-design",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.783,
+        "centerX": 0.00075,
+        "maxTriangles": 3000000,
+        "liteTriangles": 250000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "_logo_",
+          "logoSteeringWheel",
+          "_shadow/",
+          "plasticshiny__plate"
+        ],
+        "groups": {
+          "brakeFL": [
+            "Ext_Wheel_FL_caliper"
+          ],
+          "brakeFR": [
+            "Ext_Wheel_FR_caliper"
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.0005,
+                  -0.001,
+                  -0.0215
+                ],
+                [
+                  0.013,
+                  0.0095,
+                  -0.012
+                ]
+              ],
+              "material": "aluminiumbrushed",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -0.013,
+                  -0.001,
+                  -0.0215
+                ],
+                [
+                  -0.0005,
+                  0.0095,
+                  -0.012
+                ]
+              ],
+              "material": "aluminiumbrushed",
+              "tri": true
+            }
+          ],
+          "wheelFL": [
+            "Ext_Wheel_LF/",
+            "Ext_Wheel_FL_brushedmetal"
+          ],
+          "wheelFR": [
+            "Ext_Wheel_RF/",
+            "Ext_Wheel_FR_brushedmetal"
+          ],
+          "wheelRL": [
+            "wheel_lib_(blackpaint|aluminiumbrushed)/",
+            {
+              "box": [
+                [
+                  0.0005,
+                  -0.001,
+                  -0.0215
+                ],
+                [
+                  0.013,
+                  0.0095,
+                  -0.012
+                ]
+              ],
+              "material": "tyres|brushedmetal",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            "wheel_lib_(blackpaint|aluminiumbrushed)001/",
+            {
+              "box": [
+                [
+                  -0.013,
+                  -0.001,
+                  -0.0215
+                ],
+                [
+                  -0.0005,
+                  0.0095,
+                  -0.012
+                ]
+              ],
+              "material": "tyres|brushedmetal",
+              "tri": true
+            }
+          ],
+          "doorL": [
+            "Ext_Door_FL/"
+          ],
+          "doorR": [
+            "Ext_Door_FR/"
+          ]
+        },
+        "retag": {
+          "taillens@L": [
+            {
+              "box": [
+                [
+                  0,
+                  0,
+                  -0.04
+                ],
+                [
+                  0.03,
+                  0.03,
+                  -0.02
+                ]
+              ],
+              "material": "glassclear",
+              "node": "taillights_glass"
+            }
+          ],
+          "taillens@R": [
+            {
+              "box": [
+                [
+                  -0.03,
+                  0,
+                  -0.04
+                ],
+                [
+                  0,
+                  0.03,
+                  -0.02
+                ]
+              ],
+              "material": "glassclear",
+              "node": "taillights_glass"
+            }
+          ]
+        },
+        "split": {
+          "B4W_tungsten__lights": "z",
+          "B4W_lightcold.001": "z",
+          "B4W_chromeorange__hexagon": "z"
+        },
+        "dropBoxes": [
+          {
+            "box": [
+              [
+                -2.37,
+                0.86,
+                -0.09
+              ],
+              [
+                -2.3,
+                0.92,
+                0.09
+              ]
+            ],
+            "material": "^B4W_(blackpaint|chrome__linepattern_003)$"
+          },
+          {
+            "box": [
+              [
+                2.145,
+                0.63,
+                -0.09
+              ],
+              [
+                2.24,
+                0.7,
+                0.09
+              ]
+            ],
+            "material": "^B4W_(blackpaint|chrome__linepattern_003)$"
+          }
+        ]
+      },
+      "file": "cars/chevrolet-camaro-zl1/car.glb",
+      "class": "Muscle car",
+      "specs": {
+        "length": 4783,
+        "weight": 1744,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "485 kW (659 PS)",
+        "engine": "6.2 L supercharged V8 (LT4)"
+      },
+      "runtime": {
+        "paintColor": "#d4161c",
+        "materials": {
+          "paint": [
+            "B4W_carpaint"
+          ],
+          "glass": [
+            "B4W_glassclear"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "pivots": {
+          "doorL": {
+            "group": "doorL",
+            "hinge": "front"
+          },
+          "doorR": {
+            "group": "doorR",
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    0.9,
+                    0.6,
+                    -0.85
+                  ],
+                  [
+                    2.3,
+                    1.1,
+                    0.85
+                  ]
+                ],
+                "mat": "carpaint|carbonshiny"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.88,
+                    -0.6
+                  ],
+                  [
+                    -1.88,
+                    0.6
+                  ],
+                  [
+                    -2.42,
+                    0.6
+                  ],
+                  [
+                    -2.42,
+                    -0.6
+                  ]
+                ],
+                "y": [
+                  0.98,
+                  1.5
+                ],
+                "cut": "^B4W_carpaint$"
+              },
+              {
+                "box": [
+                  [
+                    -2.5,
+                    1.05,
+                    -0.9
+                  ],
+                  [
+                    -1.95,
+                    1.45,
+                    0.9
+                  ]
+                ],
+                "not": "carpaint|glass"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        },
+        "engineProfile": "camaro",
+        "lights": {
+          "B4W_tungsten__lights@L": [
+            "head",
+            "highBeam"
+          ],
+          "B4W_tungsten__lights@R": [
+            "head",
+            "highBeam"
+          ],
+          "B4W_lightcold.001@L": [
+            "drl"
+          ],
+          "B4W_lightcold.001@R": [
+            "drl"
+          ],
+          "B4W_chromeorange__hexagon@L": [
+            "indicatorL"
+          ],
+          "B4W_chromeorange__hexagon@R": [
+            "indicatorR"
+          ],
+          "taillens@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "taillens@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "driverEye": [
+          -0.42,
+          1.14,
+          -0.37
+        ],
+        "overrides": {
+          "taillens@L": {
+            "color": "#4a0006",
+            "opacity": 0.8,
+            "roughness": 0.15
+          },
+          "taillens@R": {
+            "color": "#4a0006",
+            "opacity": 0.8,
+            "roughness": 0.15
+          }
+        }
+      },
+      "fileLite": "cars/chevrolet-camaro-zl1/car-lite.glb",
+      "baked": {
+        "bytes": 6565996,
+        "triangles": 309054,
+        "sourceTriangles": 317162,
+        "drawCalls": 73,
+        "liteTriangles": 236537,
+        "liteBytes": 3185324,
+        "materials": 37,
+        "textures": 16,
+        "size": [
+          4.783,
+          1.353,
+          2.028
+        ]
+      },
+      "fileMobile": "cars/chevrolet-camaro-zl1/car-mobile.glb",
+      "mobile": {
+        "bytes": 6374116,
+        "triangles": 309054,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "ford-gt",
+      "name": "Ford GT",
+      "source": {
+        "sketchfabUid": "39158dfbad454759b117835972e47cde",
+        "title": "2017 | Ford GT ’66 Heritage Edition",
+        "url": "https://sketchfab.com/3d-models/2017-ford-gt-66-heritage-edition-39158dfbad454759b117835972e47cde",
+        "author": "sohyalebret",
+        "authorUrl": "https://sketchfab.com/sohyalebret",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.763,
+        "centerX": 0.0015,
+        "maxTriangles": 3000000,
+        "liteTriangles": 300000,
+        "textureSize": 2048,
+        "mirror": [
+          {
+            "drop": "fordgt17_(door|doorglass|doorpanel|mirror)_L/",
+            "from": "fordgt17_(door|doorglass|doorpanel|mirror)_R/",
+            "axis": "x",
+            "at": 0
+          }
+        ],
+        "pose": [
+          {
+            "node": "fordgt17_tailgate/",
+            "axis": "x",
+            "deg": -27.3,
+            "pivot": [
+              0,
+              0.959,
+              -0.521
+            ]
+          }
+        ],
+        "dropNodes": [
+          "fordgt17_wheel_F2/"
+        ],
+        "dropMaterials": [
+          "^fordgt17_logo$",
+          "^fordgt17_stripe$"
+        ],
+        "groups": {
+          "brakeFL": [
+            "Calliper[A-Za-z_]*_Geo_BrakeDisk_Mat2?_0/"
+          ],
+          "brakeRL": [
+            "Calliper[A-Za-z_]*_Geo_BrakeDisk_Mat2?_0\\.001/"
+          ],
+          "brakeRR": [
+            "Calliper[A-Za-z_]*_Geo_BrakeDisk_Mat2?_0\\.002/"
+          ],
+          "brakeFR": [
+            "Calliper[A-Za-z_]*_Geo_BrakeDisk_Mat2?_0\\.003/"
+          ],
+          "wheelFL": [
+            "fordgt17_wheel_F/",
+            "/Tire/",
+            "polySurface[56]_BrakeDisk_Mat1?_0/"
+          ],
+          "wheelRL": [
+            "fordgt17_wheel_F\\.001/",
+            "/Tire\\.001/",
+            "polySurface[56]_BrakeDisk_Mat1?_0\\.001/"
+          ],
+          "wheelRR": [
+            "fordgt17_wheel_F\\.002/",
+            "/Tire\\.002/",
+            "polySurface[56]_BrakeDisk_Mat1?_0\\.002/"
+          ],
+          "wheelFR": [
+            "fordgt17_wheel_F\\.003/",
+            "/Tire\\.003/",
+            "polySurface[56]_BrakeDisk_Mat1?_0\\.003/"
+          ],
+          "doorL": [
+            "fordgt17_(door|doorglass|doorpanel|mirror)_R/.*#mirror$"
+          ],
+          "doorR": [
+            "fordgt17_(door|doorglass|doorpanel|mirror)_R/[^#]*$"
+          ],
+          "trunk": [
+            "fordgt17_tailgate/"
+          ],
+          "steeringWheel": [
+            "fordgt17_steer/"
+          ]
+        }
+      },
+      "file": "cars/ford-gt/car.glb",
+      "class": "Supercar",
+      "specs": {
+        "length": 4763,
+        "weight": 1385,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "476 kW (647 PS)",
+        "engine": "3.5 L twin-turbo V6 (EcoBoost)"
+      },
+      "runtime": {
+        "paintColor": "#1f4fa3",
+        "overrides": {
+          "fordgt17_paint": {
+            "map": null
+          }
+        },
+        "materials": {
+          "paint": [
+            "fordgt17_paint"
+          ],
+          "glass": [
+            "fordgt17_glass"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "pivots": {
+          "doorL": {
+            "group": "doorL",
+            "hinge": "front",
+            "style": "dihedral"
+          },
+          "doorR": {
+            "group": "doorR",
+            "hinge": "front",
+            "style": "dihedral"
+          },
+          "trunk": {
+            "group": "trunk",
+            "hinge": "front"
+          }
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "engineProfile": "fordgt"
+      },
+      "fileLite": "cars/ford-gt/car-lite.glb",
+      "baked": {
+        "bytes": 7284604,
+        "triangles": 1355063,
+        "sourceTriangles": 1359348,
+        "drawCalls": 70,
+        "liteTriangles": 318353,
+        "liteBytes": 2616296,
+        "materials": 28,
+        "textures": 11,
+        "size": [
+          4.763,
+          1.318,
+          2.21
+        ]
+      },
+      "fileMobile": "cars/ford-gt/car-mobile.glb",
+      "mobile": {
+        "bytes": 3581924,
+        "triangles": 414112,
+        "textureSize": 1024
+      }
     }
   ]
 }

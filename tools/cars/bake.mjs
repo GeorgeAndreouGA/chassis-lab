@@ -111,6 +111,53 @@ for (const node of meshNodes) {
 }
 for (const node of doc.getRoot().listNodes()) if (!node.getMesh()) node.dispose();
 
+// ---- 1b. mirror: replace parts the source modelled open with mirrored copies of
+// their closed twin on the other side. `mirror`: [{ drop: regex, from: regex,
+// axis: 'x' | 'y' | 'z' (source axis across the car, default 'x'), at: 0 }]: nodes
+// whose path matches `drop` go, every node matching `from` is copied, mirrored
+// across the plane axis = at, and takes the dropped part's place.
+for (const mr of cfg.mirror ?? []) {
+  const drop = new RegExp(mr.drop);
+  const from = new RegExp(mr.from);
+  const k = 'xyz'.indexOf(mr.axis ?? 'x');
+  const m = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  m[k * 5] = -1;
+  m[12 + k] = 2 * (mr.at ?? 0);
+  let n = 0;
+  for (const node of [...path.keys()]) {
+    if (!drop.test(path.get(node))) continue;
+    node.dispose();
+    path.delete(node);
+  }
+  for (const node of [...path.keys()]) {
+    const p = path.get(node);
+    if (!from.test(p)) continue;
+    const copy = doc.createNode().setMesh(node.getMesh().clone());
+    scene.addChild(copy);
+    transformMesh(copy.getMesh(), m);
+    path.set(copy, `${p}#mirror`);
+    n++;
+  }
+  console.log(`mirror ${mr.from} → ${n} nodes (dropped ${mr.drop})`);
+}
+
+// ---- 1c. pose: turn parts the source modelled open (a raised engine cover) shut.
+// `pose`: [{ node: regex, axis: 'x' | 'y' | 'z' (source axis), deg, pivot: [x, y, z] }]
+// in SOURCE coordinates (before orient/scale).
+for (const ps of cfg.pose ?? []) {
+  const rx = new RegExp(ps.node);
+  const [px, py, pz] = ps.pivot;
+  const r = axisAngle(`+${ps.axis}`, (ps.deg * Math.PI) / 180);
+  const m = mul4([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, px, py, pz, 1], mul4(r, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -px, -py, -pz, 1]));
+  let n = 0;
+  for (const node of path.keys()) {
+    if (!rx.test(path.get(node))) continue;
+    transformMesh(node.getMesh(), m);
+    n++;
+  }
+  console.log(`pose ${ps.node}: ${n} nodes turned ${ps.deg}° about ${ps.axis}`);
+}
+
 // ---- 2. drop logos, decals, duplicates and studio props (before sizing, so a
 // display floor or backdrop never counts towards the car's bounds) ----
 const re = (list) => (list?.length ? new RegExp(list.join('|')) : null);
