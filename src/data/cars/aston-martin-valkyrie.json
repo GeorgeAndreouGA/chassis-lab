@@ -1,0 +1,33 @@
+{
+  "id": "aston-martin-valkyrie",
+  "name": "Aston Martin Valkyrie AMR Pro",
+  "maker": "Aston Martin",
+  "country": "United Kingdom",
+  "years": "2021–2022",
+  "class": "Hypercar",
+  "tagline": "The track-only Valkyrie: a Cosworth V12 screaming to 11,000 rpm, long-tail bodywork and Le Mans-prototype downforce.",
+  "specs": {
+    "engine": "6.5 L V12 (Cosworth), naturally aspirated",
+    "power": "1,000 hp (746 kW)",
+    "torque": "740 Nm",
+    "zeroTo100": "under 3 s",
+    "topSpeed": "about 360 km/h",
+    "weight": "about 1,000 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed single-clutch sequential",
+    "chassis": "Carbon-fibre tub, engine as a stressed member",
+    "production": "40 cars"
+  },
+  "history": [
+    "The Valkyrie was designed with Red Bull Racing's Adrian Newey; Aston Martin built about 150 road cars from 2021.",
+    "The AMR Pro drops the road car's hybrid system and road equipment, adds a longer nose and tail, and is not road legal."
+  ],
+  "highlights": [
+    "Most of the downforce comes from two huge tunnels under the car, as on a Le Mans prototype.",
+    "The V12 is a stressed part of the chassis: the rear suspension bolts straight to the engine and gearbox.",
+    "Fixed seats, a reclined driving position and a removable F1-style steering wheel."
+  ],
+  "facts": [
+    "Aston Martin said the AMR Pro can lap close to the times of a contemporary LMP1 race car."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "porsche-918-spyder",
+  "name": "Porsche 918 Spyder",
+  "maker": "Porsche",
+  "country": "Germany",
+  "years": "2013–2015",
+  "class": "Hypercar",
+  "tagline": "A plug-in hybrid hypercar: a 9,150 rpm racing V8 plus two electric motors, 887 PS and all-wheel drive, and it can drive silently on electricity alone.",
+  "specs": {
+    "engine": "4.6 L V8 + two electric motors (plug-in hybrid)",
+    "power": "887 PS (652 kW) combined",
+    "torque": "1,280 Nm combined",
+    "zeroTo100": "2.6 s",
+    "topSpeed": "345 km/h",
+    "weight": "about 1,674 kg",
+    "layout": "Mid engine, all-wheel drive",
+    "transmission": "7-speed PDK dual-clutch",
+    "chassis": "Carbon-fibre monocoque",
+    "production": "918 cars"
+  },
+  "history": [
+    "Porsche showed the 918 Spyder as a concept at Geneva in 2010 and built it four years later, as one of three hybrid hypercars of the time with the McLaren P1 and LaFerrari.",
+    "In 2013 it lapped the Nürburgring Nordschleife in 6:57, the first road car to go under seven minutes."
+  ],
+  "highlights": [
+    "The V8 is based on the RS Spyder Le Mans racer; its exhausts exit on top, right behind the seats.",
+    "One motor sits between engine and gearbox and drives the rear wheels; the other drives the front wheels alone.",
+    "About 30 km of electric range from a 6.8 kWh battery, charged from a socket."
+  ],
+  "facts": [
+    "Exactly 918 cars were built, to match the name."
+  ]
+}

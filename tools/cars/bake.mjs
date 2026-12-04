@@ -329,6 +329,14 @@ for (const db of cfg.dropBoxes ?? []) {
   }
   console.log(`dropBoxes: removed ${removed} triangles in [${lo}]..[${hi}]`);
 }
+// `reground: true`: after dropBoxes removed stray parts that sat below the car
+// (display props merged into the source), put the tyres back on y = 0.
+if (cfg.reground) {
+  const nb = getBounds(scene);
+  const t = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -nb.min[1], 0, 1];
+  for (const mesh of doc.getRoot().listMeshes()) transformMesh(mesh, t);
+  console.log(`reground: lifted ${(-nb.min[1]).toFixed(3)} m`);
+}
 
 // ---- 4. split shared lamp materials by region so each lamp can light alone ----
 for (const [matName, axes] of Object.entries(cfg.split ?? {})) {

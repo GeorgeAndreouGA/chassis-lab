@@ -1,0 +1,33 @@
+{
+  "id": "mclaren-765lt",
+  "name": "McLaren 765LT",
+  "maker": "McLaren",
+  "country": "United Kingdom",
+  "years": "2020–2022",
+  "class": "Supercar",
+  "tagline": "The fifth McLaren 'Longtail': a lighter, louder, more aerodynamic 720S with 765 PS and a titanium exhaust.",
+  "specs": {
+    "engine": "4.0 L twin-turbo V8 (M840T)",
+    "power": "765 PS (563 kW)",
+    "torque": "800 Nm",
+    "zeroTo100": "2.8 s",
+    "topSpeed": "330 km/h",
+    "weight": "about 1,339 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Carbon-fibre Monocage II",
+    "production": "765 coupés, then 765 Spiders"
+  },
+  "history": [
+    "The Longtail name goes back to the 1997 McLaren F1 GTR long-tail racer; the 675LT and 600LT brought it to road cars.",
+    "The 765LT was revealed in March 2020 as a harder-edged 720S, about 80 kg lighter, with a longer front splitter and a bigger active rear wing."
+  ],
+  "highlights": [
+    "The four titanium exhaust tips sit high in the middle of the rear and save 3.8 kg over the 720S system.",
+    "Thinner glass, a polycarbonate rear screen and carbon racing seats cut weight.",
+    "A shorter final drive makes it quicker through the gears than the 720S."
+  ],
+  "facts": [
+    "The active rear wing is 25% larger than the 720S's and doubles as an air brake."
+  ]
+}

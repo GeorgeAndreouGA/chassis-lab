@@ -1,0 +1,33 @@
+{
+  "id": "lotus-evija",
+  "name": "Lotus Evija",
+  "maker": "Lotus",
+  "country": "United Kingdom",
+  "years": "2020–",
+  "class": "Hypercar",
+  "tagline": "Lotus's first electric car and the brand's first hypercar: four motors, a claimed 2,000 PS and big tunnels right through the rear.",
+  "specs": {
+    "engine": "Four electric motors",
+    "power": "about 2,000 PS (1,500 kW) claimed",
+    "torque": "1,704 Nm",
+    "zeroTo100": "under 3 s",
+    "topSpeed": "over 320 km/h",
+    "weight": "about 1,887 kg",
+    "layout": "Mid-mounted battery, all-wheel drive",
+    "transmission": "Single-speed reduction gear per motor",
+    "chassis": "Carbon-fibre monocoque",
+    "production": "up to 130 cars planned"
+  },
+  "history": [
+    "Lotus revealed the Evija in London in July 2019; deliveries were delayed several years.",
+    "Its name means 'the first in existence' or 'the living one'."
+  ],
+  "highlights": [
+    "One motor drives each wheel, so torque can be shifted between all four wheels.",
+    "The 70 kWh battery sits behind the seats where a mid engine would be, and can be swapped as a unit.",
+    "Air flows through two large Venturi tunnels in the rear bodywork, framed by red LED tail lights."
+  ],
+  "facts": [
+    "The side mirrors are replaced by cameras: the left and right images show on screens in the doors."
+  ]
+}
