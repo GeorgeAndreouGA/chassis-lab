@@ -40,7 +40,7 @@ has its own engine sound, horn and description.
 | Dodge | Challenger SRT Hellcat Widebody, Viper SRT |
 | Ferrari | 250 GTO, Testarossa, F40, 488 Pista, LaFerrari, SF90 Stradale, SF90 XX Stradale, 296 GTB |
 | Ford | GT, Mustang Shelby GT500 |
-| Honda | NSX (NC1) |
+| Honda | NSX (NC1), S2000 |
 | Koenigsegg | One:1, Jesko |
 | Lamborghini | Miura P400 SV, Countach LP5000 QV, Murciélago LP 640, Huracán STO, Centenario, Revuelto |
 | Lexus | LFA |
@@ -50,10 +50,11 @@ has its own engine sound, horn and description.
 | Mercedes-AMG | GT Black Series |
 | Mercedes-Benz | 300 SL Gullwing |
 | Mitsubishi | Lancer Evolution IX |
-| Nissan | GT-R Nismo (R35) |
+| Nissan | 350Z, GT-R Nismo (R35), Silvia S15, Skyline GT-R R34 |
 | Pagani | Zonda C12, Huayra Roadster |
 | Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT |
 | Rimac | Nevera (electric) |
+| Subaru | Impreza WRX STI |
 | Tesla | Roadster (electric) |
 | Toyota | AE86 Sprinter Trueno, Supra Mk4, GR Supra |
 

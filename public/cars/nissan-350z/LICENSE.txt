@@ -1,0 +1,11 @@
+Model Information:
+* title:	Nissan 350Z
+* source:	https://sketchfab.com/3d-models/nissan-350z-17ca0ac209fd4823878a013c0dff82bf
+* author:	barking_dogo (https://sketchfab.com/barking_dogo)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Nissan 350Z" (https://sketchfab.com/3d-models/nissan-350z-17ca0ac209fd4823878a013c0dff82bf) by barking_dogo (https://sketchfab.com/barking_dogo) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
