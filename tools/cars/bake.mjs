@@ -133,6 +133,27 @@ for (const node of [...path.keys()]) {
 }
 console.log(`dropped ${dropped} nodes/primitives`);
 
+// `restyle`: { "<material regex>": { color: '#rrggbb', metallic, roughness, alpha } }
+// for sources exported without their colours (every material plain grey). Every
+// matching entry applies, in order; a material with a base colour texture keeps
+// its colour unless the entry says `textured: true`.
+for (const [rx, st] of Object.entries(cfg.restyle ?? {})) {
+  const r = new RegExp(rx);
+  for (const m of doc.getRoot().listMaterials()) {
+    if (!r.test(m.getName())) continue;
+    if (st.color && (!m.getBaseColorTexture() || st.textured)) {
+      const rgb = [1, 3, 5].map((i) => (parseInt(st.color.slice(i, i + 2), 16) / 255) ** 2.2);
+      m.setBaseColorFactor([...rgb, st.alpha ?? 1]);
+    } else if (st.alpha != null) {
+      const c = m.getBaseColorFactor();
+      m.setBaseColorFactor([c[0], c[1], c[2], st.alpha]);
+    }
+    if (st.alpha != null) m.setAlphaMode(st.alpha < 1 ? 'BLEND' : 'OPAQUE');
+    if (st.metallic != null) m.setMetallicFactor(st.metallic);
+    if (st.roughness != null) m.setRoughnessFactor(st.roughness);
+  }
+}
+
 // `opaque`: [material regexes] made fully opaque. Some exports mark every material
 // as alpha-blended at 25 % (a whole car seen as a ghost); glass keeps its own entry.
 const opaqueMat = re(cfg.opaque);

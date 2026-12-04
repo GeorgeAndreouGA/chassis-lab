@@ -12404,6 +12404,527 @@
         "authorUrl": "https://sketchfab.com/DR1KING100K",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.505,
+        "centerX": 0.024,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "__lr",
+          "-1_",
+          "int_alu_1",
+          "steel_1",
+          "leather_black_1",
+          "cinture_on",
+          "COMFORT_RPM|Comfort_RPM",
+          "RPM_LINE_(SPORT|C|COMFY|OFF)_",
+          "EXT_PLATE",
+          "caliper_b_",
+          "/grillef",
+          "/lfa_[12]",
+          "platelfanumber"
+        ],
+        "dropMaterials": [
+          "^DAMAGE_GLASS$"
+        ],
+        "restyle": {
+          ".": {
+            "color": "#202022",
+            "metallic": 0.1,
+            "roughness": 0.6
+          },
+          "^body$": {
+            "color": "#e8e8e8",
+            "metallic": 0.4,
+            "roughness": 0.25
+          },
+          "^(glass_windows|int_windows|glass_intmiddle)$": {
+            "color": "#0c0f12",
+            "alpha": 0.3,
+            "metallic": 0,
+            "roughness": 0.05
+          },
+          "^(ext_chrome|wing_chrome|headlight_chrome_textured|rim_metal|int_chrome|reflector|reflector_trunk|lock)$": {
+            "color": "#d6d8db",
+            "metallic": 1,
+            "roughness": 0.12
+          },
+          "^(steel|int_alu|magnesium.*)$": {
+            "color": "#8a8c90",
+            "metallic": 0.9,
+            "roughness": 0.35
+          },
+          "^mirror$": {
+            "color": "#e6e6e6",
+            "metallic": 1,
+            "roughness": 0.02
+          },
+          "^EXT_tyre$": {
+            "color": "#161616",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "^material_92$": {
+            "color": "#4a4c50",
+            "metallic": 0.85,
+            "roughness": 0.35
+          },
+          "^(rim_inner|rimb)$": {
+            "color": "#2e3033",
+            "metallic": 0.7,
+            "roughness": 0.45
+          },
+          "^EXT_disc$": {
+            "color": "#6e6e6e",
+            "metallic": 0.9,
+            "roughness": 0.45
+          },
+          "^caliperf$": {
+            "color": "#b3121f",
+            "metallic": 0.2,
+            "roughness": 0.4
+          },
+          "^(ext_carbon|int_carbon|eng_carbon|wing_low)$": {
+            "color": "#18191b",
+            "metallic": 0.35,
+            "roughness": 0.3
+          },
+          "^engine$": {
+            "color": "#5a5c60",
+            "metallic": 0.6,
+            "roughness": 0.45
+          },
+          "^exhaust$": {
+            "color": "#9a9a9a",
+            "metallic": 1,
+            "roughness": 0.25
+          },
+          "^(leather_black|leather1|leather2|leather3|int_leatherseats|steer_stitch)$": {
+            "color": "#1d1b1a",
+            "metallic": 0,
+            "roughness": 0.55
+          },
+          "^(stitching)$": {
+            "color": "#9a2a2a",
+            "roughness": 0.7
+          },
+          "^(roofliner|carpet_001|int_frame|seatbelt|dots|int_d)$": {
+            "color": "#161616",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "^(icons|speakers_door|speakers_top)$": {
+            "color": "#4a4a4a",
+            "metallic": 0.4,
+            "roughness": 0.5
+          },
+          "^(glass_headlight|drl_glass|glass_mainbeam|headlight_ribbed|glass_rear)$": {
+            "color": "#f4f6f8",
+            "alpha": 0.25,
+            "metallic": 0,
+            "roughness": 0.03
+          },
+          "^(glass_tail|glass_red)$": {
+            "color": "#c00012",
+            "alpha": 0.45,
+            "metallic": 0,
+            "roughness": 0.05
+          },
+          "^glass_amber$": {
+            "color": "#ff8a00",
+            "alpha": 0.8,
+            "metallic": 0,
+            "roughness": 0.05
+          },
+          "^(hl_bulb|headlight_plastic)$": {
+            "color": "#cfd3d8",
+            "metallic": 0.9,
+            "roughness": 0.2
+          },
+          "^(taillight1|brakelight)$": {
+            "color": "#7a0008",
+            "metallic": 0.2,
+            "roughness": 0.3
+          },
+          "^lights_tailblink$": {
+            "color": "#a35a00",
+            "metallic": 0.2,
+            "roughness": 0.3
+          }
+        },
+        "split": {
+          "glass_amber": "xz",
+          "lights_tailblink": "xz"
+        },
+        "groups": {
+          "brakeFL": [
+            "caliper_(m_)?lf_"
+          ],
+          "brakeFR": [
+            "caliper_(m_)?rf_"
+          ],
+          "brakeRL": [
+            "caliper_(m_)?lr_"
+          ],
+          "brakeRR": [
+            "caliper_(m_)?rr_"
+          ],
+          "wheelFL": [
+            "(tire|rim|rimb|rim_inner|rim_chrome)_lf_",
+            "discLF"
+          ],
+          "wheelFR": [
+            "(tire|rim|rimb|rim_inner|rim_chrome)_rf_",
+            "discRF"
+          ],
+          "wheelRL": [
+            "(tire|rim|rimb|rim_inner|rim_chrome)_lr_",
+            "discLR"
+          ],
+          "wheelRR": [
+            "(tire|rim|rimb|rim_inner|rim_chrome)_rr_",
+            "discRR"
+          ],
+          "steeringWheel": [
+            "/steer_",
+            "/carbon_steer"
+          ],
+          "hood": [
+            "/body_hood",
+            "/ext_grill_hood",
+            "/hoodliner_a"
+          ],
+          "trunk": [
+            "_trunk_",
+            "/glass_defrost",
+            "/carbon_trunk"
+          ]
+        },
+        "dropBoxes": [
+          {
+            "box": [
+              [
+                2.1,
+                0.51,
+                -0.085
+              ],
+              [
+                2.22,
+                0.62,
+                0.085
+              ]
+            ],
+            "material": "^(ext_chrome|body|headlight_chrome_textured|frame)$"
+          },
+          {
+            "box": [
+              [
+                -2.19,
+                0.82,
+                -0.06
+              ],
+              [
+                -2.155,
+                0.91,
+                0.06
+              ]
+            ],
+            "material": "^(ext_chrome|body)$"
+          }
+        ]
+      },
+      "file": "cars/lexus-lfa/car.glb",
+      "fileLite": "cars/lexus-lfa/car-lite.glb",
+      "baked": {
+        "bytes": 5823692,
+        "triangles": 888491,
+        "sourceTriangles": 928110,
+        "drawCalls": 129,
+        "liteTriangles": 439313,
+        "liteBytes": 3112252,
+        "materials": 88,
+        "textures": 6,
+        "size": [
+          4.505,
+          1.265,
+          2.055
+        ]
+      },
+      "fileMobile": "cars/lexus-lfa/car-mobile.glb",
+      "mobile": {
+        "bytes": 3237060,
+        "triangles": 402495,
+        "textureSize": 1024
+      },
+      "runtime": {
+        "paintColor": "#e9e9ea",
+        "engineProfile": "lfa",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "glass_windows",
+            "int_windows"
+          ]
+        },
+        "shell": [
+          "glass_headlight",
+          "drl_glass",
+          "glass_mainbeam",
+          "headlight_ribbed",
+          "glass_tail",
+          "glass_red"
+        ],
+        "overrides": {
+          "glass_headlight": {
+            "depthWrite": false
+          },
+          "drl_glass": {
+            "depthWrite": false
+          },
+          "headlight_ribbed": {
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "hl_bulb": [
+            "head"
+          ],
+          "glass_mainbeam": [
+            "highBeam",
+            "head"
+          ],
+          "drl_glass": [
+            "drl"
+          ],
+          "glass_amber@FL": [
+            "indicatorL"
+          ],
+          "glass_amber@FR": [
+            "indicatorR"
+          ],
+          "glass_amber@BL": [
+            "indicatorL"
+          ],
+          "glass_amber@BR": [
+            "indicatorR"
+          ],
+          "lights_tailblink@BL": [
+            "indicatorL"
+          ],
+          "lights_tailblink@BR": [
+            "indicatorR"
+          ],
+          "taillight1": [
+            "brake",
+            "tail"
+          ],
+          "glass_red": [
+            "brake",
+            "tail"
+          ],
+          "brakelight": [
+            "brake"
+          ],
+          "glass_tail": [
+            "brake",
+            "tail"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.6,
+                    0.22
+                  ],
+                  [
+                    0.6,
+                    0.95
+                  ],
+                  [
+                    0.3,
+                    1.13
+                  ],
+                  [
+                    -0.55,
+                    1.14
+                  ],
+                  [
+                    -0.76,
+                    0.95
+                  ],
+                  [
+                    -0.8,
+                    0.5
+                  ],
+                  [
+                    -0.62,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  -1.05,
+                  -0.45
+                ]
+              },
+              {
+                "side": [
+                  [
+                    0.6,
+                    0.22
+                  ],
+                  [
+                    0.6,
+                    0.95
+                  ],
+                  [
+                    0.3,
+                    1.13
+                  ],
+                  [
+                    -0.55,
+                    1.14
+                  ],
+                  [
+                    -0.76,
+                    0.95
+                  ],
+                  [
+                    -0.8,
+                    0.5
+                  ],
+                  [
+                    -0.62,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  -1.05,
+                  -0.66
+                ],
+                "cut": "^(glass_windows|int_windows)$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.6,
+                    0.22
+                  ],
+                  [
+                    0.6,
+                    0.95
+                  ],
+                  [
+                    0.3,
+                    1.13
+                  ],
+                  [
+                    -0.55,
+                    1.14
+                  ],
+                  [
+                    -0.76,
+                    0.95
+                  ],
+                  [
+                    -0.8,
+                    0.5
+                  ],
+                  [
+                    -0.62,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  0.45,
+                  1.05
+                ]
+              },
+              {
+                "side": [
+                  [
+                    0.6,
+                    0.22
+                  ],
+                  [
+                    0.6,
+                    0.95
+                  ],
+                  [
+                    0.3,
+                    1.13
+                  ],
+                  [
+                    -0.55,
+                    1.14
+                  ],
+                  [
+                    -0.76,
+                    0.95
+                  ],
+                  [
+                    -0.8,
+                    0.5
+                  ],
+                  [
+                    -0.62,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  0.66,
+                  1.05
+                ],
+                "cut": "^(glass_windows|int_windows)$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "group": "hood",
+            "hinge": "rear"
+          },
+          "trunk": {
+            "group": "trunk",
+            "hinge": "front"
+          }
+        }
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4505,
+        "weight": 1480,
+        "layout": "Front-mid engine, rear-wheel drive",
+        "power": "412 kW (560 PS)",
+        "engine": "4.8 L naturally aspirated V10 (1LR-GUE)"
       }
     },
     {
