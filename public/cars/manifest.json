@@ -11602,7 +11602,7 @@
         ],
         "pose": [
           {
-            "node": "fordgt17_tailgate/",
+            "node": "fordgt17_(tailgate|backlight)/",
             "axis": "x",
             "deg": -27.3,
             "pivot": [
@@ -11659,11 +11659,15 @@
             "fordgt17_(door|doorglass|doorpanel|mirror)_R/[^#]*$"
           ],
           "trunk": [
-            "fordgt17_tailgate/"
+            "fordgt17_(tailgate|backlight)/"
           ],
           "steeringWheel": [
             "fordgt17_steer/"
           ]
+        },
+        "split": {
+          "fordgt17_highbeam": "xz",
+          "fordgt17_runninglight": "z"
         }
       },
       "file": "cars/ford-gt/car.glb",
@@ -11706,12 +11710,47 @@
           "doorL": {
             "group": "doorL",
             "hinge": "front",
-            "style": "dihedral"
+            "style": "butterfly"
           },
           "doorR": {
             "group": "doorR",
             "hinge": "front",
-            "style": "dihedral"
+            "style": "butterfly"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.3,
+                    -0.3
+                  ],
+                  [
+                    2.15,
+                    -0.28
+                  ],
+                  [
+                    2.32,
+                    0
+                  ],
+                  [
+                    2.15,
+                    0.28
+                  ],
+                  [
+                    1.3,
+                    0.3
+                  ]
+                ],
+                "y": [
+                  0.468,
+                  2.5
+                ],
+                "cut": "^fordgt17_paint$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
           },
           "trunk": {
             "group": "trunk",
@@ -11721,28 +11760,68 @@
         "steeringWheel": {
           "group": "steeringWheel"
         },
-        "engineProfile": "fordgt"
+        "engineProfile": "fordgt",
+        "lights": {
+          "fordgt17_highbeam@FL": [
+            "head",
+            "highBeam"
+          ],
+          "fordgt17_highbeam@FR": [
+            "head",
+            "highBeam"
+          ],
+          "fordgt17_highbeam@BL": [
+            "reverse"
+          ],
+          "fordgt17_highbeam@BR": [
+            "reverse"
+          ],
+          "fordgt17_runninglight@L": [
+            "drl"
+          ],
+          "fordgt17_runninglight@R": [
+            "drl"
+          ],
+          "fordgt17_brakelight": [
+            "tail",
+            "brake"
+          ],
+          "fordgt17_signal_L": [
+            "indicatorL"
+          ],
+          "fordgt17_signal_R": [
+            "indicatorR"
+          ],
+          "fordgt17_reverselight": [
+            "reverse"
+          ]
+        },
+        "driverEye": [
+          -0.34,
+          0.98,
+          -0.27
+        ]
       },
       "fileLite": "cars/ford-gt/car-lite.glb",
       "baked": {
-        "bytes": 7284604,
+        "bytes": 7294048,
         "triangles": 1355063,
         "sourceTriangles": 1359348,
-        "drawCalls": 70,
-        "liteTriangles": 318353,
-        "liteBytes": 2616296,
-        "materials": 28,
+        "drawCalls": 75,
+        "liteTriangles": 319153,
+        "liteBytes": 2631256,
+        "materials": 32,
         "textures": 11,
         "size": [
           4.763,
-          1.318,
+          1.062,
           2.21
         ]
       },
       "fileMobile": "cars/ford-gt/car-mobile.glb",
       "mobile": {
-        "bytes": 3581924,
-        "triangles": 414112,
+        "bytes": 3592144,
+        "triangles": 414292,
         "textureSize": 1024
       }
     }
