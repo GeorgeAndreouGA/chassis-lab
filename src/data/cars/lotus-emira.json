@@ -1,0 +1,33 @@
+{
+  "id": "lotus-emira",
+  "name": "Lotus Emira V6",
+  "maker": "Lotus",
+  "country": "United Kingdom",
+  "years": "2022–present",
+  "class": "Mid-engine sports car",
+  "tagline": "The last petrol Lotus: a supercharged V6, a six-speed manual with an open gate, and styling borrowed from the Evija hypercar.",
+  "specs": {
+    "engine": "3.5 L supercharged V6 (Toyota 2GR-FE based)",
+    "power": "405 PS (298 kW) at 6,800 rpm",
+    "torque": "420 Nm (manual)",
+    "zeroTo100": "4.3 s",
+    "topSpeed": "290 km/h",
+    "weight": "1,405 kg (DIN)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "6-speed manual (6-speed automatic optional)",
+    "chassis": "Bonded extruded-aluminium tub",
+    "production": "In production (Hethel, England)"
+  },
+  "history": [
+    "Revealed in July 2021, the Emira replaced the Elise, Exige and Evora at once. Lotus announced it as the brand's final combustion-engined car before an all-electric future.",
+    "It keeps the bonded aluminium chassis idea that Lotus pioneered with the 1996 Elise, but it is larger and more comfortable than any Lotus sports car before it."
+  ],
+  "highlights": [
+    "Hydraulically assisted steering, rare in an age of electric power steering, for more feel through the wheel.",
+    "Side intakes run through the doors into the engine bay, as on the Evija.",
+    "A turbocharged 2.0 L four-cylinder from Mercedes-AMG is offered as an alternative to the V6."
+  ],
+  "facts": [
+    "The manual gearbox has a visible, polished open gate, a nod to classic supercars."
+  ]
+}

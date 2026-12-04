@@ -44,14 +44,17 @@ has its own engine sound, horn and description.
 | Koenigsegg | One:1, Jesko |
 | Lamborghini | Miura P400 SV, Countach LP5000 QV, Murciélago LP 640, Huracán STO, Centenario, Revuelto |
 | Lexus | LFA |
+| Lotus | Emira |
 | Mazda | RX-7 |
 | McLaren | 720S Spider, P1, Senna |
+| Mercedes-AMG | GT Black Series |
 | Mercedes-Benz | 300 SL Gullwing |
 | Mitsubishi | Lancer Evolution IX |
 | Nissan | GT-R Nismo (R35) |
 | Pagani | Zonda C12, Huayra Roadster |
 | Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT |
 | Rimac | Nevera (electric) |
+| Tesla | Roadster (electric) |
 | Toyota | AE86 Sprinter Trueno, Supra Mk4, GR Supra |
 
 The list is generated from [`public/cars/manifest.json`](public/cars/manifest.json).
