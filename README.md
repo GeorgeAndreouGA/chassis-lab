@@ -34,23 +34,27 @@ has its own engine sound, horn and description.
 | --- | --- |
 | Aston Martin | V8 Vantage S, V12 Vantage, Valkyrie AMR Pro |
 | Audi | R8 |
-| BMW | M4 CSL |
+| BMW | M1, M3 CSL (E46), M4 CSL |
 | Bugatti | Veyron 16.4, Chiron Sport |
-| Chevrolet | Corvette C8 Stingray |
-| Dodge | Viper SRT |
-| Ferrari | F40, Enzo, LaFerrari, SF90 Stradale, SF90 XX Stradale |
-| Ford | Mustang Shelby GT500 |
+| Chevrolet | Camaro ZL1 1LE, Corvette C8 Stingray |
+| Dodge | Challenger SRT Hellcat Widebody, Viper SRT |
+| Ferrari | 250 GTO, Testarossa, F40, Enzo, 488 Pista, LaFerrari, SF90 Stradale, SF90 XX Stradale, 296 GTB |
+| Ford | GT, Mustang Shelby GT500 |
+| Honda | NSX (NC1) |
 | Koenigsegg | Agera R, One:1, Jesko |
-| Lamborghini | Aventador SVJ Roadster, Centenario, Revuelto |
+| Lamborghini | Miura P400 SV, Countach LP5000 QV, Aventador SVJ Roadster, Huracán STO, Centenario, Revuelto |
+| Lexus | LFA |
+| Lotus | Emira, Evija (electric) |
 | Mazda | RX-7 |
-| Lotus | Evija (electric) |
 | McLaren | 720S Spider, 765LT, P1, Senna |
-| Mercedes-AMG | One |
+| Mercedes-AMG | GT Black Series, One |
+| Mitsubishi | Lancer Evolution IX |
 | Nissan | GT-R Nismo (R35) |
 | Pagani | Zonda C12, Huayra Roadster |
 | Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT, 918 Spyder |
 | Rimac | Nevera (electric) |
-| Toyota | Supra Mk4, GR Supra |
+| Tesla | Roadster (electric) |
+| Toyota | AE86 Sprinter Trueno, Supra Mk4, GR Supra |
 
 The list is generated from [`public/cars/manifest.json`](public/cars/manifest.json).
 There is one model per car, at the highest detail the source offers; the colour is

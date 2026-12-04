@@ -1,0 +1,33 @@
+{
+  "id": "bmw-m1",
+  "name": "BMW M1",
+  "maker": "BMW",
+  "country": "Germany",
+  "years": "1978–1981",
+  "class": "Classic supercar",
+  "tagline": "BMW's only mid-engined supercar, built for racing and the first car to wear the M badge.",
+  "specs": {
+    "engine": "3.5 L inline-6 (M88/1), 24 valves, mechanical fuel injection",
+    "power": "277 PS (204 kW) at 6,500 rpm",
+    "torque": "330 Nm at 5,000 rpm",
+    "zeroTo100": "5.6 s",
+    "topSpeed": "264 km/h",
+    "weight": "1,300 kg",
+    "layout": "Longitudinal mid engine, rear-wheel drive",
+    "transmission": "ZF 5-speed manual transaxle",
+    "chassis": "Tubular steel spaceframe with glassfibre body",
+    "production": "453 cars"
+  },
+  "history": [
+    "BMW Motorsport wanted a car to beat Porsche in Group 4 and Group 5 racing. Giorgetto Giugiaro designed the wedge body and Lamborghini was hired to build the chassis, but its money troubles moved production to Baur and Ital Design.",
+    "Delays meant the homologation rules were missed, so BMW created the Procar series in 1979 and 1980, where Formula 1 drivers raced identical M1s before Grands Prix."
+  ],
+  "highlights": [
+    "Dry-sump straight-six with individual throttle bodies, related to BMW's racing engines and later used in the M635CSi and M5.",
+    "Spaceframe chassis with a glassfibre body, a racing approach at a time when most road cars were steel monocoques.",
+    "Twin BMW roundels on the tail and a twin-kidney grille kept the family look on a wedge supercar."
+  ],
+  "facts": [
+    "Andy Warhol painted an M1 Group 4 race car as a BMW Art Car in 1979."
+  ]
+}

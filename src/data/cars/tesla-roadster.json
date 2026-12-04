@@ -1,0 +1,33 @@
+{
+  "id": "tesla-roadster",
+  "name": "Tesla Roadster (2nd generation)",
+  "maker": "Tesla",
+  "country": "United States",
+  "years": "Prototype, shown 2017",
+  "class": "Electric hypercar (prototype)",
+  "tagline": "An electric four-seater with a removable glass roof, announced with three motors and a 1,000 km range. Production has not started.",
+  "specs": {
+    "engine": "Three electric motors (announced)",
+    "power": "Not published",
+    "torque": "10,000 Nm at the wheels (announced)",
+    "zeroTo100": "1.9 s to 60 mph (announced)",
+    "topSpeed": "Over 400 km/h (announced)",
+    "weight": "Not published",
+    "layout": "Three electric motors, all-wheel drive",
+    "transmission": "Single-speed reduction gears",
+    "chassis": "Not published",
+    "production": "Not yet in production"
+  },
+  "history": [
+    "Tesla showed the second-generation Roadster as a surprise at the end of its Semi truck launch in November 2017, with production promised for 2020. The date has moved several times since.",
+    "The first Tesla Roadster (2008–2012), based on a Lotus Elise, was Tesla's first car and proved that a lithium-ion electric car could be fast."
+  ],
+  "highlights": [
+    "Announced battery: 200 kWh, about twice the size of a Model S pack at the time.",
+    "A 2+2 seat layout and a glass roof panel that stores in the boot.",
+    "The numbers here are Tesla's announcements for the prototype, not measured figures."
+  ],
+  "facts": [
+    "Tesla said the optional SpaceX package would use cold-gas thrusters for even faster acceleration."
+  ]
+}
