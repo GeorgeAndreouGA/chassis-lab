@@ -1,0 +1,33 @@
+{
+  "id": "bmw-m3-e46-csl",
+  "name": "BMW M3 CSL (E46)",
+  "maker": "BMW M",
+  "country": "Germany",
+  "years": "2003–2004",
+  "class": "Lightweight sports coupé",
+  "tagline": "A 110 kg diet, a carbon-fibre roof and an intake that howls: the E46 M3 turned into a road-going racer in a run of 1,383 cars.",
+  "specs": {
+    "engine": "3.2 L inline-6 (S54), naturally aspirated",
+    "power": "360 PS (265 kW) at 7,900 rpm",
+    "torque": "370 Nm",
+    "zeroTo100": "4.9 s",
+    "topSpeed": "250 km/h (limited; 280 km/h without the limiter)",
+    "weight": "1,385 kg (DIN)",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "6-speed SMG II automated manual",
+    "chassis": "Steel body with carbon-fibre roof, bumper and diffuser",
+    "production": "1,383 cars"
+  },
+  "history": [
+    "CSL stands for Coupé Sport Leichtbau (lightweight). BMW first used the badge on the 1972 3.0 CSL, and revived it in 2003 for the E46 M3.",
+    "It lapped the Nürburgring Nordschleife in 7:50, at the time the benchmark for road cars of its size."
+  ],
+  "highlights": [
+    "Carbon-fibre roof, front bumper, rear diffuser, door cards and centre console; thinner rear glass; no sound deadening.",
+    "A carbon intake plenum with a single large snorkel gives 17 PS more and the famous induction roar.",
+    "Semi-slick Michelin Pilot Sport Cup tyres were standard."
+  ],
+  "facts": [
+    "The boot lid has a built-in 'ducktail' spoiler instead of a bolt-on wing."
+  ]
+}

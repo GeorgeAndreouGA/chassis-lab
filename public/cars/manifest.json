@@ -11997,9 +11997,300 @@
       },
       "bake": {
         "forward": "+z",
-        "up": "+y"
+        "up": "+y",
+        "lengthM": 4.492,
+        "centerX": 10.7,
+        "maxTriangles": 1000000,
+        "liteTriangles": 400000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^logo$"
+        ],
+        "split": {
+          "lamp": "z",
+          "r_glass": "z",
+          "o_glass": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  56,
+                  -1,
+                  105
+                ],
+                [
+                  95,
+                  68,
+                  190
+                ]
+              ],
+              "tri": true,
+              "material": "^(silver|material_10)$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -95,
+                  -1,
+                  105
+                ],
+                [
+                  -56,
+                  68,
+                  190
+                ]
+              ],
+              "tri": true,
+              "material": "^(silver|material_10)$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  56,
+                  -1,
+                  -170
+                ],
+                [
+                  95,
+                  68,
+                  -82
+                ]
+              ],
+              "tri": true,
+              "material": "^(silver|material_10)$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -95,
+                  -1,
+                  -170
+                ],
+                [
+                  -56,
+                  68,
+                  -82
+                ]
+              ],
+              "tri": true,
+              "material": "^(silver|material_10)$"
+            }
+          ]
+        }
       },
-      "runtime": {}
+      "runtime": {
+        "paintColor": "#8e9aa3",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "d_glass"
+          ]
+        },
+        "lights": {
+          "lamp@L": [
+            "head",
+            "drl"
+          ],
+          "lamp@R": [
+            "head",
+            "drl"
+          ],
+          "r_glass@L": [
+            "tail",
+            "brake"
+          ],
+          "r_glass@R": [
+            "tail",
+            "brake"
+          ],
+          "o_glass@FL": [
+            "indicatorL"
+          ],
+          "o_glass@FR": [
+            "indicatorR"
+          ],
+          "o_glass@BL": [
+            "indicatorL"
+          ],
+          "o_glass@BR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.25,
+          1.12,
+          -0.37
+        ],
+        "engineProfile": "m3csl",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.74,
+                    0.25
+                  ],
+                  [
+                    0.74,
+                    0.93
+                  ],
+                  [
+                    0.46,
+                    1.27
+                  ],
+                  [
+                    -0.645,
+                    1.27
+                  ],
+                  [
+                    -0.645,
+                    0.25
+                  ]
+                ],
+                "z": [
+                  -1,
+                  -0.5
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.74,
+                    0.25
+                  ],
+                  [
+                    0.74,
+                    0.93
+                  ],
+                  [
+                    0.46,
+                    1.27
+                  ],
+                  [
+                    -0.645,
+                    1.27
+                  ],
+                  [
+                    -0.645,
+                    0.25
+                  ]
+                ],
+                "z": [
+                  0.5,
+                  1
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    0.74,
+                    0.49,
+                    -0.76
+                  ],
+                  [
+                    2.07,
+                    0.94,
+                    0.76
+                  ]
+                ],
+                "mat": "^(body|carbon|cent)$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.86,
+                    -0.6
+                  ],
+                  [
+                    -2.36,
+                    -0.62
+                  ],
+                  [
+                    -2.36,
+                    0.62
+                  ],
+                  [
+                    -1.86,
+                    0.6
+                  ]
+                ],
+                "y": [
+                  0.8,
+                  1.2
+                ],
+                "cut": "^(body|carbon)$",
+                "not": "glass|logo|plate|chrome"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Sports coupé",
+      "specs": {
+        "length": 4492,
+        "weight": 1385,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "265 kW (360 PS)",
+        "engine": "3.2 L inline-6, naturally aspirated (S54)"
+      },
+      "file": "cars/bmw-m3-e46-csl/car.glb",
+      "fileLite": "cars/bmw-m3-e46-csl/car-lite.glb",
+      "baked": {
+        "bytes": 5787096,
+        "triangles": 933304,
+        "sourceTriangles": 937216,
+        "drawCalls": 31,
+        "liteTriangles": 400528,
+        "liteBytes": 2400528,
+        "materials": 24,
+        "textures": 0,
+        "size": [
+          4.492,
+          1.372,
+          1.904
+        ]
+      },
+      "fileMobile": "cars/bmw-m3-e46-csl/car-mobile.glb",
+      "mobile": {
+        "bytes": 2589448,
+        "triangles": 400249,
+        "textureSize": 1024
+      }
     },
     {
       "id": "lamborghini-huracan-sto",
@@ -12015,9 +12306,227 @@
       },
       "bake": {
         "forward": "+z",
-        "up": "+y"
+        "up": "+y",
+        "lengthM": 4.549,
+        "centerX": -0.139,
+        "maxTriangles": 400000,
+        "liteTriangles": 150000,
+        "textureSize": 2048,
+        "split": {
+          "mat_fanali": "xz"
+        },
+        "groups": {
+          "doorL": [
+            "/porta_sx_",
+            "/PORTA_SX_46/"
+          ],
+          "doorR": [
+            "/porta_dx_",
+            "/PORTA_SX/"
+          ],
+          "hood": [
+            "/cofango_",
+            "/LW_CARBONIO_COFANGO_"
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  0.75
+                ],
+                [
+                  1,
+                  0.75,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^mat_wheels$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1,
+                  -0.05,
+                  0.75
+                ],
+                [
+                  -0.55,
+                  0.75,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^mat_wheels$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  -1.85
+                ],
+                [
+                  1,
+                  0.75,
+                  -1
+                ]
+              ],
+              "tri": true,
+              "material": "^mat_wheels$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1,
+                  -0.05,
+                  -1.85
+                ],
+                [
+                  -0.55,
+                  0.75,
+                  -1
+                ]
+              ],
+              "tri": true,
+              "material": "^mat_wheels$"
+            }
+          ]
+        }
       },
-      "runtime": {}
+      "runtime": {
+        "paintColor": "#2aa7d8",
+        "materials": {
+          "paint": [
+            "mat_carrozzeria"
+          ],
+          "glass": [
+            "mat_vetro_car"
+          ]
+        },
+        "overrides": {
+          "mat_carrozzeria": {
+            "map": null
+          }
+        },
+        "lights": {
+          "mat_fanali@FL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "mat_fanali@FR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "mat_fanali@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "mat_fanali@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.2,
+          0.98,
+          -0.36
+        ],
+        "engineProfile": "huracanSto",
+        "pivots": {
+          "doorL": {
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "doorR": {
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "hood": {
+            "hinge": "front"
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.95,
+                    -0.55
+                  ],
+                  [
+                    -1.95,
+                    -0.6
+                  ],
+                  [
+                    -1.95,
+                    0.6
+                  ],
+                  [
+                    -0.95,
+                    0.55
+                  ]
+                ],
+                "y": [
+                  0.9,
+                  1.4
+                ],
+                "cut": "^mat_carrozzeria$",
+                "not": "vetro|fanali"
+              }
+            ],
+            "hinge": "front"
+          }
+        }
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4549,
+        "weight": 1339,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "470 kW (640 CV)",
+        "engine": "5.2 L V10, naturally aspirated"
+      },
+      "file": "cars/lamborghini-huracan-sto/car.glb",
+      "fileLite": "cars/lamborghini-huracan-sto/car-lite.glb",
+      "baked": {
+        "bytes": 5893656,
+        "triangles": 246279,
+        "sourceTriangles": 246279,
+        "drawCalls": 40,
+        "liteTriangles": 148197,
+        "liteBytes": 3826436,
+        "materials": 15,
+        "textures": 32,
+        "size": [
+          4.549,
+          1.221,
+          2.233
+        ]
+      },
+      "fileMobile": "cars/lamborghini-huracan-sto/car-mobile.glb",
+      "mobile": {
+        "bytes": 5455656,
+        "triangles": 246279,
+        "textureSize": 1024
+      }
     }
   ]
 }

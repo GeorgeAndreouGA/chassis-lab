@@ -34,14 +34,14 @@ has its own engine sound, horn and description.
 | --- | --- |
 | Aston Martin | V8 Vantage S, V12 Vantage |
 | Audi | R8 |
-| BMW | M4 CSL |
+| BMW | M3 CSL (E46), M4 CSL |
 | Bugatti | Chiron Sport |
 | Chevrolet | Corvette C8 Stingray |
 | Dodge | Viper SRT |
-| Ferrari | F40, LaFerrari, SF90 Stradale, SF90 XX Stradale |
+| Ferrari | F40, 488 Pista, LaFerrari, SF90 Stradale, SF90 XX Stradale, 296 GTB |
 | Ford | Mustang Shelby GT500 |
 | Koenigsegg | One:1, Jesko |
-| Lamborghini | Centenario, Revuelto |
+| Lamborghini | Huracán STO, Centenario, Revuelto |
 | Mazda | RX-7 |
 | McLaren | 720S Spider, P1, Senna |
 | Nissan | GT-R Nismo (R35) |
