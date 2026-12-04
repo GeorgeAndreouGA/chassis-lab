@@ -1,0 +1,11 @@
+Model Information:
+* title:	Acura NSX
+* source:	https://sketchfab.com/3d-models/acura-nsx-54b87df9ee2a46949918820596ef02e0
+* author:	Nieve5677 (https://sketchfab.com/iori308408)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Acura NSX" (https://sketchfab.com/3d-models/acura-nsx-54b87df9ee2a46949918820596ef02e0) by Nieve5677 (https://sketchfab.com/iori308408) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

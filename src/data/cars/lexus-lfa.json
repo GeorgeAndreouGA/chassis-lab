@@ -1,0 +1,33 @@
+{
+  "id": "lexus-lfa",
+  "name": "Lexus LFA",
+  "maker": "Lexus (Toyota)",
+  "country": "Japan",
+  "years": "2010–2012",
+  "class": "Supercar",
+  "tagline": "Ten years in development, a carbon-fibre body and a V10 that revs from idle to 9,000 rpm in 0.6 seconds.",
+  "specs": {
+    "engine": "4.8 L naturally aspirated V10 (1LR-GUE)",
+    "power": "560 PS (412 kW) at 8,700 rpm",
+    "torque": "480 Nm",
+    "zeroTo100": "3.7 s",
+    "topSpeed": "325 km/h",
+    "weight": "about 1,480 kg",
+    "layout": "Front-mid engine, rear-wheel drive, rear transaxle",
+    "transmission": "6-speed automated sequential gearbox (ASG)",
+    "chassis": "Carbon-fibre-reinforced plastic cabin and body (65 %), aluminium sub-frames",
+    "production": "500 cars"
+  },
+  "history": [
+    "Development began in 2000 with an aluminium body. Halfway through, Toyota switched to carbon fibre and built its own circular loom in Japan to weave the parts.",
+    "Every LFA was hand-built at the Motomachi plant, roughly one a day. The Nürburgring Package added 10 PS, a fixed wing and track tyres."
+  ],
+  "highlights": [
+    "The engine revs so quickly that an analogue needle could not keep up, so the rev counter is a digital (TFT) display.",
+    "Yamaha's musical-instrument engineers tuned the intake and exhaust sound, and a surge tank channels it into the cabin.",
+    "The radiators sit in the rear, by the gearbox, for better weight distribution (48:52)."
+  ],
+  "facts": [
+    "The V10 is about the size of a typical V8 and lighter than Toyota's own V6s of the time."
+  ]
+}

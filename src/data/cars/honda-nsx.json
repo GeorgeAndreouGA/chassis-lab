@@ -1,0 +1,32 @@
+{
+  "id": "honda-nsx",
+  "name": "Honda NSX (NC1)",
+  "maker": "Honda (sold as Acura in North America)",
+  "country": "Japan / USA",
+  "years": "2016–2022",
+  "class": "Hybrid supercar",
+  "tagline": "A mid-engined twin-turbo V6 with three electric motors, designed and built in Ohio as the successor to the 1990 original.",
+  "specs": {
+    "engine": "3.5 L twin-turbo V6 + three electric motors",
+    "power": "581 PS (427 kW) combined",
+    "torque": "646 Nm combined",
+    "zeroTo100": "about 2.9 s",
+    "topSpeed": "307 km/h",
+    "weight": "about 1,725 kg",
+    "layout": "Mid engine, all-wheel drive (front axle driven electrically)",
+    "transmission": "9-speed dual-clutch",
+    "chassis": "Aluminium space frame with ultra-high-strength steel A-pillars and a carbon floor"
+  },
+  "history": [
+    "The first NSX (1990) proved that a mid-engined supercar could be easy to live with. The second generation, shown as a concept in 2012, was developed mainly by Honda's team in Ohio and built at the Performance Manufacturing Center in Marysville.",
+    "Production ended in 2022 with the 610 PS Type S, of which 350 were made."
+  ],
+  "highlights": [
+    "Sport Hybrid SH-AWD: a twin-motor unit drives each front wheel separately, so the car can push torque to the outside wheel in a corner (torque vectoring).",
+    "A third motor sits between the engine and the gearbox: it fills the gap while the turbos spool and starts the engine.",
+    "The V6 has a dry sump so it can sit very low in the chassis."
+  ],
+  "facts": [
+    "It can drive on electric power alone at low speed in Quiet mode, for example to leave home early in the morning."
+  ]
+}
