@@ -1,0 +1,11 @@
+Model Information:
+* title:	2021 Mercedes-AMG GT Black Series
+* source:	https://sketchfab.com/3d-models/2021-mercedes-amg-gt-black-series-5b62f77d732041a68784d13026ce7a16
+* author:	DisneyCars (https://sketchfab.com/supercarmodels)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "2021 Mercedes-AMG GT Black Series" (https://sketchfab.com/3d-models/2021-mercedes-amg-gt-black-series-5b62f77d732041a68784d13026ce7a16) by DisneyCars (https://sketchfab.com/supercarmodels) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

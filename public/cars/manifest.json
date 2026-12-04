@@ -14416,6 +14416,5166 @@
       }
     },
     {
+      "id": "ferrari-296-gtb",
+      "name": "Ferrari 296 GTB",
+      "source": {
+        "sketchfabUid": "9bf45e6115f24b2ca23813b76df16b11",
+        "title": "Ferrari 296 GTB",
+        "url": "https://sketchfab.com/3d-models/ferrari-296-gtb-9bf45e6115f24b2ca23813b76df16b11",
+        "author": "saba.tchanturia1",
+        "authorUrl": "https://sketchfab.com/saba.tchanturia1",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.565,
+        "centerX": -0.23,
+        "maxTriangles": 1200000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "RIM_logo",
+          "Fronty_logo",
+          "Back_logo",
+          "Side_logo_0",
+          "Crocobet"
+        ],
+        "split": {
+          "Led_Lights": "z",
+          "Glass_red": "z",
+          "back_glass_red": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            "/Tire_3/",
+            {
+              "box": [
+                [
+                  0.5,
+                  0,
+                  0.55
+                ],
+                [
+                  1.1,
+                  0.72,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^(material|Brake_disk)$"
+            }
+          ],
+          "wheelFR": [
+            "/Tire_4/",
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  0.55
+                ],
+                [
+                  -0.5,
+                  0.72,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^(material|Brake_disk)$"
+            }
+          ],
+          "wheelRL": [
+            "/Tire/",
+            {
+              "box": [
+                [
+                  0.5,
+                  0,
+                  -2
+                ],
+                [
+                  1.1,
+                  0.72,
+                  -1.05
+                ]
+              ],
+              "tri": true,
+              "material": "^(material|Brake_disk)$"
+            }
+          ],
+          "wheelRR": [
+            "/Tire_2/",
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  -2
+                ],
+                [
+                  -0.5,
+                  0.72,
+                  -1.05
+                ]
+              ],
+              "tri": true,
+              "material": "^(material|Brake_disk)$"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.5,
+                  0,
+                  0.55
+                ],
+                [
+                  1.1,
+                  0.72,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^brakes$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  0.55
+                ],
+                [
+                  -0.5,
+                  0.72,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^brakes$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.5,
+                  0,
+                  -2
+                ],
+                [
+                  1.1,
+                  0.72,
+                  -1.05
+                ]
+              ],
+              "tri": true,
+              "material": "^brakes$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0,
+                  -2
+                ],
+                [
+                  -0.5,
+                  0.72,
+                  -1.05
+                ]
+              ],
+              "tri": true,
+              "material": "^brakes$"
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#b3121f",
+        "materials": {
+          "paint": [
+            "Body"
+          ],
+          "glass": [
+            "Glass"
+          ]
+        },
+        "overrides": {
+          "Glass_headlights": {
+            "color": "#ffffff",
+            "opacity": 0.12,
+            "transparent": true,
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "Led_Lights@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "Led_Lights@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "Glass_red@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "Glass_red@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "back_glass_red@L": [
+            "tail",
+            "brake"
+          ],
+          "back_glass_red@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "engineProfile": "f296",
+        "driverEye": [
+          -0.12,
+          0.95,
+          -0.33
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.2
+                  ],
+                  [
+                    0.9,
+                    0.95
+                  ],
+                  [
+                    0.66,
+                    1.14
+                  ],
+                  [
+                    -0.33,
+                    1.14
+                  ],
+                  [
+                    -0.42,
+                    0.95
+                  ],
+                  [
+                    -0.42,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  -1.25,
+                  -0.55
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.2
+                  ],
+                  [
+                    0.9,
+                    0.95
+                  ],
+                  [
+                    0.66,
+                    1.14
+                  ],
+                  [
+                    -0.33,
+                    1.14
+                  ],
+                  [
+                    -0.42,
+                    0.95
+                  ],
+                  [
+                    -0.42,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  0.55,
+                  1.25
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    1.03,
+                    0.5,
+                    -0.86
+                  ],
+                  [
+                    2.31,
+                    0.85,
+                    0.86
+                  ]
+                ],
+                "mat": "^(Body|patkrelnikebi)$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -1.75,
+                    0.84,
+                    -0.6
+                  ],
+                  [
+                    -0.6,
+                    0.98,
+                    0.6
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front"
+          }
+        }
+      },
+      "file": "cars/ferrari-296-gtb/car.glb",
+      "fileLite": "cars/ferrari-296-gtb/car-lite.glb",
+      "baked": {
+        "bytes": 9501236,
+        "triangles": 1066512,
+        "sourceTriangles": 1107154,
+        "drawCalls": 40,
+        "liteTriangles": 448882,
+        "liteBytes": 4879272,
+        "materials": 28,
+        "textures": 1,
+        "size": [
+          4.565,
+          1.193,
+          2.313
+        ]
+      },
+      "fileMobile": "cars/ferrari-296-gtb/car-mobile.glb",
+      "mobile": {
+        "bytes": 3913280,
+        "triangles": 400409,
+        "textureSize": 1024
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4565,
+        "weight": 1470,
+        "layout": "Mid engine, rear-wheel drive, plug-in hybrid",
+        "power": "610 kW (830 PS) combined",
+        "engine": "3.0 L twin-turbo V6 + electric motor"
+      }
+    },
+    {
+      "id": "ferrari-488-pista",
+      "name": "Ferrari 488 Pista",
+      "source": {
+        "sketchfabUid": "88553964262c439f8b7774b4ae48ec71",
+        "title": "2018 Ferrari 488 Pista",
+        "url": "https://sketchfab.com/3d-models/2018-ferrari-488-pista-88553964262c439f8b7774b4ae48ec71",
+        "author": "Maroi Mister Let Me Think Official 3D Studio",
+        "authorUrl": "https://sketchfab.com/homicivan53",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.605,
+        "centerX": -0.0025,
+        "maxTriangles": 400000,
+        "liteTriangles": 120000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "BadgeA$"
+        ],
+        "split": {
+          "Ferrari_488Pista_2019_Modified__CSB_Lights": "xz",
+          "Ferrari_488Pista_2019_Modified__CSB_GlassRedMtl": "z"
+        },
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.002,
+                  0.01
+                ],
+                [
+                  0.02,
+                  0.012,
+                  0.027
+                ]
+              ],
+              "material": "PaintCaliper|ColouredMtl"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -0.02,
+                  -0.002,
+                  0.01
+                ],
+                [
+                  -0.006,
+                  0.012,
+                  0.027
+                ]
+              ],
+              "material": "PaintCaliper|ColouredMtl"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.002,
+                  -0.032
+                ],
+                [
+                  0.02,
+                  0.012,
+                  -0.015
+                ]
+              ],
+              "material": "PaintCaliper|ColouredMtl"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -0.02,
+                  -0.002,
+                  -0.032
+                ],
+                [
+                  -0.006,
+                  0.012,
+                  -0.015
+                ]
+              ],
+              "material": "PaintCaliper|ColouredMtl"
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.002,
+                  0.01
+                ],
+                [
+                  0.02,
+                  0.012,
+                  0.027
+                ]
+              ],
+              "material": "Wheel|Rims"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.02,
+                  -0.002,
+                  0.01
+                ],
+                [
+                  -0.006,
+                  0.012,
+                  0.027
+                ]
+              ],
+              "material": "Wheel|Rims"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.002,
+                  -0.032
+                ],
+                [
+                  0.02,
+                  0.012,
+                  -0.015
+                ]
+              ],
+              "material": "Wheel|Rims"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.02,
+                  -0.002,
+                  -0.032
+                ],
+                [
+                  -0.006,
+                  0.012,
+                  -0.015
+                ]
+              ],
+              "material": "Wheel|Rims"
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#d0101a",
+        "materials": {
+          "paint": [
+            "Ferrari_488Pista_2019_Modified__CSB_Paint1"
+          ],
+          "glass": [
+            "Ferrari_488Pista_2019_Modified__CSB_GlassMtl",
+            "Ferrari_488Pista_2019_Modified__CSB_GlassDarkMtl"
+          ]
+        },
+        "lights": {
+          "Ferrari_488Pista_2019_Modified__CSB_Lights@FL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_Lights@FR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_Lights@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_Lights@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_GlassRedMtl@L": [
+            "tail",
+            "brake"
+          ],
+          "Ferrari_488Pista_2019_Modified__CSB_GlassRedMtl@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "engineProfile": "f488pista",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.16
+                  ],
+                  [
+                    0.9,
+                    0.87
+                  ],
+                  [
+                    0.72,
+                    1.11
+                  ],
+                  [
+                    -0.31,
+                    1.11
+                  ],
+                  [
+                    -0.42,
+                    0.87
+                  ],
+                  [
+                    -0.42,
+                    0.16
+                  ]
+                ],
+                "z": [
+                  -1.2,
+                  -0.5
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.16
+                  ],
+                  [
+                    0.9,
+                    0.87
+                  ],
+                  [
+                    0.72,
+                    1.11
+                  ],
+                  [
+                    -0.31,
+                    1.11
+                  ],
+                  [
+                    -0.42,
+                    0.87
+                  ],
+                  [
+                    -0.42,
+                    0.16
+                  ]
+                ],
+                "z": [
+                  0.5,
+                  1.2
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.07,
+                    -0.6
+                  ],
+                  [
+                    1.7,
+                    -0.6
+                  ],
+                  [
+                    2.1,
+                    -0.38
+                  ],
+                  [
+                    2.1,
+                    0.38
+                  ],
+                  [
+                    1.7,
+                    0.6
+                  ],
+                  [
+                    1.07,
+                    0.6
+                  ]
+                ],
+                "y": [
+                  0.544,
+                  2.5
+                ],
+                "cut": "Paint1|Paint3|Paint5",
+                "not": "Lights|Glass|Base1|Grille"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -1.67,
+                    0.8,
+                    -0.57
+                  ],
+                  [
+                    -0.49,
+                    1.14,
+                    0.57
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front"
+          }
+        },
+        "driverEye": [
+          -0.1,
+          0.98,
+          -0.36
+        ]
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4605,
+        "weight": 1385,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "530 kW (720 PS)",
+        "engine": "3.9 L twin-turbo V8 (F154CD)"
+      },
+      "file": "cars/ferrari-488-pista/car.glb",
+      "fileLite": "cars/ferrari-488-pista/car-lite.glb",
+      "baked": {
+        "bytes": 2786064,
+        "triangles": 174935,
+        "sourceTriangles": 175551,
+        "drawCalls": 58,
+        "liteTriangles": 120987,
+        "liteBytes": 1484864,
+        "materials": 44,
+        "textures": 21,
+        "size": [
+          4.605,
+          1.186,
+          2.256
+        ]
+      },
+      "fileMobile": "cars/ferrari-488-pista/car-mobile.glb",
+      "mobile": {
+        "bytes": 2764732,
+        "triangles": 174935,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "bmw-m3-e46-csl",
+      "name": "BMW M3 CSL (E46)",
+      "source": {
+        "sketchfabUid": "602369fdf95b4b70bc8e2485e4fdc8d3",
+        "title": "BMW M3 E46 CSL",
+        "url": "https://sketchfab.com/3d-models/bmw-m3-e46-csl-602369fdf95b4b70bc8e2485e4fdc8d3",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.492,
+        "centerX": 10.7,
+        "maxTriangles": 1000000,
+        "liteTriangles": 400000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^logo$"
+        ],
+        "split": {
+          "lamp": "z",
+          "r_glass": "z",
+          "o_glass": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  56,
+                  -1,
+                  105
+                ],
+                [
+                  95,
+                  68,
+                  190
+                ]
+              ],
+              "tri": true,
+              "material": "^(silver|material_10)$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -95,
+                  -1,
+                  105
+                ],
+                [
+                  -56,
+                  68,
+                  190
+                ]
+              ],
+              "tri": true,
+              "material": "^(silver|material_10)$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  56,
+                  -1,
+                  -170
+                ],
+                [
+                  95,
+                  68,
+                  -82
+                ]
+              ],
+              "tri": true,
+              "material": "^(silver|material_10)$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -95,
+                  -1,
+                  -170
+                ],
+                [
+                  -56,
+                  68,
+                  -82
+                ]
+              ],
+              "tri": true,
+              "material": "^(silver|material_10)$"
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#8e9aa3",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "d_glass"
+          ]
+        },
+        "lights": {
+          "lamp@L": [
+            "head",
+            "drl"
+          ],
+          "lamp@R": [
+            "head",
+            "drl"
+          ],
+          "r_glass@L": [
+            "tail",
+            "brake"
+          ],
+          "r_glass@R": [
+            "tail",
+            "brake"
+          ],
+          "o_glass@FL": [
+            "indicatorL"
+          ],
+          "o_glass@FR": [
+            "indicatorR"
+          ],
+          "o_glass@BL": [
+            "indicatorL"
+          ],
+          "o_glass@BR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.25,
+          1.12,
+          -0.37
+        ],
+        "engineProfile": "m3csl",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.74,
+                    0.25
+                  ],
+                  [
+                    0.74,
+                    0.93
+                  ],
+                  [
+                    0.46,
+                    1.27
+                  ],
+                  [
+                    -0.645,
+                    1.27
+                  ],
+                  [
+                    -0.645,
+                    0.25
+                  ]
+                ],
+                "z": [
+                  -1,
+                  -0.5
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.74,
+                    0.25
+                  ],
+                  [
+                    0.74,
+                    0.93
+                  ],
+                  [
+                    0.46,
+                    1.27
+                  ],
+                  [
+                    -0.645,
+                    1.27
+                  ],
+                  [
+                    -0.645,
+                    0.25
+                  ]
+                ],
+                "z": [
+                  0.5,
+                  1
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    0.74,
+                    0.49,
+                    -0.76
+                  ],
+                  [
+                    2.07,
+                    0.94,
+                    0.76
+                  ]
+                ],
+                "mat": "^(body|carbon|cent)$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.86,
+                    -0.6
+                  ],
+                  [
+                    -2.36,
+                    -0.62
+                  ],
+                  [
+                    -2.36,
+                    0.62
+                  ],
+                  [
+                    -1.86,
+                    0.6
+                  ]
+                ],
+                "y": [
+                  0.8,
+                  1.2
+                ],
+                "cut": "^(body|carbon)$",
+                "not": "glass|logo|plate|chrome"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Sports coupé",
+      "specs": {
+        "length": 4492,
+        "weight": 1385,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "265 kW (360 PS)",
+        "engine": "3.2 L inline-6, naturally aspirated (S54)"
+      },
+      "file": "cars/bmw-m3-e46-csl/car.glb",
+      "fileLite": "cars/bmw-m3-e46-csl/car-lite.glb",
+      "baked": {
+        "bytes": 5787096,
+        "triangles": 933304,
+        "sourceTriangles": 937216,
+        "drawCalls": 31,
+        "liteTriangles": 400528,
+        "liteBytes": 2400528,
+        "materials": 24,
+        "textures": 0,
+        "size": [
+          4.492,
+          1.372,
+          1.904
+        ]
+      },
+      "fileMobile": "cars/bmw-m3-e46-csl/car-mobile.glb",
+      "mobile": {
+        "bytes": 2589448,
+        "triangles": 400249,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "lamborghini-huracan-sto",
+      "name": "Lamborghini Huracán STO",
+      "source": {
+        "sketchfabUid": "711ebe61062646508dc6cf4deeff0c97",
+        "title": "2021 Lamborghini Huracán STO",
+        "url": "https://sketchfab.com/3d-models/2021-lamborghini-huracan-sto-711ebe61062646508dc6cf4deeff0c97",
+        "author": "DisneyCars",
+        "authorUrl": "https://sketchfab.com/supercarmodels",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.549,
+        "centerX": -0.139,
+        "maxTriangles": 400000,
+        "liteTriangles": 150000,
+        "textureSize": 2048,
+        "split": {
+          "mat_fanali": "xz"
+        },
+        "groups": {
+          "doorL": [
+            "/porta_sx_",
+            "/PORTA_SX_46/"
+          ],
+          "doorR": [
+            "/porta_dx_",
+            "/PORTA_SX/"
+          ],
+          "hood": [
+            "/cofango_",
+            "/LW_CARBONIO_COFANGO_"
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  0.75
+                ],
+                [
+                  1,
+                  0.75,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^mat_wheels$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1,
+                  -0.05,
+                  0.75
+                ],
+                [
+                  -0.55,
+                  0.75,
+                  1.6
+                ]
+              ],
+              "tri": true,
+              "material": "^mat_wheels$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  -1.85
+                ],
+                [
+                  1,
+                  0.75,
+                  -1
+                ]
+              ],
+              "tri": true,
+              "material": "^mat_wheels$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1,
+                  -0.05,
+                  -1.85
+                ],
+                [
+                  -0.55,
+                  0.75,
+                  -1
+                ]
+              ],
+              "tri": true,
+              "material": "^mat_wheels$"
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#2aa7d8",
+        "materials": {
+          "paint": [
+            "mat_carrozzeria"
+          ],
+          "glass": [
+            "mat_vetro_car"
+          ]
+        },
+        "overrides": {
+          "mat_carrozzeria": {
+            "map": null
+          }
+        },
+        "lights": {
+          "mat_fanali@FL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "mat_fanali@FR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "mat_fanali@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "mat_fanali@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.2,
+          0.98,
+          -0.36
+        ],
+        "engineProfile": "huracanSto",
+        "pivots": {
+          "doorL": {
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "doorR": {
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "hood": {
+            "hinge": "front"
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.95,
+                    -0.55
+                  ],
+                  [
+                    -1.95,
+                    -0.6
+                  ],
+                  [
+                    -1.95,
+                    0.6
+                  ],
+                  [
+                    -0.95,
+                    0.55
+                  ]
+                ],
+                "y": [
+                  0.9,
+                  1.4
+                ],
+                "cut": "^mat_carrozzeria$",
+                "not": "vetro|fanali"
+              }
+            ],
+            "hinge": "front"
+          }
+        }
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4549,
+        "weight": 1339,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "470 kW (640 CV)",
+        "engine": "5.2 L V10, naturally aspirated"
+      },
+      "file": "cars/lamborghini-huracan-sto/car.glb",
+      "fileLite": "cars/lamborghini-huracan-sto/car-lite.glb",
+      "baked": {
+        "bytes": 5893656,
+        "triangles": 246279,
+        "sourceTriangles": 246279,
+        "drawCalls": 40,
+        "liteTriangles": 148197,
+        "liteBytes": 3826436,
+        "materials": 15,
+        "textures": 32,
+        "size": [
+          4.549,
+          1.221,
+          2.233
+        ]
+      },
+      "fileMobile": "cars/lamborghini-huracan-sto/car-mobile.glb",
+      "mobile": {
+        "bytes": 5455656,
+        "triangles": 246279,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "lamborghini-countach",
+      "name": "Lamborghini Countach LP5000 QV",
+      "source": {
+        "sketchfabUid": "1bd6795f12ea4476bf8afe1b3d988ed7",
+        "title": "1985 Lamborghini Countach LP5000 QV",
+        "url": "https://sketchfab.com/3d-models/1985-lamborghini-countach-lp5000-qv-1bd6795f12ea4476bf8afe1b3d988ed7",
+        "author": "OUTPISTON",
+        "authorUrl": "https://sketchfab.com/outpiston",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.14,
+        "centerX": -0.065,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "(^|/)(LicPlate0\\d|Text_0\\d|hood_logo|steering_logo)[^/]*(/|$)"
+        ],
+        "split": {
+          "Material.002": "xz",
+          "Material.008": "z"
+        },
+        "retag": {
+          "headL": [
+            {
+              "box": [
+                [
+                  0,
+                  0.95,
+                  2.7
+                ],
+                [
+                  1.5,
+                  1.3,
+                  2.9
+                ]
+              ],
+              "material": "^Material\\.003$"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -1.5,
+                  0.95,
+                  2.7
+                ],
+                [
+                  0,
+                  1.3,
+                  2.9
+                ]
+              ],
+              "material": "^Material\\.003$"
+            }
+          ],
+          "parkL": [
+            {
+              "box": [
+                [
+                  0,
+                  0.78,
+                  2.95
+                ],
+                [
+                  1.5,
+                  0.95,
+                  3.3
+                ]
+              ],
+              "material": "^Material\\.003$"
+            }
+          ],
+          "parkR": [
+            {
+              "box": [
+                [
+                  -1.5,
+                  0.78,
+                  2.95
+                ],
+                [
+                  0,
+                  0.95,
+                  3.3
+                ]
+              ],
+              "material": "^Material\\.003$"
+            }
+          ],
+          "reverseL": [
+            {
+              "box": [
+                [
+                  0,
+                  1.03,
+                  -3.32
+                ],
+                [
+                  1.3,
+                  1.09,
+                  -3.28
+                ]
+              ],
+              "material": "^Material\\.003$"
+            }
+          ],
+          "reverseR": [
+            {
+              "box": [
+                [
+                  -1.3,
+                  1.03,
+                  -3.32
+                ],
+                [
+                  0,
+                  1.09,
+                  -3.28
+                ]
+              ],
+              "material": "^Material\\.003$"
+            }
+          ]
+        },
+        "groups": {
+          "wheelFL": [
+            "(^|/)Wheel_(4[2-8]|5[2-5])_\\d+(/|$)"
+          ],
+          "wheelFR": [
+            "(^|/)Wheel_(2[89]|3[0-4]|3[89]|4[01])_\\d+(/|$)"
+          ],
+          "wheelRL": [
+            "(^|/)Wheel_(0[1-8]|1[234])_\\d+(/|$)"
+          ],
+          "wheelRR": [
+            "(^|/)Wheel_(1[5-9]|2[0157]|57)_\\d+(/|$)"
+          ],
+          "brakeFL": [
+            "(^|/)Wheel_(49|50|51)_\\d+(/|$)"
+          ],
+          "brakeFR": [
+            "(^|/)Wheel_(35|36|37)_\\d+(/|$)"
+          ],
+          "brakeRL": [
+            "(^|/)Wheel_(09|10|11)_\\d+(/|$)"
+          ],
+          "brakeRR": [
+            "(^|/)Wheel_(22|23|24)_\\d+(/|$)"
+          ],
+          "doorL": [
+            "(^|/)door_front_left[^/]*(/|$)"
+          ],
+          "doorR": [
+            "(^|/)door_front_R[^/]*(/|$)"
+          ],
+          "hood": [
+            "(^|/)hood_[^/]*(/|$)"
+          ],
+          "steeringWheel": [
+            "(^|/)steering_(\\d+|part_64|skin_190)(/|$)"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#c8102e",
+        "materials": {
+          "paint": [
+            "Material"
+          ],
+          "glass": [
+            "Material.003"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "headL": [
+            "head",
+            "highBeam"
+          ],
+          "headR": [
+            "head",
+            "highBeam"
+          ],
+          "parkL": [
+            "drl"
+          ],
+          "parkR": [
+            "drl"
+          ],
+          "Material.002@FL": [
+            "indicatorL"
+          ],
+          "Material.002@FR": [
+            "indicatorR"
+          ],
+          "Material.002@BL": [
+            "indicatorL"
+          ],
+          "Material.002@BR": [
+            "indicatorR"
+          ],
+          "Material.008@L": [
+            "tail",
+            "brake"
+          ],
+          "Material.008@R": [
+            "tail",
+            "brake"
+          ],
+          "reverseL": [
+            "reverse"
+          ],
+          "reverseR": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "engineProfile": "countach",
+        "pivots": {
+          "doorL": {
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "doorR": {
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "hood": {
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.58,
+                    -0.39
+                  ],
+                  [
+                    -0.5,
+                    -0.31
+                  ],
+                  [
+                    -0.5,
+                    0.31
+                  ],
+                  [
+                    -1.58,
+                    0.39
+                  ]
+                ],
+                "y": [
+                  0.75,
+                  1.2
+                ],
+                "cut": "^Material$"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Classic supercar",
+      "specs": {
+        "length": 4140,
+        "weight": 1490,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "335 kW (455 PS)",
+        "engine": "5.2 L V12, 48 valves, naturally aspirated"
+      },
+      "file": "cars/lamborghini-countach/car.glb",
+      "fileLite": "cars/lamborghini-countach/car-lite.glb",
+      "baked": {
+        "bytes": 9880288,
+        "triangles": 1649409,
+        "sourceTriangles": 1687700,
+        "drawCalls": 60,
+        "liteTriangles": 455723,
+        "liteBytes": 2704568,
+        "materials": 27,
+        "textures": 0,
+        "size": [
+          4.14,
+          1.071,
+          2.11
+        ]
+      },
+      "fileMobile": "cars/lamborghini-countach/car-mobile.glb",
+      "mobile": {
+        "bytes": 3604268,
+        "triangles": 433308,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "lamborghini-miura",
+      "name": "Lamborghini Miura P400 SV",
+      "source": {
+        "sketchfabUid": "6f6a421c3c6e4454aa625072d454edab",
+        "title": "1971 Lamborghini Miura SV",
+        "url": "https://sketchfab.com/3d-models/1971-lamborghini-miura-sv-6f6a421c3c6e4454aa625072d454edab",
+        "author": "Ddiaz Design",
+        "authorUrl": "https://sketchfab.com/ddiaz-design",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.39,
+        "centerX": -0.000635,
+        "maxTriangles": 3000000,
+        "liteTriangles": 200000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^MiuraBody0CBadge1$",
+          "^MiuraManufacturerPlateA1$"
+        ],
+        "split": {
+          "Light_glass": "xz",
+          "MiuraGlassAmber1": "xz",
+          "MiuraGlassRed1": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            "(^|/)Miura:Wheel2A_LF"
+          ],
+          "wheelFR": [
+            "(^|/)Miura:Wheel2A_RF"
+          ],
+          "wheelRL": [
+            "(^|/)Miura:Wheel2A_LR"
+          ],
+          "wheelRR": [
+            "(^|/)Miura:Wheel2A_RR"
+          ],
+          "brakeFL": [
+            "(^|/)Miura:CaliperLF"
+          ],
+          "brakeFR": [
+            "(^|/)Miura:CaliperRF"
+          ],
+          "brakeRL": [
+            "(^|/)Miura:CaliperLR"
+          ],
+          "brakeRR": [
+            "(^|/)Miura:CaliperRR"
+          ],
+          "steeringWheel": [
+            "(^|/)Miura:SteeringWheel"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#e8a317",
+        "materials": {
+          "paint": [
+            "MiuraOEMPaint1"
+          ],
+          "glass": [
+            "MiuraGlassMtl1"
+          ]
+        },
+        "overrides": {
+          "MiuraOEMPaint1": {
+            "map": null
+          },
+          "MiuraColoured1": {
+            "map": null,
+            "metalnessMap": null,
+            "roughnessMap": null,
+            "color": "#2b2b2d",
+            "metalness": 0.2,
+            "roughness": 0.6
+          }
+        },
+        "lights": {
+          "Light_glass@FL": [
+            "head",
+            "highBeam"
+          ],
+          "Light_glass@FR": [
+            "head",
+            "highBeam"
+          ],
+          "Light_glass@BL": [
+            "reverse"
+          ],
+          "Light_glass@BR": [
+            "reverse"
+          ],
+          "MiuraGlassAmber1@FL": [
+            "drl",
+            "indicatorL"
+          ],
+          "MiuraGlassAmber1@FR": [
+            "drl",
+            "indicatorR"
+          ],
+          "MiuraGlassAmber1@BL": [
+            "indicatorL"
+          ],
+          "MiuraGlassAmber1@BR": [
+            "indicatorR"
+          ],
+          "MiuraGlassRed1@L": [
+            "tail",
+            "brake"
+          ],
+          "MiuraGlassRed1@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "engineProfile": "miura",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.55,
+                    0.3
+                  ],
+                  [
+                    0.55,
+                    0.84
+                  ],
+                  [
+                    0.22,
+                    1.04
+                  ],
+                  [
+                    -0.65,
+                    1.04
+                  ],
+                  [
+                    -0.7,
+                    0.95
+                  ],
+                  [
+                    -0.56,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  -0.95,
+                  -0.6
+                ],
+                "cut": "^(MiuraOEMPaint1|MiuraColoured1)$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.55,
+                    0.3
+                  ],
+                  [
+                    0.55,
+                    0.84
+                  ],
+                  [
+                    0.22,
+                    1.04
+                  ],
+                  [
+                    -0.65,
+                    1.04
+                  ],
+                  [
+                    -0.7,
+                    0.95
+                  ],
+                  [
+                    -0.56,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  0.6,
+                  0.95
+                ],
+                "cut": "^(MiuraOEMPaint1|MiuraColoured1)$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    0.85,
+                    -0.95
+                  ],
+                  [
+                    2.4,
+                    -0.95
+                  ],
+                  [
+                    2.4,
+                    0.95
+                  ],
+                  [
+                    0.85,
+                    0.95
+                  ]
+                ],
+                "y": [
+                  0.42,
+                  1.2
+                ],
+                "cut": "^(MiuraOEMPaint1|MiuraColoured1)$",
+                "mat": "^(MiuraOEMPaint1|MiuraColoured1|MiuraBody0CGrille\\d+|Light_glass@F.|MiuraGlassAmber1@F.|MiuraGlassMtl1)$"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -2.3,
+                    -0.95
+                  ],
+                  [
+                    -0.62,
+                    -0.95
+                  ],
+                  [
+                    -0.62,
+                    0.95
+                  ],
+                  [
+                    -2.3,
+                    0.95
+                  ]
+                ],
+                "y": [
+                  0.45,
+                  1.2
+                ],
+                "cut": "^(MiuraOEMPaint1|MiuraColoured1)$",
+                "mat": "^(MiuraOEMPaint1|MiuraColoured1|MiuraGlassMtl1|MiuraBody0CGrille7|MiuraEngine0BGrille[45])$"
+              }
+            ],
+            "hinge": "rear"
+          }
+        },
+        "driverEye": [
+          -0.22,
+          0.91,
+          -0.33
+        ]
+      },
+      "class": "Classic supercar",
+      "specs": {
+        "length": 4390,
+        "weight": 1245,
+        "layout": "Mid engine (transverse), rear-wheel drive",
+        "power": "283 kW (385 PS)",
+        "engine": "3.9 L V12, naturally aspirated"
+      },
+      "file": "cars/lamborghini-miura/car.glb",
+      "fileLite": "cars/lamborghini-miura/car-lite.glb",
+      "baked": {
+        "bytes": 4355912,
+        "triangles": 261725,
+        "sourceTriangles": 262984,
+        "drawCalls": 44,
+        "liteTriangles": 199569,
+        "liteBytes": 2910968,
+        "materials": 35,
+        "textures": 40,
+        "size": [
+          4.39,
+          1.076,
+          1.792
+        ]
+      },
+      "fileMobile": "cars/lamborghini-miura/car-mobile.glb",
+      "mobile": {
+        "bytes": 4330240,
+        "triangles": 261725,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "ferrari-250-gto",
+      "name": "Ferrari 250 GTO",
+      "source": {
+        "sketchfabUid": "412c359033ff44bb8fe69953b39b8538",
+        "title": "Ferrari 250 GTO HQ Interior",
+        "url": "https://sketchfab.com/3d-models/ferrari-250-gto-hq-interior-412c359033ff44bb8fe69953b39b8538",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-y",
+        "up": "+z",
+        "lengthM": 4.4,
+        "centerX": 10.2,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^Material__\\d$",
+          "^(yellow|green)$"
+        ],
+        "retag": {
+          "headL": [
+            {
+              "box": [
+                [
+                  0,
+                  -225,
+                  30
+                ],
+                [
+                  90,
+                  -185,
+                  90
+                ]
+              ],
+              "material": "^clearglass$"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -90,
+                  -225,
+                  30
+                ],
+                [
+                  0,
+                  -185,
+                  90
+                ]
+              ],
+              "material": "^clearglass$"
+            }
+          ],
+          "tailL": [
+            {
+              "box": [
+                [
+                  30,
+                  195,
+                  40
+                ],
+                [
+                  60,
+                  215,
+                  70
+                ]
+              ],
+              "material": "^redglass$"
+            }
+          ],
+          "tailR": [
+            {
+              "box": [
+                [
+                  -60,
+                  195,
+                  40
+                ],
+                [
+                  -30,
+                  215,
+                  70
+                ]
+              ],
+              "material": "^redglass$"
+            }
+          ],
+          "indL": [
+            {
+              "box": [
+                [
+                  0,
+                  -182,
+                  40
+                ],
+                [
+                  90,
+                  -140,
+                  95
+                ]
+              ],
+              "material": "^orangeglass$"
+            },
+            {
+              "box": [
+                [
+                  30,
+                  200,
+                  60
+                ],
+                [
+                  60,
+                  215,
+                  75
+                ]
+              ],
+              "material": "^orangeglass$"
+            }
+          ],
+          "indR": [
+            {
+              "box": [
+                [
+                  -90,
+                  -182,
+                  40
+                ],
+                [
+                  0,
+                  -140,
+                  95
+                ]
+              ],
+              "material": "^orangeglass$"
+            },
+            {
+              "box": [
+                [
+                  -60,
+                  200,
+                  60
+                ],
+                [
+                  -30,
+                  215,
+                  75
+                ]
+              ],
+              "material": "^orangeglass$"
+            }
+          ]
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  55,
+                  -165.8,
+                  -1
+                ],
+                [
+                  90,
+                  -93.80000000000001,
+                  70
+                ]
+              ],
+              "material": "^(tire|material_17|brakedisk|chrome)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -90,
+                  -165.8,
+                  -1
+                ],
+                [
+                  -55,
+                  -93.80000000000001,
+                  70
+                ]
+              ],
+              "material": "^(tire|material_17|brakedisk|chrome)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  55,
+                  73.4,
+                  -1
+                ],
+                [
+                  90,
+                  145.4,
+                  70
+                ]
+              ],
+              "material": "^(tire|material_17|brakedisk|chrome)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -90,
+                  73.4,
+                  -1
+                ],
+                [
+                  -55,
+                  145.4,
+                  70
+                ]
+              ],
+              "material": "^(tire|material_17|brakedisk|chrome)$",
+              "tri": true
+            }
+          ]
+        },
+        "dropBoxes": [
+          {
+            "box": [
+              [
+                -2.25,
+                0.4,
+                -0.3
+              ],
+              [
+                -1.95,
+                1,
+                0.3
+              ]
+            ],
+            "material": "^chrome$"
+          }
+        ]
+      },
+      "runtime": {
+        "paintColor": "#b0141c",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "windowglass",
+            "clearglass"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "headL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "headR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "tailL": [
+            "tail",
+            "brake"
+          ],
+          "tailR": [
+            "tail",
+            "brake"
+          ],
+          "indL": [
+            "indicatorL"
+          ],
+          "indR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "engineProfile": "gto250",
+        "driverEye": [
+          -0.5,
+          1,
+          -0.33
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.09,
+                    0.32
+                  ],
+                  [
+                    0.09,
+                    0.95
+                  ],
+                  [
+                    -0.17,
+                    1.1
+                  ],
+                  [
+                    -0.74,
+                    1.1
+                  ],
+                  [
+                    -0.74,
+                    0.32
+                  ]
+                ],
+                "z": [
+                  -0.9,
+                  -0.62
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.09,
+                    0.32
+                  ],
+                  [
+                    0.09,
+                    0.95
+                  ],
+                  [
+                    -0.17,
+                    1.1
+                  ],
+                  [
+                    -0.74,
+                    1.1
+                  ],
+                  [
+                    -0.74,
+                    0.32
+                  ]
+                ],
+                "z": [
+                  0.62,
+                  0.9
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    0.26,
+                    -0.48
+                  ],
+                  [
+                    1.45,
+                    -0.48
+                  ],
+                  [
+                    1.45,
+                    0.48
+                  ],
+                  [
+                    0.26,
+                    0.48
+                  ]
+                ],
+                "y": [
+                  0.75,
+                  1.2
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -2.1,
+                    -0.45
+                  ],
+                  [
+                    -1.62,
+                    -0.45
+                  ],
+                  [
+                    -1.62,
+                    0.45
+                  ],
+                  [
+                    -2.1,
+                    0.45
+                  ]
+                ],
+                "y": [
+                  0.6,
+                  1
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Classic GT racing car",
+      "specs": {
+        "length": 4325,
+        "weight": 880,
+        "layout": "Front-mid engine, rear-wheel drive",
+        "power": "221 kW (300 PS)",
+        "engine": "3.0 L Colombo V12 (Tipo 168/62), 6 Weber carburettors"
+      },
+      "file": "cars/ferrari-250-gto/car.glb",
+      "fileLite": "cars/ferrari-250-gto/car-lite.glb",
+      "baked": {
+        "bytes": 9033624,
+        "triangles": 1462039,
+        "sourceTriangles": 1469107,
+        "drawCalls": 31,
+        "liteTriangles": 376787,
+        "liteBytes": 2204204,
+        "materials": 22,
+        "textures": 0,
+        "size": [
+          4.4,
+          1.219,
+          1.683
+        ]
+      },
+      "fileMobile": "cars/ferrari-250-gto/car-mobile.glb",
+      "mobile": {
+        "bytes": 3775696,
+        "triangles": 421081,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "ferrari-testarossa",
+      "name": "Ferrari Testarossa",
+      "source": {
+        "sketchfabUid": "96903d27a2804fea8fef132c6013f230",
+        "title": "Ferrari Testarossa",
+        "url": "https://sketchfab.com/3d-models/ferrari-testarossa-96903d27a2804fea8fef132c6013f230",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-y",
+        "up": "+z",
+        "lengthM": 4.485,
+        "centerX": -14.2,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^Material__\\d$",
+          "^(yellow|green|white)$"
+        ],
+        "split": {
+          "redglass": "z",
+          "orangeglass": "xz"
+        },
+        "retag": {
+          "headL": [
+            {
+              "box": [
+                [
+                  0,
+                  -221,
+                  30
+                ],
+                [
+                  90,
+                  -200,
+                  56
+                ]
+              ],
+              "material": "^clearglass$"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -90,
+                  -221,
+                  30
+                ],
+                [
+                  0,
+                  -200,
+                  56
+                ]
+              ],
+              "material": "^clearglass$"
+            }
+          ]
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  60,
+                  -149.8,
+                  -1
+                ],
+                [
+                  100,
+                  -77.8,
+                  68
+                ]
+              ],
+              "material": "^(black|material_15|brakedisk|chrome)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -100,
+                  -149.8,
+                  -1
+                ],
+                [
+                  -60,
+                  -77.8,
+                  68
+                ]
+              ],
+              "material": "^(black|material_15|brakedisk|chrome)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  60,
+                  106.19999999999999,
+                  -1
+                ],
+                [
+                  100,
+                  178.2,
+                  68
+                ]
+              ],
+              "material": "^(black|material_15|brakedisk|chrome)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -100,
+                  106.19999999999999,
+                  -1
+                ],
+                [
+                  -60,
+                  178.2,
+                  68
+                ]
+              ],
+              "material": "^(black|material_15|brakedisk|chrome)$",
+              "tri": true
+            }
+          ]
+        },
+        "dropBoxes": [
+          {
+            "box": [
+              [
+                -2,
+                0.5,
+                -0.15
+              ],
+              [
+                -1.93,
+                1.2,
+                0.13
+              ]
+            ],
+            "material": "^(?!carpaint$)",
+            "tri": true
+          }
+        ]
+      },
+      "runtime": {
+        "paintColor": "#c4161c",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "clearglass"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "headL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "headR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "redglass@L": [
+            "tail",
+            "brake"
+          ],
+          "redglass@R": [
+            "tail",
+            "brake"
+          ],
+          "orangeglass@FL": [
+            "indicatorL"
+          ],
+          "orangeglass@FR": [
+            "indicatorR"
+          ],
+          "orangeglass@BL": [
+            "indicatorL"
+          ],
+          "orangeglass@BR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "engineProfile": "testarossa",
+        "driverEye": [
+          0.05,
+          1,
+          -0.36
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.88,
+                    0.3
+                  ],
+                  [
+                    0.88,
+                    0.9
+                  ],
+                  [
+                    0.3,
+                    1.17
+                  ],
+                  [
+                    -0.28,
+                    1.17
+                  ],
+                  [
+                    -0.28,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  -1,
+                  -0.62
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.88,
+                    0.3
+                  ],
+                  [
+                    0.88,
+                    0.9
+                  ],
+                  [
+                    0.3,
+                    1.17
+                  ],
+                  [
+                    -0.28,
+                    1.17
+                  ],
+                  [
+                    -0.28,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  0.62,
+                  1
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.2,
+                    -0.6
+                  ],
+                  [
+                    2.15,
+                    -0.6
+                  ],
+                  [
+                    2.15,
+                    0.6
+                  ],
+                  [
+                    1.2,
+                    0.6
+                  ]
+                ],
+                "y": [
+                  0.6,
+                  1
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.85,
+                    -0.55
+                  ],
+                  [
+                    -0.78,
+                    -0.55
+                  ],
+                  [
+                    -0.78,
+                    0.55
+                  ],
+                  [
+                    -1.85,
+                    0.55
+                  ]
+                ],
+                "y": [
+                  0.85,
+                  1.3
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          }
+        }
+      },
+      "class": "Classic supercar",
+      "specs": {
+        "length": 4485,
+        "weight": 1506,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "287 kW (390 PS)",
+        "engine": "4.9 L flat-12 (180° V12), 48 valves"
+      },
+      "file": "cars/ferrari-testarossa/car.glb",
+      "fileLite": "cars/ferrari-testarossa/car-lite.glb",
+      "baked": {
+        "bytes": 6883248,
+        "triangles": 931433,
+        "sourceTriangles": 976030,
+        "drawCalls": 28,
+        "liteTriangles": 445193,
+        "liteBytes": 2565092,
+        "materials": 17,
+        "textures": 0,
+        "size": [
+          4.485,
+          1.193,
+          1.985
+        ]
+      },
+      "fileMobile": "cars/ferrari-testarossa/car-mobile.glb",
+      "mobile": {
+        "bytes": 4627532,
+        "triangles": 482835,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "bmw-m1",
+      "name": "BMW M1",
+      "source": {
+        "sketchfabUid": "e6b7ccc834554640b530d98d103fcbce",
+        "title": "BMW M1",
+        "url": "https://sketchfab.com/3d-models/bmw-m1-e6b7ccc834554640b530d98d103fcbce",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.36,
+        "centerX": -8.15,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^Material__\\d\\.036$",
+          "^(white|blue)\\.047$"
+        ],
+        "split": {
+          "redglass.067": "z",
+          "orangeglass.051": "xz",
+          "clearglass.067": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  68,
+                  -1,
+                  86.4
+                ],
+                [
+                  96,
+                  63,
+                  152.4
+                ]
+              ],
+              "material": "^(tire\\.067|rim\\.054|brakedisk\\.048|chrome\\.068)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -96,
+                  -1,
+                  86.4
+                ],
+                [
+                  -68,
+                  63,
+                  152.4
+                ]
+              ],
+              "material": "^(tire\\.067|rim\\.054|brakedisk\\.048|chrome\\.068)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  68,
+                  -1,
+                  -168.7
+                ],
+                [
+                  96,
+                  63,
+                  -102.69999999999999
+                ]
+              ],
+              "material": "^(tire\\.067|rim\\.054|brakedisk\\.048|chrome\\.068)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -96,
+                  -1,
+                  -168.7
+                ],
+                [
+                  -68,
+                  63,
+                  -102.69999999999999
+                ]
+              ],
+              "material": "^(tire\\.067|rim\\.054|brakedisk\\.048|chrome\\.068)$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#f2f2ee",
+        "materials": {
+          "paint": [
+            "carpaint.067"
+          ],
+          "glass": [
+            "windowglass.055"
+          ]
+        },
+        "overrides": {
+          "interior.065": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          },
+          "black.068": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          },
+          "tire.067": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          },
+          "brakedisk.048": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true,
+            "metalness": 0.6,
+            "roughness": 0.4
+          },
+          "chrome.068": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true,
+            "metalness": 1,
+            "roughness": 0.12
+          },
+          "rim.054": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true,
+            "metalness": 0.85,
+            "roughness": 0.3
+          },
+          "mirror.061": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true,
+            "metalness": 1,
+            "roughness": 0.05
+          },
+          "redglass.067@L": {
+            "opacity": 0.7,
+            "depthWrite": false
+          },
+          "redglass.067@R": {
+            "opacity": 0.7,
+            "depthWrite": false
+          },
+          "orangeglass.051@FL": {
+            "opacity": 0.7,
+            "depthWrite": false
+          },
+          "orangeglass.051@FR": {
+            "opacity": 0.7,
+            "depthWrite": false
+          },
+          "orangeglass.051@BL": {
+            "opacity": 0.7,
+            "depthWrite": false
+          },
+          "orangeglass.051@BR": {
+            "opacity": 0.7,
+            "depthWrite": false
+          },
+          "clearglass.067@FL": {
+            "opacity": 0.7,
+            "depthWrite": false
+          },
+          "clearglass.067@FR": {
+            "opacity": 0.7,
+            "depthWrite": false
+          },
+          "clearglass.067@BL": {
+            "opacity": 0.7,
+            "depthWrite": false
+          },
+          "clearglass.067@BR": {
+            "opacity": 0.7,
+            "depthWrite": false
+          }
+        },
+        "lights": {
+          "clearglass.067@FL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "clearglass.067@FR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "clearglass.067@BL": [
+            "reverse"
+          ],
+          "clearglass.067@BR": [
+            "reverse"
+          ],
+          "redglass.067@L": [
+            "tail",
+            "brake"
+          ],
+          "redglass.067@R": [
+            "tail",
+            "brake"
+          ],
+          "orangeglass.051@FL": [
+            "indicatorL"
+          ],
+          "orangeglass.051@FR": [
+            "indicatorR"
+          ],
+          "orangeglass.051@BL": [
+            "indicatorL"
+          ],
+          "orangeglass.051@BR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "engineProfile": "bmwm1",
+        "driverEye": [
+          -0.42,
+          1,
+          -0.36
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.88,
+                    0.3
+                  ],
+                  [
+                    0.88,
+                    0.83
+                  ],
+                  [
+                    0.28,
+                    1.08
+                  ],
+                  [
+                    -0.74,
+                    1.08
+                  ],
+                  [
+                    -0.74,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  -1,
+                  -0.6
+                ],
+                "cut": "^carpaint\\.067$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.88,
+                    0.3
+                  ],
+                  [
+                    0.88,
+                    0.83
+                  ],
+                  [
+                    0.28,
+                    1.08
+                  ],
+                  [
+                    -0.74,
+                    1.08
+                  ],
+                  [
+                    -0.74,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  0.6,
+                  1
+                ],
+                "cut": "^carpaint\\.067$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    0.98,
+                    -0.7
+                  ],
+                  [
+                    2.15,
+                    -0.7
+                  ],
+                  [
+                    2.15,
+                    0.7
+                  ],
+                  [
+                    0.98,
+                    0.7
+                  ]
+                ],
+                "y": [
+                  0.5,
+                  0.95
+                ],
+                "cut": "^carpaint\\.067$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.5,
+                    -0.63
+                  ],
+                  [
+                    -0.74,
+                    -0.63
+                  ],
+                  [
+                    -0.74,
+                    0.63
+                  ],
+                  [
+                    -1.5,
+                    0.63
+                  ]
+                ],
+                "y": [
+                  0.7,
+                  1.2
+                ],
+                "cut": "^carpaint\\.067$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          }
+        }
+      },
+      "class": "Classic supercar",
+      "specs": {
+        "length": 4360,
+        "weight": 1300,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "204 kW (277 PS)",
+        "engine": "3.5 L inline-six (M88/1), 24 valves, mechanical fuel injection"
+      },
+      "file": "cars/bmw-m1/car.glb",
+      "fileLite": "cars/bmw-m1/car-lite.glb",
+      "baked": {
+        "bytes": 9814048,
+        "triangles": 1646168,
+        "sourceTriangles": 1654107,
+        "drawCalls": 28,
+        "liteTriangles": 461912,
+        "liteBytes": 2667056,
+        "materials": 19,
+        "textures": 0,
+        "size": [
+          4.36,
+          1.125,
+          1.976
+        ]
+      },
+      "fileMobile": "cars/bmw-m1/car-mobile.glb",
+      "mobile": {
+        "bytes": 2622228,
+        "triangles": 399957,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "lotus-emira",
+      "name": "Lotus Emira",
+      "source": {
+        "sketchfabUid": "ac1940f5b2384292b8b56aa6e2129a8b",
+        "title": "2022 Lotus Emira",
+        "url": "https://sketchfab.com/3d-models/2022-lotus-emira-ac1940f5b2384292b8b56aa6e2129a8b",
+        "author": "DisneyCars",
+        "authorUrl": "https://sketchfab.com/supercarmodels",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-x",
+        "up": "+y",
+        "lengthM": 4.412,
+        "centerX": -0.0565,
+        "maxTriangles": 1300000,
+        "liteTriangles": 400000,
+        "textureSize": 2048,
+        "split": {
+          "phong1": "z",
+          "NEW1NEW1lotuscaraiStandardSurface11": "z",
+          "NEW1NEW1lotuscaraiStandardSurface10": "z"
+        },
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  -1.37,
+                  -0.02,
+                  0.45
+                ],
+                [
+                  -0.72,
+                  0.62,
+                  0.86
+                ]
+              ],
+              "tri": true,
+              "material": "NEW1NEW1lotuscaraiStandardSurface5$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.37,
+                  -0.02,
+                  -0.86
+                ],
+                [
+                  -0.72,
+                  0.62,
+                  -0.45
+                ]
+              ],
+              "tri": true,
+              "material": "NEW1NEW1lotuscaraiStandardSurface5$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.84,
+                  -0.02,
+                  0.45
+                ],
+                [
+                  1.48,
+                  0.62,
+                  0.86
+                ]
+              ],
+              "tri": true,
+              "material": "NEW1NEW1lotuscaraiStandardSurface5$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  0.84,
+                  -0.02,
+                  -0.86
+                ],
+                [
+                  1.48,
+                  0.62,
+                  -0.45
+                ]
+              ],
+              "tri": true,
+              "material": "NEW1NEW1lotuscaraiStandardSurface5$"
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  -1.37,
+                  -0.02,
+                  0.45
+                ],
+                [
+                  -0.72,
+                  0.62,
+                  0.86
+                ]
+              ],
+              "tri": true,
+              "material": "^(NEW1NEW1lotuscaraiStandardSurface[237]|phongE2)$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.37,
+                  -0.02,
+                  -0.86
+                ],
+                [
+                  -0.72,
+                  0.62,
+                  -0.45
+                ]
+              ],
+              "tri": true,
+              "material": "^(NEW1NEW1lotuscaraiStandardSurface[237]|phongE2)$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.84,
+                  -0.02,
+                  0.45
+                ],
+                [
+                  1.48,
+                  0.62,
+                  0.86
+                ]
+              ],
+              "tri": true,
+              "material": "^(NEW1NEW1lotuscaraiStandardSurface[237]|phongE2)$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  0.84,
+                  -0.02,
+                  -0.86
+                ],
+                [
+                  1.48,
+                  0.62,
+                  -0.45
+                ]
+              ],
+              "tri": true,
+              "material": "^(NEW1NEW1lotuscaraiStandardSurface[237]|phongE2)$"
+            }
+          ]
+        },
+        "retag": {
+          "glassWin": [
+            {
+              "box": [
+                [
+                  -10,
+                  0.62,
+                  -10
+                ],
+                [
+                  10,
+                  5,
+                  10
+                ]
+              ],
+              "material": "aiStandardSurface5"
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#1f5fd6",
+        "materials": {
+          "paint": [
+            "phong2"
+          ],
+          "glass": [
+            "glassWin",
+            "NEW1NEW1lotuscaraiStandardSurface9"
+          ]
+        },
+        "lights": {
+          "phong1@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "phong1@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "NEW1NEW1lotuscaraiStandardSurface11@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "NEW1NEW1lotuscaraiStandardSurface11@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "NEW1NEW1lotuscaraiStandardSurface10@L": [
+            "tail",
+            "brake"
+          ],
+          "NEW1NEW1lotuscaraiStandardSurface10@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          0.05,
+          0.98,
+          -0.36
+        ],
+        "engineProfile": "emira",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.86,
+                    0.21
+                  ],
+                  [
+                    0.86,
+                    0.95
+                  ],
+                  [
+                    0.6,
+                    1.19
+                  ],
+                  [
+                    -0.36,
+                    1.19
+                  ],
+                  [
+                    -0.5,
+                    0.95
+                  ],
+                  [
+                    -0.5,
+                    0.21
+                  ]
+                ],
+                "z": [
+                  -1.1,
+                  -0.5
+                ],
+                "cut": "^phong2$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.86,
+                    0.21
+                  ],
+                  [
+                    0.86,
+                    0.95
+                  ],
+                  [
+                    0.6,
+                    1.19
+                  ],
+                  [
+                    -0.36,
+                    1.19
+                  ],
+                  [
+                    -0.5,
+                    0.95
+                  ],
+                  [
+                    -0.5,
+                    0.21
+                  ]
+                ],
+                "z": [
+                  0.5,
+                  1.1
+                ],
+                "cut": "^phong2$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    0.96,
+                    0.58,
+                    -0.76
+                  ],
+                  [
+                    2.08,
+                    0.87,
+                    0.76
+                  ]
+                ],
+                "mat": "^phong2$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -1.74,
+                    0.9,
+                    -0.45
+                  ],
+                  [
+                    -0.81,
+                    1.19,
+                    0.45
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front"
+          }
+        }
+      },
+      "class": "Sports car",
+      "specs": {
+        "length": 4412,
+        "weight": 1405,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "298 kW (405 PS)",
+        "engine": "3.5 L supercharged V6 (Toyota 2GR-FE based)"
+      },
+      "file": "cars/lotus-emira/car.glb",
+      "fileLite": "cars/lotus-emira/car-lite.glb",
+      "baked": {
+        "bytes": 6542568,
+        "triangles": 1288617,
+        "sourceTriangles": 1288617,
+        "drawCalls": 39,
+        "liteTriangles": 401110,
+        "liteBytes": 2248496,
+        "materials": 26,
+        "textures": 0,
+        "size": [
+          4.412,
+          1.265,
+          2.096
+        ]
+      },
+      "fileMobile": "cars/lotus-emira/car-mobile.glb",
+      "mobile": {
+        "bytes": 2455628,
+        "triangles": 414670,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "mercedes-amg-gt-black-series",
+      "name": "Mercedes-AMG GT Black Series",
+      "source": {
+        "sketchfabUid": "5b62f77d732041a68784d13026ce7a16",
+        "title": "2021 Mercedes-AMG GT Black Series",
+        "url": "https://sketchfab.com/3d-models/2021-mercedes-amg-gt-black-series-5b62f77d732041a68784d13026ce7a16",
+        "author": "DisneyCars",
+        "authorUrl": "https://sketchfab.com/supercarmodels",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.63,
+        "centerX": 0.0065,
+        "maxTriangles": 400000,
+        "liteTriangles": 120000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^Badge$",
+          "^Material\\.003$"
+        ],
+        "split": {
+          "Light_Max": "xz"
+        },
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.5,
+                  -0.2,
+                  0.9
+                ],
+                [
+                  1.1,
+                  0.6,
+                  1.7
+                ]
+              ],
+              "material": "calipers"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  -0.2,
+                  0.9
+                ],
+                [
+                  -0.5,
+                  0.6,
+                  1.7
+                ]
+              ],
+              "material": "calipers"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.5,
+                  -0.2,
+                  -1.7
+                ],
+                [
+                  1.1,
+                  0.6,
+                  -0.9
+                ]
+              ],
+              "material": "calipers"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  -0.2,
+                  -1.7
+                ],
+                [
+                  -0.5,
+                  0.6,
+                  -0.9
+                ]
+              ],
+              "material": "calipers"
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.5,
+                  -0.2,
+                  0.9
+                ],
+                [
+                  1.1,
+                  0.6,
+                  1.7
+                ]
+              ],
+              "material": "^(material|Material\\.006|etk_brakedisc.*)$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  -0.2,
+                  0.9
+                ],
+                [
+                  -0.5,
+                  0.6,
+                  1.7
+                ]
+              ],
+              "material": "^(material|Material\\.006|etk_brakedisc.*)$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.5,
+                  -0.2,
+                  -1.7
+                ],
+                [
+                  1.1,
+                  0.6,
+                  -0.9
+                ]
+              ],
+              "material": "^(material|Material\\.006|etk_brakedisc.*)$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  -0.2,
+                  -1.7
+                ],
+                [
+                  -0.5,
+                  0.6,
+                  -0.9
+                ]
+              ],
+              "material": "^(material|Material\\.006|etk_brakedisc.*)$"
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#e8620c",
+        "materials": {
+          "paint": [
+            "M_CarPaint_Max"
+          ],
+          "glass": [
+            "Window"
+          ]
+        },
+        "lights": {
+          "Light_Max@FL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "Light_Max@FR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "Light_Max@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "Light_Max@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.38,
+          1,
+          -0.38
+        ],
+        "engineProfile": "amgBlackSeries",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.55,
+                    0.2
+                  ],
+                  [
+                    0.55,
+                    0.95
+                  ],
+                  [
+                    0.36,
+                    1.06
+                  ],
+                  [
+                    -0.5,
+                    1.2
+                  ],
+                  [
+                    -0.95,
+                    1.02
+                  ],
+                  [
+                    -0.95,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  -1.1,
+                  -0.55
+                ],
+                "cut": "^M_CarPaint_Max$",
+                "not": "Light"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.55,
+                    0.2
+                  ],
+                  [
+                    0.55,
+                    0.95
+                  ],
+                  [
+                    0.36,
+                    1.06
+                  ],
+                  [
+                    -0.5,
+                    1.2
+                  ],
+                  [
+                    -0.95,
+                    1.02
+                  ],
+                  [
+                    -0.95,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  0.55,
+                  1.1
+                ],
+                "cut": "^M_CarPaint_Max$",
+                "not": "Light"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    0.34,
+                    0.6,
+                    -0.77
+                  ],
+                  [
+                    2.11,
+                    0.95,
+                    0.77
+                  ]
+                ],
+                "mat": "^(M_CarPaint_Max|Gloss_Carbon|Grilleb)$"
+              }
+            ],
+            "hinge": "rear"
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.22,
+                    -0.48
+                  ],
+                  [
+                    -2.25,
+                    -0.6
+                  ],
+                  [
+                    -2.25,
+                    0.6
+                  ],
+                  [
+                    -1.22,
+                    0.48
+                  ]
+                ],
+                "y": [
+                  0.92,
+                  1.3
+                ],
+                "cut": "^M_CarPaint_Max$",
+                "not": "Gloss_Carbon|Light|Glass"
+              }
+            ],
+            "hinge": "front"
+          }
+        }
+      },
+      "class": "Track-focused grand tourer",
+      "specs": {
+        "length": 4546,
+        "weight": 1520,
+        "layout": "Front-mid engine, rear-wheel drive",
+        "power": "537 kW (730 PS)",
+        "engine": "4.0 L twin-turbo V8, flat-plane crank (M178 LS2)"
+      },
+      "file": "cars/mercedes-amg-gt-black-series/car.glb",
+      "fileLite": "cars/mercedes-amg-gt-black-series/car-lite.glb",
+      "baked": {
+        "bytes": 5867632,
+        "triangles": 155921,
+        "sourceTriangles": 158161,
+        "drawCalls": 32,
+        "liteTriangles": 119807,
+        "liteBytes": 4776600,
+        "materials": 20,
+        "textures": 29,
+        "size": [
+          4.63,
+          1.308,
+          2.128
+        ]
+      },
+      "fileMobile": "cars/mercedes-amg-gt-black-series/car-mobile.glb",
+      "mobile": {
+        "bytes": 3983968,
+        "triangles": 155921,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "tesla-roadster",
+      "name": "Tesla Roadster",
+      "source": {
+        "sketchfabUid": "e581e1fd9b774c5b955280ce73e7a708",
+        "title": "Tesla Roadster (Free)",
+        "url": "https://sketchfab.com/3d-models/tesla-roadster-free-e581e1fd9b774c5b955280ce73e7a708",
+        "author": "brazzy_CGI",
+        "authorUrl": "https://sketchfab.com/brazzy_cgi",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.53,
+        "centerX": -0.0405,
+        "maxTriangles": 2800000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "_backup",
+          "logo"
+        ],
+        "split": {
+          "Light": "z",
+          "RearLight": "z"
+        },
+        "groups": {
+          "brakeFL": [
+            "/brake/"
+          ],
+          "brakeRL": [
+            "/brake\\.001/"
+          ],
+          "brakeFR": [
+            "/brake\\.002/"
+          ],
+          "brakeRR": [
+            "/brake\\.003/"
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.7,
+                  0.95
+                ],
+                [
+                  1,
+                  0.15,
+                  1.8
+                ]
+              ]
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1,
+                  -0.7,
+                  0.95
+                ],
+                [
+                  -0.55,
+                  0.15,
+                  1.8
+                ]
+              ]
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.7,
+                  -1.85
+                ],
+                [
+                  1,
+                  0.15,
+                  -1.05
+                ]
+              ]
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1,
+                  -0.7,
+                  -1.85
+                ],
+                [
+                  -0.55,
+                  0.15,
+                  -1.05
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#b5121b",
+        "materials": {
+          "paint": [
+            "Burner_red"
+          ],
+          "glass": [
+            "Glass"
+          ]
+        },
+        "lights": {
+          "Light@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "Light@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "RearLight@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "RearLight@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.05,
+          0.95,
+          -0.36
+        ],
+        "engineProfile": "teslaRoadster",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.89,
+                    0.16
+                  ],
+                  [
+                    0.89,
+                    0.84
+                  ],
+                  [
+                    0.84,
+                    1.135
+                  ],
+                  [
+                    -0.48,
+                    1.135
+                  ],
+                  [
+                    -0.48,
+                    0.84
+                  ],
+                  [
+                    -0.43,
+                    0.16
+                  ]
+                ],
+                "z": [
+                  -1,
+                  -0.5
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.89,
+                    0.16
+                  ],
+                  [
+                    0.89,
+                    0.84
+                  ],
+                  [
+                    0.84,
+                    1.135
+                  ],
+                  [
+                    -0.48,
+                    1.135
+                  ],
+                  [
+                    -0.48,
+                    0.84
+                  ],
+                  [
+                    -0.43,
+                    0.16
+                  ]
+                ],
+                "z": [
+                  0.5,
+                  1
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.2,
+                    -0.58
+                  ],
+                  [
+                    1.85,
+                    -0.6
+                  ],
+                  [
+                    2.22,
+                    -0.4
+                  ],
+                  [
+                    2.22,
+                    0.4
+                  ],
+                  [
+                    1.85,
+                    0.6
+                  ],
+                  [
+                    1.2,
+                    0.58
+                  ]
+                ],
+                "y": [
+                  0.418,
+                  2.5
+                ],
+                "cut": "^Burner_red$",
+                "not": "Light|Matte|Chrome|Glass"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -2.12,
+                    0.8,
+                    -0.46
+                  ],
+                  [
+                    -1.47,
+                    1,
+                    0.46
+                  ]
+                ],
+                "not": "Glass|RearLight"
+              }
+            ],
+            "hinge": "front"
+          }
+        },
+        "overrides": {
+          "BlackOut": {
+            "color": "#17181b",
+            "metalness": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "class": "Electric hypercar (prototype)",
+      "specs": {
+        "length": 4530,
+        "layout": "Three electric motors, all-wheel drive",
+        "power": "Not published",
+        "engine": "Three electric motors, 200 kWh battery (announced)"
+      },
+      "file": "cars/tesla-roadster/car.glb",
+      "fileLite": "cars/tesla-roadster/car-lite.glb",
+      "baked": {
+        "bytes": 12573512,
+        "triangles": 2349378,
+        "sourceTriangles": 2651798,
+        "drawCalls": 31,
+        "liteTriangles": 451970,
+        "liteBytes": 3568084,
+        "materials": 14,
+        "textures": 1,
+        "size": [
+          4.53,
+          1.186,
+          1.872
+        ]
+      },
+      "fileMobile": "cars/tesla-roadster/car-mobile.glb",
+      "mobile": {
+        "bytes": 2905380,
+        "triangles": 400642,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "mercedes-300sl",
+      "name": "Mercedes-Benz 300 SL Gullwing",
+      "source": {
+        "sketchfabUid": "0cd238989fb04ea58beb25552a4cdb95",
+        "title": "1954 Mercedes-Benz 300SL Gullwing",
+        "url": "https://sketchfab.com/3d-models/1954-mercedes-benz-300sl-gullwing-0cd238989fb04ea58beb25552a4cdb95",
+        "author": "OUTPISTON",
+        "authorUrl": "https://sketchfab.com/outpiston",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.52,
+        "centerX": 0.886,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "(^|/)(LicPlate0\\d|logo_|merc_sign_|__300_SL__|number_[BF]|interior_300_SL)[^/]*(/|$)"
+        ],
+        "split": {
+          "Material.008": "z",
+          "Material.009": "xz"
+        },
+        "retag": {
+          "headL": [
+            {
+              "box": [
+                [
+                  0,
+                  1.85,
+                  7.1
+                ],
+                [
+                  3,
+                  2.7,
+                  7.7
+                ]
+              ],
+              "material": "^Material\\.002$"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -3,
+                  1.85,
+                  7.1
+                ],
+                [
+                  0,
+                  2.7,
+                  7.7
+                ]
+              ],
+              "material": "^Material\\.002$"
+            }
+          ]
+        },
+        "groups": {
+          "wheelFL": [
+            "(^|/)wheel_F_L_"
+          ],
+          "wheelFR": [
+            "(^|/)wheel_F_R_"
+          ],
+          "wheelRL": [
+            "(^|/)wheel_B_L_"
+          ],
+          "wheelRR": [
+            "(^|/)wheel_B_R_"
+          ],
+          "hood": [
+            "(^|/)hood_(37|grill)"
+          ],
+          "trunk": [
+            "(^|/)tailgate_58"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#b9bcc0",
+        "materials": {
+          "paint": [
+            "Material"
+          ],
+          "glass": [
+            "Material.010"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "headL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "headR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "Material.008@L": [
+            "tail",
+            "brake"
+          ],
+          "Material.008@R": [
+            "tail",
+            "brake"
+          ],
+          "Material.009@FL": [
+            "indicatorL"
+          ],
+          "Material.009@FR": [
+            "indicatorR"
+          ],
+          "Material.009@BL": [
+            "indicatorL"
+          ],
+          "Material.009@BR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "engineProfile": "sl300",
+        "driverEye": [
+          -0.55,
+          1.12,
+          -0.33
+        ],
+        "pivots": {
+          "hood": {
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "hinge": "front",
+            "bay": true
+          },
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.04,
+                    0.32
+                  ],
+                  [
+                    -0.04,
+                    1
+                  ],
+                  [
+                    -0.07,
+                    1.34
+                  ],
+                  [
+                    -0.87,
+                    1.34
+                  ],
+                  [
+                    -0.87,
+                    0.32
+                  ]
+                ],
+                "z": [
+                  -1,
+                  -0.12
+                ],
+                "cut": "^(Material|Material\\.010|Material\\.001|Material\\.003)$",
+                "mat": "^(Material|Material\\.010|Material\\.001|Material\\.003|Material\\.011)$"
+              }
+            ],
+            "hinge": "front",
+            "style": "gullwing"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.04,
+                    0.32
+                  ],
+                  [
+                    -0.04,
+                    1
+                  ],
+                  [
+                    -0.07,
+                    1.34
+                  ],
+                  [
+                    -0.87,
+                    1.34
+                  ],
+                  [
+                    -0.87,
+                    0.32
+                  ]
+                ],
+                "z": [
+                  0.12,
+                  1
+                ],
+                "cut": "^(Material|Material\\.010|Material\\.001|Material\\.003)$",
+                "mat": "^(Material|Material\\.010|Material\\.001|Material\\.003|Material\\.011)$"
+              }
+            ],
+            "hinge": "front",
+            "style": "gullwing"
+          }
+        }
+      },
+      "class": "Classic sports car",
+      "specs": {
+        "length": 4520,
+        "weight": 1295,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "158 kW (215 PS)",
+        "engine": "3.0 L inline-six (M198), mechanical direct fuel injection"
+      },
+      "file": "cars/mercedes-300sl/car.glb",
+      "fileLite": "cars/mercedes-300sl/car-lite.glb",
+      "baked": {
+        "bytes": 6179052,
+        "triangles": 987627,
+        "sourceTriangles": 1029733,
+        "drawCalls": 35,
+        "liteTriangles": 432056,
+        "liteBytes": 2483948,
+        "materials": 18,
+        "textures": 0,
+        "size": [
+          4.52,
+          1.324,
+          1.853
+        ]
+      },
+      "fileMobile": "cars/mercedes-300sl/car-mobile.glb",
+      "mobile": {
+        "bytes": 3174260,
+        "triangles": 422926,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "aston-martin-db5",
+      "name": "Aston Martin DB5 Vantage",
+      "source": {
+        "sketchfabUid": "dc926ee59c5b4556a7a0c05e39e22077",
+        "title": "1964 Aston Martin DB5 Vantage",
+        "url": "https://sketchfab.com/3d-models/1964-aston-martin-db5-vantage-dc926ee59c5b4556a7a0c05e39e22077",
+        "author": "Ddiaz Design",
+        "authorUrl": "https://sketchfab.com/ddiaz-design",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.57,
+        "centerX": 0.002374,
+        "maxTriangles": 3000000,
+        "liteTriangles": 200000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^DB5MI_Logo1$"
+        ],
+        "split": {
+          "glass_L": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            "(^|/)DB5:Ani_Wheel_FL44"
+          ],
+          "wheelFR": [
+            "(^|/)DB5:Ani_Disc_Scale_FR6"
+          ],
+          "wheelRL": [
+            "(^|/)DB5:Ani_Wheel_BL44"
+          ],
+          "wheelRR": [
+            "(^|/)DB5:Ani_Disc_Scale_BR6"
+          ],
+          "brakeFL": [
+            "(^|/)DB5:SK_Brake_101"
+          ],
+          "brakeFR": [
+            "(^|/)DB5:Ani_Wheel_Caliper_FR10"
+          ],
+          "brakeRL": [
+            "(^|/)DB5:Ani_Wheel_Caliper_BL10"
+          ],
+          "brakeRR": [
+            "(^|/)DB5:Ani_Wheel_Caliper_BR10"
+          ],
+          "doorL": [
+            "(^|/)DB5:SK_Door_FL"
+          ],
+          "doorR": [
+            "(^|/)DB5:SK_Door_FR"
+          ],
+          "hood": [
+            "(^|/)DB5:SK_Hood"
+          ],
+          "trunk": [
+            "(^|/)DB5:SK_Trunk"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#a7adb0",
+        "materials": {
+          "paint": [
+            "DB5MI_1330010001_004"
+          ],
+          "glass": [
+            "DB5MI_Glass1"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "glass_L@FL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "glass_L@FR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "glass_L@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "glass_L@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "engineProfile": "db5",
+        "driverEye": [
+          -0.45,
+          1.1,
+          0.33
+        ],
+        "pivots": {
+          "doorL": {
+            "hinge": "front"
+          },
+          "doorR": {
+            "hinge": "front"
+          },
+          "hood": {
+            "hinge": "front"
+          },
+          "trunk": {
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Classic grand tourer",
+      "specs": {
+        "length": 4570,
+        "weight": 1465,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "235 kW (318 PS)",
+        "engine": "4.0 L inline-six (Tadek Marek), three Weber carburettors"
+      },
+      "file": "cars/aston-martin-db5/car.glb",
+      "fileLite": "cars/aston-martin-db5/car-lite.glb",
+      "baked": {
+        "bytes": 5058688,
+        "triangles": 360114,
+        "sourceTriangles": 361026,
+        "drawCalls": 59,
+        "liteTriangles": 201429,
+        "liteBytes": 2804396,
+        "materials": 28,
+        "textures": 21,
+        "size": [
+          4.57,
+          1.356,
+          1.702
+        ]
+      },
+      "fileMobile": "cars/aston-martin-db5/car-mobile.glb",
+      "mobile": {
+        "bytes": 4986536,
+        "triangles": 360114,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "lamborghini-murcielago",
+      "name": "Lamborghini Murciélago LP 640",
+      "source": {
+        "sketchfabUid": "357287d8506249769af9d19a5ba5a005",
+        "title": "Lamborghini Murciélago LP 640 Coupe",
+        "url": "https://sketchfab.com/3d-models/lamborghini-murcielago-lp-640-coupe-357287d8506249769af9d19a5ba5a005",
+        "author": "Mona x Supercars",
+        "authorUrl": "https://sketchfab.com/Car2022",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.61,
+        "centerX": -93.2,
+        "maxTriangles": 3000000,
+        "liteTriangles": 200000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^edge_color",
+          "^LP_640_(emblem|badge)$",
+          "^Color_M06$"
+        ],
+        "split": {
+          "LP_640_detail_glass_clear": "z",
+          "LP_640_detail_glass_red": "z",
+          "LP_640_reverse_light_lod0": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  62,
+                  -1,
+                  -58
+                ],
+                [
+                  88,
+                  30,
+                  -24
+                ]
+              ],
+              "material": "^(LP_640_tire|LP_640_rim|LP_640_inner_rim(_0)?|LP_640_hub|LP_640_rotor)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -2,
+                  -1,
+                  -58
+                ],
+                [
+                  24,
+                  30,
+                  -24
+                ]
+              ],
+              "material": "^(LP_640_tire|LP_640_rim|LP_640_inner_rim(_0)?|LP_640_hub|LP_640_rotor)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  62,
+                  -1,
+                  -163
+                ],
+                [
+                  88,
+                  30,
+                  -127
+                ]
+              ],
+              "material": "^(LP_640_tire|LP_640_rim|LP_640_inner_rim(_0)?|LP_640_hub|LP_640_rotor)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -2,
+                  -1,
+                  -163
+                ],
+                [
+                  24,
+                  30,
+                  -127
+                ]
+              ],
+              "material": "^(LP_640_tire|LP_640_rim|LP_640_inner_rim(_0)?|LP_640_hub|LP_640_rotor)$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  62,
+                  -1,
+                  -58
+                ],
+                [
+                  88,
+                  30,
+                  -24
+                ]
+              ],
+              "material": "^LP_640_caliper(_\\d+)?$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -2,
+                  -1,
+                  -58
+                ],
+                [
+                  24,
+                  30,
+                  -24
+                ]
+              ],
+              "material": "^LP_640_caliper(_\\d+)?$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  62,
+                  -1,
+                  -163
+                ],
+                [
+                  88,
+                  30,
+                  -127
+                ]
+              ],
+              "material": "^LP_640_caliper(_\\d+)?$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -2,
+                  -1,
+                  -163
+                ],
+                [
+                  24,
+                  30,
+                  -127
+                ]
+              ],
+              "material": "^LP_640_caliper(_\\d+)?$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#d4a017",
+        "materials": {
+          "paint": [
+            "LP_640_body"
+          ],
+          "glass": [
+            "LP_640_window",
+            "LP_640_glass"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "LP_640_detail_glass_clear@L": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "LP_640_detail_glass_clear@R": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "LP_640_detail_glass_red@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "LP_640_detail_glass_red@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "LP_640_reverse_light_lod0@L": [
+            "reverse"
+          ],
+          "LP_640_reverse_light_lod0@R": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "engineProfile": "murcielago",
+        "driverEye": [
+          -0.05,
+          1,
+          -0.3
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    1.12,
+                    0.3
+                  ],
+                  [
+                    1.14,
+                    0.76
+                  ],
+                  [
+                    0.55,
+                    1.05
+                  ],
+                  [
+                    -0.26,
+                    1.05
+                  ],
+                  [
+                    -0.26,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  -1.05,
+                  -0.62
+                ],
+                "cut": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$",
+                "mat": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$"
+              }
+            ],
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    1.12,
+                    0.3
+                  ],
+                  [
+                    1.14,
+                    0.76
+                  ],
+                  [
+                    0.55,
+                    1.05
+                  ],
+                  [
+                    -0.26,
+                    1.05
+                  ],
+                  [
+                    -0.26,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  0.62,
+                  1.05
+                ],
+                "cut": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$",
+                "mat": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$"
+              }
+            ],
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.15,
+                    -0.6
+                  ],
+                  [
+                    2.35,
+                    -0.6
+                  ],
+                  [
+                    2.35,
+                    0.6
+                  ],
+                  [
+                    1.15,
+                    0.6
+                  ]
+                ],
+                "y": [
+                  0.5,
+                  1.05
+                ],
+                "cut": "^LP_640_body$",
+                "mat": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.6,
+                    -0.45
+                  ],
+                  [
+                    -0.5,
+                    -0.45
+                  ],
+                  [
+                    -0.5,
+                    0.45
+                  ],
+                  [
+                    -1.6,
+                    0.45
+                  ]
+                ],
+                "y": [
+                  0.8,
+                  1.3
+                ],
+                "cut": "^(LP_640_body|LP_640_window|LP_640_glass)$",
+                "mat": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_black|LP_640_grille2)$"
+              }
+            ],
+            "hinge": "front"
+          }
+        }
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4610,
+        "weight": 1665,
+        "layout": "Mid engine, all-wheel drive",
+        "power": "471 kW (640 PS)",
+        "engine": "6.5 L V12, naturally aspirated"
+      },
+      "file": "cars/lamborghini-murcielago/car.glb",
+      "fileLite": "cars/lamborghini-murcielago/car-lite.glb",
+      "baked": {
+        "bytes": 5279104,
+        "triangles": 310620,
+        "sourceTriangles": 319826,
+        "drawCalls": 107,
+        "liteTriangles": 197808,
+        "liteBytes": 2555820,
+        "materials": 84,
+        "textures": 29,
+        "size": [
+          4.61,
+          1.126,
+          2.195
+        ]
+      },
+      "fileMobile": "cars/lamborghini-murcielago/car-mobile.glb",
+      "mobile": {
+        "bytes": 4932868,
+        "triangles": 310620,
+        "textureSize": 1024
+      }
+    },
+    {
       "id": "nissan-silvia-s15",
       "name": "Nissan Silvia S15",
       "source": {

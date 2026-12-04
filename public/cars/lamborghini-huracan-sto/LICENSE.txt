@@ -1,0 +1,11 @@
+Model Information:
+* title:	2021 Lamborghini Huracán STO
+* source:	https://sketchfab.com/3d-models/2021-lamborghini-huracan-sto-711ebe61062646508dc6cf4deeff0c97
+* author:	DisneyCars (https://sketchfab.com/supercarmodels)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "2021 Lamborghini Huracán STO" (https://sketchfab.com/3d-models/2021-lamborghini-huracan-sto-711ebe61062646508dc6cf4deeff0c97) by DisneyCars (https://sketchfab.com/supercarmodels) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

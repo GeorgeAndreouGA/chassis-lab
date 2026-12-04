@@ -21,6 +21,10 @@ import { join } from 'node:path';
 import { readManifest, writeManifest, ROOT, carById } from './manifest.mjs';
 
 const ALLOWED = { cc0: 'CC0 1.0', by: 'CC BY 4.0', 'by-sa': 'CC BY-SA 4.0' };
+// NonCommercial licences: fine while the repo stays private and personal (never sold or
+// published), which is how george runs it. Recorded in the manifest and LICENSE.txt.
+const NONCOMMERCIAL = { 'by-nc': 'CC BY-NC 4.0', 'by-nc-sa': 'CC BY-NC-SA 4.0' };
+Object.assign(ALLOWED, NONCOMMERCIAL);
 const API = 'https://api.sketchfab.com/v3';
 
 const id = process.argv[2];
@@ -40,7 +44,7 @@ const auth = process.env.SKETCHFAB_API_TOKEN ? { Authorization: `Token ${process
 // 1. Metadata + licence gate (public endpoint, no auth needed).
 const meta = await getJson(`${API}/models/${uid}`);
 const slug = meta.license?.slug;
-if (!ALLOWED[slug]) throw new Error(`${id}: licence "${meta.license?.label}" is not in the allow-list (CC0, CC-BY, CC-BY-SA)`);
+if (!ALLOWED[slug]) throw new Error(`${id}: licence "${meta.license?.label}" is not in the allow-list (CC0, CC-BY, CC-BY-SA, CC-BY-NC[-SA])`);
 if (!meta.isDownloadable) throw new Error(`${id}: model is not downloadable`);
 car.source = {
   ...car.source,

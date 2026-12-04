@@ -1,0 +1,35 @@
+{
+  "id": "lamborghini-countach",
+  "name": "Lamborghini Countach LP5000 QV",
+  "maker": "Lamborghini",
+  "country": "Italy",
+  "years": "1985–1988 (Countach 1974–1990)",
+  "class": "Classic supercar",
+  "tagline": "The bedroom-poster wedge: scissor doors, a V12 behind your head and almost no view out the back.",
+  "specs": {
+    "engine": "5.2 L V12, 4 valves per cylinder, six Weber carburettors",
+    "power": "455 PS (335 kW) at 7,000 rpm",
+    "torque": "500 Nm at 5,200 rpm",
+    "zeroTo100": "4.9 s",
+    "topSpeed": "about 295 km/h",
+    "weight": "1,490 kg",
+    "layout": "Longitudinal mid engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Tubular steel spaceframe with aluminium body panels",
+    "production": "about 610 cars (QV)"
+  },
+  "history": [
+    "Marcello Gandini at Bertone drew the Countach as a 1971 concept, a flat wedge made of straight lines that looked like nothing else on the road. Production began in 1974 with a 4.0 L V12.",
+    "The LP5000 Quattrovalvole of 1985 got a 5.2 L engine with four valves per cylinder, so it could finally beat the Ferrari Testarossa on paper. Many owners added the optional rear wing, which looks dramatic but adds drag."
+  ],
+  "highlights": [
+    "Engine turned round (longitudinal, gearbox in front of it between the seats) to keep the wheelbase short and the weight in the middle.",
+    "Scissor doors, because the wide sills and the chassis tubes left no room for ordinary doors to swing.",
+    "Tubular spaceframe like a racing car, clothed in hand-formed aluminium panels.",
+    "Side air intakes and the boxes on the rear haunches feed the radiators mounted beside the engine."
+  ],
+  "facts": [
+    "Reversing a Countach traditionally means opening the door and sitting on the sill to look backwards.",
+    "The name is a Piedmontese exclamation of amazement."
+  ]
+}

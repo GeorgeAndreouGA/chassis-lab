@@ -1,0 +1,33 @@
+{
+  "id": "lamborghini-huracan-sto",
+  "name": "Lamborghini Huracán STO",
+  "maker": "Lamborghini",
+  "country": "Italy",
+  "years": "2021–2024",
+  "class": "Track-focused mid-engine supercar",
+  "tagline": "Super Trofeo Omologata: a road-legal version of Lamborghini's one-make racing car, with a one-piece front 'cofango' and a shark-fin engine cover.",
+  "specs": {
+    "engine": "5.2 L V10, naturally aspirated",
+    "power": "640 CV (470 kW) at 8,000 rpm",
+    "torque": "565 Nm at 6,500 rpm",
+    "zeroTo100": "3.0 s",
+    "topSpeed": "310 km/h",
+    "weight": "1,339 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Aluminium and carbon-fibre hybrid",
+    "production": "Limited series"
+  },
+  "history": [
+    "Unveiled in November 2020, the STO takes its aero and set-up from the Huracán Super Trofeo EVO and the GT3 EVO, which won Daytona three times in a row.",
+    "Unlike the four-wheel-drive Huracáns, it drives only the rear wheels."
+  ],
+  "highlights": [
+    "The bonnet, front wings and front bumper are a single carbon piece hinged at the front, the 'cofango', as on the Miura.",
+    "More than 75 % of the body panels are carbon fibre; the windscreen is 20 % lighter than the standard car's.",
+    "A roof snorkel feeds the engine and a central fin on the engine cover keeps the car stable in corners."
+  ],
+  "facts": [
+    "Its CCM-R brakes, developed from Formula 1, cope with four times more heat than ordinary carbon-ceramic discs."
+  ]
+}
