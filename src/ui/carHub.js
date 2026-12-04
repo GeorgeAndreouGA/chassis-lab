@@ -4,7 +4,8 @@ import './carHub.css';
 /**
  * Car hub: the garage's car-selection drawer. It slides in from the left side of
  * the screen and shows every car in public/cars/manifest.json as a card with a
- * picture, grouped by maker, with search, class filters and sorting.
+ * picture, grouped by maker, with search, class filters, brand and era pickers and
+ * sorting.
  *
  * Ways in: the "Cars" tab on the left edge, the car name in the top bar, a swipe in
  * from the left edge on touch screens, or the G key. Esc, the × button, a tap
@@ -36,6 +37,14 @@ const SORTS = [
   ['power', 'Power'],
   ['name', 'A–Z'],
 ];
+/** Era picker buckets, by the first year in the description's `years`. */
+const ERAS = [
+  ['classic', 'Before 1990', (y) => y < 1990],
+  ['90s', '1990s', (y) => y >= 1990 && y < 2000],
+  ['00s', '2000s', (y) => y >= 2000 && y < 2010],
+  ['10s', '2010s', (y) => y >= 2010 && y < 2020],
+  ['20s', '2020s', (y) => y >= 2020],
+];
 const MULTI_WORD_MAKERS = ['Aston Martin', 'Alfa Romeo', 'Land Rover', 'Mercedes-AMG', 'Rolls-Royce'];
 
 export function createCarHub(topbar, loadManifest, { device, landing = false } = {}) {
@@ -43,6 +52,8 @@ export function createCarHub(topbar, loadManifest, { device, landing = false } =
   let cars = null; // normalised manifest entries
   let currentId = current;
   let filter = 'all';
+  let brand = '';
+  let era = '';
   let sort = 'brand';
   let query = '';
   let built = false;
@@ -114,8 +125,13 @@ export function createCarHub(topbar, loadManifest, { device, landing = false } =
   sortSeg.setAttribute('role', 'group');
   sortSeg.setAttribute('aria-label', 'Sort');
   sortSeg.append(h('span', '', 'Sort'));
+  const brandSel = select('Brand', 'All brands');
+  const eraSel = select('Era', 'All eras');
+  eraSel.disabled = true; // filled once the description files (years) have loaded
+  const pickers = h('div', 'hub-pickers');
+  pickers.append(brandSel.parentElement, eraSel.parentElement);
   const tools = h('div', 'hub-tools');
-  tools.append(chips, sortSeg);
+  tools.append(chips, pickers, sortSeg);
 
   const list = h('div', 'hub-list');
   const empty = h('p', 'hub-empty', 'No car matches.');
@@ -158,6 +174,7 @@ export function createCarHub(topbar, loadManifest, { device, landing = false } =
       engine: c.specs?.engine ?? '',
       layout: c.specs?.layout ?? '',
       years: '',
+      year: 0,
       sprint: '',
       search: `${c.name} ${c.class ?? ''} ${c.specs?.engine ?? ''} ${c.specs?.layout ?? ''}`.toLowerCase(),
     };
@@ -165,16 +182,36 @@ export function createCarHub(topbar, loadManifest, { device, landing = false } =
 
   /** Years and 0–100 time come from the per-car description files (code-split, tiny). */
   function enrich() {
-    for (const car of cars) {
+    const loads = cars.map((car) =>
       loadCarInfo(car.id).then((d) => {
         if (!d) return;
         car.years = d.years ?? '';
+        car.year = Number(/\b(19|20)\d\d\b/.exec(car.years)?.[0]) || 0;
         car.sprint = (d.specs?.zeroTo100 ?? '').replace(/^about\s+/i, '~').replace(/\s*\(.*\)$/, '');
         car.search += ` ${d.maker ?? ''} ${d.years ?? ''}`.toLowerCase();
         const card = list.querySelector(`[data-id="${car.id}"]`);
         if (card) fillMeta(card, car);
-      });
-    }
+      }),
+    );
+    Promise.allSettled(loads).then(() => {
+      for (const [id, label, test] of ERAS) {
+        const n = cars.filter((c) => c.year && test(c.year)).length;
+        if (n) eraSel.append(new Option(`${label} (${n})`, id));
+      }
+      eraSel.disabled = eraSel.options.length < 2;
+      if (era) render();
+    });
+  }
+
+  /** A labelled native <select> (the phone's own picker on touch screens). */
+  function select(label, allText) {
+    const wrap = h('label', 'hub-picker');
+    wrap.append(h('span', '', label));
+    const sel = document.createElement('select');
+    sel.append(new Option(allText, ''));
+    sel.setAttribute('aria-label', `Filter by ${label.toLowerCase()}`);
+    wrap.append(sel);
+    return sel;
   }
 
   // ---------- render ----------
@@ -194,6 +231,16 @@ export function createCarHub(topbar, loadManifest, { device, landing = false } =
       });
       chips.append(b);
     }
+    const makers = [...new Set(cars.map((c) => c.maker))].sort((a, b) => a.localeCompare(b));
+    for (const m of makers) brandSel.append(new Option(`${m} (${cars.filter((c) => c.maker === m).length})`, m));
+    brandSel.addEventListener('change', () => {
+      brand = brandSel.value;
+      render();
+    });
+    eraSel.addEventListener('change', () => {
+      era = eraSel.value;
+      render();
+    });
     for (const [id, label] of SORTS) {
       const b = h('button', '', label);
       b.type = 'button';
@@ -213,7 +260,15 @@ export function createCarHub(topbar, loadManifest, { device, landing = false } =
     for (const b of sortSeg.querySelectorAll('button')) b.classList.toggle('active', b.dataset.sort === sort);
     const test = CLASSES.find(([id]) => id === filter)[2];
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const shown = cars.filter((c) => test(c.cls) && words.every((w) => c.search.includes(w)));
+    const inEra = ERAS.find(([id]) => id === era)?.[2];
+    const shown = cars.filter(
+      (c) =>
+        test(c.cls) &&
+        (!brand || c.maker === brand) &&
+        (!inEra || (c.year && inEra(c.year))) &&
+        words.every((w) => c.search.includes(w)),
+    );
+    for (const sel of [brandSel, eraSel]) sel.parentElement.classList.toggle('active', !!sel.value);
     const byName = (a, b) => a.name.localeCompare(b.name);
     list.replaceChildren();
     empty.hidden = shown.length > 0;
@@ -330,7 +385,7 @@ export function createCarHub(topbar, loadManifest, { device, landing = false } =
       toggle(false);
       return;
     }
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
     if ((e.key === 'g' || e.key === 'G') && !e.ctrlKey && !e.metaKey && !e.altKey) toggle();
   }, true);
 
