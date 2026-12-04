@@ -57,7 +57,7 @@ and the car rig is hidden until one is picked; the last car is kept in `localSto
 | Mechanical + exploded view | `car/mechanical.js`, `car/exploded.js` | mechanical |
 | Configurator: paint, wheels, materials | `config/*`, `car/wheels.js` | configurator |
 | Animations | `car/animations.js` | lights & animations |
-| Engine sound, horn, rev counter | `audio/*`, `data/engineProfiles.js` | sound |
+| Engine sound, horn, rev counter, background music | `audio/*`, `tools/music/*`, `data/engineProfiles.js` | sound |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 

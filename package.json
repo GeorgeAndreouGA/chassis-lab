@@ -13,7 +13,8 @@
     "car:bake": "node tools/cars/bake.mjs",
     "car:mobile": "node tools/cars/mobile.mjs",
     "car:thumbs": "node tools/cars/thumbs.mjs",
-    "check:cars": "node tools/check-cars.mjs"
+    "check:cars": "node tools/check-cars.mjs",
+    "music:render": "node tools/music/render.mjs"
   },
   "dependencies": {
     "three": "0.170.0"

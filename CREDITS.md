@@ -41,6 +41,12 @@ use only and must not be redistributed.
 
 Each model's original licence text is next to it: `public/cars/<id>/LICENSE.txt`.
 
+## Music
+
+“Night Garage” (`public/audio/music.mp3`) was composed for Chassis Lab in code
+(`tools/music/compose.js`) and rendered with Web Audio synthesis. It contains no
+samples or recordings, so it carries the project's own licence.
+
 Car names and model designations are trademarks of their owners. They are used only
 to identify the vehicles. Chassis Lab is not affiliated with or endorsed by any car
 manufacturer.
