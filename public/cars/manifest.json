@@ -18608,7 +18608,7 @@
                   ]
                 ],
                 "z": [
-                  -1.0,
+                  -1,
                   -0.5
                 ]
               }
@@ -18646,7 +18646,7 @@
                 ],
                 "z": [
                   0.5,
-                  1.0
+                  1
                 ]
               }
             ],
@@ -18703,7 +18703,7 @@
                   ],
                   [
                     -1.47,
-                    1.0,
+                    1,
                     0.46
                   ]
                 ],
@@ -18749,6 +18749,829 @@
       "mobile": {
         "bytes": 2905380,
         "triangles": 400642,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "mercedes-300sl",
+      "name": "Mercedes-Benz 300 SL Gullwing",
+      "source": {
+        "sketchfabUid": "0cd238989fb04ea58beb25552a4cdb95",
+        "title": "1954 Mercedes-Benz 300SL Gullwing",
+        "url": "https://sketchfab.com/3d-models/1954-mercedes-benz-300sl-gullwing-0cd238989fb04ea58beb25552a4cdb95",
+        "author": "OUTPISTON",
+        "authorUrl": "https://sketchfab.com/outpiston",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.52,
+        "centerX": 0.886,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "(^|/)(LicPlate0\\d|logo_|merc_sign_|__300_SL__|number_[BF]|interior_300_SL)[^/]*(/|$)"
+        ],
+        "split": {
+          "Material.008": "z",
+          "Material.009": "xz"
+        },
+        "retag": {
+          "headL": [
+            {
+              "box": [
+                [
+                  0,
+                  1.85,
+                  7.1
+                ],
+                [
+                  3,
+                  2.7,
+                  7.7
+                ]
+              ],
+              "material": "^Material\\.002$"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -3,
+                  1.85,
+                  7.1
+                ],
+                [
+                  0,
+                  2.7,
+                  7.7
+                ]
+              ],
+              "material": "^Material\\.002$"
+            }
+          ]
+        },
+        "groups": {
+          "wheelFL": [
+            "(^|/)wheel_F_L_"
+          ],
+          "wheelFR": [
+            "(^|/)wheel_F_R_"
+          ],
+          "wheelRL": [
+            "(^|/)wheel_B_L_"
+          ],
+          "wheelRR": [
+            "(^|/)wheel_B_R_"
+          ],
+          "hood": [
+            "(^|/)hood_(37|grill)"
+          ],
+          "trunk": [
+            "(^|/)tailgate_58"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#b9bcc0",
+        "materials": {
+          "paint": [
+            "Material"
+          ],
+          "glass": [
+            "Material.010"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "headL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "headR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "Material.008@L": [
+            "tail",
+            "brake"
+          ],
+          "Material.008@R": [
+            "tail",
+            "brake"
+          ],
+          "Material.009@FL": [
+            "indicatorL"
+          ],
+          "Material.009@FR": [
+            "indicatorR"
+          ],
+          "Material.009@BL": [
+            "indicatorL"
+          ],
+          "Material.009@BR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "engineProfile": "sl300",
+        "driverEye": [
+          -0.55,
+          1.12,
+          -0.33
+        ],
+        "pivots": {
+          "hood": {
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "hinge": "front",
+            "bay": true
+          },
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.04,
+                    0.32
+                  ],
+                  [
+                    -0.04,
+                    1
+                  ],
+                  [
+                    -0.07,
+                    1.34
+                  ],
+                  [
+                    -0.87,
+                    1.34
+                  ],
+                  [
+                    -0.87,
+                    0.32
+                  ]
+                ],
+                "z": [
+                  -1,
+                  -0.12
+                ],
+                "cut": "^(Material|Material\\.010|Material\\.001|Material\\.003)$",
+                "mat": "^(Material|Material\\.010|Material\\.001|Material\\.003|Material\\.011)$"
+              }
+            ],
+            "hinge": "front",
+            "style": "gullwing"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.04,
+                    0.32
+                  ],
+                  [
+                    -0.04,
+                    1
+                  ],
+                  [
+                    -0.07,
+                    1.34
+                  ],
+                  [
+                    -0.87,
+                    1.34
+                  ],
+                  [
+                    -0.87,
+                    0.32
+                  ]
+                ],
+                "z": [
+                  0.12,
+                  1
+                ],
+                "cut": "^(Material|Material\\.010|Material\\.001|Material\\.003)$",
+                "mat": "^(Material|Material\\.010|Material\\.001|Material\\.003|Material\\.011)$"
+              }
+            ],
+            "hinge": "front",
+            "style": "gullwing"
+          }
+        }
+      },
+      "class": "Classic sports car",
+      "specs": {
+        "length": 4520,
+        "weight": 1295,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "158 kW (215 PS)",
+        "engine": "3.0 L inline-six (M198), mechanical direct fuel injection"
+      },
+      "file": "cars/mercedes-300sl/car.glb",
+      "fileLite": "cars/mercedes-300sl/car-lite.glb",
+      "baked": {
+        "bytes": 6179052,
+        "triangles": 987627,
+        "sourceTriangles": 1029733,
+        "drawCalls": 35,
+        "liteTriangles": 432056,
+        "liteBytes": 2483948,
+        "materials": 18,
+        "textures": 0,
+        "size": [
+          4.52,
+          1.324,
+          1.853
+        ]
+      },
+      "fileMobile": "cars/mercedes-300sl/car-mobile.glb",
+      "mobile": {
+        "bytes": 3174260,
+        "triangles": 422926,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "aston-martin-db5",
+      "name": "Aston Martin DB5 Vantage",
+      "source": {
+        "sketchfabUid": "dc926ee59c5b4556a7a0c05e39e22077",
+        "title": "1964 Aston Martin DB5 Vantage",
+        "url": "https://sketchfab.com/3d-models/1964-aston-martin-db5-vantage-dc926ee59c5b4556a7a0c05e39e22077",
+        "author": "Ddiaz Design",
+        "authorUrl": "https://sketchfab.com/ddiaz-design",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.57,
+        "centerX": 0.002374,
+        "maxTriangles": 3000000,
+        "liteTriangles": 200000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^DB5MI_Logo1$"
+        ],
+        "split": {
+          "glass_L": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            "(^|/)DB5:Ani_Wheel_FL44"
+          ],
+          "wheelFR": [
+            "(^|/)DB5:Ani_Disc_Scale_FR6"
+          ],
+          "wheelRL": [
+            "(^|/)DB5:Ani_Wheel_BL44"
+          ],
+          "wheelRR": [
+            "(^|/)DB5:Ani_Disc_Scale_BR6"
+          ],
+          "brakeFL": [
+            "(^|/)DB5:SK_Brake_101"
+          ],
+          "brakeFR": [
+            "(^|/)DB5:Ani_Wheel_Caliper_FR10"
+          ],
+          "brakeRL": [
+            "(^|/)DB5:Ani_Wheel_Caliper_BL10"
+          ],
+          "brakeRR": [
+            "(^|/)DB5:Ani_Wheel_Caliper_BR10"
+          ],
+          "doorL": [
+            "(^|/)DB5:SK_Door_FL"
+          ],
+          "doorR": [
+            "(^|/)DB5:SK_Door_FR"
+          ],
+          "hood": [
+            "(^|/)DB5:SK_Hood"
+          ],
+          "trunk": [
+            "(^|/)DB5:SK_Trunk"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#a7adb0",
+        "materials": {
+          "paint": [
+            "DB5MI_1330010001_004"
+          ],
+          "glass": [
+            "DB5MI_Glass1"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "glass_L@FL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "glass_L@FR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "glass_L@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "glass_L@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "engineProfile": "db5",
+        "driverEye": [
+          -0.45,
+          1.1,
+          0.33
+        ],
+        "pivots": {
+          "doorL": {
+            "hinge": "front"
+          },
+          "doorR": {
+            "hinge": "front"
+          },
+          "hood": {
+            "hinge": "front"
+          },
+          "trunk": {
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Classic grand tourer",
+      "specs": {
+        "length": 4570,
+        "weight": 1465,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "235 kW (318 PS)",
+        "engine": "4.0 L inline-six (Tadek Marek), three Weber carburettors"
+      },
+      "file": "cars/aston-martin-db5/car.glb",
+      "fileLite": "cars/aston-martin-db5/car-lite.glb",
+      "baked": {
+        "bytes": 5058688,
+        "triangles": 360114,
+        "sourceTriangles": 361026,
+        "drawCalls": 59,
+        "liteTriangles": 201429,
+        "liteBytes": 2804396,
+        "materials": 28,
+        "textures": 21,
+        "size": [
+          4.57,
+          1.356,
+          1.702
+        ]
+      },
+      "fileMobile": "cars/aston-martin-db5/car-mobile.glb",
+      "mobile": {
+        "bytes": 4986536,
+        "triangles": 360114,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "lamborghini-murcielago",
+      "name": "Lamborghini Murci\u00e9lago LP 640",
+      "source": {
+        "sketchfabUid": "357287d8506249769af9d19a5ba5a005",
+        "title": "Lamborghini Murci\u00e9lago LP 640 Coupe",
+        "url": "https://sketchfab.com/3d-models/lamborghini-murcielago-lp-640-coupe-357287d8506249769af9d19a5ba5a005",
+        "author": "Mona x Supercars",
+        "authorUrl": "https://sketchfab.com/Car2022",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.61,
+        "centerX": -93.2,
+        "maxTriangles": 3000000,
+        "liteTriangles": 200000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^edge_color",
+          "^LP_640_(emblem|badge)$",
+          "^Color_M06$"
+        ],
+        "split": {
+          "LP_640_detail_glass_clear": "z",
+          "LP_640_detail_glass_red": "z",
+          "LP_640_reverse_light_lod0": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  62,
+                  -1,
+                  -58
+                ],
+                [
+                  88,
+                  30,
+                  -24
+                ]
+              ],
+              "material": "^(LP_640_tire|LP_640_rim|LP_640_inner_rim(_0)?|LP_640_hub|LP_640_rotor)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -2,
+                  -1,
+                  -58
+                ],
+                [
+                  24,
+                  30,
+                  -24
+                ]
+              ],
+              "material": "^(LP_640_tire|LP_640_rim|LP_640_inner_rim(_0)?|LP_640_hub|LP_640_rotor)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  62,
+                  -1,
+                  -163
+                ],
+                [
+                  88,
+                  30,
+                  -127
+                ]
+              ],
+              "material": "^(LP_640_tire|LP_640_rim|LP_640_inner_rim(_0)?|LP_640_hub|LP_640_rotor)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -2,
+                  -1,
+                  -163
+                ],
+                [
+                  24,
+                  30,
+                  -127
+                ]
+              ],
+              "material": "^(LP_640_tire|LP_640_rim|LP_640_inner_rim(_0)?|LP_640_hub|LP_640_rotor)$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  62,
+                  -1,
+                  -58
+                ],
+                [
+                  88,
+                  30,
+                  -24
+                ]
+              ],
+              "material": "^LP_640_caliper(_\\d+)?$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -2,
+                  -1,
+                  -58
+                ],
+                [
+                  24,
+                  30,
+                  -24
+                ]
+              ],
+              "material": "^LP_640_caliper(_\\d+)?$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  62,
+                  -1,
+                  -163
+                ],
+                [
+                  88,
+                  30,
+                  -127
+                ]
+              ],
+              "material": "^LP_640_caliper(_\\d+)?$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -2,
+                  -1,
+                  -163
+                ],
+                [
+                  24,
+                  30,
+                  -127
+                ]
+              ],
+              "material": "^LP_640_caliper(_\\d+)?$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#d4a017",
+        "materials": {
+          "paint": [
+            "LP_640_body"
+          ],
+          "glass": [
+            "LP_640_window",
+            "LP_640_glass"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "LP_640_detail_glass_clear@L": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "LP_640_detail_glass_clear@R": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "LP_640_detail_glass_red@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "LP_640_detail_glass_red@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "LP_640_reverse_light_lod0@L": [
+            "reverse"
+          ],
+          "LP_640_reverse_light_lod0@R": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "engineProfile": "murcielago",
+        "driverEye": [
+          -0.05,
+          1,
+          -0.3
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    1.12,
+                    0.3
+                  ],
+                  [
+                    1.14,
+                    0.76
+                  ],
+                  [
+                    0.55,
+                    1.05
+                  ],
+                  [
+                    -0.26,
+                    1.05
+                  ],
+                  [
+                    -0.26,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  -1.05,
+                  -0.62
+                ],
+                "cut": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$",
+                "mat": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$"
+              }
+            ],
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    1.12,
+                    0.3
+                  ],
+                  [
+                    1.14,
+                    0.76
+                  ],
+                  [
+                    0.55,
+                    1.05
+                  ],
+                  [
+                    -0.26,
+                    1.05
+                  ],
+                  [
+                    -0.26,
+                    0.3
+                  ]
+                ],
+                "z": [
+                  0.62,
+                  1.05
+                ],
+                "cut": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$",
+                "mat": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$"
+              }
+            ],
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.15,
+                    -0.6
+                  ],
+                  [
+                    2.35,
+                    -0.6
+                  ],
+                  [
+                    2.35,
+                    0.6
+                  ],
+                  [
+                    1.15,
+                    0.6
+                  ]
+                ],
+                "y": [
+                  0.5,
+                  1.05
+                ],
+                "cut": "^LP_640_body$",
+                "mat": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_frame|LP_640_black|LP_640_rubber_trim)$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.6,
+                    -0.45
+                  ],
+                  [
+                    -0.5,
+                    -0.45
+                  ],
+                  [
+                    -0.5,
+                    0.45
+                  ],
+                  [
+                    -1.6,
+                    0.45
+                  ]
+                ],
+                "y": [
+                  0.8,
+                  1.3
+                ],
+                "cut": "^(LP_640_body|LP_640_window|LP_640_glass)$",
+                "mat": "^(LP_640_body|LP_640_window|LP_640_glass|LP_640_black|LP_640_grille2)$"
+              }
+            ],
+            "hinge": "front"
+          }
+        }
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4610,
+        "weight": 1665,
+        "layout": "Mid engine, all-wheel drive",
+        "power": "471 kW (640 PS)",
+        "engine": "6.5 L V12, naturally aspirated"
+      },
+      "file": "cars/lamborghini-murcielago/car.glb",
+      "fileLite": "cars/lamborghini-murcielago/car-lite.glb",
+      "baked": {
+        "bytes": 5279104,
+        "triangles": 310620,
+        "sourceTriangles": 319826,
+        "drawCalls": 107,
+        "liteTriangles": 197808,
+        "liteBytes": 2555820,
+        "materials": 84,
+        "textures": 29,
+        "size": [
+          4.61,
+          1.126,
+          2.195
+        ]
+      },
+      "fileMobile": "cars/lamborghini-murcielago/car-mobile.glb",
+      "mobile": {
+        "bytes": 4932868,
+        "triangles": 310620,
         "textureSize": 1024
       }
     },
