@@ -1,0 +1,34 @@
+{
+  "id": "mercedes-300sl",
+  "name": "Mercedes-Benz 300 SL Gullwing",
+  "maker": "Mercedes-Benz",
+  "country": "Germany",
+  "years": "1954–1957",
+  "class": "Classic sports car",
+  "tagline": "Doors that open upwards because the racing chassis left no room for normal ones, and the first petrol car with direct injection.",
+  "specs": {
+    "engine": "3.0 L inline-6 (M198), mechanical direct fuel injection",
+    "power": "215 PS (158 kW) at 5,800 rpm",
+    "torque": "274 Nm at 4,600 rpm",
+    "zeroTo100": "about 9 s",
+    "topSpeed": "up to 260 km/h (depending on axle ratio)",
+    "weight": "1,295 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "4-speed manual",
+    "chassis": "Tubular steel spaceframe, steel body with aluminium doors and lids",
+    "production": "1,400 coupés"
+  },
+  "history": [
+    "The 300 SL (W198) grew out of the 1952 W194 racing car, which won Le Mans and the Carrera Panamericana. American importer Max Hoffman persuaded Mercedes to build a road version, shown in New York in 1954.",
+    "SL stands for super-leicht, super light. Its spaceframe of thin tubes ran high along the sides of the cabin, so doors cut into the roof and hinged at the centre were the only way in: the famous gullwings."
+  ],
+  "highlights": [
+    "First series-production petrol engine with direct fuel injection (Bosch), making far more power than carburettors would allow.",
+    "Engine tilted 50° to the side so the low bonnet could be kept, with the two bulges on the bonnet for clearance.",
+    "Tubular spaceframe: very stiff and light, but with wide, high sills that you climb over."
+  ],
+  "facts": [
+    "The steering wheel tilts down on a hinge so the driver can get in over the sill.",
+    "It was the fastest production car of its day."
+  ]
+}
