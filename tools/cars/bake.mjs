@@ -11,6 +11,8 @@
  *  1. flatten: every mesh to the scene root with its transform baked in.
  *  2. drop: nodes (`dropNodes`) and materials (`dropMaterials`) matching these
  *     regexes: logos, badges, stickers, damage variants, studio floors. No trademarks ship.
+ *     Then `restyle` recolours sources exported without their colours and `opaque`
+ *     fixes exports that marked every material see-through.
  *  3. orient: rotate so the nose points +X and the roof +Y (car space, see
  *     src/car/dimensions.js; source axes in `forward` / `up`, turned by `yawDeg`), scale so the body
  *     is `lengthM` long, tyres on y = 0, wheelbase centre at x = 0 (`centerX`).

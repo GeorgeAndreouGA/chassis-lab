@@ -12938,6 +12938,382 @@
         "authorUrl": "https://sketchfab.com/TinoD2",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.205,
+        "centerX": 22.5,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^(Shadow|Sticker1|Sticker2|Trueno|LicensePlate)$"
+        ],
+        "split": {
+          "LampOrange": "xz",
+          "LampWhite": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            "/FL_Wheel"
+          ],
+          "wheelFR": [
+            "/FR_Wheel"
+          ],
+          "wheelRL": [
+            "/RL_Wheel"
+          ],
+          "wheelRR": [
+            "/RR_Wheel"
+          ],
+          "brakeFL": [
+            "/FL_Caliper"
+          ],
+          "brakeFR": [
+            "/FR_Caliper"
+          ],
+          "brakeRL": [
+            "/RL_Caliper"
+          ],
+          "brakeRR": [
+            "/RR_Caliper"
+          ],
+          "steeringWheel": [
+            "/SteeringWheel"
+          ]
+        }
+      },
+      "file": "cars/toyota-ae86/car.glb",
+      "fileLite": "cars/toyota-ae86/car-lite.glb",
+      "baked": {
+        "bytes": 12063352,
+        "triangles": 707887,
+        "sourceTriangles": 710818,
+        "drawCalls": 39,
+        "liteTriangles": 428930,
+        "liteBytes": 9707340,
+        "materials": 27,
+        "textures": 30,
+        "size": [
+          4.205,
+          1.272,
+          1.92
+        ]
+      },
+      "fileMobile": "cars/toyota-ae86/car-mobile.glb",
+      "mobile": {
+        "bytes": 5450512,
+        "triangles": 399952,
+        "textureSize": 1024
+      },
+      "runtime": {
+        "paintColor": "#e8e8e6",
+        "engineProfile": "ae86",
+        "materials": {
+          "paint": [
+            "01_Primary"
+          ],
+          "glass": [
+            "Windows"
+          ]
+        },
+        "overrides": {
+          "HeadlightLens": {
+            "color": "#ffffff",
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "02_Secondary": {
+            "color": "#2a2b2e",
+            "metalness": 0.6,
+            "roughness": 0.35
+          }
+        },
+        "shell": [
+          "HeadlightLens"
+        ],
+        "lights": {
+          "HeadlightLens": [
+            "head"
+          ],
+          "LampWhite@FL": [
+            "drl"
+          ],
+          "LampWhite@FR": [
+            "drl"
+          ],
+          "LampWhite@BL": [
+            "reverse"
+          ],
+          "LampWhite@BR": [
+            "reverse"
+          ],
+          "LampOrange@FL": [
+            "indicatorL"
+          ],
+          "LampOrange@FR": [
+            "indicatorR"
+          ],
+          "LampOrange@BL": [
+            "indicatorL"
+          ],
+          "LampOrange@BR": [
+            "indicatorR"
+          ],
+          "LampRed": [
+            "brake",
+            "tail"
+          ],
+          "LampRedLight": [
+            "brake",
+            "tail"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.65,
+                    0.22
+                  ],
+                  [
+                    0.65,
+                    0.92
+                  ],
+                  [
+                    0.28,
+                    1.19
+                  ],
+                  [
+                    -0.55,
+                    1.2
+                  ],
+                  [
+                    -0.65,
+                    1.1
+                  ],
+                  [
+                    -0.66,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  -0.98,
+                  -0.55
+                ],
+                "cut": "^(01_Primary|02_Secondary|Trim1|Trim2|Windows|Reflector|Mirror)$"
+              },
+              {
+                "side": [
+                  [
+                    0.65,
+                    0.22
+                  ],
+                  [
+                    0.65,
+                    0.92
+                  ],
+                  [
+                    0.28,
+                    1.19
+                  ],
+                  [
+                    -0.55,
+                    1.2
+                  ],
+                  [
+                    -0.65,
+                    1.1
+                  ],
+                  [
+                    -0.66,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  -0.98,
+                  -0.64
+                ],
+                "cut": "^(Interior|InteriorPlastic2?)$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.65,
+                    0.22
+                  ],
+                  [
+                    0.65,
+                    0.92
+                  ],
+                  [
+                    0.28,
+                    1.19
+                  ],
+                  [
+                    -0.55,
+                    1.2
+                  ],
+                  [
+                    -0.65,
+                    1.1
+                  ],
+                  [
+                    -0.66,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  0.55,
+                  0.98
+                ],
+                "cut": "^(01_Primary|02_Secondary|Trim1|Trim2|Windows|Reflector|Mirror)$"
+              },
+              {
+                "side": [
+                  [
+                    0.65,
+                    0.22
+                  ],
+                  [
+                    0.65,
+                    0.92
+                  ],
+                  [
+                    0.28,
+                    1.19
+                  ],
+                  [
+                    -0.55,
+                    1.2
+                  ],
+                  [
+                    -0.65,
+                    1.1
+                  ],
+                  [
+                    -0.66,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  0.64,
+                  0.98
+                ],
+                "cut": "^(Interior|InteriorPlastic2?)$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    0.92,
+                    -0.74
+                  ],
+                  [
+                    1.78,
+                    -0.74
+                  ],
+                  [
+                    1.78,
+                    -0.38
+                  ],
+                  [
+                    2.06,
+                    -0.38
+                  ],
+                  [
+                    2.06,
+                    0.38
+                  ],
+                  [
+                    1.78,
+                    0.38
+                  ],
+                  [
+                    1.78,
+                    0.74
+                  ],
+                  [
+                    0.92,
+                    0.74
+                  ]
+                ],
+                "y": [
+                  0.6,
+                  2
+                ],
+                "cut": "^(01_Primary|Trim1|Trim2)$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.64,
+                    -0.58
+                  ],
+                  [
+                    -2,
+                    -0.58
+                  ],
+                  [
+                    -2,
+                    0.58
+                  ],
+                  [
+                    -0.64,
+                    0.58
+                  ]
+                ],
+                "y": [
+                  0.8,
+                  2
+                ],
+                "cut": "^(01_Primary|02_Secondary|Trim1|Trim2|Windows)$"
+              }
+            ],
+            "hinge": "front"
+          }
+        }
+      },
+      "class": "Sports coupé",
+      "specs": {
+        "length": 4205,
+        "weight": 940,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "96 kW (130 PS)",
+        "engine": "1.6 L naturally aspirated inline-4 (4A-GEU)"
       }
     }
   ]
