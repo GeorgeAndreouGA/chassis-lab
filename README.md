@@ -36,10 +36,10 @@ has its own engine sound, horn and description.
 | Audi | R8 |
 | BMW | M4 CSL |
 | Bugatti | Chiron Sport |
-| Chevrolet | Corvette C8 Stingray |
-| Dodge | Viper SRT |
+| Chevrolet | Camaro ZL1 1LE, Corvette C8 Stingray |
+| Dodge | Challenger SRT Hellcat Widebody, Viper SRT |
 | Ferrari | F40, LaFerrari, SF90 Stradale, SF90 XX Stradale |
-| Ford | Mustang Shelby GT500 |
+| Ford | GT, Mustang Shelby GT500 |
 | Koenigsegg | One:1, Jesko |
 | Lamborghini | Centenario, Revuelto |
 | Mazda | RX-7 |

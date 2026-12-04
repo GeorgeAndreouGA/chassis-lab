@@ -9,6 +9,8 @@
  * the car's `bake` block in public/cars/manifest.json:
  *
  *  1. flatten: every mesh to the scene root with its transform baked in.
+ *     `mirror` rebuilds a part the source modelled open from its closed twin on the
+ *     other side; `pose` turns a part (a raised engine cover) shut about a pivot.
  *  2. drop: nodes (`dropNodes`) and materials (`dropMaterials`) matching these
  *     regexes: logos, badges, stickers, damage variants, studio floors. No trademarks ship.
  *  3. orient: rotate so the nose points +X and the roof +Y (car space, see

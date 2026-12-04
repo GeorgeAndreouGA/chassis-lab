@@ -11448,7 +11448,7 @@
                 "mat": "carpaint|carbonshiny"
               }
             ],
-            "hinge": "front",
+            "hinge": "rear",
             "bay": true
           },
           "trunk": {
@@ -11579,7 +11579,7 @@
         "sketchfabUid": "39158dfbad454759b117835972e47cde",
         "title": "2017 | Ford GT ’66 Heritage Edition",
         "url": "https://sketchfab.com/3d-models/2017-ford-gt-66-heritage-edition-39158dfbad454759b117835972e47cde",
-        "author": "sohyalebret",
+        "author": "kevin (ケビン)",
         "authorUrl": "https://sketchfab.com/sohyalebret",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
@@ -11822,6 +11822,472 @@
       "mobile": {
         "bytes": 3592144,
         "triangles": 414292,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "dodge-challenger-hellcat",
+      "name": "Dodge Challenger SRT Hellcat Widebody",
+      "source": {
+        "sketchfabUid": "47e0ba197ce44f62b0c9d8dcf733ebc0",
+        "title": "Dodge Challenger SRT Hellcat",
+        "url": "https://sketchfab.com/3d-models/dodge-challenger-srt-hellcat-47e0ba197ce44f62b0c9d8dcf733ebc0",
+        "author": "VTDAT23",
+        "authorUrl": "https://sketchfab.com/VTDAT23",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 5.027,
+        "centerX": 0.064,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "logo_wheel"
+        ],
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.1,
+                  1.05
+                ],
+                [
+                  1.15,
+                  0.8,
+                  2.05
+                ]
+              ],
+              "material": "^Material__2676$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.15,
+                  -0.1,
+                  1.05
+                ],
+                [
+                  -0.55,
+                  0.8,
+                  2.05
+                ]
+              ],
+              "material": "^Material__2676$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.1,
+                  -1.9
+                ],
+                [
+                  1.15,
+                  0.8,
+                  -0.9
+                ]
+              ],
+              "material": "^Material__2676$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.15,
+                  -0.1,
+                  -1.9
+                ],
+                [
+                  -0.55,
+                  0.8,
+                  -0.9
+                ]
+              ],
+              "material": "^Material__2676$"
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.1,
+                  1.05
+                ],
+                [
+                  1.15,
+                  0.8,
+                  2.05
+                ]
+              ],
+              "material": "EXT_TYRES|rims|Material__52767|Material__25776"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.15,
+                  -0.1,
+                  1.05
+                ],
+                [
+                  -0.55,
+                  0.8,
+                  2.05
+                ]
+              ],
+              "material": "EXT_TYRES|rims|Material__52767|Material__25776"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.1,
+                  -1.9
+                ],
+                [
+                  1.15,
+                  0.8,
+                  -0.9
+                ]
+              ],
+              "material": "EXT_TYRES|rims|Material__52767|Material__25776"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.15,
+                  -0.1,
+                  -1.9
+                ],
+                [
+                  -0.55,
+                  0.8,
+                  -0.9
+                ]
+              ],
+              "material": "EXT_TYRES|rims|Material__52767|Material__25776"
+            }
+          ],
+          "steeringWheel": [
+            "wheel_prt_"
+          ]
+        },
+        "retag": {
+          "headlens@L": [
+            {
+              "box": [
+                [
+                  0,
+                  0.5,
+                  2
+                ],
+                [
+                  1.1,
+                  0.8,
+                  2.6
+                ]
+              ],
+              "material": "^clearglass$"
+            }
+          ],
+          "headlens@R": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0.5,
+                  2
+                ],
+                [
+                  0,
+                  0.8,
+                  2.6
+                ]
+              ],
+              "material": "^clearglass$"
+            }
+          ],
+          "taillens@L": [
+            {
+              "box": [
+                [
+                  0,
+                  0.7,
+                  -2.6
+                ],
+                [
+                  1.1,
+                  0.95,
+                  -2.25
+                ]
+              ],
+              "material": "^clearglass$"
+            }
+          ],
+          "taillens@R": [
+            {
+              "box": [
+                [
+                  -1.1,
+                  0.7,
+                  -2.6
+                ],
+                [
+                  0,
+                  0.95,
+                  -2.25
+                ]
+              ],
+              "material": "^clearglass$"
+            }
+          ]
+        },
+        "split": {
+          "Material.001": "z",
+          "headlight": "z",
+          "tailight": "z"
+        },
+        "dropMaterials": [
+          "^Carboncolor$"
+        ]
+      },
+      "file": "cars/dodge-challenger-hellcat/car.glb",
+      "class": "Muscle car",
+      "specs": {
+        "length": 5027,
+        "weight": 2018,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "533 kW (725 PS)",
+        "engine": "6.2 L supercharged V8 (Hellcat HEMI)"
+      },
+      "runtime": {
+        "paintColor": "#8a1414",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "clearglass"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "engineProfile": "hellcat",
+        "lights": {
+          "headlens@L": [
+            "head",
+            "highBeam"
+          ],
+          "headlens@R": [
+            "head",
+            "highBeam"
+          ],
+          "Material.001@L": [
+            "drl"
+          ],
+          "Material.001@R": [
+            "drl"
+          ],
+          "headlight@L": [
+            "indicatorL"
+          ],
+          "headlight@R": [
+            "indicatorR"
+          ],
+          "tailight@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "tailight@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "taillens@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "taillens@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ]
+        },
+        "overrides": {
+          "taillens@L": {
+            "color": "#4a0006",
+            "opacity": 0.8,
+            "roughness": 0.15
+          },
+          "taillens@R": {
+            "color": "#4a0006",
+            "opacity": 0.8,
+            "roughness": 0.15
+          }
+        },
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.82,
+                    0.15
+                  ],
+                  [
+                    0.84,
+                    0.98
+                  ],
+                  [
+                    0.45,
+                    1.32
+                  ],
+                  [
+                    -0.66,
+                    1.32
+                  ],
+                  [
+                    -0.66,
+                    0.15
+                  ]
+                ],
+                "z": [
+                  -1.12,
+                  -0.68
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.82,
+                    0.15
+                  ],
+                  [
+                    0.84,
+                    0.98
+                  ],
+                  [
+                    0.45,
+                    1.32
+                  ],
+                  [
+                    -0.66,
+                    1.32
+                  ],
+                  [
+                    -0.66,
+                    0.15
+                  ]
+                ],
+                "z": [
+                  0.68,
+                  1.12
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    0.92,
+                    0.72,
+                    -0.82
+                  ],
+                  [
+                    2.3,
+                    1.05,
+                    0.82
+                  ]
+                ],
+                "not": "glass"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -2.48,
+                    0.85,
+                    -0.78
+                  ],
+                  [
+                    -1.6,
+                    1.2,
+                    0.78
+                  ]
+                ],
+                "not": "glass"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "fileLite": "cars/dodge-challenger-hellcat/car-lite.glb",
+      "baked": {
+        "bytes": 21605036,
+        "triangles": 2512618,
+        "sourceTriangles": 2525706,
+        "drawCalls": 61,
+        "liteTriangles": 465746,
+        "liteBytes": 5325076,
+        "materials": 41,
+        "textures": 15,
+        "size": [
+          5.027,
+          1.431,
+          2.173
+        ]
+      },
+      "fileMobile": "cars/dodge-challenger-hellcat/car-mobile.glb",
+      "mobile": {
+        "bytes": 6391396,
+        "triangles": 446637,
         "textureSize": 1024
       }
     }

@@ -1,0 +1,34 @@
+{
+  "id": "ford-gt",
+  "name": "Ford GT",
+  "maker": "Ford",
+  "country": "United States",
+  "years": "2017–2022",
+  "class": "Supercar",
+  "tagline": "A road-going Le Mans racer: carbon tub, twin-turbo V6 and teardrop flying buttresses, built in about 1,350 copies.",
+  "specs": {
+    "engine": "3.5 L twin-turbo V6 (EcoBoost)",
+    "power": "647 PS (476 kW) at 6,250 rpm (2017; 660 hp from 2020)",
+    "torque": "746 Nm (550 lb-ft) at 5,900 rpm",
+    "zeroTo100": "about 3.0 s",
+    "topSpeed": "348 km/h (216 mph)",
+    "weight": "about 1,385 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed Getrag dual-clutch",
+    "chassis": "Carbon-fibre tub with aluminium front and rear subframes",
+    "production": "about 1,350 cars"
+  },
+  "history": [
+    "Ford built the second-generation GT to return to Le Mans exactly fifty years after the GT40's 1966 win. The race car won its class at Le Mans in 2016, and the road car went on sale in 2017.",
+    "Multimatic in Canada built every car by hand. Buyers had to apply and were chosen by Ford, partly on how much they would drive and show the car."
+  ],
+  "highlights": [
+    "The body is shaped around the airflow: air enters at the nose, runs through the hollow 'flying buttresses' beside the cabin and cools the engine and intercoolers at the back.",
+    "Active rear wing and a hydraulic suspension that drops the car 50 mm in Track mode.",
+    "Inboard pushrod suspension with torsion bars, like a race car, so the springs sit inside the body instead of the wheel arches.",
+    "Fixed seats moulded into the tub: the pedals and steering wheel move to the driver instead."
+  ],
+  "facts": [
+    "To keep the turbos spooled off the throttle, an anti-lag system holds the throttle slightly open and cuts fuel, so the boost is still there when the driver gets back on the pedal."
+  ]
+}
