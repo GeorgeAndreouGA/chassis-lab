@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-testarossa",
+  "name": "Ferrari Testarossa",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "1984–1991",
+  "class": "Classic supercar",
+  "tagline": "The 1980s in a car: side strakes as wide as a door, a flat-12 and a body made for Miami nights.",
+  "specs": {
+    "engine": "4.9 L flat-12 (180° V12), 4 valves per cylinder",
+    "power": "390 PS (287 kW) at 6,300 rpm",
+    "torque": "490 Nm at 4,500 rpm",
+    "zeroTo100": "5.8 s",
+    "topSpeed": "290 km/h",
+    "weight": "1,506 kg",
+    "layout": "Longitudinal mid engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Tubular steel frame, aluminium body with steel roof and doors",
+    "production": "about 7,177 cars"
+  },
+  "history": [
+    "The Testarossa replaced the 512 BBi in 1984. Pininfarina moved the radiators from the nose to the sides of the engine, which freed the boot and the cabin from heat, and the famous strakes were added to guide air into them.",
+    "Its name means 'red head', after the red cam covers, a tribute to the 1950s 250 Testa Rossa racers. A starring role in the TV series Miami Vice made it the poster car of its decade."
+  ],
+  "highlights": [
+    "Flat-12 engine is really a 180° V12: opposite pistons share a crankpin, so it is short and low with even firing.",
+    "Gearbox under the engine, which keeps the car short but raises the centre of gravity.",
+    "Side radiators fed by the strakes, a solution that also made the car very wide (almost 2 metres)."
+  ],
+  "facts": [
+    "Early cars had a single high-mounted mirror on the driver's side, nicknamed the 'flying mirror'."
+  ]
+}

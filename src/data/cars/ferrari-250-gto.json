@@ -1,0 +1,34 @@
+{
+  "id": "ferrari-250-gto",
+  "name": "Ferrari 250 GTO",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "1962–1964",
+  "class": "Classic GT racing car",
+  "tagline": "A race car you could drive on the road, and today the most valuable car in the world.",
+  "specs": {
+    "engine": "3.0 L Colombo V12 (Tipo 168/62), six Weber carburettors, dry sump",
+    "power": "300 PS (221 kW) at 7,400 rpm",
+    "torque": "294 Nm at 5,500 rpm",
+    "zeroTo100": "about 6 s",
+    "topSpeed": "about 280 km/h",
+    "weight": "880 kg (dry)",
+    "layout": "Front-mid engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Tubular steel frame, hand-beaten aluminium body",
+    "production": "36 cars (plus 3 later bodies)"
+  },
+  "history": [
+    "GTO stands for Gran Turismo Omologato: Ferrari had to show it was a production GT car to race it in the GT championship. It built only 36, but convinced the officials that it was an update of the 250 GT SWB.",
+    "Giotto Bizzarrini and then Mauro Forghieri shaped the body in the wind tunnel and by testing on the track. The GTO won the over-3-litre GT class of the World Sportscar Championship in 1962, 1963 and 1964."
+  ],
+  "highlights": [
+    "The V12 sits behind the front axle line (front-mid) and the dry-sump lubrication lets it sit low.",
+    "Three D-shaped vents in the nose can be opened or closed to feed the radiator.",
+    "Tail with a small integrated spoiler, one of the first on a road car, to stop the rear lifting at speed."
+  ],
+  "facts": [
+    "Ferrari approved every buyer personally.",
+    "One sold for about 48 million US dollars at auction in 2018, and others have changed hands privately for more."
+  ]
+}
