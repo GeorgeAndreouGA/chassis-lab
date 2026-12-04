@@ -1,0 +1,33 @@
+{
+  "id": "lamborghini-aventador-svj",
+  "name": "Lamborghini Aventador SVJ Roadster",
+  "maker": "Lamborghini",
+  "country": "Italy",
+  "years": "2019–2022",
+  "class": "Hypercar",
+  "tagline": "The most extreme Aventador: 770 CV from the last naturally aspirated V12 of its line, and active aerodynamics that steer air from one side of the wing to the other.",
+  "specs": {
+    "engine": "6.5 L V12 (L539), naturally aspirated",
+    "power": "770 CV (566 kW) at 8,500 rpm",
+    "torque": "720 Nm at 6,750 rpm",
+    "zeroTo100": "2.9 s",
+    "topSpeed": "over 350 km/h",
+    "weight": "about 1,575 kg (dry)",
+    "layout": "Mid engine, all-wheel drive",
+    "transmission": "7-speed ISR automated single-clutch",
+    "chassis": "Carbon-fibre monocoque",
+    "production": "800 roadsters"
+  },
+  "history": [
+    "SVJ stands for Super Veloce Jota, after the racing Miura Jota of 1970. The coupé set a Nürburgring lap record for production cars in 2018 at 6:44.97.",
+    "The roadster followed in 2019 with a removable carbon roof that stows in the front luggage space."
+  ],
+  "highlights": [
+    "ALA 2.0 active aero: flaps open and close channels in the wing and nose within half a second, and can load one side of the car more than the other in a corner.",
+    "Titanium valves and a lighter exhaust let the V12 rev higher than in any earlier Aventador.",
+    "Rear-wheel steering makes the long car turn in like a shorter one."
+  ],
+  "facts": [
+    "The doors open upward, scissor style, as on every V12 Lamborghini since the Countach."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "bugatti-veyron",
+  "name": "Bugatti Veyron 16.4",
+  "maker": "Bugatti",
+  "country": "France",
+  "years": "2005–2011",
+  "class": "Hypercar",
+  "tagline": "The car that started the 1,000 PS era: a quad-turbo W16, all-wheel drive and a top speed of 407 km/h, built by Volkswagen to prove it could be done.",
+  "specs": {
+    "engine": "8.0 L quad-turbo W16",
+    "power": "1,001 PS (736 kW) at 6,000 rpm",
+    "torque": "1,250 Nm from 2,200 to 5,500 rpm",
+    "zeroTo100": "2.5 s",
+    "topSpeed": "407 km/h",
+    "weight": "about 1,888 kg",
+    "layout": "Mid engine, all-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Carbon-fibre monocoque with aluminium subframes",
+    "production": "252 coupés"
+  },
+  "history": [
+    "Ferdinand Piëch set the target in 1999: more than 1,000 PS, more than 400 km/h, and comfortable enough to drive to the opera. Building it took six years and several prototypes.",
+    "In 2005 the Veyron reached 408.47 km/h at Ehra-Lessien and became the fastest production car of its time. The Super Sport (2010) later raised that to 431 km/h."
+  ],
+  "highlights": [
+    "The W16 is two narrow-angle V8s joined on one crankshaft, fed by four turbochargers.",
+    "Ten radiators cool the engine, gearbox, intercoolers and oil.",
+    "At top speed a special key lowers the car and trims the rear wing; the wing also stands up as an air brake."
+  ],
+  "facts": [
+    "At full speed the Veyron would empty its 100-litre tank in about 12 minutes.",
+    "Each set of its special Michelin tyres cost more than a small car."
+  ]
+}

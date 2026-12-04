@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-enzo",
+  "name": "Ferrari Enzo",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2002–2004",
+  "class": "Hypercar",
+  "tagline": "Ferrari's Formula 1 era on the road: a 660 PS V12, a carbon tub, F1 paddle shifting and doors that swing up and forward.",
+  "specs": {
+    "engine": "6.0 L V12 (F140B), naturally aspirated",
+    "power": "660 PS (485 kW) at 7,800 rpm",
+    "torque": "657 Nm at 5,500 rpm",
+    "zeroTo100": "3.65 s",
+    "topSpeed": "350 km/h",
+    "weight": "about 1,365 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "6-speed automated manual (F1)",
+    "chassis": "Carbon-fibre and aluminium honeycomb monocoque",
+    "production": "400 cars"
+  },
+  "history": [
+    "Named after the company's founder, the Enzo was designed by Ken Okuyama at Pininfarina while Michael Schumacher was winning world titles for Ferrari, and it borrowed heavily from the F1 team.",
+    "Its F140 V12 went on to power the 599, the F12 and, with a hybrid system, the LaFerrari. The Enzo also gave birth to the FXX track car programme."
+  ],
+  "highlights": [
+    "The steering wheel carries F1-style shift lights and buttons for launch, reverse and the suspension.",
+    "Carbon-ceramic brakes were a first for a Ferrari road car.",
+    "There is no big rear wing: the flat underbody and diffuser make most of the downforce."
+  ],
+  "facts": [
+    "The 400th car was built for Pope John Paul II and auctioned for charity."
+  ]
+}

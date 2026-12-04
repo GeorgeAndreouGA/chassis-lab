@@ -1,0 +1,11 @@
+Model Information:
+* title:	Lamborghini Aventador SVJ Roadster
+* source:	https://sketchfab.com/3d-models/lamborghini-aventador-svj-roadster-2b841cb8212c4cfea2a05a05bda35873
+* author:	VTDAT23 (https://sketchfab.com/VTDAT23)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Lamborghini Aventador SVJ Roadster" (https://sketchfab.com/3d-models/lamborghini-aventador-svj-roadster-2b841cb8212c4cfea2a05a05bda35873) by VTDAT23 (https://sketchfab.com/VTDAT23) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

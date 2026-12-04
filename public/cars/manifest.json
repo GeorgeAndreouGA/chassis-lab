@@ -11191,6 +11191,1541 @@
           }
         }
       }
+    },
+    {
+      "id": "bugatti-veyron",
+      "name": "Bugatti Veyron 16.4",
+      "source": {
+        "sketchfabUid": "019ef88c8c6f4ed2935082d53f12acf6",
+        "title": "Bugatti Veyron 16.4",
+        "url": "https://sketchfab.com/3d-models/bugatti-veyron-164-019ef88c8c6f4ed2935082d53f12acf6",
+        "author": "Mona x Supercars",
+        "authorUrl": "https://sketchfab.com/Car2022",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.462,
+        "centerX": -0.065,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "badgeF_",
+          "badgeR_",
+          "_badge__"
+        ],
+        "dropMaterials": [
+          "^badge$",
+          "^badge_cp$"
+        ],
+        "retag": {
+          "headL": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^lights_chrome$",
+              "node": "headlightL_head_light"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^lights_chrome$",
+              "node": "headlightR_head_light"
+            }
+          ],
+          "indFL": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "amber",
+              "node": "headlightL_lights_amber|glassLHL_detail_glass_amber"
+            }
+          ],
+          "indFR": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "amber",
+              "node": "headlightR_lights_amber|glassRHL_detail_glass_amber"
+            }
+          ],
+          "tailL": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^(lights_chrome|detail_glass_red)$",
+              "node": "taillightL_(tail_light|detail_glass_red)|glassLTL_detail_glass_red"
+            }
+          ],
+          "tailR": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^(lights_chrome|detail_glass_red)$",
+              "node": "taillightR_(tail_light|detail_glass_red)|glassRTL_detail_glass_red"
+            }
+          ],
+          "revL": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^lights_chrome$",
+              "node": "taillightL_reverse_light"
+            }
+          ],
+          "revR": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^lights_chrome$",
+              "node": "taillightR_reverse_light"
+            }
+          ],
+          "brakeC": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^detail_glass_red$",
+              "node": "body_detail_glass_red"
+            }
+          ]
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.5800000000000001,
+                  -0.05,
+                  0.8400000000000001
+                ],
+                [
+                  1.23,
+                  0.8,
+                  1.74
+                ]
+              ],
+              "material": "^(Bugatti_VeyronSuperSport_2012_Wheel1A_3D_3DWheel1A_Material|outer_rim|wheel_black|inner_rim|rim_bump_metal)$"
+            },
+            "rotorlf_"
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.23,
+                  -0.05,
+                  0.8400000000000001
+                ],
+                [
+                  -0.5800000000000001,
+                  0.8,
+                  1.74
+                ]
+              ],
+              "material": "^(Bugatti_VeyronSuperSport_2012_Wheel1A_3D_3DWheel1A_Material|outer_rim|wheel_black|inner_rim|rim_bump_metal)$"
+            },
+            "rotorrf_"
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.5800000000000001,
+                  -0.05,
+                  -1.8699999999999999
+                ],
+                [
+                  1.23,
+                  0.8,
+                  -0.97
+                ]
+              ],
+              "material": "^(Bugatti_VeyronSuperSport_2012_Wheel1A_3D_3DWheel1A_Material|outer_rim|wheel_black|inner_rim|rim_bump_metal)$"
+            },
+            "rotorlr_"
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.23,
+                  -0.05,
+                  -1.8699999999999999
+                ],
+                [
+                  -0.5800000000000001,
+                  0.8,
+                  -0.97
+                ]
+              ],
+              "material": "^(Bugatti_VeyronSuperSport_2012_Wheel1A_3D_3DWheel1A_Material|outer_rim|wheel_black|inner_rim|rim_bump_metal)$"
+            },
+            "rotorrr_"
+          ],
+          "brakeFL": [
+            "caliperlf_"
+          ],
+          "brakeFR": [
+            "caliperrf_"
+          ],
+          "brakeRL": [
+            "caliperlr_"
+          ],
+          "brakeRR": [
+            "caliperrr_"
+          ],
+          "doorL": [
+            "_doorLF_",
+            "_doorcardLF_",
+            "_glassLF_",
+            "_mirrorL_"
+          ],
+          "doorR": [
+            "_doorRF_",
+            "_doorcardRF_",
+            "_glassRF_",
+            "_mirrorR_"
+          ],
+          "hood": [
+            "hooda_(tiling|metal|frame|body)"
+          ],
+          "steeringWheel": [
+            "steering_wheel_"
+          ],
+          "trunk": [
+            "winga_(body|body_2|metal|lower_plastic)__"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#1d3f8f",
+        "engineProfile": "veyron",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "GLASS"
+          ]
+        },
+        "lights": {
+          "headL": [
+            "head"
+          ],
+          "headR": [
+            "head"
+          ],
+          "indFL": [
+            "indicatorL"
+          ],
+          "indFR": [
+            "indicatorR"
+          ],
+          "tailL": [
+            "brake",
+            "indicatorL",
+            "tail"
+          ],
+          "tailR": [
+            "brake",
+            "indicatorR",
+            "tail"
+          ],
+          "revL": [
+            "reverse"
+          ],
+          "revR": [
+            "reverse"
+          ],
+          "brakeC": [
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "pivots": {
+          "doorL": {
+            "group": "doorL",
+            "hinge": "front"
+          },
+          "doorR": {
+            "group": "doorR",
+            "hinge": "front"
+          },
+          "hood": {
+            "group": "hood",
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "group": "trunk",
+            "hinge": "front",
+            "angle": 24
+          }
+        },
+        "overrides": {
+          "body": {
+            "map": null
+          }
+        },
+        "driverEye": [
+          -0.08,
+          1.05,
+          -0.39
+        ]
+      },
+      "class": "Hypercar",
+      "specs": {
+        "length": 4462,
+        "weight": 1888,
+        "layout": "Mid engine, all-wheel drive",
+        "power": "736 kW (1001 PS)",
+        "engine": "8.0 L quad-turbocharged W16"
+      },
+      "file": "cars/bugatti-veyron/car.glb",
+      "fileLite": "cars/bugatti-veyron/car-lite.glb",
+      "baked": {
+        "bytes": 8077360,
+        "triangles": 786145,
+        "sourceTriangles": 790172,
+        "drawCalls": 110,
+        "liteTriangles": 427683,
+        "liteBytes": 4340244,
+        "materials": 49,
+        "textures": 18,
+        "size": [
+          4.462,
+          1.238,
+          2.009
+        ]
+      },
+      "fileMobile": "cars/bugatti-veyron/car-mobile.glb",
+      "mobile": {
+        "bytes": 5312368,
+        "triangles": 408091,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "ferrari-enzo",
+      "name": "Ferrari Enzo",
+      "source": {
+        "sketchfabUid": "4249ddc8e4834a09b787d31e3d0d070c",
+        "title": "2002 Ferrari Enzo",
+        "url": "https://sketchfab.com/3d-models/2002-ferrari-enzo-4249ddc8e4834a09b787d31e3d0d070c",
+        "author": "Maroi Mister Let Me Think Official 3D Studio",
+        "authorUrl": "https://sketchfab.com/homicivan53",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.702,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "BadgeA",
+          "ManufacturerPlate"
+        ],
+        "split": {
+          "Ferrari_Enzo_2002LightEmissiveA_Material": "xz",
+          "Ferrari_Enzo_2002LightA_Material": "xz"
+        },
+        "groups": {
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.001,
+                  0.0095
+                ],
+                [
+                  0.011,
+                  0.008,
+                  0.0172
+                ]
+              ],
+              "material": "Calliper"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -0.011,
+                  -0.001,
+                  0.0095
+                ],
+                [
+                  -0.006,
+                  0.008,
+                  0.0172
+                ]
+              ],
+              "material": "Calliper"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.001,
+                  -0.0172
+                ],
+                [
+                  0.011,
+                  0.008,
+                  -0.0092
+                ]
+              ],
+              "material": "Calliper"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -0.011,
+                  -0.001,
+                  -0.0172
+                ],
+                [
+                  -0.006,
+                  0.008,
+                  -0.0092
+                ]
+              ],
+              "material": "Calliper"
+            }
+          ],
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.001,
+                  0.0095
+                ],
+                [
+                  0.011,
+                  0.008,
+                  0.0172
+                ]
+              ],
+              "material": "Wheel1A"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.011,
+                  -0.001,
+                  0.0095
+                ],
+                [
+                  -0.006,
+                  0.008,
+                  0.0172
+                ]
+              ],
+              "material": "Wheel1A"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.006,
+                  -0.001,
+                  -0.0172
+                ],
+                [
+                  0.011,
+                  0.008,
+                  -0.0092
+                ]
+              ],
+              "material": "Wheel1A"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.011,
+                  -0.001,
+                  -0.0172
+                ],
+                [
+                  -0.006,
+                  0.008,
+                  -0.0092
+                ]
+              ],
+              "material": "Wheel1A"
+            }
+          ]
+        }
+      },
+      "file": "cars/ferrari-enzo/car.glb",
+      "baked": {
+        "bytes": 3987812,
+        "triangles": 248376,
+        "sourceTriangles": 249956,
+        "drawCalls": 36,
+        "materials": 30,
+        "textures": 27,
+        "size": [
+          4.702,
+          1.142,
+          2.237
+        ]
+      },
+      "fileMobile": "cars/ferrari-enzo/car-mobile.glb",
+      "mobile": {
+        "bytes": 3969836,
+        "triangles": 248376,
+        "textureSize": 1024
+      },
+      "runtime": {
+        "paintColor": "#c8102e",
+        "engineProfile": "enzo",
+        "materials": {
+          "paint": [
+            "Ferrari_Enzo_2002Paint_Material"
+          ],
+          "glass": [
+            "Ferrari_Enzo_2002Window_Material"
+          ]
+        },
+        "lights": {
+          "Ferrari_Enzo_2002LightA_Material@FL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "Ferrari_Enzo_2002LightA_Material@FR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "Ferrari_Enzo_2002LightA_Material@BL": [
+            "brake",
+            "indicatorL",
+            "tail"
+          ],
+          "Ferrari_Enzo_2002LightA_Material@BR": [
+            "brake",
+            "indicatorR",
+            "tail"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -0.52,
+                    0.1,
+                    -1.13
+                  ],
+                  [
+                    0.67,
+                    1.16,
+                    -0.13
+                  ]
+                ],
+                "mat": "^Ferrari_Enzo_2002(Paint|Window|Coloured|Base|Carbon2)_Material$"
+              },
+              {
+                "box": [
+                  [
+                    -0.52,
+                    0.1,
+                    -1.13
+                  ],
+                  [
+                    0.67,
+                    1.16,
+                    -0.62
+                  ]
+                ],
+                "mat": "^Ferrari_Enzo_2002Interior"
+              }
+            ],
+            "hinge": "front",
+            "style": "butterfly"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -0.52,
+                    0.1,
+                    0.13
+                  ],
+                  [
+                    0.67,
+                    1.16,
+                    1.13
+                  ]
+                ],
+                "mat": "^Ferrari_Enzo_2002(Paint|Window|Coloured|Base|Carbon2)_Material$"
+              },
+              {
+                "box": [
+                  [
+                    -0.52,
+                    0.1,
+                    0.62
+                  ],
+                  [
+                    0.67,
+                    1.16,
+                    1.13
+                  ]
+                ],
+                "mat": "^Ferrari_Enzo_2002Interior"
+              }
+            ],
+            "hinge": "front",
+            "style": "butterfly"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    0.86,
+                    0.38,
+                    -0.64
+                  ],
+                  [
+                    2.19,
+                    0.77,
+                    0.64
+                  ]
+                ],
+                "mat": "^Ferrari_Enzo_2002Paint_Material$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -1.63,
+                    0.83,
+                    -0.41
+                  ],
+                  [
+                    -0.54,
+                    1.12,
+                    0.41
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front",
+            "bay": false
+          }
+        },
+        "driverEye": [
+          -0.25,
+          0.98,
+          -0.36
+        ]
+      },
+      "class": "Hypercar",
+      "specs": {
+        "length": 4702,
+        "weight": 1365,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "485 kW (660 PS)",
+        "engine": "6.0 L V12 (F140), naturally aspirated"
+      }
+    },
+    {
+      "id": "porsche-918-spyder",
+      "name": "Porsche 918 Spyder",
+      "source": {
+        "sketchfabUid": "540354482d4d4a66ab4d9465100d3058",
+        "title": "Porsche 918 Spyder",
+        "url": "https://sketchfab.com/3d-models/porsche-918-spyder-540354482d4d4a66ab4d9465100d3058",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.643,
+        "centerX": -13.5,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "split": {
+          "front_lights_case": "z",
+          "redglass.233": "z",
+          "clearglass.234": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  52,
+                  -2,
+                  80
+                ],
+                [
+                  101,
+                  74,
+                  158
+                ]
+              ],
+              "material": "^(tire\\.233|wire_134186116|wire_095249178|brakedisk\\.182|chrome\\.234)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -101,
+                  -2,
+                  80
+                ],
+                [
+                  -52,
+                  74,
+                  158
+                ]
+              ],
+              "material": "^(tire\\.233|wire_134186116|wire_095249178|brakedisk\\.182|chrome\\.234)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  52,
+                  -2,
+                  -185
+                ],
+                [
+                  101,
+                  74,
+                  -107
+                ]
+              ],
+              "material": "^(tire\\.233|wire_134186116|wire_095249178|brakedisk\\.182|chrome\\.234)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -101,
+                  -2,
+                  -185
+                ],
+                [
+                  -52,
+                  74,
+                  -107
+                ]
+              ],
+              "material": "^(tire\\.233|wire_134186116|wire_095249178|brakedisk\\.182|chrome\\.234)$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#7d8a8f",
+        "engineProfile": "p918",
+        "materials": {
+          "paint": [
+            "carpaint.234"
+          ],
+          "glass": [
+            "greenglass.051"
+          ]
+        },
+        "overrides": {
+          "chrome.234": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true,
+            "color": "#cfd2d6",
+            "metalness": 1,
+            "roughness": 0.12
+          },
+          "interior.219": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          },
+          "black.234": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          },
+          "front_lights_case": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          },
+          "wire_134186116": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true,
+            "color": "#b9bdc2",
+            "metalness": 1,
+            "roughness": 0.22
+          },
+          "brakedisk.182": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true,
+            "color": "#6c6e70",
+            "metalness": 0.9,
+            "roughness": 0.4
+          },
+          "tire.233": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          },
+          "wire_095249178": {
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true,
+            "color": "#303236",
+            "metalness": 0.7,
+            "roughness": 0.35
+          }
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -0.46,
+                    0.27,
+                    -1.01
+                  ],
+                  [
+                    0.83,
+                    0.86,
+                    -0.62
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -0.46,
+                    0.27,
+                    0.62
+                  ],
+                  [
+                    0.83,
+                    0.86,
+                    1.01
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.05,
+                    -0.5
+                  ],
+                  [
+                    1.6,
+                    -0.6
+                  ],
+                  [
+                    2.1,
+                    -0.45
+                  ],
+                  [
+                    2.2,
+                    -0.2
+                  ],
+                  [
+                    2.2,
+                    0.2
+                  ],
+                  [
+                    2.1,
+                    0.45
+                  ],
+                  [
+                    1.6,
+                    0.6
+                  ],
+                  [
+                    1.05,
+                    0.5
+                  ]
+                ],
+                "y": [
+                  0.55,
+                  1.2
+                ],
+                "cut": "^carpaint"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.9,
+                    -0.5
+                  ],
+                  [
+                    -1.95,
+                    -0.45
+                  ],
+                  [
+                    -1.95,
+                    0.45
+                  ],
+                  [
+                    -0.9,
+                    0.5
+                  ]
+                ],
+                "y": [
+                  0.74,
+                  1.3
+                ],
+                "cut": "^(carpaint|black)"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        },
+        "lights": {
+          "clearglass.234@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "clearglass.234@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "redglass.233@L": [
+            "brake",
+            "indicatorL",
+            "tail"
+          ],
+          "redglass.233@R": [
+            "brake",
+            "indicatorR",
+            "tail"
+          ]
+        },
+        "driverEye": [
+          0.02,
+          1.0,
+          -0.36
+        ]
+      },
+      "file": "cars/porsche-918-spyder/car.glb",
+      "fileLite": "cars/porsche-918-spyder/car-lite.glb",
+      "class": "Hypercar",
+      "specs": {
+        "length": 4643,
+        "weight": 1674,
+        "layout": "Mid engine, all-wheel drive (plug-in hybrid)",
+        "power": "652 kW (887 PS) combined",
+        "engine": "4.6 L V8 + two electric motors"
+      },
+      "baked": {
+        "bytes": 10785264,
+        "triangles": 1452509,
+        "sourceTriangles": 1452509,
+        "drawCalls": 31,
+        "liteTriangles": 456185,
+        "liteBytes": 2748232,
+        "materials": 15,
+        "textures": 0,
+        "size": [
+          4.643,
+          1.157,
+          1.995
+        ]
+      },
+      "fileMobile": "cars/porsche-918-spyder/car-mobile.glb",
+      "mobile": {
+        "bytes": 5269656,
+        "triangles": 524488,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "lamborghini-aventador-svj",
+      "name": "Lamborghini Aventador SVJ Roadster",
+      "source": {
+        "sketchfabUid": "2b841cb8212c4cfea2a05a05bda35873",
+        "title": "Lamborghini Aventador SVJ Roadster",
+        "url": "https://sketchfab.com/3d-models/lamborghini-aventador-svj-roadster-2b841cb8212c4cfea2a05a05bda35873",
+        "author": "VTDAT23",
+        "authorUrl": "https://sketchfab.com/VTDAT23",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.943,
+        "centerX": -0.235,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropNodes": [
+          "gopro",
+          "/go_"
+        ],
+        "retag": {
+          "headL": [
+            {
+              "box": [
+                [
+                  0,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^SVJLOGO_10$",
+              "node": "lights_headlights"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  0,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^SVJLOGO_10$",
+              "node": "lights_headlights"
+            }
+          ],
+          "indFL": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^SVJLOGO_10$",
+              "node": "lights_turn_front_left|lights_side_front_left"
+            }
+          ],
+          "indFR": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^SVJLOGO_10$",
+              "node": "lights_turn_front_right|lights_side_front_right"
+            }
+          ],
+          "indRL": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^SVJLOGO_10$",
+              "node": "lights_turn_rear_left|lights_side_rear_left"
+            }
+          ],
+          "indRR": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^SVJLOGO_10$",
+              "node": "lights_side_rear_right"
+            }
+          ],
+          "brakeC": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^(SVJLOGO_64|SVJLOGO_10)$",
+              "node": "LIGHT_BRAKE_CENTER|lights_brakelight"
+            }
+          ],
+          "rev": [
+            {
+              "box": [
+                [
+                  -5,
+                  -5,
+                  -5
+                ],
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "material": "^SVJLOGO_43$",
+              "node": "LIGHT_REVERSE"
+            }
+          ]
+        },
+        "groups": {
+          "brakeFL": [
+            "/hub_lf_"
+          ],
+          "brakeFR": [
+            "/hub_rf_"
+          ],
+          "brakeRL": [
+            "/hub_lr_"
+          ],
+          "brakeRR": [
+            "/hub_rr_"
+          ],
+          "wheelFL": [
+            "/LFNEW_",
+            "/RIM_LR\\.004_",
+            "/wheels_lf"
+          ],
+          "wheelFR": [
+            "/RFNEW_",
+            "/RIM_LR\\.003_",
+            "/wheels_rf"
+          ],
+          "wheelRL": [
+            "/LRNEW_",
+            "/RIM_LR\\.001_",
+            "/RIM_LR_894",
+            "/wheels_lr"
+          ],
+          "wheelRR": [
+            "/RRNEW_",
+            "/RIM_LR\\.002_",
+            "/wheels_rr"
+          ],
+          "steeringWheel": [
+            "/steering_ok"
+          ]
+        }
+      },
+      "runtime": {
+        "paintColor": "#e8a317",
+        "engineProfile": "svj",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "GLASS2"
+          ]
+        },
+        "lights": {
+          "headL": [
+            "head"
+          ],
+          "headR": [
+            "head"
+          ],
+          "Lights.002": [
+            "drl"
+          ],
+          "indFL": [
+            "indicatorL"
+          ],
+          "indFR": [
+            "indicatorR"
+          ],
+          "indRL": [
+            "indicatorL"
+          ],
+          "indRR": [
+            "indicatorR"
+          ],
+          "Lights.002_0": [
+            "brake",
+            "tail"
+          ],
+          "brakeC": [
+            "brake"
+          ],
+          "rev": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -0.36,
+                    0.17,
+                    -1.0
+                  ],
+                  [
+                    1.0,
+                    1.0,
+                    -0.6
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -0.36,
+                    0.17,
+                    0.6
+                  ],
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.45,
+                    -0.66
+                  ],
+                  [
+                    2.15,
+                    -0.5
+                  ],
+                  [
+                    2.35,
+                    -0.15
+                  ],
+                  [
+                    2.35,
+                    0.15
+                  ],
+                  [
+                    2.15,
+                    0.5
+                  ],
+                  [
+                    1.45,
+                    0.66
+                  ]
+                ],
+                "y": [
+                  0.55,
+                  1.0
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    -1.95,
+                    0.8,
+                    -0.75
+                  ],
+                  [
+                    -0.47,
+                    1.07,
+                    0.75
+                  ]
+                ]
+              }
+            ],
+            "hinge": "front",
+            "bay": false
+          }
+        }
+      },
+      "file": "cars/lamborghini-aventador-svj/car.glb",
+      "fileLite": "cars/lamborghini-aventador-svj/car-lite.glb",
+      "class": "Hypercar",
+      "specs": {
+        "length": 4943,
+        "weight": 1575,
+        "layout": "Mid engine, all-wheel drive",
+        "power": "566 kW (770 PS)",
+        "engine": "6.5 L V12 (L539), naturally aspirated"
+      },
+      "baked": {
+        "bytes": 12629132,
+        "triangles": 1187127,
+        "sourceTriangles": 1274607,
+        "drawCalls": 136,
+        "liteTriangles": 468785,
+        "liteBytes": 7210708,
+        "materials": 100,
+        "textures": 106,
+        "size": [
+          4.943,
+          1.08,
+          2.275
+        ]
+      },
+      "fileMobile": "cars/lamborghini-aventador-svj/car-mobile.glb",
+      "mobile": {
+        "bytes": 6710748,
+        "triangles": 406540,
+        "textureSize": 1024
+      }
     }
   ]
 }

@@ -35,18 +35,18 @@ has its own engine sound, horn and description.
 | Aston Martin | V8 Vantage S, V12 Vantage |
 | Audi | R8 |
 | BMW | M4 CSL |
-| Bugatti | Chiron Sport |
+| Bugatti | Veyron 16.4, Chiron Sport |
 | Chevrolet | Corvette C8 Stingray |
 | Dodge | Viper SRT |
-| Ferrari | F40, LaFerrari, SF90 Stradale, SF90 XX Stradale |
+| Ferrari | F40, Enzo, LaFerrari, SF90 Stradale, SF90 XX Stradale |
 | Ford | Mustang Shelby GT500 |
 | Koenigsegg | One:1, Jesko |
-| Lamborghini | Centenario, Revuelto |
+| Lamborghini | Aventador SVJ Roadster, Centenario, Revuelto |
 | Mazda | RX-7 |
 | McLaren | 720S Spider, P1, Senna |
 | Nissan | GT-R Nismo (R35) |
 | Pagani | Zonda C12, Huayra Roadster |
-| Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT |
+| Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT, 918 Spyder |
 | Rimac | Nevera (electric) |
 | Toyota | Supra Mk4, GR Supra |
 
