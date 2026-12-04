@@ -201,6 +201,12 @@ export function createAudio(app) {
 
   return {
     model,
+    /** Page is being left (core/unload.js): stop every sound and free the audio thread. */
+    dispose() {
+      if (!audio) return;
+      audio.ac.close().catch(() => {});
+      audio = null;
+    },
     controls: {
       throttle: (on) => (keys.throttle = on),
       brake: setBrake,

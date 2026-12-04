@@ -19,6 +19,7 @@ import { loadManifest } from './car/model.js';
 import { createRenderModes } from './core/renderModes.js';
 import { createAudio } from './audio/index.js';
 import { createMobileUI } from './ui/mobile.js';
+import { freeOnLeave } from './core/unload.js';
 
 const canvas = document.getElementById('viewport');
 const renderer = createRenderer(canvas);
@@ -49,6 +50,7 @@ const modes = createRenderModes(app);
 const audio = createAudio(app);
 const mobile = createMobileUI(app, { audio, setView, carModel: car.model });
 inspector = createPartInspector({ ...app, rig, car });
+freeOnLeave({ renderer, scene, audio }); // one car in memory, even with the back/forward cache
 bus.on('inspect:change', resize);
 
 // ---------- quality tier → renderer ----------
