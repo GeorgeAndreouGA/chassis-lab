@@ -133,6 +133,17 @@ for (const node of [...path.keys()]) {
 }
 console.log(`dropped ${dropped} nodes/primitives`);
 
+// `opaque`: [material regexes] made fully opaque. Some exports mark every material
+// as alpha-blended at 25 % (a whole car seen as a ghost); glass keeps its own entry.
+const opaqueMat = re(cfg.opaque);
+if (opaqueMat) {
+  for (const m of doc.getRoot().listMaterials()) {
+    if (!opaqueMat.test(m.getName())) continue;
+    const c = m.getBaseColorFactor();
+    m.setAlphaMode('OPAQUE').setBaseColorFactor([c[0], c[1], c[2], 1]);
+  }
+}
+
 // ---- 3. orient + scale + place: car space, nose +X, roof +Y, tyres on y = 0 ----
 const rot = new Float32Array(16);
 {

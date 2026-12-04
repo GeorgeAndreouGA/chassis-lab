@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mitsubishi Lancer Evolution IX MR GSR '06
+* source:	https://sketchfab.com/3d-models/mitsubishi-lancer-evolution-ix-mr-gsr-06-cac5584656b54560bf111d0a792a2458
+* author:	Asadawut.Kaewma (https://sketchfab.com/Asadawut.Kaewma)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mitsubishi Lancer Evolution IX MR GSR '06" (https://sketchfab.com/3d-models/mitsubishi-lancer-evolution-ix-mr-gsr-06-cac5584656b54560bf111d0a792a2458) by Asadawut.Kaewma (https://sketchfab.com/Asadawut.Kaewma) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
