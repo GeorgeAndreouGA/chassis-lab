@@ -4,9 +4,9 @@ A real-time 3D sports-car explorer for **engineering and education**. It runs in
 the browser and is tuned to look as good as the **Raspberry Pi 5 (8 GB)** GPU
 allows, on phones and tablets as well as on the Pi and desktops.
 
-Pick one of **29 sports cars**, walk around it in a luxury garage, sit in the
-driver's seat, open the doors and lids, start the engine and hear it rev, sound the
-horn, then pull the car apart in an exploded view and tap any part to study it on
+Pick one of **65 sports cars**, from a 1954 300 SL Gullwing to the Valkyrie AMR
+Pro, walk around it in a luxury garage, sit in the driver's seat, open the doors
+and lids, start the engine and hear it rev, sound the horn, then pull the car apart in an exploded view and tap any part to study it on
 its own in a 360° view. You can change the paint, wheels and interior, and switch
 every light on.
 
@@ -15,20 +15,29 @@ every light on.
 > verified (see [Licences](#licences)). Do not publish the site, the repository or
 > the model files.
 
-![Exterior](docs/img/exterior.png)
+![Ferrari SF90 Stradale in the garage, configurator open](docs/img/exterior.jpg)
 
 | Exploded view with labels | Part inspector (solo 360° view) |
 | --- | --- |
-| ![Exploded view](docs/img/exploded.png) | ![Part inspector](docs/img/part-inspector.jpg) |
-| **About this car** | **Cabin (driver's seat)** |
-| ![About card](docs/img/about-card.jpg) | ![Cabin](docs/img/cabin.png) |
-| **Doors and front lid open** | **X-ray** |
-| ![Doors open](docs/img/doors.png) | ![X-ray](docs/img/xray.png) |
+| ![Exploded view](docs/img/exploded.jpg) | ![Part inspector](docs/img/part-inspector.jpg) |
+| **Doors and lids open** | **Cabin (driver's seat)** |
+| ![Doors and lids open](docs/img/doors.jpg) | ![Cabin](docs/img/cabin.jpg) |
+| **About this car** | **X-ray** |
+| ![About card](docs/img/about-card.jpg) | ![X-ray](docs/img/xray.jpg) |
+
+**Car hub**, here filtered to the cars from before 1990:
+
+![Car hub](docs/img/hub.jpg)
+
+*Screenshots taken from the current build in headless Chromium (software
+rendering), so a real GPU looks a little sharper.*
 
 ## The cars
 
-Choose a car from the **Car** menu in the top bar (or open `/?car=<id>`). Each one
-has its own engine sound, horn and description.
+Choose a car in the **car hub** (or open `/?car=<id>`). Each one has its own
+engine sound, horn, description and opening doors and lids.
+
+![All 65 cars](docs/img/lineup.jpg)
 
 | Make | Cars |
 | --- | --- |
@@ -68,7 +77,7 @@ changed live in the app.
   the hood or frunk and the trunk or engine cover open on hinges (where the model
   has them), each the way the real car's do: ordinary doors, Lamborghini scissor
   doors, McLaren / LaFerrari / Nevera butterfly doors, Koenigsegg dihedral doors
-  and Huayra gullwings. The wheels spin and steer, the steering wheel
+  Huayra, 300 SL and Valkyrie gullwings. The wheels spin and steer, the steering wheel
   turns, and the lamps light up. Logos and badges are removed.
 - **Luxury garage:** the car sits on a turntable in a showroom garage with a
   matte honed-porcelain floor (no floor reflections), a hexagonal LED ceiling light, walnut slat and
@@ -77,7 +86,7 @@ changed live in the app.
   up in the paint and glass.
 - **Engine sound and horn for every car:** each car has its own live-synthesized
   engine (flat-six, V8, V10, V12, W16, rotary, hybrid V8/V12 and so on, and an
-  electric motor for the Nevera), picked automatically when the car loads. Pitch
+  electric drive for the Nevera, Evija and Tesla Roadster), picked automatically when the car loads. Pitch
   and timbre follow rpm, throttle and gear: starter motor, free revs against the
   limiter, automatic upshifts with an ignition cut, turbo whine and blow-off, and
   overrun crackle. The horn is a synthesized dual-tone horn. Everything is built
@@ -138,8 +147,9 @@ changed live in the app.
   frame once you stop.
 - **Car hub:** every car in one drawer that slides in from the left side: a
   picture of each car, grouped by maker, with power, 0–100 km/h and years, a
-  search box, class filters (hypercars, supercars, sports cars, GT and muscle)
-  and sorting by brand, power or name. It is the first screen: opening the site
+  search box, class filters (hypercars, supercars, sports cars, GT and muscle),
+  **brand** and **era** pickers (before 1990, 1990s, 2000s, 2010s, 2020s, each
+  with its car count) and sorting by brand, power or name. It is the first screen: opening the site
   without `?car=` shows the hub over the empty garage (with "Continue with" the
   last car you looked at) and loads nothing until a car is picked; a link with
   `?car=<id>` opens that car directly. Later, open it with the **Cars** tab on the left
@@ -181,8 +191,6 @@ after the first click, tap or key press.
 
 The app detects touch screens and switches to a touch layout:
 
-<img src="docs/img/phone.jpg" alt="Phone layout" width="260" align="right">
-
 - a **drive dock** at the bottom: Engine, Lights, Doors, Horn (hold), Brake (hold)
   and Gas (hold; also starts the engine);
 - the control panel becomes a **settings sheet** behind the sliders button in the
@@ -203,7 +211,7 @@ phone model.
 Tip: *Add to Home Screen* (iOS Share menu, Android browser menu) opens it full
 screen, with no address bar. Android Chrome also gets a fullscreen button.
 
-<br clear="right">
+![Phone: garage, car hub, doors open, exploded view, cabin](docs/img/phone.jpg)
 
 ## Run it on a Raspberry Pi 5
 
@@ -351,6 +359,11 @@ The app is built around the Pi 5's VideoCore VII (WebGL2):
 - **Two levels of detail.** A light copy loads first and is drawn while the
   camera or car moves on the medium and low tiers. The full-detail model takes
   over as soon as everything is still, so every still frame is full detail.
+- **One car in memory.** Each car is its own page load: picking another car in
+  the hub reloads the page, and on leaving, the old car's meshes, textures, audio
+  and the WebGL context are freed (`src/core/unload.js`), so the back/forward
+  cache can't keep it alive. Other cars are never preloaded, so memory stays at
+  one car's worth on the Pi however many cars you look at.
 - **The part inspector is cheap.** In the solo view only one part is drawn.
 - **Antialiasing is built in.** MSAA from the WebGL context is cheap on the Pi's
   tile-based GPU. Post-processing (bloom) only runs on the ultra tier.
@@ -437,7 +450,7 @@ tools/check-cars.mjs lists cars without a description file
 tools/music/         background music: composed in code, rendered in Chromium, encoded to public/audio/music.mp3
 src/
   main.js            app shell: renderer, loop, picking, keyboard, UI wiring
-  core/              renderer, garage + floor reflections, camera rig, quality, render modes, device detection, state
+  core/              renderer, garage, camera rig, quality, render modes, device detection, state, unload
   car/               model.js (loads a real car), mech/, wheels, animations, exploded view
   audio/             engine synth, engine model, horn, background music
   config/            configurator: paint, textures, presets
