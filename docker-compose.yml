@@ -9,7 +9,7 @@ services:
     container_name: chassis-lab
     restart: unless-stopped
     ports:
-      - "${CHASSIS_PORT:-8080}:8080"
+      - "8080:8080"
     read_only: true
     tmpfs:
       - /tmp:size=16m
@@ -19,8 +19,8 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "${CHASSIS_CPUS:-0.50}"
-          memory: "${CHASSIS_MEMORY:-128M}"
+          cpus: "0.50"
+          memory: "128M"
           pids: 64
         reservations:
           memory: 32M

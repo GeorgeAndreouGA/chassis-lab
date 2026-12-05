@@ -2,7 +2,7 @@
 # Launch Chassis Lab full-screen on a Raspberry Pi 5 with GPU acceleration.
 # Usage: ./scripts/pi-kiosk.sh [url]     (default http://localhost:8080)
 set -euo pipefail
-URL="${1:-http://localhost:${CHASSIS_PORT:-8080}}"
+URL="${1:-http://localhost:8080}"
 
 # Wait for the container's health endpoint (up to ~60 s after boot).
 for _ in $(seq 1 30); do
