@@ -268,20 +268,52 @@ docker compose up -d --build
 ### Resource limits
 
 The container is a static nginx server only. All rendering happens in the browser
-on the GPU, so the server needs very little. It runs unprivileged, with a read-only
-filesystem, all capabilities dropped, a 64-process limit and log rotation.
+on the GPU, so the server needs very little. The values are fixed in
+`docker-compose.yml` (there is no `.env`); edit that file to change them:
 
-| Variable | Default | Meaning |
+| Setting | Value | Where |
 | --- | --- | --- |
-| `CHASSIS_PORT` | `8080` | Host port |
-| `CHASSIS_CPUS` | `0.50` | CPU limit (cores) |
-| `CHASSIS_MEMORY` | `128M` | Memory limit |
+| Host port | `8080` | `ports: - "8080:8080"` (change the left number) |
+| CPU limit | `0.50` cores | `deploy.resources.limits.cpus` |
+| Memory limit | `128M` | `deploy.resources.limits.memory` |
 
-Override them inline or in a `.env` file next to `docker-compose.yml`:
+### Serving it under a subpath
 
-```bash
-CHASSIS_PORT=80 CHASSIS_CPUS=0.25 docker compose up -d
+The app only uses relative URLs, so it works at any path, such as
+`https://example.com/garage/`, with nothing to configure in the app or the
+container. Point your reverse proxy at the Pi; it can either strip the prefix or
+pass it through unchanged:
+
+```nginx
+# nginx on the proxy host, prefix stripped (trailing slash on proxy_pass)
+location /garage/ { proxy_pass http://<pi-address>:8080/; }
 ```
+
+```caddyfile
+# Caddy, prefix stripped
+handle_path /garage/* { reverse_proxy <pi-address>:8080 }
+```
+
+A visit to `/garage` without the trailing slash is redirected to `/garage/`.
+
+### Security
+
+There is no admin page, API, login or upload: the server only answers `GET`/`HEAD`
+for the files built into the image, plus `/healthz` for the health check.
+
+- **Container:** runs as the unprivileged `nginx` user, read-only filesystem
+  (only a 16 MB `/tmp`), all Linux capabilities dropped, `no-new-privileges`,
+  64-process and memory/CPU limits, log rotation.
+- **Web server:** no version in headers, no directory listings, hidden files
+  (`.git`, `.env`, ...) never served, every other method answered with 405,
+  1 KB request body limit.
+- **Headers:** a strict Content-Security-Policy (only this site's own scripts,
+  no inline scripts, no third-party requests, cannot be framed),
+  `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy: no-referrer`,
+  `Permissions-Policy` (camera, microphone, location off), and
+  same-origin COOP/CORP.
+
+HTTPS is the reverse proxy's job; HSTS belongs there too.
 
 ## Quality and performance
 
