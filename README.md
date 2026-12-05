@@ -282,7 +282,24 @@ on the GPU, so the server needs very little. The values are fixed in
 The app only uses relative URLs, so it works at any path, such as
 `https://example.com/garage/`, with nothing to configure in the app or the
 container. Point your reverse proxy at the Pi; it can either strip the prefix or
-pass it through unchanged:
+pass it through unchanged.
+
+**Ready-made nginx config:** [`host_nginx.conf`](host_nginx.conf) serves the app
+over HTTPS at `https://example.com/chassis-lab/`, redirects HTTP to HTTPS, adds
+HSTS, allows only `GET`/`HEAD` and streams the large car models. On the host
+that runs nginx:
+
+```bash
+sudo cp host_nginx.conf /etc/nginx/conf.d/chassis-lab.conf
+sudo nano /etc/nginx/conf.d/chassis-lab.conf   # the 3 "CHANGE ME" lines: Pi address, domain
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+It expects a Let's Encrypt certificate at `/etc/letsencrypt/live/<domain>/`
+(`sudo certbot certonly --webroot -w /var/www/html -d <domain>`). Rename
+`/chassis-lab/` in its two `location` lines to use another subpath.
+
+Minimal equivalents for other setups:
 
 ```nginx
 # nginx on the proxy host, prefix stripped (trailing slash on proxy_pass)
