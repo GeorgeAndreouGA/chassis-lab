@@ -50,7 +50,11 @@ export const DEFAULTS = Object.freeze({
   explode: 0, // 0..1
   explodeLabels: true, // part labels + leader lines while exploded
   isolateSystem: 'all', // 'all' or a PARTS[id].system value (see src/data/parts.js)
-  renderMode: 'realistic', // realistic | xray | clay | blueprint
+  renderMode: 'realistic', // realistic | xray (ghost cutaway, car/ghost.js) | clay | blueprint
+  ghostCut: 0, // 0..1 ghost cutaway: slice the body from the side facing the camera to the centreline
+  ghostCases: true, // ghost: engine / gearbox / motor cases see-through so the moving parts show
+  ghostColors: false, // ghost: colour the mechanical parts by system
+  combustion: true, // engine animation: glow in each cylinder as it fires
 
   // Quality
   quality: 'auto', // auto | low | medium | high | ultra

@@ -5,6 +5,7 @@ import { createMechanical } from './mechanical.js';
 import { createWheels } from './wheels.js';
 import { createAnimations } from './animations.js';
 import { createExploded } from './exploded.js';
+import { createGhost } from './ghost.js';
 import { createConfigurator } from '../config/configurator.js';
 
 /**
@@ -69,12 +70,14 @@ export function createCar(app) {
   const anchors = { root, body, doorL, doorR, hood, trunk, interior, mechanical, corners };
   const ctx = { ...app, anchors };
 
+  const ghost = createGhost(ctx);
   const modules = [
     createModel(ctx),
     createMechanical(ctx),
     createWheels(ctx),
     createAnimations(ctx),
     createExploded(ctx),
+    ghost,
     createConfigurator(ctx),
   ].filter(Boolean);
 
@@ -90,6 +93,7 @@ export function createCar(app) {
   return {
     anchors,
     model: ctx.carModel,
+    ghost,
     update(dt, time) {
       let changed = false;
       for (const mod of modules) if (mod.update?.(dt, time)) changed = true;

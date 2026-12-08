@@ -47,7 +47,8 @@ export function collectPieces(ctx, opts) {
   const { anchors } = car;
   const model = car.model;
   const s = 1000 / opts.scale;
-  const run = () => gather();
+  // the ghost cutaway swaps materials: collect from the real ones
+  const run = () => (car.ghost ? car.ghost.withReal(gather) : gather());
   return model.withLod ? model.withLod('full', run) : run();
 
   function gather() {
@@ -74,6 +75,7 @@ export function collectPieces(ctx, opts) {
     const box = new THREE.Box3();
     anchors.root.traverse((o) => {
       if (!(o.isMesh || o.isInstancedMesh) || o.isSkinnedMesh || SKIP_NAMES.has(o.name)) return;
+      if (o.userData.ghostKeep) return; // gears, motor rotors, combustion glow: sealed inside their cases
       if (!onScreen(o)) return;
       const mats = [o.material].flat();
       if (mats.every(skipMaterial)) return;
