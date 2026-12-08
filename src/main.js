@@ -214,6 +214,7 @@ window.addEventListener('resize', resize);
 window.visualViewport?.addEventListener('resize', resize); // mobile URL bar show/hide
 
 const hud = document.querySelector('.hud');
+const CABIN_EXPOSURE = 1.9;
 const clock = new THREE.Clock();
 let lastPixelRatio = 0;
 function frame() {
@@ -227,6 +228,13 @@ function frame() {
   env.contactShadow.material.opacity = 1 - Math.min(1, car.anchors.root.position.y * 1.5);
   env.contactShadow.rotation.z = car.anchors.root.rotation.y;
   env.platform.rotation.z = car.anchors.root.rotation.y;
+  // cabin view: the cockpit only gets the light that comes in through the glass, so
+  // most interiors (black leather, carbon) read as a black hole; open the exposure up
+  const exposure = rig.current === 'cabin' && !rig.inspecting ? CABIN_EXPOSURE : 1;
+  if (renderer.toneMappingExposure !== exposure) {
+    renderer.toneMappingExposure = exposure;
+    needsRender = true;
+  }
   if (moved || animating || needsRender || lodChanged) {
     if (quality.pixelRatio !== lastPixelRatio) {
       lastPixelRatio = quality.pixelRatio;

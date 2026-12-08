@@ -87,7 +87,7 @@ export function computeLayout(spec, car) {
     const vr = e.kind === 'w';
     const step = vr ? eng.pitch * 0.56 : eng.pitch; // VR banks: cylinders zig-zag in two rows
     const rowDz = vr ? eng.bore * 0.47 : 0;
-    const stagger = e.kind === 'flat' ? eng.pitch / 2 : e.kind === 'inline' ? 0 : 0.024;
+    const stagger = e.kind === 'flat' && e.cyl !== 12 ? eng.pitch / 2 : e.kind === 'inline' ? 0 : 0.024;
     const span = (nb - 1) * step + stagger;
     eng.len = span + eng.bore + (vr ? 0.09 : 0.075);
     eng.bankLen = (nb - 1) * step + eng.bore + (vr ? 0.07 : 0.05) + (vr ? rowDz * 0 : 0);
@@ -97,7 +97,7 @@ export function computeLayout(spec, car) {
     // crank throws
     let phases;
     if (e.kind === 'inline') phases = e.cyl === 6 ? PIN_PHASES.inline6 : PIN_PHASES.inline4;
-    else if (e.kind === 'flat') phases = [0, 120, 240];
+    else if (e.kind === 'flat') phases = e.cyl === 12 ? PIN_PHASES.v12 : e.cyl === 4 ? [0, 180] : PIN_PHASES.v6;
     else if (e.kind === 'w') phases = PIN_PHASES.w16;
     else if (e.cyl === 6) phases = PIN_PHASES.v6;
     else if (e.cyl === 8) phases = e.crank === 'flat' ? PIN_PHASES.v8flat : PIN_PHASES.v8cross;
@@ -113,7 +113,8 @@ export function computeLayout(spec, car) {
         const dz = vr ? (j % 2 ? rowDz : -rowDz) * 0.5 : 0;
         let phase;
         let pin;
-        if (e.kind === 'flat') {
+        if (e.kind === 'flat' && e.cyl !== 12) {
+          // boxer: every piston has its own throw, opposite pistons 180° apart
           phase = (phases[j] + (bi === 1 ? 180 : 0)) * DEG;
           pin = pins.length;
           pins.push({ x, phase });

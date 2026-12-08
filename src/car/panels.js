@@ -279,7 +279,7 @@ export function components(index, n, P) {
 }
 
 /** Geometry that shares every attribute with `g` but draws only `list`. */
-function subset(g, list, n) {
+export function subset(g, list, n) {
   const out = new THREE.BufferGeometry();
   for (const [k, a] of Object.entries(g.attributes)) out.setAttribute(k, a);
   for (const [k, a] of Object.entries(g.morphAttributes)) out.morphAttributes[k] = a;
