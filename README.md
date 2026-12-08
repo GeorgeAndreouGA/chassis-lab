@@ -184,6 +184,17 @@ changed live in the app.
   it. No 3D on this page, so it is light everywhere. Numbers are read from the car
   description files (`src/data/specs.js`); approximate figures are marked ≈ and
   announced-only ones *.
+- **Learn mode:** the **Learn** button in the top bar (key `Q`) has a **guided tour**
+  and a **quiz** for every car. The tour walks through about a dozen stops (layout,
+  engine, inside the running engine, turbo or supercharger, hybrid hardware, gearbox,
+  driveline, cooling, suspension, brakes, cabin, exploded view): the camera flies to
+  each part, the car switches to x-ray or the exploded view, the parts glow and a card
+  explains them with the car's own numbers. Auto-play steps through on its own. The
+  quiz asks ten questions: name the glowing part on the car, then its engine layout,
+  induction, gearbox, brakes, suspension and numbers (0–100, top speed, power,
+  decade), with the answer explained. Finished tours and the best score per car are
+  remembered in the browser. Both are written from each car's data (`src/learn/`), so
+  every car has them.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone
   model of each car (see below).
 
@@ -210,6 +221,7 @@ changed live in the app.
 | `X` | X-ray on/off |
 | `C` | About this car |
 | `P` | 3D print (export the car as STL / 3MF) |
+| `Q` | Learn: guided tour and quiz (`←` `→` move through the tour, `Enter` next question) |
 | `I` | Show the selected part on its own (360° view) |
 | `←` `→` or `[` `]` | Previous / next part in the part card |
 | `Esc` | Close the card |
@@ -485,6 +497,7 @@ src/
   audio/             engine synth, engine model, horn, background music
   config/            configurator: paint, textures, presets
   data/              part texts, part details, engine profiles, cars/<id>.json descriptions
+  learn/             learn mode: guided tour + quiz written from each car's data, part glow
   print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
   ui/                control panel, car hub, part inspector, About card, 3D print card, credits, touch layout
   compare/           compare.html: two light car models side by side + spec overlay

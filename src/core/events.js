@@ -18,4 +18,5 @@ export class EventBus {
  *  - 'quality:change'{ tier, settings } quality tier changed
  *  - 'state:change'  { key, value }     a car state value changed (doors, lights, ...)
  *  - 'render:mode'   { mode }           realistic | xray | clay | blueprint
+ *  - 'learn:change'  { active, mode }   learn mode (tour / quiz) started or ended
  */

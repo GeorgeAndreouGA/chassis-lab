@@ -71,6 +71,14 @@ one of its texts cannot be read as a number, add the number to `OVERRIDES` in
 `data/specs.js` rather than rewording the text. Compare loads only the light model
 copy of each car (`compare/loadCar.js`), so two cars there use less memory than one
 full-detail car in the garage.
+Learn mode (`src/learn/`, Learn button in the top bar or `Q`): a guided tour and a 10-question
+quiz for every car. `learn/content.js` writes both from data each car already has (its
+`powertrains.js` entry, its `cars/<id>.json` description, the part ids it registered and the
+car-specific part text from `mech/describe.js`), so **a new car gets a tour and a quiz with no extra
+work**. `learn/index.js` stages each stop (camera fly-to via `rig.focus(..., { dir })`, x-ray or
+exploded view, engine running) and puts the user's settings back on exit; `learn/highlight.js`
+makes parts glow with additive copies that share the parts' geometry. Progress (tours finished,
+best quiz score per car) is kept in `localStorage` (`chassis.learn`).
 
 ## Ownership (parallel work)
 
@@ -84,6 +92,7 @@ full-detail car in the garage.
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
 | 3D print export | `ui/printPanel.*`, `print/*` | 3D print |
 | Compare mode, spec charts, numeric specs | `compare.html`, `charts.html`, `compare/*`, `charts/*`, `data/specs.js`, `data/lineup.js`, `ui/labLinks.*` | compare & charts |
+| Learn mode (guided tour + quiz) | `learn/*` | learn |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 
 Shared files (`dimensions.js`, `materials.js`, `state.js`, `data/parts.js`,
