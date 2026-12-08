@@ -15,6 +15,7 @@ import { createPartInspector } from './ui/partInspector.js';
 import { createCarInfo } from './ui/carInfo.js';
 import { createCredits } from './ui/credits.js';
 import { createCarHub } from './ui/carHub.js';
+import { createPrintPanel } from './ui/printPanel.js';
 import { loadManifest } from './car/model.js';
 import { createRenderModes } from './core/renderModes.js';
 import { createAudio } from './audio/index.js';
@@ -247,6 +248,7 @@ function frame() {
 const hub = createCarHub(document.querySelector('.topbar'), loadManifest, { device, landing });
 createCarInfo(document.querySelector('.topbar'), loadManifest, { bus, device });
 createCredits(document.querySelector('.topbar'), loadManifest);
+const print = createPrintPanel(document.querySelector('.topbar'), { ...app, car }); // 3D print export (P)
 const loaderEl = document.querySelector('.loader');
 bus.on('car:loaded', (info) => {
   document.querySelector('.brand small').textContent = info.name;
@@ -285,4 +287,4 @@ setView('exterior');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.
-window.chassis = { THREE, app, car, rig, setView };
+window.chassis = { THREE, app, car, rig, setView, print };

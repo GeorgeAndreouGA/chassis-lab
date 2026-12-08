@@ -49,6 +49,17 @@ car: a new car also needs `npm run car:thumbs -- <id>`. Picking reloads with `?c
 Without `?car=` the app opens on the hub as a landing page (`app.landing`): no car model loads
 and the car rig is hidden until one is picked; the last car is kept in `localStorage` (`chassis.lastCar`).
 
+3D print export (`ui/printPanel.js` + `src/print/`): `print/collect.js` reads the car's
+meshes as they stand (full-detail model, chosen wheel style, open bays, optionally the
+whole mechanical layer) into print space (mm, Z up) and groups them into pieces by the
+part registry (body split by material into body / windows / lamps / trim, doors and lids,
+wheels and tyres per corner, each mechanical part). `print/worker.js` turns the pieces
+into files off the main thread: `print/solid.js` makes a closed solid (distance field on a
+voxel grid, outside-air flood fill, marching cubes, Taubin smoothing) that is then
+simplified with meshoptimizer; `print/formats.js` writes binary STL, 3MF and ZIP. **New
+meshes that are not part of the car** (floor decals, glows) must use an additive or
+`visible: false` material, or a name in `SKIP_NAMES`, or they end up in prints.
+
 ## Ownership (parallel work)
 
 | area | files | owner |
@@ -59,6 +70,7 @@ and the car rig is hidden until one is picked; the last car is kept in `localSto
 | Animations | `car/animations.js` | lights & animations |
 | Engine sound, horn, rev counter, background music | `audio/*`, `tools/music/*`, `data/engineProfiles.js` | sound |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
+| 3D print export | `ui/printPanel.*`, `print/*` | 3D print |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 
 Shared files (`dimensions.js`, `materials.js`, `state.js`, `data/parts.js`,
