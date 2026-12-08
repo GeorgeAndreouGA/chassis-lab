@@ -88,7 +88,8 @@ export function createGhost(ctx) {
     active = state.get('renderMode') === 'xray' && !solo;
     lastKey = '';
     if (!active) return ctx.invalidate?.();
-    const meshes = (root, fn) => root.traverse((o) => (o.isMesh || o.isInstancedMesh) && fn(o));
+    // (learn mode's glow copies keep their own glow material)
+    const meshes = (root, fn) => root.traverse((o) => (o.isMesh || o.isInstancedMesh) && o.name !== 'learnGlow' && fn(o));
     const q = anchors.root.quaternion.clone();
     anchors.root.quaternion.identity(); // measure in car space even mid-turntable
     anchors.root.updateMatrixWorld(true);
