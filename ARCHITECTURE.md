@@ -49,6 +49,15 @@ car: a new car also needs `npm run car:thumbs -- <id>`. Picking reloads with `?c
 Without `?car=` the app opens on the hub as a landing page (`app.landing`): no car model loads
 and the car rig is hidden until one is picked; the last car is kept in `localStorage` (`chassis.lastCar`).
 
+Photo mode (`ui/photoMode.js` + `photo/pipeline.js`): while it is open, main.js calls
+`photo.render()` instead of `renderModes.render()`. The pipeline draws the scene into a
+mipmapped HDR target with a depth texture, then depth of field (one gather pass on that
+depth, no second scene render), UnrealBloomPass glow and a develop pass (Neutral tone
+mapping + sRGB + the look). The shutter runs the same pipeline once off screen at the
+photo size, with `camera.setViewOffset` for the crop, and reads it back. Everything is
+built on open and disposed on close. The rig gets `setPhoto()` (free limits),
+`flyTo()` and `lens` (horizontal FOV override).
+
 3D print export (`ui/printPanel.js` + `src/print/`): `print/collect.js` reads the car's
 meshes as they stand (full-detail model, chosen wheel style, open bays, optionally the
 whole mechanical layer) into print space (mm, Z up) and groups them into pieces by the
@@ -71,6 +80,7 @@ meshes that are not part of the car** (floor decals, glows) must use an additive
 | Engine sound, horn, rev counter, background music | `audio/*`, `tools/music/*`, `data/engineProfiles.js` | sound |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
 | 3D print export | `ui/printPanel.*`, `print/*` | 3D print |
+| Photo mode | `ui/photoMode.*`, `photo/*` (+ free-camera / lens hooks in `core/cameraRig.js`) | photo |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 
 Shared files (`dimensions.js`, `materials.js`, `state.js`, `data/parts.js`,

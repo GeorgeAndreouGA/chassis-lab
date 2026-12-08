@@ -16,6 +16,7 @@ import { createCarInfo } from './ui/carInfo.js';
 import { createCredits } from './ui/credits.js';
 import { createCarHub } from './ui/carHub.js';
 import { createPrintPanel } from './ui/printPanel.js';
+import { createPhotoMode } from './ui/photoMode.js';
 import { loadManifest } from './car/model.js';
 import { createRenderModes } from './core/renderModes.js';
 import { createAudio } from './audio/index.js';
@@ -42,6 +43,7 @@ const env = createEnvironment(renderer, scene, quality);
 const materials = createMaterials();
 const rig = new CameraRig(camera, canvas, state, invalidate);
 let inspector = { solo: false, apply() {} }; // part inspector, created once the car exists
+let photo = null; // photo mode (ui/photoMode.js), created with the other top-bar cards
 
 // No ?car= in the URL: open on the car hub (landing page) and load no car until one is picked.
 const landing = !new URLSearchParams(location.search).get('car');
@@ -142,7 +144,7 @@ canvas.addEventListener('pointerup', (e) => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
   const long = performance.now() - downAt[2] > LONG_PRESS_MS;
   downAt = null;
-  if (inspector.solo) return; // solo view: only the part is on screen, taps just orbit
+  if (inspector.solo || photo?.active) return; // solo view: only the part is on screen, taps just orbit; photo mode: tap to focus
   const part = pick(e);
   const key = part && OPENING.find((k) => car.anchors[k] === part);
   const plain = state.get('renderMode') === 'realistic' && state.get('explode') < 0.05;
@@ -203,7 +205,7 @@ function resize() {
   // portrait phones: wider FOV + pulled-back views (cameraRig), and the image nudged
   // up so the car sits above the drive dock instead of behind it
   // the part inspector's bottom sheet covers more: lift the part further
-  if (device.touch && h > w) camera.setViewOffset(w, h, 0, h * (inspector.solo ? 0.2 : 0.06), w, h);
+  if (device.touch && h > w && !photo?.active) camera.setViewOffset(w, h, 0, h * (inspector.solo ? 0.2 : 0.06), w, h);
   else camera.clearViewOffset();
   rig.setAspect(w / h, car.anchors.root);
   renderer.setPixelRatio(quality.pixelRatio);
@@ -220,7 +222,8 @@ let lastPixelRatio = 0;
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.1);
   const time = clock.elapsedTime;
-  const moved = rig.update(dt);
+  const flew = photo?.update(dt) ?? false;
+  const moved = rig.update(dt) || flew;
   const animating = car.update(dt, time);
   audio.update(dt);
   // full-detail model when still, light copy while moving (model.js)
@@ -230,7 +233,7 @@ function frame() {
   env.platform.rotation.z = car.anchors.root.rotation.y;
   // cabin view: the cockpit only gets the light that comes in through the glass, so
   // most interiors (black leather, carbon) read as a black hole; open the exposure up
-  const exposure = rig.current === 'cabin' && !rig.inspecting ? CABIN_EXPOSURE : 1;
+  const exposure = (rig.current === 'cabin' && !rig.inspecting ? CABIN_EXPOSURE : 1) * (photo?.exposure ?? 1);
   if (renderer.toneMappingExposure !== exposure) {
     renderer.toneMappingExposure = exposure;
     needsRender = true;
@@ -244,7 +247,8 @@ function frame() {
     inspector.apply(); // solo view: keep everything but the inspected part hidden
     const t0 = performance.now();
     quality.beginFrame();
-    modes.render();
+    if (photo?.active) photo.render(moved || animating);
+    else modes.render();
     quality.endFrame(dt * 1000, moved || animating);
     needsRender = false;
     hud.textContent = `${quality.tier.toUpperCase()} · ${Math.round(quality.fps)} fps · ${(performance.now() - t0).toFixed(1)} ms cpu`;
@@ -257,6 +261,7 @@ const hub = createCarHub(document.querySelector('.topbar'), loadManifest, { devi
 createCarInfo(document.querySelector('.topbar'), loadManifest, { bus, device });
 createCredits(document.querySelector('.topbar'), loadManifest);
 const print = createPrintPanel(document.querySelector('.topbar'), { ...app, car }); // 3D print export (P)
+photo = createPhotoMode(document.querySelector('.topbar'), { ...app, car, rig, setView }); // photo mode (O)
 const loaderEl = document.querySelector('.loader');
 bus.on('car:loaded', (info) => {
   document.querySelector('.brand small').textContent = info.name;
@@ -295,4 +300,4 @@ setView('exterior');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.
-window.chassis = { THREE, app, car, rig, setView, print };
+window.chassis = { THREE, app, car, rig, setView, print, photo };
