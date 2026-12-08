@@ -167,6 +167,17 @@ changed live in the app.
   cabin is filled behind the glass (or left open without the windows), and axles
   hold the wheels on. **Original surfaces** exports the model's own triangles. The
   work runs in a background worker (`src/print/`), about 10-30 s for a whole car.
+- **Learn mode:** the **Learn** button in the top bar (key `Q`) has a **guided tour**
+  and a **quiz** for every car. The tour walks through about a dozen stops (layout,
+  engine, inside the running engine, turbo or supercharger, hybrid hardware, gearbox,
+  driveline, cooling, suspension, brakes, cabin, exploded view): the camera flies to
+  each part, the car switches to x-ray or the exploded view, the parts glow and a card
+  explains them with the car's own numbers. Auto-play steps through on its own. The
+  quiz asks ten questions: name the glowing part on the car, then its engine layout,
+  induction, gearbox, brakes, suspension and numbers (0–100, top speed, power,
+  decade), with the answer explained. Finished tours and the best score per car are
+  remembered in the browser. Both are written from each car's data (`src/learn/`), so
+  every car has them.
 - **Photo mode:** the **Photo** button in the top bar (key `O`) clears the screen and
   turns the view into a camera. Framed **angles** per car (hero, low, front, rear ¾,
   profile, high, top, wheel, tail, cabin), then a **free camera** that orbits, pans
@@ -207,6 +218,7 @@ changed live in the app.
 | `X` | X-ray on/off |
 | `C` | About this car |
 | `P` | 3D print (export the car as STL / 3MF) |
+| `Q` | Learn: guided tour and quiz (`←` `→` move through the tour, `Enter` next question) |
 | `O` | Photo mode (`Space` shutter, `U` hide controls, `WASD` `Q` `E` fly, `Esc` leave) |
 | `I` | Show the selected part on its own (360° view) |
 | `←` `→` or `[` `]` | Previous / next part in the part card |
@@ -483,6 +495,7 @@ src/
   audio/             engine synth, engine model, horn, background music
   config/            configurator: paint, textures, presets
   data/              part texts, part details, engine profiles, cars/<id>.json descriptions
+  learn/             learn mode: guided tour + quiz written from each car's data, part glow
   print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
   photo/             photo mode render pipeline: depth of field, glow, develop (looks), high-res capture
   ui/                control panel, car hub, part inspector, About card, 3D print card, photo mode, credits, touch layout

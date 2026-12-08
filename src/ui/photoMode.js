@@ -273,13 +273,15 @@ export function createPhotoMode(topbar, app) {
   // ---------- open / close ----------
   function toggle(on = !active) {
     if (on === active || (on && !info)) return;
+    // learn mode (src/learn) owns the camera and the render mode: close it first
+    if (on && document.querySelector('.learn-card:not([hidden])')) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     active = on;
     document.body.classList.toggle('photo', on);
     root.hidden = !on;
     btn.classList.toggle('active', on);
     if (on) {
-      prevView = rig.inspecting ? 'exterior' : rig.current === 'photo' ? 'exterior' : rig.current;
       bus.emit('part:select', null);
+      prevView = rig.inspecting || rig.current === 'photo' ? 'exterior' : rig.current;
       sheet.hidden = true;
       root.classList.remove('bare');
       rig.setPhoto(true);

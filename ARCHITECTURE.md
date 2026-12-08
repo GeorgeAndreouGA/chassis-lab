@@ -69,6 +69,15 @@ simplified with meshoptimizer; `print/formats.js` writes binary STL, 3MF and ZIP
 meshes that are not part of the car** (floor decals, glows) must use an additive or
 `visible: false` material, or a name in `SKIP_NAMES`, or they end up in prints.
 
+Learn mode (`src/learn/`, Learn button in the top bar or `Q`): a guided tour and a 10-question
+quiz for every car. `learn/content.js` writes both from data each car already has (its
+`powertrains.js` entry, its `cars/<id>.json` description, the part ids it registered and the
+car-specific part text from `mech/describe.js`), so **a new car gets a tour and a quiz with no extra
+work**. `learn/index.js` stages each stop (camera fly-to via `rig.focus(..., { dir })`, x-ray or
+exploded view, engine running) and puts the user's settings back on exit; `learn/highlight.js`
+makes parts glow with additive copies that share the parts' geometry. Progress (tours finished,
+best quiz score per car) is kept in `localStorage` (`chassis.learn`).
+
 ## Ownership (parallel work)
 
 | area | files | owner |
@@ -80,6 +89,7 @@ meshes that are not part of the car** (floor decals, glows) must use an additive
 | Engine sound, horn, rev counter, background music | `audio/*`, `tools/music/*`, `data/engineProfiles.js` | sound |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
 | 3D print export | `ui/printPanel.*`, `print/*` | 3D print |
+| Learn mode (guided tour + quiz) | `learn/*` | learn |
 | Photo mode | `ui/photoMode.*`, `photo/*` (+ free-camera / lens hooks in `core/cameraRig.js`) | photo |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 
