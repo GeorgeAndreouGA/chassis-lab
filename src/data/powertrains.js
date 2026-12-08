@@ -15,11 +15,14 @@
  *   cc          displacement
  *   crank       'cross' | 'flat' (V8 crankshaft type)
  *   valvetrain  'dohc' | 'sohc' | 'ohv'
+ *   valves      valves per cylinder when not 4 (OHV engines: 2)
+ *   camDrive    'belt' when the cams are belt-driven (default: chain)
  *   induction   { type: 'na' | 'turbo' | 'sc', count, note }
  *   itb         individual throttle bodies (one per cylinder)
  *   sump        'dry' | 'wet'
  *   cooling     'water' | 'air'
  *   cover       cam-cover colour (what you see when you open the engine lid)
+ * year          first model year of the version described (dates the tech: steering assist, throttle)
  * layout        'front' | 'front-mid' | 'mid' | 'rear'
  * reversed      engine turned round: flywheel faces the front of the car
  * gearbox       { type: 'manual' | 'dct' | 'auto' | 'amt' | 'lst' | 'single', gears,
@@ -31,17 +34,22 @@
  *                 transverse  mounted across the car behind the engine
  * drive         'RWD' | 'AWD';  awd: 'prop' (propshaft to a front diff) | 'electric'
  *                 (front axle driven by two motors) | 'motors' (one motor per wheel)
- * hybrid        { motor: where, battery: kWh, batteryPos: 'floor'|'tunnel'|'behind-seats' }
+ * hybrid        { motor: where, battery: kWh, batteryPos: 'floor'|'tunnel'|'behind-seats'|'h-pack',
+ *                 motors: total motor count when the default guess is wrong }
+ * frontMotors   electric front axle: 1 (one motor + differential) or 2 (one per wheel, default)
+ * rearMotors    electric rear axle (awd 'motors'), same
  * susp          { front, rear }: 'wishbone' | 'macpherson' | 'pushrod' | 'multilink' |
- *                 'trailing'; note = special hardware
- * brakes        { front: [disc mm, pistons], rear: [mm, pistons], ceramic }
- * radiators     'front' | 'side' | 'both' | 'none' (air-cooled)
+ *                 'trailing'; rearText = wording for a rear axle the builder only approximates
+ *                 (live / swing axles); note = special hardware
+ * brakes        { front: [disc mm, pistons], rear: [mm, pistons], ceramic, drum (finned drums, mm = drum Ø) }
+ * radiators     'front' | 'side' | 'both' | 'rear' | 'none' (air-cooled)
  */
 
 const W = 'water';
 
 export const POWERTRAINS = {
   'porsche-911-gt3': {
+    year: 2021,
     engine: { kind: 'flat', cyl: 6, bore: 102, stroke: 81.5, cc: 3996, valvetrain: 'dohc', induction: { type: 'na' }, itb: true, sump: 'dry', cooling: W, cover: '#1d1e21', code: '4.0 L flat-six (MA1.75 / 9A1)', power: '375 kW (510 PS) at 8,400 rpm', torque: '470 Nm at 6,100 rpm', redline: 9000 },
     layout: 'rear',
     reversed: true,
@@ -52,7 +60,8 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'porsche-930-turbo': {
-    engine: { kind: 'flat', cyl: 6, bore: 97, stroke: 74.4, cc: 3299, valvetrain: 'sohc', induction: { type: 'turbo', count: 1, note: 'single KKK turbo with intercooler' }, sump: 'dry', cooling: 'air', cover: '#2a2b2e', code: '3.3 L flat-six (930/66)', power: '221 kW (300 PS) at 5,500 rpm', torque: '412 Nm at 4,000 rpm', redline: 6800 },
+    year: 1978,
+    engine: { kind: 'flat', cyl: 6, bore: 97, stroke: 74.4, cc: 3299, valves: 2, valvetrain: 'sohc', induction: { type: 'turbo', count: 1, note: 'single KKK turbo with intercooler' }, sump: 'dry', cooling: 'air', cover: '#2a2b2e', code: '3.3 L flat-six (930/66)', power: '221 kW (300 PS) at 5,500 rpm', torque: '412 Nm at 4,000 rpm', redline: 6800 },
     layout: 'rear',
     reversed: true,
     gearbox: { type: 'manual', gears: 4, pos: 'ahead', name: '4-speed manual (930)' },
@@ -62,6 +71,7 @@ export const POWERTRAINS = {
     radiators: 'none',
   },
   'porsche-carrera-gt': {
+    year: 2004,
     engine: { kind: 'v', cyl: 10, vAngle: 68, bore: 98, stroke: 76, cc: 5733, valvetrain: 'dohc', induction: { type: 'na' }, itb: true, sump: 'dry', cooling: W, cover: '#2b2d31', code: '5.7 L V10 (980/01)', power: '450 kW (612 PS) at 8,000 rpm', torque: '590 Nm at 5,750 rpm', redline: 8400 },
     layout: 'mid',
     gearbox: { type: 'manual', gears: 6, pos: 'transaxle', name: '6-speed manual, ceramic twin-plate clutch (PCCC)' },
@@ -71,7 +81,8 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'ferrari-f40': {
-    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 82, stroke: 69.5, cc: 2936, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin IHI turbos' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '2.9 L twin-turbo V8 (F120A)', power: '351 kW (478 PS) at 7,000 rpm', torque: '577 Nm at 4,000 rpm', redline: 7750 },
+    year: 1987,
+    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 82, stroke: 69.5, cc: 2936, valvetrain: 'dohc', camDrive: 'belt', induction: { type: 'turbo', count: 2, note: 'twin IHI turbos' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '2.9 L twin-turbo V8 (F120A)', power: '351 kW (478 PS) at 7,000 rpm', torque: '577 Nm at 4,000 rpm', redline: 7750 },
     layout: 'mid',
     gearbox: { type: 'manual', gears: 5, pos: 'transaxle', name: '5-speed manual' },
     drive: 'RWD',
@@ -80,6 +91,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'ferrari-laferrari': {
+    year: 2013,
     engine: { kind: 'v', cyl: 12, vAngle: 65, bore: 94, stroke: 75.2, cc: 6262, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '6.3 L V12 (F140FE)', power: '588 kW (800 cv) at 9,000 rpm + 120 kW electric', torque: '700 Nm + 200 Nm electric', redline: 9250 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch (Getrag)' },
@@ -90,6 +102,7 @@ export const POWERTRAINS = {
     radiators: 'both',
   },
   'ferrari-sf90': {
+    year: 2019,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 88, stroke: 82, cc: 3990, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin IHI turbos' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '4.0 L twin-turbo V8 (F154FC)', power: '574 kW (780 cv) + 162 kW electric', torque: '800 Nm', redline: 8000 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 8, pos: 'transaxle', name: '8-speed dual-clutch, no reverse gear' },
@@ -101,6 +114,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'ferrari-sf90-xx': {
+    year: 2023,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 88, stroke: 82, cc: 3990, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin IHI turbos' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '4.0 L twin-turbo V8 (F154FC)', power: '586 kW (797 cv) + electric, 772 kW total', torque: '800 Nm', redline: 8000 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 8, pos: 'transaxle', name: '8-speed dual-clutch' },
@@ -112,6 +126,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'lamborghini-centenario': {
+    year: 2016,
     engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 95, stroke: 76.4, cc: 6498, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#1c1d20', code: '6.5 L V12 (L539)', power: '566 kW (770 CV) at 8,500 rpm', torque: '690 Nm at 5,500 rpm', redline: 8600 },
     layout: 'mid',
     reversed: true,
@@ -123,6 +138,7 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'lamborghini-revuelto': {
+    year: 2023,
     engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 95, stroke: 76.4, cc: 6498, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#1c1d20', code: '6.5 L V12 (L545)', power: '607 kW (825 CV) at 9,250 rpm + 3 motors, 747 kW total', torque: '725 Nm at 6,750 rpm', redline: 9500 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 8, pos: 'transverse', name: '8-speed dual-clutch, transverse' },
@@ -134,6 +150,7 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'mclaren-720s-spider': {
+    year: 2019,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 93, stroke: 73.5, cc: 3994, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin twin-scroll turbos' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '4.0 L twin-turbo V8 (M840T)', power: '530 kW (720 PS) at 7,500 rpm', torque: '770 Nm at 5,500 rpm', redline: 8500 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch (SSG)' },
@@ -143,6 +160,7 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'mclaren-p1': {
+    year: 2013,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 93, stroke: 69.9, cc: 3799, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin turbos' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '3.8 L twin-turbo V8 (M838TQ)', power: '542 kW (737 PS) + 132 kW electric', torque: '720 Nm + 260 Nm electric', redline: 8500 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch' },
@@ -153,6 +171,7 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'mclaren-senna': {
+    year: 2018,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 93, stroke: 73.5, cc: 3994, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin twin-scroll turbos' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '4.0 L twin-turbo V8 (M840TR)', power: '588 kW (800 PS) at 7,250 rpm', torque: '800 Nm at 5,500 rpm', redline: 8250 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch' },
@@ -162,6 +181,7 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'ford-mustang-shelby-gt500': {
+    year: 2020,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 94, stroke: 93, cc: 5163, valvetrain: 'dohc', induction: { type: 'sc', count: 1, note: '2.65 L Eaton roots supercharger in the V' }, sump: 'wet', cooling: W, cover: '#1d1e21', code: '5.2 L supercharged V8 ("Predator")', power: '566 kW (770 PS) at 7,300 rpm', torque: '847 Nm at 5,000 rpm', redline: 7500 },
     layout: 'front',
     gearbox: { type: 'dct', gears: 7, pos: 'behind', name: '7-speed Tremec dual-clutch' },
@@ -171,6 +191,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'dodge-viper-srt': {
+    year: 2013,
     engine: { kind: 'v', cyl: 10, vAngle: 90, bore: 103, stroke: 100.6, cc: 8382, valvetrain: 'ohv', induction: { type: 'na' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '8.4 L V10, aluminium, pushrod', power: '481 kW (654 PS) at 6,150 rpm', torque: '814 Nm at 5,000 rpm', redline: 6400 },
     layout: 'front-mid',
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed Tremec TR6060 manual' },
@@ -180,6 +201,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'aston-martin-v8-vantage-s': {
+    year: 2011,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 91, stroke: 91, cc: 4735, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '4.7 L V8 (AJ37)', power: '321 kW (436 PS) at 7,300 rpm', torque: '490 Nm at 5,000 rpm', redline: 7300 },
     layout: 'front-mid',
     gearbox: { type: 'amt', gears: 7, pos: 'transaxle', name: '7-speed Sportshift II automated manual (rear transaxle)' },
@@ -189,6 +211,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'aston-martin-v12-vantage': {
+    year: 2022,
     engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 89, stroke: 69.7, cc: 5204, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin turbos' }, sump: 'wet', cooling: W, cover: '#2b2d31', code: '5.2 L twin-turbo V12 (AE31)', power: '515 kW (700 PS) at 6,500 rpm', torque: '753 Nm at 1,800–6,000 rpm', redline: 7000 },
     layout: 'front-mid',
     gearbox: { type: 'auto', gears: 8, pos: 'transaxle', name: '8-speed ZF automatic (rear transaxle)' },
@@ -198,6 +221,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'audi-r8': {
+    year: 2015,
     engine: { kind: 'v', cyl: 10, vAngle: 90, bore: 84.5, stroke: 92.8, cc: 5204, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '5.2 L V10 FSI', power: '449 kW (610 PS) at 8,250 rpm', torque: '560 Nm at 6,500 rpm', redline: 8700 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed S tronic dual-clutch' },
@@ -208,6 +232,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'bmw-m4-csl': {
+    year: 2022,
     engine: { kind: 'inline', cyl: 6, bore: 84, stroke: 90, cc: 2993, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'two mono-scroll turbos' }, sump: 'wet', cooling: W, cover: '#2b2d31', code: '3.0 L twin-turbo inline-6 (S58)', power: '405 kW (550 PS) at 6,250 rpm', torque: '650 Nm at 2,750–5,950 rpm', redline: 7200 },
     layout: 'front',
     gearbox: { type: 'auto', gears: 8, pos: 'behind', name: '8-speed M Steptronic (ZF)' },
@@ -217,6 +242,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'rimac-nevera': {
+    year: 2021,
     engine: { kind: 'electric', cyl: 4, cover: '#2b2d31', code: 'Four permanent-magnet synchronous motors', power: '1,408 kW (1,914 PS)', torque: '2,360 Nm', redline: 13000 },
     layout: 'mid',
     gearbox: { type: 'single', gears: 1, pos: 'none', name: 'Single-speed reduction gear per motor (two at the front, two at the rear)' },
@@ -228,6 +254,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'bugatti-chiron': {
+    year: 2018,
     engine: { kind: 'w', cyl: 16, vAngle: 90, bore: 86, stroke: 86, cc: 7993, valvetrain: 'dohc', induction: { type: 'turbo', count: 4, note: 'four turbos, two-stage sequential' }, sump: 'dry', cooling: W, cover: '#1f2a44', code: '8.0 L quad-turbo W16', power: '1,103 kW (1,500 PS) at 6,700 rpm', torque: '1,600 Nm at 2,000–6,000 rpm', redline: 6900 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch (Ricardo)' },
@@ -238,6 +265,7 @@ export const POWERTRAINS = {
     radiators: 'both',
   },
   'nissan-gtr-nismo': {
+    year: 2014,
     engine: { kind: 'v', cyl: 6, vAngle: 60, bore: 95.5, stroke: 88.4, cc: 3799, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin IHI turbos' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '3.8 L twin-turbo V6 (VR38DETT)', power: '441 kW (600 PS) at 6,800 rpm', torque: '652 Nm at 3,600–5,600 rpm', redline: 7100 },
     layout: 'front-mid',
     gearbox: { type: 'dct', gears: 6, pos: 'transaxle', name: '6-speed dual-clutch (GR6), rear transaxle' },
@@ -248,6 +276,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'koenigsegg-one1': {
+    year: 2014,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 92, stroke: 95.25, cc: 5065, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin turbos' }, sump: 'dry', cooling: W, cover: '#7a1418', code: '5.0 L twin-turbo V8', power: '1,000 kW (1,360 PS) on E85', torque: '1,371 Nm at 6,000 rpm', redline: 8250 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch' },
@@ -257,6 +286,7 @@ export const POWERTRAINS = {
     radiators: 'both',
   },
   'koenigsegg-jesko': {
+    year: 2021,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 92, stroke: 95.25, cc: 5065, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin turbos with a compressed-air tank for spool-up' }, sump: 'dry', cooling: W, cover: '#7a1418', code: '5.0 L twin-turbo V8, flat-plane crank', power: '1,195 kW (1,625 PS) on E85', torque: '1,500 Nm at 5,100 rpm', redline: 8500 },
     layout: 'mid',
     gearbox: { type: 'lst', gears: 9, pos: 'transaxle', name: '9-speed Light Speed Transmission (seven wet clutches)' },
@@ -266,6 +296,7 @@ export const POWERTRAINS = {
     radiators: 'both',
   },
   'pagani-zonda-c12': {
+    year: 1999,
     engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 89, stroke: 80.2, cc: 5987, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'wet', cooling: W, cover: '#8a8e94', code: '6.0 L Mercedes-Benz V12 (M120)', power: '294 kW (400 PS) at 5,200 rpm', torque: '570 Nm at 3,800 rpm', redline: 6200 },
     layout: 'mid',
     gearbox: { type: 'manual', gears: 5, pos: 'transaxle', name: '5-speed manual' },
@@ -275,7 +306,8 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'pagani-huayra': {
-    engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 82.6, stroke: 93, cc: 5980, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin turbos' }, sump: 'dry', cooling: W, cover: '#8a8e94', code: '6.0 L twin-turbo V12 (Mercedes-AMG M158)', power: '591 kW (800 PS) at 5,800 rpm', torque: '1,000 Nm at 2,000–4,500 rpm', redline: 6500 },
+    year: 2017,
+    engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 82.6, stroke: 93, cc: 5980, valvetrain: 'sohc', valves: 3, induction: { type: 'turbo', count: 2, note: 'twin turbos' }, sump: 'dry', cooling: W, cover: '#8a8e94', code: '6.0 L twin-turbo V12 (Mercedes-AMG M158)', power: '591 kW (800 PS) at 5,800 rpm', torque: '1,000 Nm at 2,000–4,500 rpm', redline: 6500 },
     layout: 'mid',
     gearbox: { type: 'amt', gears: 7, pos: 'transverse', name: '7-speed Xtrac automated single-clutch, transverse' },
     drive: 'RWD',
@@ -284,7 +316,8 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'toyota-supra-mk4': {
-    engine: { kind: 'inline', cyl: 6, bore: 86, stroke: 86, cc: 2997, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'sequential twin turbos' }, sump: 'wet', cooling: W, cover: '#2b2d31', code: '3.0 L twin-turbo inline-6 (2JZ-GTE)', power: '206 kW (280 PS) at 5,600 rpm', torque: '431 Nm at 4,000 rpm', redline: 6800 },
+    year: 1993,
+    engine: { kind: 'inline', cyl: 6, bore: 86, stroke: 86, cc: 2997, valvetrain: 'dohc', camDrive: 'belt', induction: { type: 'turbo', count: 2, note: 'sequential twin turbos' }, sump: 'wet', cooling: W, cover: '#2b2d31', code: '3.0 L twin-turbo inline-6 (2JZ-GTE)', power: '206 kW (280 PS) at 5,600 rpm', torque: '431 Nm at 4,000 rpm', redline: 6800 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed Getrag V160 manual' },
     drive: 'RWD',
@@ -293,6 +326,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'toyota-gr-supra': {
+    year: 2019,
     engine: { kind: 'inline', cyl: 6, bore: 82, stroke: 94.6, cc: 2998, valvetrain: 'dohc', induction: { type: 'turbo', count: 1, note: 'single twin-scroll turbo' }, sump: 'wet', cooling: W, cover: '#2b2d31', code: '3.0 L turbo inline-6 (BMW B58)', power: '285 kW (387 PS) at 5,800 rpm', torque: '500 Nm at 1,800–5,000 rpm', redline: 7000 },
     layout: 'front',
     gearbox: { type: 'auto', gears: 8, pos: 'behind', name: '8-speed ZF automatic' },
@@ -302,6 +336,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'mazda-rx7': {
+    year: 1992,
     engine: { kind: 'rotary', cyl: 2, cc: 1308, induction: { type: 'turbo', count: 2, note: 'sequential twin Hitachi turbos' }, sump: 'wet', cooling: W, cover: '#2b2d31', code: '1.3 L twin-rotor Wankel (13B-REW)', power: '206 kW (280 PS) at 6,500 rpm', torque: '314 Nm at 5,000 rpm', redline: 8000 },
     layout: 'front-mid',
     gearbox: { type: 'manual', gears: 5, pos: 'behind', name: '5-speed manual, Power Plant Frame to the differential' },
@@ -311,6 +346,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'chevrolet-corvette-c8': {
+    year: 2020,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 103.25, stroke: 92, cc: 6162, valvetrain: 'ohv', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '6.2 L V8 (LT2), pushrod', power: '369 kW (502 PS) at 6,450 rpm (Z51)', torque: '637 Nm at 5,150 rpm', redline: 6600 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 8, pos: 'transaxle', name: '8-speed Tremec dual-clutch' },
@@ -320,6 +356,7 @@ export const POWERTRAINS = {
     radiators: 'both',
   },
   'bugatti-veyron': {
+    year: 2005,
     engine: { kind: 'w', cyl: 16, vAngle: 90, bore: 86, stroke: 86, cc: 7993, valvetrain: 'dohc', induction: { type: 'turbo', count: 4, note: 'four turbos' }, sump: 'dry', cooling: W, cover: '#1f2a44', code: '8.0 L quad-turbo W16', power: '736 kW (1,001 PS) at 6,000 rpm', torque: '1,250 Nm at 2,200–5,500 rpm', redline: 6400 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch (Ricardo)' },
@@ -330,6 +367,7 @@ export const POWERTRAINS = {
     radiators: 'both',
   },
   'ferrari-enzo': {
+    year: 2002,
     engine: { kind: 'v', cyl: 12, vAngle: 65, bore: 92, stroke: 75.2, cc: 5998, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '6.0 L V12 (F140B)', power: '485 kW (660 PS) at 7,800 rpm', torque: '657 Nm at 5,500 rpm', redline: 8200 },
     layout: 'mid',
     gearbox: { type: 'amt', gears: 6, pos: 'transaxle', name: '6-speed automated manual (F1)' },
@@ -339,9 +377,11 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'porsche-918-spyder': {
+    year: 2013,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 95, stroke: 81, cc: 4593, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '4.6 L V8 (from the RS Spyder racer)', power: '447 kW (608 PS) at 8,700 rpm + 210 kW electric', torque: '540 Nm + 640 Nm electric', redline: 9150 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed PDK dual-clutch' },
+    frontMotors: 1,
     drive: 'AWD',
     awd: 'electric',
     hybrid: { motor: 'between engine and gearbox, plus one on the front axle', battery: 6.8, batteryPos: 'behind-seats' },
@@ -350,6 +390,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'lamborghini-aventador-svj': {
+    year: 2019,
     engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 95, stroke: 76.4, cc: 6498, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#1c1d20', code: '6.5 L V12 (L539)', power: '566 kW (770 CV) at 8,500 rpm', torque: '720 Nm at 6,750 rpm', redline: 8700 },
     layout: 'mid',
     reversed: true,
@@ -361,6 +402,7 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'mclaren-765lt': {
+    year: 2020,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 93, stroke: 73.5, cc: 3994, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin twin-scroll turbos' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '4.0 L twin-turbo V8 (M840T)', power: '563 kW (765 PS) at 7,500 rpm', torque: '800 Nm at 5,500 rpm', redline: 8500 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch (SSG), shorter final drive' },
@@ -370,6 +412,7 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'aston-martin-valkyrie': {
+    year: 2021,
     engine: { kind: 'v', cyl: 12, vAngle: 65, bore: 90, stroke: 85, cc: 6499, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#1c1d20', code: '6.5 L V12 (Cosworth RA), stressed member', power: '745 kW (1,013 PS) at 10,500 rpm (AMR Pro, no hybrid)', torque: '740 Nm at 7,000 rpm', redline: 11250 },
     layout: 'mid',
     gearbox: { type: 'amt', gears: 7, pos: 'transaxle', name: '7-speed Ricardo single-clutch sequential' },
@@ -379,17 +422,19 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'mercedes-amg-one': {
+    year: 2022,
     engine: { kind: 'v', cyl: 6, vAngle: 90, bore: 80, stroke: 53, cc: 1598, valvetrain: 'dohc', induction: { type: 'turbo', count: 1, note: 'single turbo with MGU-H electric spool' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '1.6 L turbo V6 (from the 2016 F1 car)', power: '422 kW engine + 4 motors, 782 kW total', torque: 'not published', redline: 11000 },
     layout: 'mid',
     gearbox: { type: 'amt', gears: 7, pos: 'transaxle', name: '7-speed automated manual (AMG Speedshift)' },
     drive: 'AWD',
     awd: 'electric',
-    hybrid: { motor: 'MGU-K on the crank, MGU-H on the turbo, two on the front axle', battery: 8.4, batteryPos: 'behind-seats' },
+    hybrid: { motor: 'MGU-K on the crank, MGU-H on the turbo, two on the front axle', battery: 8.4, batteryPos: 'behind-seats', motors: 4 },
     susp: { front: 'pushrod', rear: 'pushrod', note: 'adaptive dampers, hydraulic front lift' },
     brakes: { front: [398, 6], rear: [380, 4], ceramic: true },
     radiators: 'side',
   },
   'koenigsegg-agera-r': {
+    year: 2011,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 92, stroke: 95.25, cc: 5032, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin turbos, runs on E85 or petrol' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '5.0 L twin-turbo V8', power: '840 kW (1,140 PS) on E85', torque: '1,200 Nm at 4,100 rpm', redline: 7500 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch' },
@@ -399,6 +444,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'lotus-evija': {
+    year: 2020,
     engine: { kind: 'electric', cyl: 4, cover: '#2b2d31', code: 'Four electric motors (Integral Powertrain)', power: '1,500 kW (2,040 PS) claimed', torque: '1,704 Nm', redline: 20000 },
     layout: 'mid',
     gearbox: { type: 'single', gears: 1, pos: 'none', name: 'Single-speed reduction gear per motor' },
@@ -410,6 +456,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'dodge-challenger-hellcat': {
+    year: 2015,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 103.9, stroke: 90.9, cc: 6166, valvetrain: 'ohv', induction: { type: 'sc', count: 1, note: '2.4 L IHI twin-screw supercharger on top of the V' }, sump: 'wet', cooling: W, cover: '#c8102e', code: '6.2 L supercharged HEMI V8 ("Hellcat")', power: '535 kW (727 PS) at 6,300 rpm', torque: '881 Nm at 4,800 rpm', redline: 6200 },
     layout: 'front',
     gearbox: { type: 'auto', gears: 8, pos: 'behind', name: '8-speed ZF 8HP90 automatic' },
@@ -419,6 +466,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'ford-gt': {
+    year: 2017,
     engine: { kind: 'v', cyl: 6, vAngle: 60, bore: 92.5, stroke: 86.7, cc: 3497, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin turbos, port and direct injection' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '3.5 L twin-turbo V6 (EcoBoost)', power: '476 kW (647 PS) at 6,250 rpm', torque: '746 Nm at 5,900 rpm', redline: 7000 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed Getrag dual-clutch' },
@@ -428,7 +476,8 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'chevrolet-camaro-zl1': {
-    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 103.25, stroke: 92, cc: 6162, valvetrain: 'ohv', induction: { type: 'sc', count: 1, note: '1.7 L Eaton supercharger in the V' }, sump: 'dry', cooling: W, cover: '#1d1e21', code: '6.2 L supercharged V8 (LT4), pushrod', power: '485 kW (659 PS) at 6,400 rpm', torque: '881 Nm at 3,600 rpm', redline: 6500 },
+    year: 2018,
+    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 103.25, stroke: 92, cc: 6162, valvetrain: 'ohv', induction: { type: 'sc', count: 1, note: '1.7 L Eaton supercharger in the V' }, sump: 'wet', cooling: W, cover: '#1d1e21', code: '6.2 L supercharged V8 (LT4), pushrod', power: '485 kW (659 PS) at 6,400 rpm', torque: '881 Nm at 3,600 rpm', redline: 6500 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed Tremec TR6060 manual' },
     drive: 'RWD',
@@ -437,6 +486,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'honda-nsx': {
+    year: 2016,
     engine: { kind: 'v', cyl: 6, vAngle: 75, bore: 91, stroke: 89.5, cc: 3493, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin turbos, one per bank' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '3.5 L twin-turbo V6 (JNC1)', power: '373 kW (507 PS) + three electric motors, 427 kW (581 PS) combined', torque: '550 Nm (engine), 646 Nm combined', redline: 7500 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 9, pos: 'transaxle', name: '9-speed dual-clutch' },
@@ -448,7 +498,8 @@ export const POWERTRAINS = {
     radiators: 'both',
   },
   'mitsubishi-lancer-evo-ix': {
-    engine: { kind: 'inline', cyl: 4, bore: 85, stroke: 88, cc: 1997, valvetrain: 'dohc', induction: { type: 'turbo', count: 1, note: 'single twin-scroll turbo with front-mounted intercooler' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '2.0 L turbo inline-4 (4G63, MIVEC)', power: '206 kW (280 PS) at 6,500 rpm', torque: '400 Nm at 3,000 rpm', redline: 7000 },
+    year: 2005,
+    engine: { kind: 'inline', cyl: 4, bore: 85, stroke: 88, cc: 1997, valvetrain: 'dohc', camDrive: 'belt', induction: { type: 'turbo', count: 1, note: 'single twin-scroll turbo with front-mounted intercooler' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '2.0 L turbo inline-4 (4G63, MIVEC)', power: '206 kW (280 PS) at 6,500 rpm', torque: '400 Nm at 3,000 rpm', redline: 7000 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed manual, transverse engine' },
     drive: 'AWD',
@@ -458,24 +509,27 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'lexus-lfa': {
+    year: 2010,
     engine: { kind: 'v', cyl: 10, vAngle: 72, bore: 88, stroke: 79, cc: 4805, valvetrain: 'dohc', induction: { type: 'na' }, itb: true, sump: 'dry', cooling: W, cover: '#1d1e21', code: '4.8 L V10 (1LR-GUE)', power: '412 kW (560 PS) at 8,700 rpm', torque: '480 Nm at 6,800 rpm', redline: 9000 },
     layout: 'front-mid',
     gearbox: { type: 'amt', gears: 6, pos: 'transaxle', name: '6-speed automated sequential (ASG), rear transaxle' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'multilink' },
     brakes: { front: [390, 6], rear: [360, 4], ceramic: true },
-    radiators: 'side',
+    radiators: 'rear',
   },
   'toyota-ae86': {
-    engine: { kind: 'inline', cyl: 4, bore: 81, stroke: 77, cc: 1587, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '1.6 L inline-4, 16 valves (4A-GEU)', power: '96 kW (130 PS) at 6,600 rpm', torque: '149 Nm at 5,200 rpm', redline: 7600 },
+    year: 1983,
+    engine: { kind: 'inline', cyl: 4, bore: 81, stroke: 77, cc: 1587, valvetrain: 'dohc', camDrive: 'belt', induction: { type: 'na' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '1.6 L inline-4, 16 valves (4A-GEU)', power: '96 kW (130 PS) at 6,600 rpm', torque: '149 Nm at 5,200 rpm', redline: 7600 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 5, pos: 'behind', name: '5-speed manual (T50)' },
     drive: 'RWD',
-    susp: { front: 'macpherson', rear: 'multilink', note: 'four-link live rear axle' },
+    susp: { front: 'macpherson', rear: 'multilink', rearText: "Live axle, 4-link + lateral rod, coil springs", note: 'four-link live rear axle' },
     brakes: { front: [242, 1], rear: [258, 1], ceramic: false },
     radiators: 'front',
   },
   'ferrari-296-gtb': {
+    year: 2022,
     engine: { kind: 'v', cyl: 6, vAngle: 120, bore: 88, stroke: 82, cc: 2992, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin IHI turbos inside the 120° vee ("hot vee")' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '3.0 L twin-turbo V6 (F163)', power: '488 kW (663 cv) at 8,000 rpm + 122 kW electric, 610 kW total', torque: '740 Nm', redline: 8500 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 8, pos: 'transaxle', name: '8-speed dual-clutch' },
@@ -486,6 +540,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'ferrari-488-pista': {
+    year: 2018,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 86.5, stroke: 83, cc: 3902, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin IHI turbos with rev sensors' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '3.9 L twin-turbo V8 (F154CD)', power: '530 kW (720 cv) at 8,000 rpm', torque: '770 Nm at 3,000 rpm', redline: 8000 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch' },
@@ -495,6 +550,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'bmw-m3-e46-csl': {
+    year: 2003,
     engine: { kind: 'inline', cyl: 6, bore: 87, stroke: 91, cc: 3246, valvetrain: 'dohc', induction: { type: 'na', note: 'carbon-fibre intake plenum' }, itb: true, sump: 'wet', cooling: W, cover: '#8a8e94', code: '3.2 L inline-6 (S54B32)', power: '265 kW (360 PS) at 7,900 rpm', torque: '370 Nm at 4,900 rpm', redline: 8000 },
     layout: 'front',
     gearbox: { type: 'amt', gears: 6, pos: 'behind', name: '6-speed SMG II automated manual' },
@@ -504,6 +560,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'lamborghini-huracan-sto': {
+    year: 2021,
     engine: { kind: 'v', cyl: 10, vAngle: 90, bore: 84.5, stroke: 92.8, cc: 5204, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#1c1d20', code: '5.2 L V10 (DGF)', power: '470 kW (640 CV) at 8,000 rpm', torque: '565 Nm at 6,500 rpm', redline: 8500 },
     layout: 'mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed LDF dual-clutch' },
@@ -513,6 +570,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'lamborghini-countach': {
+    year: 1985,
     engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 85.5, stroke: 75, cc: 5167, valvetrain: 'dohc', induction: { type: 'na', note: 'six Weber 44 DCNF downdraught carburettors' }, sump: 'wet', cooling: W, cover: '#8a8d92', code: '5.2 L V12 Quattrovalvole', power: '335 kW (455 PS) at 7,000 rpm', torque: '500 Nm at 5,200 rpm', redline: 7500 },
     layout: 'mid',
     reversed: true,
@@ -523,7 +581,8 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'lamborghini-miura': {
-    engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 82, stroke: 62, cc: 3929, valvetrain: 'dohc', induction: { type: 'na', note: 'four triple-choke Weber 40 IDL carburettors' }, sump: 'wet', cooling: W, cover: '#8a8d92', code: '3.9 L V12, mounted transversely', power: '283 kW (385 PS) at 7,850 rpm', torque: '400 Nm at 5,750 rpm', redline: 7800 },
+    year: 1971,
+    engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 82, stroke: 62, cc: 3929, valves: 2, valvetrain: 'dohc', induction: { type: 'na', note: 'four triple-choke Weber 40 IDL carburettors' }, sump: 'wet', cooling: W, cover: '#8a8d92', code: '3.9 L V12, mounted transversely', power: '283 kW (385 PS) at 7,850 rpm', torque: '400 Nm at 5,750 rpm', redline: 7800 },
     layout: 'mid',
     gearbox: { type: 'manual', gears: 5, pos: 'transverse', name: '5-speed manual cast into the engine sump' },
     drive: 'RWD',
@@ -532,16 +591,18 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'ferrari-250-gto': {
-    engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 73, stroke: 58.8, cc: 2953, valvetrain: 'sohc', induction: { type: 'na', note: 'six Weber 38 DCN twin-choke carburettors' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '3.0 L Colombo V12 (Tipo 168/62)', power: '221 kW (300 PS) at 7,400 rpm', torque: '294 Nm at 5,500 rpm', redline: 7500 },
+    year: 1962,
+    engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 73, stroke: 58.8, cc: 2953, valves: 2, valvetrain: 'sohc', induction: { type: 'na', note: 'six Weber 38 DCN twin-choke carburettors' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '3.0 L Colombo V12 (Tipo 168/62)', power: '221 kW (300 PS) at 7,400 rpm', torque: '294 Nm at 5,500 rpm', redline: 7500 },
     layout: 'front-mid',
     gearbox: { type: 'manual', gears: 5, pos: 'behind', name: '5-speed manual, open gate' },
     drive: 'RWD',
-    susp: { front: 'wishbone', rear: 'trailing', note: 'live rear axle on leaf springs with Watt linkage' },
+    susp: { front: 'wishbone', rear: 'trailing', rearText: "Live axle, trailing arms, Watt's linkage, leaf springs", note: 'live rear axle on leaf springs with Watt linkage' },
     brakes: { front: [314, 2], rear: [300, 2], ceramic: false },
     radiators: 'front',
   },
   'ferrari-testarossa': {
-    engine: { kind: 'flat', cyl: 12, bore: 82, stroke: 78, cc: 4943, valvetrain: 'dohc', induction: { type: 'na', note: 'Bosch K-Jetronic injection' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '4.9 L flat-12 (F113A)', power: '287 kW (390 PS) at 6,300 rpm', torque: '490 Nm at 4,500 rpm', redline: 6800 },
+    year: 1984,
+    engine: { kind: 'flat', cyl: 12, bore: 82, stroke: 78, cc: 4943, valvetrain: 'dohc', camDrive: 'belt', induction: { type: 'na', note: 'Bosch K-Jetronic injection' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '4.9 L flat-12 (F113A)', power: '287 kW (390 PS) at 6,300 rpm', torque: '490 Nm at 4,500 rpm', redline: 6800 },
     layout: 'mid',
     gearbox: { type: 'manual', gears: 5, pos: 'transaxle', name: '5-speed manual under the engine' },
     drive: 'RWD',
@@ -550,6 +611,7 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'bmw-m1': {
+    year: 1978,
     engine: { kind: 'inline', cyl: 6, bore: 93.4, stroke: 84, cc: 3453, valvetrain: 'dohc', induction: { type: 'na', note: 'Kugelfischer mechanical injection' }, itb: true, sump: 'dry', cooling: W, cover: '#6d7076', code: '3.5 L inline-6 (M88/1)', power: '204 kW (277 PS) at 6,500 rpm', torque: '330 Nm at 5,000 rpm', redline: 6900 },
     layout: 'mid',
     gearbox: { type: 'manual', gears: 5, pos: 'transaxle', name: 'ZF 5-speed manual transaxle' },
@@ -559,6 +621,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'lotus-emira': {
+    year: 2022,
     engine: { kind: 'v', cyl: 6, vAngle: 60, bore: 94, stroke: 83, cc: 3456, valvetrain: 'dohc', induction: { type: 'sc', count: 1, note: 'Edelbrock supercharger with water-to-air charge cooler' }, sump: 'wet', cooling: W, cover: '#2b2d31', code: '3.5 L supercharged V6 (2GR-FE based)', power: '298 kW (405 PS) at 6,800 rpm', torque: '420 Nm (manual) / 430 Nm (auto)', redline: 7000 },
     layout: 'mid',
     gearbox: { type: 'manual', gears: 6, pos: 'transaxle', name: '6-speed manual with open gate' },
@@ -568,6 +631,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'mercedes-amg-gt-black-series': {
+    year: 2020,
     engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'flat', bore: 83, stroke: 92, cc: 3982, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'two larger twin-scroll turbos inside the vee' }, sump: 'dry', cooling: W, cover: '#2b2d31', code: '4.0 L twin-turbo V8 (M178 LS2)', power: '537 kW (730 PS) at 6,700 rpm', torque: '800 Nm at 2,000–6,000 rpm', redline: 7200 },
     layout: 'front-mid',
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed AMG Speedshift DCT, rear transaxle' },
@@ -577,9 +641,12 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'tesla-roadster': {
+    year: 2017,
     engine: { kind: 'electric', cyl: 3, cover: '#2b2d31', code: 'Three electric motors (announced)', power: 'Not published', torque: '10,000 Nm at the wheels (announced)', redline: 20000 },
     layout: 'mid',
     gearbox: { type: 'single', gears: 1, pos: 'none', name: 'Single-speed reduction gear per motor (one front, two rear)' },
+    frontMotors: 1,
+    rearMotors: 2,
     drive: 'AWD',
     awd: 'motors',
     hybrid: { battery: 200, batteryPos: 'floor' },
@@ -588,24 +655,27 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'mercedes-300sl': {
-    engine: { kind: 'inline', cyl: 6, bore: 85, stroke: 88, cc: 2996, valvetrain: 'sohc', induction: { type: 'na', note: 'Bosch mechanical direct fuel injection' }, sump: 'dry', cooling: W, cover: '#6d7076', code: '3.0 L inline-6 (M198), canted 50° to the left', power: '158 kW (215 PS) at 5,800 rpm', torque: '274 Nm at 4,600 rpm', redline: 6200 },
+    year: 1954,
+    engine: { kind: 'inline', cyl: 6, bore: 85, stroke: 88, cc: 2996, valves: 2, valvetrain: 'sohc', induction: { type: 'na', note: 'Bosch mechanical direct fuel injection' }, sump: 'dry', cooling: W, cover: '#6d7076', code: '3.0 L inline-6 (M198), canted 50° to the left', power: '158 kW (215 PS) at 5,800 rpm', torque: '274 Nm at 4,600 rpm', redline: 6200 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 4, pos: 'behind', name: '4-speed manual' },
     drive: 'RWD',
-    susp: { front: 'wishbone', rear: 'trailing', note: 'swing axle rear on coil springs' },
-    brakes: { front: [260, 2], rear: [260, 2], ceramic: false },
+    susp: { front: 'wishbone', rear: 'trailing', rearText: "Swing axle, coil springs", note: 'swing axle rear on coil springs' },
+    brakes: { front: [260, 2], rear: [260, 2], ceramic: false, drum: true },
     radiators: 'front',
   },
   'aston-martin-db5': {
-    engine: { kind: 'inline', cyl: 6, bore: 96, stroke: 92, cc: 3995, valvetrain: 'dohc', induction: { type: 'na', note: 'three Weber 45 DCOE carburettors (Vantage)' }, sump: 'wet', cooling: W, cover: '#7a7d82', code: '4.0 L inline-6 (Tadek Marek)', power: '235 kW (318 PS) at 5,750 rpm', torque: '390 Nm at 4,500 rpm', redline: 6000 },
+    year: 1963,
+    engine: { kind: 'inline', cyl: 6, bore: 96, stroke: 92, cc: 3995, valves: 2, valvetrain: 'dohc', induction: { type: 'na', note: 'three Weber 45 DCOE carburettors (Vantage)' }, sump: 'wet', cooling: W, cover: '#7a7d82', code: '4.0 L inline-6 (Tadek Marek)', power: '235 kW (318 PS) at 5,750 rpm', torque: '390 Nm at 4,500 rpm', redline: 6000 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 5, pos: 'behind', name: 'ZF 5-speed manual' },
     drive: 'RWD',
-    susp: { front: 'wishbone', rear: 'trailing', note: 'live rear axle with Watt linkage' },
+    susp: { front: 'wishbone', rear: 'trailing', rearText: "Live axle, trailing links, Watt's linkage", note: 'live rear axle with Watt linkage' },
     brakes: { front: [292, 2], rear: [276, 2], ceramic: false },
     radiators: 'front',
   },
   'lamborghini-murcielago': {
+    year: 2006,
     engine: { kind: 'v', cyl: 12, vAngle: 60, bore: 88, stroke: 89, cc: 6496, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#1c1d20', code: '6.5 L V12 (L535)', power: '471 kW (640 PS) at 8,000 rpm', torque: '660 Nm at 6,000 rpm', redline: 8000 },
     layout: 'mid',
     reversed: true,
@@ -617,16 +687,18 @@ export const POWERTRAINS = {
     radiators: 'side',
   },
   'subaru-impreza-wrx-sti': {
-    engine: { kind: 'flat', cyl: 4, bore: 99.5, stroke: 79, cc: 2457, valvetrain: 'dohc', induction: { type: 'turbo', count: 1, note: 'single turbo with a top-mounted intercooler fed by the bonnet scoop' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '2.5 L turbo flat-4 boxer (EJ257)', power: '221 kW (300 PS) at 6,000 rpm', torque: '407 Nm at 4,000 rpm', redline: 6700 },
+    year: 2008,
+    engine: { kind: 'flat', cyl: 4, bore: 99.5, stroke: 79, cc: 2457, valvetrain: 'dohc', camDrive: 'belt', induction: { type: 'turbo', count: 1, note: 'single turbo with a top-mounted intercooler fed by the bonnet scoop' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '2.5 L turbo flat-4 boxer (EJ257)', power: '221 kW (300 PS) at 6,000 rpm', torque: '407 Nm at 4,000 rpm', redline: 6700 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed manual, longitudinal engine' },
     drive: 'AWD',
     awd: 'prop',
-    susp: { front: 'macpherson', rear: 'multilink', note: 'DCCD driver-controlled centre differential' },
+    susp: { front: 'macpherson', rear: 'wishbone', note: 'DCCD driver-controlled centre differential' },
     brakes: { front: [340, 4], rear: [330, 2], ceramic: false },
     radiators: 'front',
   },
   'nissan-silvia-s15': {
+    year: 1999,
     engine: { kind: 'inline', cyl: 4, bore: 86, stroke: 86, cc: 1998, valvetrain: 'dohc', induction: { type: 'turbo', count: 1, note: 'single ball-bearing turbo with front-mounted intercooler' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '2.0 L turbo inline-4 (SR20DET)', power: '184 kW (250 PS) at 6,400 rpm', torque: '275 Nm at 4,800 rpm', redline: 7200 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed manual' },
@@ -636,6 +708,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'honda-s2000': {
+    year: 1999,
     engine: { kind: 'inline', cyl: 4, bore: 87, stroke: 84, cc: 1997, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'wet', cooling: W, cover: '#b3121f', code: '2.0 L inline-4, VTEC (F20C)', power: '177 kW (240 PS) at 8,300 rpm', torque: '208 Nm at 7,500 rpm', redline: 9000 },
     layout: 'front-mid',
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed manual' },
@@ -645,6 +718,7 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'nissan-350z': {
+    year: 2002,
     engine: { kind: 'v', cyl: 6, vAngle: 60, bore: 95.5, stroke: 81.4, cc: 3498, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'wet', cooling: W, cover: '#2a2b2e', code: '3.5 L V6 (VQ35DE)', power: '206 kW (280 PS) at 6,200 rpm', torque: '363 Nm at 4,800 rpm', redline: 6600 },
     layout: 'front-mid',
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed manual' },
@@ -654,7 +728,8 @@ export const POWERTRAINS = {
     radiators: 'front',
   },
   'nissan-skyline-r34': {
-    engine: { kind: 'inline', cyl: 6, bore: 86, stroke: 73.7, cc: 2568, valvetrain: 'dohc', induction: { type: 'turbo', count: 2, note: 'twin ceramic-turbine turbos in series with the cylinders, front-mounted intercooler' }, itb: true, sump: 'wet', cooling: W, cover: '#b3121f', code: '2.6 L twin-turbo inline-6 (RB26DETT)', power: '206 kW (280 PS) at 6,800 rpm', torque: '392 Nm at 4,400 rpm', redline: 8000 },
+    year: 1999,
+    engine: { kind: 'inline', cyl: 6, bore: 86, stroke: 73.7, cc: 2568, valvetrain: 'dohc', camDrive: 'belt', induction: { type: 'turbo', count: 2, note: 'twin ceramic-turbine turbos in series with the cylinders, front-mounted intercooler' }, itb: true, sump: 'wet', cooling: W, cover: '#b3121f', code: '2.6 L twin-turbo inline-6 (RB26DETT)', power: '206 kW (280 PS) at 6,800 rpm', torque: '392 Nm at 4,400 rpm', redline: 8000 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed Getrag manual' },
     drive: 'AWD',

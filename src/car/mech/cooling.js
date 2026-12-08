@@ -88,6 +88,27 @@ export function buildCooling(kit, L, engAnim) {
       b.build('radiator', g);
     });
   }
+  if (rads === 'rear') {
+    // radiators in the tail, either side of the gearbox, fed by ducts in the rear wings (Lexus LFA)
+    part('radiator', [-0.45, 0.2, 0], 0.08, (g) => {
+      const b = new Batch();
+      const x = car.rear + 0.32;
+      for (const s of [1, -1]) {
+        radiator(b, [x, wy + 0.12, s * (hw - 0.32)], 0.34, 0.3, s * 0.35);
+        b.add(M.hose, pipe([[x + 0.05, wy + 0.08, s * (hw - 0.42)], [x + 0.35, wy - 0.02, s * 0.45], [car.axleR + 0.3, 0.2, s * 0.45], [car.axleF - 0.4, 0.18, s * 0.45], [pump[0] - 0.1, pump[1] - 0.05, s * 0.12]], 0.018, seg(8), 40));
+      }
+      b.build('radiator', g);
+    });
+    part('cooling-fan', [-0.3, 0.2, 0], 0.1, (g) => {
+      const b = new Batch();
+      const x = car.rear + 0.29;
+      for (const s of [1, -1]) {
+        b.add(M.blackPlastic, xform(lathe([[0.13, -0.02], [0.14, -0.02], [0.14, 0.02], [0.13, 0.02]], seg(24), 'x'), { p: [x, wy + 0.12, s * (hw - 0.32)], r: [0, s * 0.35, 0] }));
+        b.add(M.blackPlastic, xform(cyl(0.035, 0.04, seg(16), 'x'), { p: [x, wy + 0.12, s * (hw - 0.32)], r: [0, s * 0.35, 0] }));
+      }
+      b.build('fan-shroud', g);
+    });
+  }
   if (rads === 'none' && eng) {
     // air-cooled: an upright blower on top of the engine, driven off the crank by a belt
     part('cooling-fan', [0, 0.6, 0], 0.1, (g) => {

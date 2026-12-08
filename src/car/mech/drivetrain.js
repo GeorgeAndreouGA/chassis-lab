@@ -273,9 +273,22 @@ export function buildDrivetrain(kit, L, engAnim) {
       halfShafts(FX, wyF, 0.155, ['FR', 'FL'], 0);
     } else {
       // electric front axle: one motor per front wheel (torque vectoring)
-      const motors = (axleX, y, ids, explodeX) => {
+      // one motor per wheel, or a single motor + reduction gear + open differential
+      // in the middle of the axle (918 front axle, Tesla Roadster front)
+      const motors = (axleX, y, ids, explodeX, count = 2) => {
         part('electric-motor', [explodeX, 0.15, 0], 0.35, (g) => {
           const b = new Batch();
+          if (count === 1) {
+            b.add(M.aluminium, cyl(0.1, 0.2, seg(28), 'z', [axleX, y, -0.06]));
+            for (let i = 0; i < 12; i++) {
+              const a = (i / 12) * Math.PI * 2;
+              b.add(M.aluminium, box(0.008, 0.008, 0.18, [axleX + Math.cos(a) * 0.103, y + Math.sin(a) * 0.103, -0.06]));
+            }
+            b.add(M.aluminium, rbox(0.24, 0.24, 0.12, [axleX - 0.03, y + 0.02, 0.1], 0.03)); // reduction gear + differential
+            b.add(M.spring, rod([axleX, y + 0.1, -0.06], [axleX - 0.12, y + 0.18, -0.12], 0.011, 8)); // HV cables
+            b.build('electric-motor', g);
+            return;
+          }
           for (const s of [1, -1]) {
             b.add(M.aluminium, cyl(0.085, 0.17, seg(28), 'z', [axleX, y, s * 0.14]));
             for (let i = 0; i < 10; i++) {
@@ -287,11 +300,11 @@ export function buildDrivetrain(kit, L, engAnim) {
           }
           b.build('electric-motor', g);
         });
-        halfShafts(axleX, y, 0.31, ids, 0);
+        halfShafts(axleX, y, count === 1 ? 0.17 : 0.31, ids, 0);
       };
-      motors(FX, wyF, ['FR', 'FL'], 0.25);
+      motors(FX, wyF, ['FR', 'FL'], 0.25, spec.frontMotors ?? 2);
       if (electricRear) {
-        motors(RX, wy, ['RR', 'RL'], -0.25);
+        motors(RX, wy, ['RR', 'RL'], -0.25, spec.rearMotors ?? 2);
         part('gearbox', [0, 0.1, 0], 0.4, (g) => {
           const b = new Batch();
           for (const [x, y] of [[FX, wyF], [RX, wy]]) b.add(M.aluminium, rbox(0.12, 0.18, 0.2, [x + 0.12 * Math.sign(-x), y, 0], 0.03));

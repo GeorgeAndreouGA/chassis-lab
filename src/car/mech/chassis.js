@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { CORNERS } from '../dimensions.js';
-import { Batch, cyl, rbox, sphere, rod, pipe, lathe, extrude, coil, ringSector } from './build.js';
+import { Batch, cyl, rbox, sphere, rod, pipe, lathe, extrude, coil, ringSector, box, xform } from './build.js';
 
 /**
  * Chassis structure, steering, suspension and brakes, sized to the car's real
@@ -276,6 +276,18 @@ export function buildChassis(kit, L) {
     const D = discFor(front);
     const discMat = D.ceramic ? kit.ceramicMat : M.brakeDisc;
     const b = new Batch();
+    if (spec.brakes?.drum) {
+      // finned drum brake (1950s): a closed iron drum with radial cooling fins round its rim
+      b.add(M.brakeDisc, lathe([[0, 0.045], [D.ro - 0.01, 0.045], [D.ro, 0.035], [D.ro, -0.04], [D.ro - 0.012, -0.04], [D.ro - 0.012, 0.03], [0.04, 0.03], [0.04, 0.045]], seg(48), 'z'));
+      const nf = 24;
+      for (let i = 0; i < nf; i++) {
+        const a = (i / nf) * Math.PI * 2;
+        b.add(M.aluminium, xform(box(0.028, 0.006, 0.08), { p: [Math.cos(a) * (D.ro + 0.012), Math.sin(a) * (D.ro + 0.012), 0], r: [0, 0, a] }));
+      }
+      b.add(M.darkMetal, lathe([[0, -0.04], [D.ro - 0.014, -0.04], [D.ro - 0.014, -0.05], [0, -0.05]], seg(40), 'z')); // backing plate
+      templates[front ? 'discF' : 'discR'] = { group: b.build('brake-disc'), D };
+      continue;
+    }
     b.add(discMat, lathe([[D.ri, -0.03], [D.ro, -0.03], [D.ro, 0.005], [D.ri, 0.005], [D.ri, -0.03]], seg(48), 'z'));
     // cross-drilled holes (ceramic) or slots read as dark dots
     const n = D.ceramic ? 30 : 24;
@@ -317,6 +329,16 @@ export function buildChassis(kit, L) {
       b.build('knuckle', g);
     }, corner.steer);
 
+    if (spec.brakes?.drum) {
+      // drums: the shoes and wheel cylinders sit inside the drum, so no caliper or pads show
+      part('brake-disc', [0, 0, -0.4], 0.25, (g) => {
+        for (const m of T.group.children) g.add(new THREE.Mesh(m.geometry, m.material));
+      }, corner.spin);
+      part('wheel-hub', [0, 0, -0.5], 0.28, (g) => {
+        for (const m of hubTemplate.children) g.add(new THREE.Mesh(m.geometry, m.material));
+      }, corner.spin);
+      continue;
+    }
     const ang = back < 0 ? Math.PI - 0.35 : 0.35;
     const span = Math.min(1.1, 0.34 + D.pistons * 0.06) * (0.18 / Math.max(0.14, D.ro));
     part('brake-caliper', [0, 0.1, -0.22], 0.2, (g) => {

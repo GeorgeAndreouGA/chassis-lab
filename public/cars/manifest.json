@@ -535,8 +535,8 @@
           ]
         },
         "driverEye": [
-          0.07,
-          1.04,
+          -0.08,
+          0.98,
           -0.37
         ],
         "wheels": {
@@ -1477,8 +1477,8 @@
           "RR": "brakeRR"
         },
         "driverEye": [
-          -0.32,
-          0.86,
+          -0.1,
+          0.88,
           -0.325
         ],
         "engineProfile": "ferrariLaFerrari",
@@ -1777,7 +1777,8 @@
             "Material.073"
           ],
           "glass": [
-            "Material.086"
+            "Material.086",
+            "Material.087"
           ]
         },
         "overrides": {
@@ -1936,7 +1937,12 @@
             "hinge": "rear",
             "bay": true
           }
-        }
+        },
+        "driverEye": [
+          -0.25,
+          0.95,
+          -0.38
+        ]
       },
       "file": "cars/lamborghini-revuelto/car.glb",
       "fileLite": "cars/lamborghini-revuelto/car-lite.glb",
@@ -5406,6 +5412,10 @@
             "hinge": "rear",
             "bay": true
           }
+        },
+        "wheelYaw": {
+          "FL": 32,
+          "FR": 32
         }
       },
       "class": "Classic sports car",
@@ -6925,8 +6935,8 @@
           "group": "steeringWheel"
         },
         "driverEye": [
-          -0.58,
-          1.16,
+          -0.3,
+          1.08,
           -0.36
         ],
         "pivots": {
@@ -10168,8 +10178,8 @@
           "RR": "brakeRR"
         },
         "driverEye": [
-          0,
-          1,
+          -0.2,
+          0.93,
           -0.36
         ],
         "engineProfile": "jesko",
@@ -14660,8 +14670,8 @@
         },
         "engineProfile": "f296",
         "driverEye": [
-          -0.12,
-          0.95,
+          0.15,
+          0.97,
           -0.33
         ],
         "pivots": {
@@ -18386,6 +18396,10 @@
             ],
             "hinge": "front"
           }
+        },
+        "wheelYaw": {
+          "FL": 15,
+          "FR": 15
         }
       },
       "class": "Track-focused grand tourer",
@@ -23916,8 +23930,8 @@
           }
         },
         "driverEye": [
-          -0.05,
-          1,
+          0.2,
+          0.97,
           -0.36
         ]
       },
@@ -25359,8 +25373,8 @@
           "RR": "wheelRR"
         },
         "driverEye": [
-          0.0,
-          0.97,
+          0.12,
+          0.95,
           -0.29
         ],
         "overrides": {

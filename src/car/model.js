@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { carVariant } from '../core/device.js';
 import { PARTS } from '../data/parts.js';
+import { trimWheels } from './wheelTrim.js';
 import { VIEWS } from '../core/cameraRig.js';
 import { cutPanels } from './panels.js';
 import { createBays } from './bays.js';
@@ -140,6 +141,8 @@ export function createModel(ctx) {
     // The light copy is cut loosely: it only shows while the camera moves.
     const t0 = performance.now();
     const cut = cutPanels(model, rt.pivots, { loose: lod === 'lite' });
+    const trimmed = trimWheels(model, rt);
+    if (trimmed) console.info(`[car] ${lod}: ${trimmed} non-wheel pieces moved out of the wheel groups`);
     if (cut) console.info(`[car] ${lod}: ${cut} panel pieces cut in ${Math.round(performance.now() - t0)} ms`);
     const byName = new Map();
     model.traverse((o) => {
@@ -204,6 +207,9 @@ export function createModel(ctx) {
       if (first) {
         box.setFromObject(node).getCenter(centre); // car space: holder sits at the body origin
         corner.group.position.copy(centre);
+        // the corner is a registered (explodable) part: its rest position moves too,
+        // or the exploded view's update snaps the wheel back to the default corner
+        corner.group.userData.basePos?.copy(centre);
         corner.group.updateMatrixWorld(true);
       }
       const wrap = child(corner.spin, 'factoryWheel');
