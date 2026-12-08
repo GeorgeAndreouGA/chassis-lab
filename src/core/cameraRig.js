@@ -125,18 +125,21 @@ export class CameraRig {
    * Full 360° rotation (all azimuths, pole to pole), zoom in close, optional auto-spin.
    * `release()` returns to the view that was active before.
    */
-  focus(center, radius, { autoRotate = true, fit = 1 } = {}) {
+  focus(center, radius, { autoRotate = true, fit = 1, dir: from = null } = {}) {
     const r = Math.max(0.04, radius);
     const half = THREE.MathUtils.degToRad(this.camera.fov / 2);
     const halfH = Math.atan(Math.tan(half) * Math.min(1, this.camera.aspect));
     const dist = (r / Math.sin(Math.min(half, halfH))) * 1.18 * fit;
     // keep the current viewing direction, slightly from above, so the fly-in reads as a zoom
-    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
-    if (Math.abs(dir.y) > 0.9 || !Number.isFinite(dir.x)) dir.set(0.75, 0.35, 0.55).normalize();
-    dir.y = Math.max(dir.y, 0.25);
-    dir.normalize();
+    // `dir` (world space, optional): look at the part from this side (learn mode's tours)
+    const dir = from ? from.clone().normalize() : this.camera.position.clone().sub(this.controls.target).normalize();
+    if (!from) {
+      if (Math.abs(dir.y) > 0.9 || !Number.isFinite(dir.x)) dir.set(0.75, 0.35, 0.55).normalize();
+      dir.y = Math.max(dir.y, 0.25);
+      dir.normalize();
+    }
     const toTarget = center.clone();
-    const toPos = center.clone().addScaledVector(dir, dist);
+    const toPos = center.clone().addScaledVector(dir, Math.min(dist, MAX_DISTANCE - 0.3));
     this.inspecting = { dist, radius: r, autoRotate };
     this.tween = { t: 0, dur: 0.9, fromPos: this.camera.position.clone(), fromTarget: this.controls.target.clone(), toPos, toTarget, view: null };
     this.controls.enabled = false;
