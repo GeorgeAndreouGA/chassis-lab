@@ -141,7 +141,16 @@ changed live in the app.
   (automatic under hard braking) and hazards, on the model's own lamps.
 - **Motion:** Ackermann steering, driving on a rolling road with body pitch and
   roll, a turntable, and a hoist for the underbody view.
-- **Render modes:** realistic, x-ray, clay and blueprint.
+- **Render modes:** realistic, ghost cutaway, clay and blueprint.
+- **Ghost cutaway (X):** the body turns into a see-through outline so the engine,
+  gearbox, motors and suspension show where they really sit. A slider cuts away the
+  side facing you; engine, gearbox and motor cases turn to amber glass; parts can be
+  coloured by system.
+- **Animated powertrain:** with the engine on, pistons, conrods, crank, cams, turbos,
+  the gearbox (constant-mesh gear pairs with the engaged gear lit, or planetary sets
+  in automatics) and electric motor rotors move in step with the engine sound and
+  the rev counter, with a combustion glow in each cylinder in firing order. Real
+  time or slow motion (Motion › Engine).
 - **Adaptive quality:** low, medium, high and ultra tiers, picked automatically
   from the GPU and frame rate, with dynamic resolution while moving and a sharp
   frame once you stop.

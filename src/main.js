@@ -18,6 +18,7 @@ import { createCarHub } from './ui/carHub.js';
 import { createPrintPanel } from './ui/printPanel.js';
 import { loadManifest } from './car/model.js';
 import { createRenderModes } from './core/renderModes.js';
+import { ghostControls } from './car/ghost.js';
 import { createAudio } from './audio/index.js';
 import { createMobileUI } from './ui/mobile.js';
 import { freeOnLeave } from './core/unload.js';
@@ -53,6 +54,7 @@ const app = { renderer, scene, camera, state, bus, parts, quality, materials, ui
 const car = createCar(app);
 const modes = createRenderModes(app);
 const audio = createAudio(app);
+bus.emit('engine:model', audio.model); // the animated powertrain follows the sound's rpm and gear (car/mechanical.js)
 const mobile = createMobileUI(app, { audio, setView, carModel: car.model });
 inspector = createPartInspector({ ...app, rig, car });
 freeOnLeave({ renderer, scene, audio }); // one car in memory, even with the back/forward cache
@@ -112,10 +114,11 @@ ui.section('Inspect', 'Exploded view')
   .note('Click or tap any part: it opens on its own with a 360° view and a description. ‹ › walk through every part. In the plain view a tap opens a door or lid; press and hold it for its card.');
 ui.section('Inspect', 'Render mode').segmented('renderMode', [
   ['realistic', 'Real'],
-  ['xray', 'X-ray'],
+  ['xray', 'Ghost'],
   ['clay', 'Clay'],
   ['blueprint', 'Blueprint'],
 ]);
+ghostControls(ui);
 
 ui.section('Quality', 'Preset').segmented('quality', [
   ['auto', 'Auto'],
@@ -163,8 +166,16 @@ function pick(e) {
   const r = canvas.getBoundingClientRect();
   pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
-  const hit = raycaster.intersectObject(car.anchors.root, true).find((h) => shown(h.object) && h.object.material?.visible !== false);
+  // ghost: the see-through body is not in the way, taps reach the parts inside it
+  const ghost = state.get('renderMode') === 'xray' && !inspector.solo;
+  const hit = raycaster
+    .intersectObject(car.anchors.root, true)
+    .find((h) => shown(h.object) && h.object.material?.visible !== false && !(ghost && under(h.object, car.anchors.body)));
   return hit ? parts.resolve(hit.object) : null;
+}
+function under(o, root) {
+  for (; o; o = o.parent) if (o === root) return true;
+  return false;
 }
 /** visible on screen: the object and every ancestor (hidden layers are still raycastable) */
 function shown(o) {

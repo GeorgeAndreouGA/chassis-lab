@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Batch, cyl, rbox, box, sphere, rod, pipe, lathe } from './build.js';
 import { toCar } from './layout.js';
+import { buildGearTrain } from './gears.js';
 
 /**
  * Driveline, exhaust, fuel and electrical, per car (all in car space):
@@ -23,7 +24,7 @@ export function buildDrivetrain(kit, L, engAnim) {
   const { spec, car } = L;
   const eng = L.eng;
   const gb = spec.gearbox;
-  const anim = { crankSpinners: [], props: [], halfShafts: [] };
+  const anim = { crankSpinners: [], props: [], halfShafts: [], rotors: [], gears: null };
   const d = -L.f; // direction (car x) from the engine's flywheel towards the gearbox
   const RX = car.axleR;
   const FX = car.axleF;
@@ -39,6 +40,31 @@ export function buildDrivetrain(kit, L, engAnim) {
     b.build(g.name || 'spinner', pivot);
     g.add(pivot);
     anim.crankSpinners.push(pivot);
+  };
+  /**
+   * A motor's rotor (magnets round a laminated core) inside its housing, turning about
+   * `axis`. 'motor' rotors spin at wheel speed × reduction, 'crank' ones with the engine.
+   */
+  const rotor = (g, p, axis, r, len, drive = 'motor', dir = 1) => {
+    const pivot = new THREE.Group();
+    pivot.position.set(...p);
+    const b = new Batch();
+    b.add(M.steel, cyl(r * 0.92, len * 0.86, seg(24), axis));
+    b.add(M.darkMetal, cyl(r * 0.25, len * 1.15, seg(12), axis));
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const q = [0, 0, 0];
+      const o = [Math.cos(a) * r * 0.95, Math.sin(a) * r * 0.95];
+      if (axis === 'x') [q[1], q[2]] = o;
+      else [q[0], q[1]] = o;
+      const bar = axis === 'x' ? box(len * 0.84, r * 0.22, r * 0.22, q) : box(r * 0.22, r * 0.22, len * 0.84, q);
+      b.add(i % 2 ? M.spring : M.aluminium, bar);
+    }
+    b.build('rotor', pivot);
+    pivot.traverse((o) => o.isMesh && (o.userData.ghostKeep = true));
+    g.add(pivot);
+    if (drive === 'crank') anim.crankSpinners.push(pivot);
+    else anim.rotors.push({ pivot, axis, dir });
   };
   /** A propshaft A → B (car space) that spins about its own axis. ratio × rear-wheel angle. */
   const prop = (g, A, B, ratio, r = 0.032, name = 'driveshaft') => {
@@ -135,6 +161,7 @@ export function buildDrivetrain(kit, L, engAnim) {
   if (hasEngine && gb.pos !== 'none') {
     part('gearbox', [d * 0.65, 0.04, 0], 0.4, (g) => {
       const b = new Batch();
+      let gt = null; // where the gear cluster sits inside the case
       const caseLen = gb.type === 'auto' ? 0.72 : gb.gears >= 8 ? 0.66 : 0.56;
       if (gb.pos === 'behind') {
         // conventional: bellhousing + case + tail, propshaft to a rear diff
@@ -143,6 +170,7 @@ export function buildDrivetrain(kit, L, engAnim) {
         b.add(M.aluminium, rbox(0.1, 0.06, 0.08, [fx + d * 0.42, cy + 0.13, 0], 0.012)); // shifter tower
         b.add(M.darkMetal, rbox(0.06, 0.03, 0.5, [fx + d * (caseLen + 0.05), cy - 0.14, 0], 0.008)); // crossmember
         rearPropFrom = [fx + d * (0.2 + caseLen + 0.1), cy - 0.015, 0];
+        gt = { from: [fx + d * 0.24, cy - 0.01, 0], to: [fx + d * (0.2 + caseLen * 0.62), cy - 0.01, 0], room: 0.11 };
       } else if (frontTransaxle) {
         // torque tube from the engine to a gearbox + diff unit at the rear axle
         b.add(M.aluminium, latheX([[0.2, 0], [0.12, 0.12], [0, 0.12]], fx, cy, d));
@@ -150,6 +178,7 @@ export function buildDrivetrain(kit, L, engAnim) {
         b.add(M.aluminium, latheX([[0.16, 0], [0.15, 0.1], [0.13, 0.5], [0.1, 0.62], [0, 0.62]], tx0, wy + 0.02, -1, true));
         diffIntegrated = true;
         if (spec.awd === 'prop') frontPropFrom = [tx0 - 0.05, wy - 0.08, 0.13];
+        gt = { from: [tx0 - 0.1, wy + 0.02, 0], to: [RX + 0.16, wy + 0.02, 0], room: 0.125 };
       } else if (gb.pos === 'transverse') {
         // short bellhousing, then a gearbox lying across the car behind the engine
         b.add(M.aluminium, latheX([[0.19, 0], [0.12, 0.1], [0, 0.1]], fx, cy, d));
@@ -157,6 +186,7 @@ export function buildDrivetrain(kit, L, engAnim) {
         b.add(M.aluminium, rbox(0.3, 0.28, 0.66, [bx, cy, 0], 0.06, 3));
         for (let i = 0; i < 5; i++) b.add(M.aluminium, box(0.31, 0.012, 0.6, [bx, cy - 0.1 + i * 0.05, 0]));
         diffIntegrated = true;
+        gt = { from: [bx - 0.07, cy + 0.02, 0.29], to: [bx - 0.07, cy + 0.02, -0.29], room: 0.08 };
       } else if (gb.pos === 'ahead' && spec.layout === 'mid') {
         // Lamborghini V12: gearbox in the tunnel ahead of the engine; a shaft runs back
         // through the sump to the rear diff, another forward to the front diff
@@ -165,6 +195,7 @@ export function buildDrivetrain(kit, L, engAnim) {
         for (let i = 0; i < 3; i++) b.add(M.aluminium, cyl(0.125, 0.012, seg(28), 'x', [g0 + 0.25 + i * 0.1, cy, 0]));
         rearPropFrom = [g0 + 0.05, cy - 0.16, 0];
         frontPropFrom = [g0 + 0.62, cy - 0.02, 0];
+        gt = { from: [g0 + d * 0.18, cy, 0], to: [g0 + d * 0.56, cy, 0], room: 0.115 };
       } else {
         // rear transaxle bolted to a mid engine (or ahead of a rear engine, 911):
         // clutch housing, diff at the axle, gear cluster beyond it
@@ -177,8 +208,11 @@ export function buildDrivetrain(kit, L, engAnim) {
         else b.add(M.blackPlastic, rbox(0.16, 0.08, 0.12, [x0 + d * len * 0.7, cy + 0.15, 0.04], 0.015)); // mechatronic unit
         diffIntegrated = true;
         if (spec.awd === 'prop') frontPropFrom = [RX + 0.12, wy - 0.06, 0.16];
+        gt = { from: [RX + d * 0.14, cy - 0.01, 0], to: [x1 - d * 0.06, cy - 0.01, 0], room: 0.125 };
       }
       b.build('gearbox', g);
+      // the moving gears inside (seen through the ghost cutaway's glass cases)
+      if (gt && gb.type !== 'single') anim.gears = buildGearTrain(kit, g, gt, gb);
     });
   }
 
@@ -195,6 +229,7 @@ export function buildDrivetrain(kit, L, engAnim) {
           b.add(M.aluminium, box(0.07, 0.006, 0.012, [fx + d * 0.24, cy + Math.cos(a) * 0.183, Math.sin(a) * 0.183]));
         }
         b.add(M.spring, cyl(0.012, 0.12, 8, 'z', [fx + d * 0.24, cy + 0.17, 0.08])); // HV cable gland (orange)
+        rotor(g, [fx + d * 0.24, cy, 0], 'x', 0.15, 0.05, 'crank');
       } else if (m.includes('engine')) {
         const p = toCar(L, [0, 0.05, -(eng.width / 2 + 0.07)]);
         b.add(M.aluminium, cyl(0.085, 0.24, seg(28), 'x', p));
@@ -287,6 +322,7 @@ export function buildDrivetrain(kit, L, engAnim) {
             b.add(M.aluminium, rbox(0.24, 0.24, 0.12, [axleX - 0.03, y + 0.02, 0.1], 0.03)); // reduction gear + differential
             b.add(M.spring, rod([axleX, y + 0.1, -0.06], [axleX - 0.12, y + 0.18, -0.12], 0.011, 8)); // HV cables
             b.build('electric-motor', g);
+            rotor(g, [axleX, y, -0.06], 'z', 0.075, 0.17);
             return;
           }
           for (const s of [1, -1]) {
@@ -299,6 +335,7 @@ export function buildDrivetrain(kit, L, engAnim) {
             b.add(M.spring, rod([axleX, y + 0.08, s * 0.1], [axleX - 0.1, y + 0.16, s * 0.05], 0.011, 8)); // HV cables
           }
           b.build('electric-motor', g);
+          for (const s of [1, -1]) rotor(g, [axleX, y, s * 0.14], 'z', 0.062, 0.14, 'motor', s);
         });
         halfShafts(axleX, y, count === 1 ? 0.17 : 0.31, ids, 0);
       };
