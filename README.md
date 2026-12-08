@@ -155,6 +155,18 @@ changed live in the app.
   `?car=<id>` opens that car directly. Later, open it with the **Cars** tab on the left
   edge, the car name in the top bar, `G`, or a swipe in from the left edge on a
   phone.
+- **3D print:** the **3D print** button in the top bar (key `P`) turns the car on
+  screen into files for a 3D printer. Print the **whole car** as one piece or
+  **every part** on its own (body shell, windows, lamps, interior, each door and
+  lid, each wheel and tyre, steering wheel, and with the engineering layer every
+  engine, gearbox, suspension and brake part), as a zip with one file per part and
+  a list to pick single parts. Pose: **all closed**, **all open** (doors, hood and
+  trunk) or **as shown**. Scale 1:8 to 1:64, STL or 3MF (3MF keeps a colour per part
+  for multi-colour printers). **Printable solid** (default) rebuilds the model as a
+  closed, watertight solid that slicers accept as is: thin panels are thickened, the
+  cabin is filled behind the glass (or left open without the windows), and axles
+  hold the wheels on. **Original surfaces** exports the model's own triangles. The
+  work runs in a background worker (`src/print/`), about 10-30 s for a whole car.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone
   model of each car (see below).
 
@@ -180,6 +192,7 @@ changed live in the app.
 | `L` | Exploded-view labels on/off |
 | `X` | X-ray on/off |
 | `C` | About this car |
+| `P` | 3D print (export the car as STL / 3MF) |
 | `I` | Show the selected part on its own (360° view) |
 | `←` `→` or `[` `]` | Previous / next part in the part card |
 | `Esc` | Close the card |
@@ -455,7 +468,8 @@ src/
   audio/             engine synth, engine model, horn, background music
   config/            configurator: paint, textures, presets
   data/              part texts, part details, engine profiles, cars/<id>.json descriptions
-  ui/                control panel, car hub, part inspector, About card, credits, touch layout
+  print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
+  ui/                control panel, car hub, part inspector, About card, 3D print card, credits, touch layout
 ```
 
 ## Licences
