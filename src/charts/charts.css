@@ -1,0 +1,183 @@
+/* Spec charts page (charts.html, src/charts/main.js). The page scrolls, unlike the 3D app. */
+html:has(> body.charts-page) { height: auto; overflow: auto; }
+body.charts-page { height: auto; min-height: 100%; overflow: visible; }
+body.charts-page {
+  background:
+    radial-gradient(1200px 500px at 70% -10%, rgba(79, 195, 255, 0.08), transparent 60%),
+    var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+.charts {
+  max-width: 1180px; margin: 0 auto;
+  padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.charts-loading, .charts-empty { color: var(--muted); padding: 40px 0; text-align: center; }
+
+.charts-intro h1 { margin: 10px 0 6px; font-size: clamp(26px, 4vw, 38px); font-weight: 650; letter-spacing: -0.01em; }
+.charts-intro p { margin: 0 0 16px; color: var(--muted); max-width: 72ch; line-height: 1.5; font-size: 14px; }
+
+/* leaders */
+.charts-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.charts-tile {
+  display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; min-width: 0;
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  transition: border-color 0.15s, background 0.15s;
+}
+.charts-tile:hover, .charts-tile.on { border-color: rgba(79, 195, 255, 0.4); background: rgba(79, 195, 255, 0.07); }
+.charts-tile small { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.charts-tile b { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.charts-tile span { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* controls: one band above the chart */
+.charts-controls {
+  position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  padding: 10px 0; margin-bottom: 6px; background: linear-gradient(var(--bg) 85%, transparent);
+}
+.charts-seg { display: flex; gap: 2px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--glass-border); border-radius: 11px; padding: 3px; }
+.charts-seg button {
+  border: 1px solid transparent; background: transparent; color: var(--muted); border-radius: 8px;
+  padding: 7px 12px; font-size: 13px; white-space: nowrap; transition: background 0.15s, color 0.15s;
+}
+.charts-seg button:hover { color: var(--text); }
+.charts-seg button.active { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+.charts-metrics { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.charts-metrics::-webkit-scrollbar { display: none; }
+.charts-axes { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.charts-vs { color: var(--muted); font-size: 12px; }
+.charts-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.charts-select { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.charts-select span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.charts-axes .charts-select span { position: static; width: auto; height: auto; clip: auto; }
+.charts-select select {
+  font: inherit; font-size: 13px; color: var(--text); background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border); border-radius: 9px; padding: 7px 26px 7px 10px; min-height: 34px;
+  appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.charts-select select:focus-visible { outline: 2px solid var(--accent); }
+.charts-select option { background: #14171d; }
+
+.charts-missing { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 10px 0 0; }
+
+/* ---------- ranking ---------- */
+.rank { list-style: none; margin: 0; padding: 0; }
+.rank-note { font-size: 12px; color: var(--muted); padding: 2px 0 8px; }
+.rank-btn {
+  width: 100%; display: grid; grid-template-columns: 28px 64px minmax(120px, 230px) 1fr 104px; align-items: center; gap: 12px;
+  padding: 5px 8px; border: 1px solid transparent; border-radius: 10px; background: transparent; text-align: left;
+}
+.rank-btn:hover { background: rgba(255, 255, 255, 0.04); }
+.rank-btn:focus-visible { outline: 2px solid var(--accent); }
+.rank-row.on .rank-btn { background: rgba(231, 102, 36, 0.1); border-color: rgba(231, 102, 36, 0.45); }
+.rank-pos { color: var(--muted); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.car-thumb { width: 64px; height: 36px; object-fit: cover; border-radius: 6px; background: #15181e; display: block; }
+.car-thumb.none { visibility: hidden; }
+.rank-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.rank-name b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-name small { font-size: 11px; color: var(--muted); }
+.rank-track { height: 14px; position: relative; }
+.rank-bar {
+  position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); min-width: 3px;
+  background: #338ced; border-radius: 0 4px 4px 0;
+}
+.rank-row.on .rank-bar { background: #e76624; }
+/* approximate figures: same hue, striped, so it reads without colour too */
+.rank-row.approx .rank-bar {
+  background: repeating-linear-gradient(135deg, #338ced 0 5px, rgba(51, 140, 237, 0.45) 5px 9px);
+}
+.rank-row.on.approx .rank-bar { background: repeating-linear-gradient(135deg, #e76624 0 5px, rgba(231, 102, 36, 0.5) 5px 9px); }
+.rank-val { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- scatter ---------- */
+.charts-stage[data-view='scatter'] { position: relative; }
+.scatter { display: block; max-width: 100%; height: auto; overflow: visible; }
+.scatter .grid line { stroke: rgba(255, 255, 255, 0.07); stroke-width: 1; }
+.scatter .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.scatter .axis { fill: var(--text); font-size: 12px; }
+.scatter .label { fill: var(--text); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.scatter .mark { stroke: var(--bg); stroke-width: 2; }
+.scatter .dot { cursor: pointer; outline: none; }
+.scatter .dot.approx .mark { fill-opacity: 0.55; }
+.scatter .dot .hit { fill: transparent; }
+.scatter .dot:hover .mark, .scatter .dot:focus .mark { stroke: var(--text); }
+.scatter .dot.on .mark { stroke: #fff; stroke-width: 2.5; }
+.scatter-legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin: 4px 0 6px; }
+.scatter-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.charts-tip {
+  position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none;
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; font-size: 12px; max-width: 240px;
+  background: rgba(16, 19, 25, 0.97); border: 1px solid var(--glass-border); border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.charts-tip b { font-size: 13px; }
+.charts-tip .muted { color: var(--muted); }
+
+/* ---------- table ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--glass-border); border-radius: var(--radius); }
+.spec-table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.spec-table th, .spec-table td { padding: 8px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.spec-table td.num { text-align: right; }
+.spec-table thead th { position: sticky; top: 0; background: #12151b; z-index: 1; }
+.spec-table thead th button { background: none; border: none; color: var(--muted); font-size: 12px; padding: 0; }
+.spec-table thead th[aria-sort] button { color: var(--accent); }
+.spec-table thead th[aria-sort='descending'] button::after { content: ' ↓'; }
+.spec-table thead th[aria-sort='ascending'] button::after { content: ' ↑'; }
+.spec-table tbody th { position: sticky; left: 0; background: #0f1217; font-weight: 500; }
+.spec-table tbody th button { background: none; border: none; padding: 0; color: var(--text); text-align: left; }
+.spec-table tbody tr:hover th, .spec-table tbody tr:hover td { background: rgba(255, 255, 255, 0.03); }
+.spec-table tbody tr.on th, .spec-table tbody tr.on td { background: rgba(231, 102, 36, 0.12); }
+
+/* ---------- detail card: right column on desktop, bottom sheet on phones ---------- */
+.charts-detail {
+  position: fixed; right: 16px; bottom: 16px; z-index: 10; width: 340px; max-height: calc(100% - 32px); overflow: auto;
+  padding: 14px; background: rgba(15, 18, 24, 0.98); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.detail-head { display: grid; grid-template-columns: 88px 1fr 28px; gap: 12px; align-items: center; }
+.detail-head .car-thumb { width: 88px; height: 50px; }
+.detail-head h2 { margin: 0; font-size: 16px; line-height: 1.25; }
+.detail-head small { color: var(--muted); font-size: 12px; }
+.detail-close { align-self: start; width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--glass-border); background: transparent; color: var(--muted); font-size: 18px; line-height: 1; }
+.detail-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 8px; }
+.detail-specs div { background: rgba(255, 255, 255, 0.04); border-radius: 9px; padding: 7px 8px; min-width: 0; }
+.detail-specs dt { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.detail-specs dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.detail-specs small { font-size: 11px; color: var(--muted); }
+.detail-more { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 0 0 10px; }
+.detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.detail-btn {
+  flex: 1; text-align: center; padding: 9px 12px; border-radius: 10px; text-decoration: none; font-size: 13px; white-space: nowrap;
+  color: var(--text); border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.04);
+}
+.detail-btn.primary { color: #06141c; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.detail-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 1200px) {
+  body.detail-open .charts { padding-right: 380px; max-width: 1560px; }
+}
+
+@media (max-width: 900px) {
+  .charts-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charts-filters { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .charts-tile b { font-size: 20px; }
+  .charts-controls { gap: 8px; }
+  .charts-seg button { padding: 7px 10px; }
+  .charts-filters { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .charts-select select { width: 100%; }
+  .rank-btn { grid-template-columns: 22px 48px 1fr 84px; grid-template-rows: auto 10px; gap: 4px 10px; padding: 6px 4px; }
+  .rank-btn .car-thumb { width: 48px; height: 27px; grid-row: span 2; }
+  .rank-pos { grid-row: span 2; }
+  .rank-track { grid-column: 3 / 5; height: 8px; }
+  .rank-val { grid-column: 4; grid-row: 1; font-size: 12px; }
+  .charts-detail {
+    left: 0; right: 0; bottom: 0; width: auto; max-height: 70vh; border-radius: 18px 18px 0 0;
+    padding: 14px max(14px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  }
+  body.detail-open .charts { padding-bottom: 60vh; }
+  .detail-specs { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+}
+
+.charts [hidden] { display: none !important; }
+.charts-tip[hidden] { display: none; }

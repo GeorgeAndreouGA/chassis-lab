@@ -60,6 +60,17 @@ simplified with meshoptimizer; `print/formats.js` writes binary STL, 3MF and ZIP
 meshes that are not part of the car** (floor decals, glows) must use an additive or
 `visible: false` material, or a name in `SKIP_NAMES`, or they end up in prints.
 
+## Compare mode and spec charts
+
+Two extra pages, each its own page load like a car in the garage: `compare.html`
+(`src/compare/`) and `charts.html` (`src/charts/`, no WebGL). Both read the lineup
+from `data/lineup.js`: the manifest joined with numbers that `data/specs.js` parses
+from the `specs` text of each description file (PS, Nm, kg, s, km/h, first year;
+kW and hp are converted). A new car shows up on both pages with no extra work; if
+one of its texts cannot be read as a number, add the number to `OVERRIDES` in
+`data/specs.js` rather than rewording the text. Compare loads only the light model
+copy of each car (`compare/loadCar.js`), so two cars there use less memory than one
+full-detail car in the garage.
 Learn mode (`src/learn/`, Learn button in the top bar or `Q`): a guided tour and a 10-question
 quiz for every car. `learn/content.js` writes both from data each car already has (its
 `powertrains.js` entry, its `cars/<id>.json` description, the part ids it registered and the
@@ -81,6 +92,7 @@ best quiz score per car) is kept in `localStorage` (`chassis.learn`).
 | Engine sound, horn, rev counter, background music | `audio/*`, `tools/music/*`, `data/engineProfiles.js` | sound |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
 | 3D print export | `ui/printPanel.*`, `print/*` | 3D print |
+| Compare mode, spec charts, numeric specs | `compare.html`, `charts.html`, `compare/*`, `charts/*`, `data/specs.js`, `data/lineup.js`, `ui/labLinks.*` | compare & charts |
 | Learn mode (guided tour + quiz) | `learn/*` | learn |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 

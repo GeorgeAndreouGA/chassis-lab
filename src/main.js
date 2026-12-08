@@ -22,6 +22,8 @@ import { ghostControls } from './car/ghost.js';
 import { createAudio } from './audio/index.js';
 import { createMobileUI } from './ui/mobile.js';
 import { freeOnLeave } from './core/unload.js';
+import { addLabLinks } from './ui/labLinks.js';
+import './ui/labLinks.css';
 import { createLearn } from './learn/index.js';
 
 const canvas = document.getElementById('viewport');
@@ -269,6 +271,7 @@ function frame() {
 
 // ---------- the car model arrives async ----------
 const hub = createCarHub(document.querySelector('.topbar'), loadManifest, { device, landing });
+addLabLinks(new URLSearchParams(location.search).get('car')); // Compare / Spec charts pages, in the hub header
 createCarInfo(document.querySelector('.topbar'), loadManifest, { bus, device });
 createCredits(document.querySelector('.topbar'), loadManifest);
 const print = createPrintPanel(document.querySelector('.topbar'), { ...app, car }); // 3D print export (P)
