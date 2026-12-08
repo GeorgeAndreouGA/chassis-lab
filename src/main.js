@@ -21,6 +21,7 @@ import { createRenderModes } from './core/renderModes.js';
 import { createAudio } from './audio/index.js';
 import { createMobileUI } from './ui/mobile.js';
 import { freeOnLeave } from './core/unload.js';
+import { createLearn } from './learn/index.js';
 
 const canvas = document.getElementById('viewport');
 const renderer = createRenderer(canvas);
@@ -42,6 +43,7 @@ const env = createEnvironment(renderer, scene, quality);
 const materials = createMaterials();
 const rig = new CameraRig(camera, canvas, state, invalidate);
 let inspector = { solo: false, apply() {} }; // part inspector, created once the car exists
+let learn = { active: false, update() {} }; // learn mode (src/learn), created with the top bar
 
 // No ?car= in the URL: open on the car hub (landing page) and load no car until one is picked.
 const landing = !new URLSearchParams(location.search).get('car');
@@ -53,6 +55,7 @@ const mobile = createMobileUI(app, { audio, setView, carModel: car.model });
 inspector = createPartInspector({ ...app, rig, car });
 freeOnLeave({ renderer, scene, audio }); // one car in memory, even with the back/forward cache
 bus.on('inspect:change', resize);
+bus.on('learn:change', resize);
 
 // ---------- quality tier → renderer ----------
 function applyQuality() {
@@ -203,7 +206,7 @@ function resize() {
   // portrait phones: wider FOV + pulled-back views (cameraRig), and the image nudged
   // up so the car sits above the drive dock instead of behind it
   // the part inspector's bottom sheet covers more: lift the part further
-  if (device.touch && h > w) camera.setViewOffset(w, h, 0, h * (inspector.solo ? 0.2 : 0.06), w, h);
+  if (device.touch && h > w) camera.setViewOffset(w, h, 0, h * (inspector.solo || learn?.active ? 0.2 : 0.06), w, h);
   else camera.clearViewOffset();
   rig.setAspect(w / h, car.anchors.root);
   renderer.setPixelRatio(quality.pixelRatio);
@@ -242,6 +245,7 @@ function frame() {
     }
     if (selection) selBox.box.setFromObject(selection);
     inspector.apply(); // solo view: keep everything but the inspected part hidden
+    learn.update(); // learn mode: outline box on a moving highlighted part
     const t0 = performance.now();
     quality.beginFrame();
     modes.render();
@@ -257,6 +261,7 @@ const hub = createCarHub(document.querySelector('.topbar'), loadManifest, { devi
 createCarInfo(document.querySelector('.topbar'), loadManifest, { bus, device });
 createCredits(document.querySelector('.topbar'), loadManifest);
 const print = createPrintPanel(document.querySelector('.topbar'), { ...app, car }); // 3D print export (P)
+learn = createLearn(app, { rig, car, setView }); // guided tour + quiz (Q)
 const loaderEl = document.querySelector('.loader');
 bus.on('car:loaded', (info) => {
   document.querySelector('.brand small').textContent = info.name;
@@ -295,4 +300,4 @@ setView('exterior');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.
-window.chassis = { THREE, app, car, rig, setView, print };
+window.chassis = { THREE, app, car, rig, setView, print, learn };
