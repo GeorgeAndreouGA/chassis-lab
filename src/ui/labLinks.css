@@ -1,0 +1,37 @@
+/* Links between garage, compare and charts (src/ui/labLinks.js). */
+
+/* ---------- in the car hub header (main app) ---------- */
+.lab-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.lab-link {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 10px;
+  font-size: 13px; color: var(--text); text-decoration: none;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.lab-link svg { width: 17px; height: 17px; color: var(--accent); flex: none; }
+.lab-link:hover { background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+.lab-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lab-link[aria-current='page'] { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+
+/* ---------- top bar of the standalone pages ---------- */
+.lab-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
+}
+.lab-brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--text); text-decoration: none; min-width: 0; }
+.lab-brand strong { display: block; letter-spacing: 0.18em; font-size: 14px; }
+.lab-brand small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lab-brand .logo { flex: none; }
+.lab-nav { display: flex; gap: 6px; }
+.lab-nav .lab-link { padding: 7px 11px; }
+
+@media (max-width: 560px) {
+  .lab-brand > span:last-child { display: none; }
+  .lab-bar { flex-wrap: nowrap; }
+  .lab-nav .lab-link { padding: 8px 9px; }
+  .lab-nav .lab-link span { font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .lab-nav .lab-link span { display: none; }
+  .lab-nav .lab-link svg { width: 20px; height: 20px; }
+}

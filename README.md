@@ -167,6 +167,23 @@ changed live in the app.
   cabin is filled behind the glass (or left open without the windows), and axles
   hold the wheels on. **Original surfaces** exports the model's own triangles. The
   work runs in a background worker (`src/print/`), about 10-30 s for a whole car.
+- **Compare mode:** `compare.html?a=<id>&b=<id>`, or **Compare two cars** in the
+  car hub. Two cars stand side by side in the garage at true scale with their specs
+  overlaid: power, torque, power to weight, 0–100, top speed and weight as paired
+  bars with the winner and the gap, plus length, width, height and wheelbase measured
+  from the 3D models. Views 3/4, front, side and top (the cars rearrange so both stay
+  in sight), and **Overlay**, which puts car B on the same spot as an orange ghost to
+  show which is longer, lower or wider. Pick either car from the top pickers or swap
+  them. To stay inside the Pi's memory it loads only the light copies of both cars
+  (`car-mobile.glb`), one after the other, never the full-detail models.
+- **Spec charts:** `charts.html`, or **Spec charts** in the car hub. The whole
+  lineup ranked by power, torque, power to weight, 0–100, top speed or weight; a
+  scatter plot of any two specs (colour and shape show petrol, hybrid or electric);
+  a sortable table; and the leaders. Filter by class, power source, drive and era.
+  Tap a car for its numbers and its rank, then open it in the garage or compare
+  it. No 3D on this page, so it is light everywhere. Numbers are read from the car
+  description files (`src/data/specs.js`); approximate figures are marked ≈ and
+  announced-only ones *.
 - **Learn mode:** the **Learn** button in the top bar (key `Q`) has a **guided tour**
   and a **quiz** for every car. The tour walks through about a dozen stops (layout,
   engine, inside the running engine, turbo or supercharger, hybrid hardware, gearbox,
@@ -499,6 +516,8 @@ src/
   print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
   photo/             photo mode render pipeline: depth of field, glow, develop (looks), high-res capture
   ui/                control panel, car hub, part inspector, About card, 3D print card, photo mode, credits, touch layout
+  compare/           compare.html: two light car models side by side + spec overlay
+  charts/            charts.html: spec ranking, scatter, table (no WebGL)
 ```
 
 ## Licences
