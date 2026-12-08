@@ -32,6 +32,11 @@ without one (they still get a basic card from the manifest specs).
 }
 ```
 
+Compare mode and the spec charts read numbers from `power`, `torque`, `weight`,
+`zeroTo100`, `topSpeed` and the first year in `years` (see `src/data/specs.js`):
+keep the number first with its unit (PS, kW or hp; Nm; kg; s; km/h), and words such
+as "about", "over" or "estimated" mark it approximate.
+
 All fields except `id` and `name` are optional; spec tiles show in the order of
 `SPEC_FIELDS` in `src/data/carInfo.js`. Write for a curious student: plain words,
 metric units first, and say which version of the car the numbers are for.
