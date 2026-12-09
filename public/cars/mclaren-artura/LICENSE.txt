@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mclaren Artura
+* source:	https://sketchfab.com/3d-models/mclaren-artura-177df2daa98544aea719023e8b21645e
+* author:	Nieve5677 (https://sketchfab.com/niev)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mclaren Artura" (https://sketchfab.com/3d-models/mclaren-artura-177df2daa98544aea719023e8b21645e) by Nieve5677 (https://sketchfab.com/niev) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

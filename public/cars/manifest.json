@@ -25636,6 +25636,3604 @@
         "triangles": 413036,
         "textureSize": 1024
       }
+    },
+    {
+      "id": "ferrari-f8-tributo",
+      "name": "Ferrari F8 Tributo",
+      "source": {
+        "sketchfabUid": "696bd59a144a4457be2462245a9e011f",
+        "title": "Ferrari F8 Tributo 2020",
+        "url": "https://sketchfab.com/3d-models/ferrari-f8-tributo-2020-696bd59a144a4457be2462245a9e011f",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-x",
+        "up": "+z",
+        "lengthM": 4.55,
+        "centerX": -30.5,
+        "maxTriangles": 1100000,
+        "liteTriangles": 380000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^logo$",
+          "^plate$"
+        ],
+        "split": {
+          "glass": "z",
+          "d_red": "z",
+          "r_glass": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  -1650,
+                  -420,
+                  -570
+                ],
+                [
+                  -910,
+                  60,
+                  140
+                ]
+              ],
+              "material": "^(tire_mat5|brakes3)$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  -1650,
+                  -420,
+                  -570
+                ],
+                [
+                  -910,
+                  60,
+                  140
+                ]
+              ],
+              "material": "^silver$"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  -1650,
+                  -420,
+                  -570
+                ],
+                [
+                  -910,
+                  60,
+                  140
+                ]
+              ],
+              "material": "^texture$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1650,
+                  1180,
+                  -570
+                ],
+                [
+                  -910,
+                  1660,
+                  140
+                ]
+              ],
+              "material": "^(tire_mat5|brakes3)$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  -1650,
+                  1180,
+                  -570
+                ],
+                [
+                  -910,
+                  1660,
+                  140
+                ]
+              ],
+              "material": "^silver$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1650,
+                  1180,
+                  -570
+                ],
+                [
+                  -910,
+                  1660,
+                  140
+                ]
+              ],
+              "material": "^texture$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  1000,
+                  -420,
+                  -570
+                ],
+                [
+                  1720,
+                  60,
+                  140
+                ]
+              ],
+              "material": "^(tire_mat5|brakes3)$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  1000,
+                  -420,
+                  -570
+                ],
+                [
+                  1720,
+                  60,
+                  140
+                ]
+              ],
+              "material": "^silver$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  1000,
+                  -420,
+                  -570
+                ],
+                [
+                  1720,
+                  60,
+                  140
+                ]
+              ],
+              "material": "^texture$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  1000,
+                  1180,
+                  -570
+                ],
+                [
+                  1720,
+                  1660,
+                  140
+                ]
+              ],
+              "material": "^(tire_mat5|brakes3)$",
+              "tri": true
+            },
+            {
+              "box": [
+                [
+                  1000,
+                  1180,
+                  -570
+                ],
+                [
+                  1720,
+                  1660,
+                  140
+                ]
+              ],
+              "material": "^silver$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  1000,
+                  1180,
+                  -570
+                ],
+                [
+                  1720,
+                  1660,
+                  140
+                ]
+              ],
+              "material": "^texture$"
+            }
+          ]
+        }
+      },
+      "file": "cars/ferrari-f8-tributo/car.glb",
+      "fileLite": "cars/ferrari-f8-tributo/car-lite.glb",
+      "baked": {
+        "bytes": 12018888,
+        "triangles": 1017884,
+        "sourceTriangles": 1023288,
+        "drawCalls": 35,
+        "liteTriangles": 380275,
+        "liteBytes": 2403892,
+        "materials": 22,
+        "textures": 0,
+        "size": [
+          4.55,
+          1.204,
+          2.272
+        ]
+      },
+      "fileMobile": "cars/ferrari-f8-tributo/car-mobile.glb",
+      "mobile": {
+        "bytes": 7207660,
+        "triangles": 503217,
+        "textureSize": 1024
+      },
+      "runtime": {
+        "paintColor": "#c1121c",
+        "engineProfile": "f8tributo",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "d_glass"
+          ]
+        },
+        "overrides": {
+          "black": {
+            "color": "#0c0c0c",
+            "roughness": 0.6,
+            "metalness": 0
+          },
+          "black_matt": {
+            "color": "#141414",
+            "roughness": 0.8,
+            "metalness": 0
+          },
+          "black_shiny": {
+            "color": "#0a0a0a",
+            "roughness": 0.15,
+            "metalness": 0
+          },
+          "carbon": {
+            "color": "#1a1a1c",
+            "roughness": 0.3,
+            "metalness": 0.2
+          },
+          "chrome": {
+            "color": "#e0e0e0",
+            "roughness": 0.08,
+            "metalness": 1
+          },
+          "silver": {
+            "color": "#2b2d31",
+            "roughness": 0.3,
+            "metalness": 0.9
+          },
+          "tire_mat5": {
+            "color": "#121212",
+            "roughness": 0.9,
+            "metalness": 0
+          },
+          "interior": {
+            "color": "#1d1d1f",
+            "roughness": 0.75,
+            "metalness": 0
+          },
+          "material": {
+            "color": "#e8e8e8",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "d_red": {
+            "color": "#6a0000",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "d_glass": {
+            "color": "#0c1014",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.3,
+            "depthWrite": false
+          },
+          "body": {
+            "color": "#c1121c",
+            "roughness": 0.25,
+            "metalness": 0.3
+          },
+          "interior_red": {
+            "color": "#7d1012",
+            "roughness": 0.6,
+            "metalness": 0
+          },
+          "int_map": {
+            "color": "#2a2a2c",
+            "roughness": 0.5,
+            "metalness": 0.2
+          },
+          "grill": {
+            "color": "#151515",
+            "roughness": 0.5,
+            "metalness": 0.3
+          },
+          "brakes3": {
+            "color": "#7d8085",
+            "roughness": 0.45,
+            "metalness": 0.9
+          },
+          "texture": {
+            "color": "#c8a400",
+            "roughness": 0.4,
+            "metalness": 0.2
+          },
+          "r_glass@L": {
+            "color": "#5a0000",
+            "roughness": 0.05,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.7
+          },
+          "r_glass@R": {
+            "color": "#5a0000",
+            "roughness": 0.05,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.7
+          },
+          "glass@L": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.3,
+            "depthWrite": false
+          },
+          "glass@R": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.3,
+            "depthWrite": false
+          }
+        },
+        "shell": [
+          "glass@L",
+          "glass@R"
+        ],
+        "lights": {
+          "glass@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "glass@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "d_red@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "d_red@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "r_glass@L": [
+            "tail",
+            "brake"
+          ],
+          "r_glass@R": [
+            "tail",
+            "brake"
+          ],
+          "material": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.02,
+          0.99,
+          -0.36
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.93,
+                    0.2
+                  ],
+                  [
+                    0.98,
+                    0.62
+                  ],
+                  [
+                    0.62,
+                    1.1
+                  ],
+                  [
+                    -0.1,
+                    1.13
+                  ],
+                  [
+                    -0.33,
+                    0.98
+                  ],
+                  [
+                    -0.38,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  -1.2,
+                  -0.71
+                ],
+                "cut": "^body$"
+              },
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.6
+                  ],
+                  [
+                    0.62,
+                    1.1
+                  ],
+                  [
+                    -0.1,
+                    1.13
+                  ],
+                  [
+                    -0.33,
+                    0.98
+                  ],
+                  [
+                    -0.33,
+                    0.6
+                  ]
+                ],
+                "z": [
+                  -1.2,
+                  -0.55
+                ],
+                "mat": "^d_glass$",
+                "cut": "^d_glass$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.93,
+                    0.2
+                  ],
+                  [
+                    0.98,
+                    0.62
+                  ],
+                  [
+                    0.62,
+                    1.1
+                  ],
+                  [
+                    -0.1,
+                    1.13
+                  ],
+                  [
+                    -0.33,
+                    0.98
+                  ],
+                  [
+                    -0.38,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  0.71,
+                  1.2
+                ],
+                "cut": "^body$"
+              },
+              {
+                "side": [
+                  [
+                    0.9,
+                    0.6
+                  ],
+                  [
+                    0.62,
+                    1.1
+                  ],
+                  [
+                    -0.1,
+                    1.13
+                  ],
+                  [
+                    -0.33,
+                    0.98
+                  ],
+                  [
+                    -0.33,
+                    0.6
+                  ]
+                ],
+                "z": [
+                  0.55,
+                  1.2
+                ],
+                "mat": "^d_glass$",
+                "cut": "^d_glass$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.05,
+                    -0.6
+                  ],
+                  [
+                    1.75,
+                    -0.55
+                  ],
+                  [
+                    2.08,
+                    -0.35
+                  ],
+                  [
+                    2.08,
+                    0.35
+                  ],
+                  [
+                    1.75,
+                    0.55
+                  ],
+                  [
+                    1.05,
+                    0.6
+                  ]
+                ],
+                "y": [
+                  0.62,
+                  1.5
+                ],
+                "cut": "^body$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.5,
+                    -0.45
+                  ],
+                  [
+                    -1.65,
+                    -0.45
+                  ],
+                  [
+                    -1.65,
+                    0.45
+                  ],
+                  [
+                    -0.5,
+                    0.45
+                  ]
+                ],
+                "y": [
+                  0.8,
+                  1.5
+                ],
+                "cut": "^(body|d_glass|black_shiny|black|carbon)$"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Mid-engine sports car",
+      "specs": {
+        "length": 4611,
+        "weight": 1435,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "530 kW (720 PS)",
+        "engine": "3.9 L twin-turbo V8 (F154CD)"
+      }
+    },
+    {
+      "id": "mclaren-artura",
+      "name": "McLaren Artura",
+      "source": {
+        "sketchfabUid": "177df2daa98544aea719023e8b21645e",
+        "title": "Mclaren Artura",
+        "url": "https://sketchfab.com/3d-models/mclaren-artura-177df2daa98544aea719023e8b21645e",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.539,
+        "centerX": -13.55,
+        "maxTriangles": 1400000,
+        "liteTriangles": 400000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^plate$"
+        ],
+        "split": {
+          "r_lights": "z",
+          "r_glass": "z",
+          "material": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  55,
+                  -2,
+                  85
+                ],
+                [
+                  105,
+                  72,
+                  155
+                ]
+              ],
+              "material": "^(tire_mat5|black_shiny|brakes3|chrome|silver)$"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  55,
+                  -2,
+                  85
+                ],
+                [
+                  105,
+                  72,
+                  155
+                ]
+              ],
+              "material": "^(body|black_matt)$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -105,
+                  -2,
+                  85
+                ],
+                [
+                  -55,
+                  72,
+                  155
+                ]
+              ],
+              "material": "^(tire_mat5|black_shiny|brakes3|chrome|silver)$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -105,
+                  -2,
+                  85
+                ],
+                [
+                  -55,
+                  72,
+                  155
+                ]
+              ],
+              "material": "^(body|black_matt)$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  55,
+                  -2,
+                  -185
+                ],
+                [
+                  105,
+                  72,
+                  -110
+                ]
+              ],
+              "material": "^(tire_mat5|black_shiny|brakes3|chrome|silver)$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  55,
+                  -2,
+                  -185
+                ],
+                [
+                  105,
+                  72,
+                  -110
+                ]
+              ],
+              "material": "^(body|black_matt)$"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -105,
+                  -2,
+                  -185
+                ],
+                [
+                  -55,
+                  72,
+                  -110
+                ]
+              ],
+              "material": "^(tire_mat5|black_shiny|brakes3|chrome|silver)$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -105,
+                  -2,
+                  -185
+                ],
+                [
+                  -55,
+                  72,
+                  -110
+                ]
+              ],
+              "material": "^(body|black_matt)$"
+            }
+          ]
+        },
+        "retag": {
+          "headLensL": [
+            {
+              "box": [
+                [
+                  0,
+                  0,
+                  160
+                ],
+                [
+                  115,
+                  95,
+                  240
+                ]
+              ],
+              "material": "^glass$"
+            }
+          ],
+          "headLensR": [
+            {
+              "box": [
+                [
+                  -115,
+                  0,
+                  160
+                ],
+                [
+                  0,
+                  95,
+                  240
+                ]
+              ],
+              "material": "^glass$"
+            }
+          ]
+        }
+      },
+      "file": "cars/mclaren-artura/car.glb",
+      "fileLite": "cars/mclaren-artura/car-lite.glb",
+      "baked": {
+        "bytes": 7867980,
+        "triangles": 1400074,
+        "sourceTriangles": 1421909,
+        "drawCalls": 53,
+        "liteTriangles": 404753,
+        "liteBytes": 2432232,
+        "materials": 27,
+        "textures": 0,
+        "size": [
+          4.539,
+          1.166,
+          2.03
+        ]
+      },
+      "fileMobile": "cars/mclaren-artura/car-mobile.glb",
+      "mobile": {
+        "bytes": 3038240,
+        "triangles": 406283,
+        "textureSize": 1024
+      },
+      "runtime": {
+        "paintColor": "#5a8418",
+        "engineProfile": "artura",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "d_glass",
+            "glass"
+          ]
+        },
+        "overrides": {
+          "headLensL": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.3,
+            "depthWrite": false
+          },
+          "headLensR": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.3,
+            "depthWrite": false
+          },
+          "interior": {
+            "metalness": 0
+          },
+          "interior_black_cotton": {
+            "metalness": 0
+          },
+          "interior_green": {
+            "metalness": 0
+          },
+          "interior_white_cotton": {
+            "metalness": 0
+          },
+          "interior_white": {
+            "metalness": 0
+          },
+          "black_matt": {
+            "metalness": 0.1
+          },
+          "carbon": {
+            "color": "#1a1a1c",
+            "metalness": 0.2,
+            "roughness": 0.35
+          },
+          "tire_mat5": {
+            "color": "#121212",
+            "metalness": 0,
+            "roughness": 0.9
+          },
+          "silver": {
+            "roughness": 0.3
+          },
+          "chrome": {
+            "roughness": 0.1,
+            "metalness": 1
+          }
+        },
+        "shell": [
+          "headLensL",
+          "headLensR"
+        ],
+        "lights": {
+          "headLensL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "headLensR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "r_lights@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "r_lights@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "r_glass@L": [
+            "tail",
+            "brake"
+          ],
+          "r_glass@R": [
+            "tail",
+            "brake"
+          ],
+          "material@L": [
+            "tail"
+          ],
+          "material@R": [
+            "tail"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          0,
+          0.98,
+          -0.36
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    1.02,
+                    0.08
+                  ],
+                  [
+                    1.02,
+                    0.62
+                  ],
+                  [
+                    0.62,
+                    1.02
+                  ],
+                  [
+                    0,
+                    1.2
+                  ],
+                  [
+                    -0.36,
+                    1.2
+                  ],
+                  [
+                    -0.37,
+                    0.74
+                  ],
+                  [
+                    -0.1,
+                    0.08
+                  ]
+                ],
+                "z": [
+                  -1.15,
+                  -0.56
+                ],
+                "cut": "^body$"
+              },
+              {
+                "side": [
+                  [
+                    1.02,
+                    0.08
+                  ],
+                  [
+                    1.02,
+                    0.62
+                  ],
+                  [
+                    0.62,
+                    1.02
+                  ],
+                  [
+                    0,
+                    1.2
+                  ],
+                  [
+                    -0.36,
+                    1.2
+                  ],
+                  [
+                    -0.37,
+                    0.74
+                  ],
+                  [
+                    -0.1,
+                    0.08
+                  ]
+                ],
+                "z": [
+                  -1.15,
+                  -0.3
+                ],
+                "not": "^body$"
+              }
+            ],
+            "hinge": "front",
+            "style": "butterfly"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    1.02,
+                    0.08
+                  ],
+                  [
+                    1.02,
+                    0.62
+                  ],
+                  [
+                    0.62,
+                    1.02
+                  ],
+                  [
+                    0,
+                    1.2
+                  ],
+                  [
+                    -0.36,
+                    1.2
+                  ],
+                  [
+                    -0.37,
+                    0.74
+                  ],
+                  [
+                    -0.1,
+                    0.08
+                  ]
+                ],
+                "z": [
+                  0.56,
+                  1.15
+                ],
+                "cut": "^body$"
+              },
+              {
+                "side": [
+                  [
+                    1.02,
+                    0.08
+                  ],
+                  [
+                    1.02,
+                    0.62
+                  ],
+                  [
+                    0.62,
+                    1.02
+                  ],
+                  [
+                    0,
+                    1.2
+                  ],
+                  [
+                    -0.36,
+                    1.2
+                  ],
+                  [
+                    -0.37,
+                    0.74
+                  ],
+                  [
+                    -0.1,
+                    0.08
+                  ]
+                ],
+                "z": [
+                  0.3,
+                  1.15
+                ],
+                "not": "^body$"
+              }
+            ],
+            "hinge": "front",
+            "style": "butterfly"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.25,
+                    -0.55
+                  ],
+                  [
+                    1.9,
+                    -0.5
+                  ],
+                  [
+                    2.3,
+                    -0.3
+                  ],
+                  [
+                    2.3,
+                    0.3
+                  ],
+                  [
+                    1.9,
+                    0.5
+                  ],
+                  [
+                    1.25,
+                    0.55
+                  ]
+                ],
+                "y": [
+                  0.55,
+                  1.4
+                ],
+                "cut": "^body$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.6,
+                    -0.38
+                  ],
+                  [
+                    -1.8,
+                    -0.38
+                  ],
+                  [
+                    -1.8,
+                    0.38
+                  ],
+                  [
+                    -0.6,
+                    0.38
+                  ]
+                ],
+                "y": [
+                  0.8,
+                  1.5
+                ],
+                "cut": "."
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Hybrid supercar",
+      "specs": {
+        "length": 4539,
+        "weight": 1498,
+        "layout": "Mid engine plug-in hybrid, rear-wheel drive",
+        "power": "500 kW (680 PS) combined",
+        "engine": "3.0 L twin-turbo V6 (M630) + axial-flux E-motor"
+      }
+    },
+    {
+      "id": "koenigsegg-regera",
+      "name": "Koenigsegg Regera",
+      "source": {
+        "sketchfabUid": "c4046d3ecd34406e91ce7b883076cc8d",
+        "title": "Koenigsegg Regera",
+        "url": "https://sketchfab.com/3d-models/koenigsegg-regera-c4046d3ecd34406e91ce7b883076cc8d",
+        "author": "Savelliy 07",
+        "authorUrl": "https://sketchfab.com/savelliy07",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.512,
+        "centerX": -0.3,
+        "maxTriangles": 1200000,
+        "liteTriangles": 400000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^logo$",
+          "^wheel_logo"
+        ],
+        "split": {
+          "lights": "z",
+          "d_red": "z",
+          "r_glass": "z",
+          "r_lights": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  20,
+                  -1,
+                  36
+                ],
+                [
+                  45,
+                  28,
+                  68
+                ]
+              ],
+              "material": "\\.001$"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -45,
+                  -1,
+                  36
+                ],
+                [
+                  -20,
+                  28,
+                  68
+                ]
+              ],
+              "material": "\\.(002|004)$"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  23,
+                  -1,
+                  -67
+                ],
+                [
+                  41.5,
+                  27.5,
+                  -38
+                ]
+              ],
+              "material": "^(tire|brakes|carbon|chrome|black|black_m)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -41.5,
+                  -1,
+                  -67
+                ],
+                [
+                  -23,
+                  27.5,
+                  -38
+                ]
+              ],
+              "material": "^(tire|brakes|carbon|chrome|black|black_m)$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "file": "cars/koenigsegg-regera/car.glb",
+      "fileLite": "cars/koenigsegg-regera/car-lite.glb",
+      "baked": {
+        "bytes": 7159844,
+        "triangles": 1145122,
+        "sourceTriangles": 1155874,
+        "drawCalls": 45,
+        "liteTriangles": 374503,
+        "liteBytes": 2259892,
+        "materials": 35,
+        "textures": 0,
+        "size": [
+          4.512,
+          1.126,
+          2.232
+        ]
+      },
+      "fileMobile": "cars/koenigsegg-regera/car-mobile.glb",
+      "mobile": {
+        "bytes": 4074876,
+        "triangles": 464858,
+        "textureSize": 1024
+      },
+      "runtime": {
+        "paintColor": "#e8e9ea",
+        "engineProfile": "regera",
+        "materials": {
+          "paint": [
+            "body"
+          ],
+          "glass": [
+            "d_glass"
+          ]
+        },
+        "overrides": {
+          "black": {
+            "color": "#0c0c0c",
+            "roughness": 0.6,
+            "metalness": 0
+          },
+          "black.001": {
+            "color": "#0c0c0c"
+          },
+          "black.002": {
+            "color": "#0c0c0c"
+          },
+          "black_m": {
+            "color": "#141414",
+            "roughness": 0.8,
+            "metalness": 0
+          },
+          "black_m.001": {
+            "color": "#141414",
+            "roughness": 0.8
+          },
+          "black_m.002": {
+            "color": "#141414",
+            "roughness": 0.8
+          },
+          "black_m.004": {
+            "color": "#141414",
+            "roughness": 0.8
+          },
+          "carbon": {
+            "color": "#16171a",
+            "roughness": 0.3,
+            "metalness": 0.25
+          },
+          "carbon.001": {
+            "color": "#16171a",
+            "roughness": 0.3,
+            "metalness": 0.25
+          },
+          "carbon.002": {
+            "color": "#16171a",
+            "roughness": 0.3,
+            "metalness": 0.25
+          },
+          "chrome": {
+            "color": "#dcdcdc",
+            "roughness": 0.08,
+            "metalness": 1
+          },
+          "chrome.001": {
+            "color": "#dcdcdc",
+            "roughness": 0.08,
+            "metalness": 1
+          },
+          "chrome.002": {
+            "color": "#dcdcdc",
+            "roughness": 0.08,
+            "metalness": 1
+          },
+          "brakes": {
+            "color": "#86898d",
+            "roughness": 0.45,
+            "metalness": 0.9
+          },
+          "brakes.001": {
+            "color": "#86898d",
+            "roughness": 0.45,
+            "metalness": 0.9
+          },
+          "brakes.002": {
+            "color": "#86898d",
+            "roughness": 0.45,
+            "metalness": 0.9
+          },
+          "tire": {
+            "color": "#121212",
+            "roughness": 0.9,
+            "metalness": 0
+          },
+          "tire.001": {
+            "color": "#121212",
+            "roughness": 0.9,
+            "metalness": 0
+          },
+          "tire.002": {
+            "color": "#121212",
+            "roughness": 0.9,
+            "metalness": 0
+          },
+          "interior": {
+            "color": "#26262a",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "material": {
+            "color": "#1c1c1e",
+            "roughness": 0.6,
+            "metalness": 0.2
+          },
+          "Material": {
+            "color": "#202020",
+            "roughness": 0.5,
+            "metalness": 0.3
+          },
+          "d_red@L": {
+            "color": "#7a0000",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "d_red@R": {
+            "color": "#7a0000",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "r_lights@L": {
+            "color": "#8a0000",
+            "roughness": 0.3
+          },
+          "r_lights@R": {
+            "color": "#8a0000",
+            "roughness": 0.3
+          },
+          "r_glass@L": {
+            "color": "#4a0000",
+            "roughness": 0.05,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.6,
+            "depthWrite": false
+          },
+          "r_glass@R": {
+            "color": "#4a0000",
+            "roughness": 0.05,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.6,
+            "depthWrite": false
+          },
+          "glass": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "lights@L": {
+            "color": "#f0f0f0",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "lights@R": {
+            "color": "#f0f0f0",
+            "roughness": 0.3,
+            "metalness": 0
+          }
+        },
+        "shell": [
+          "glass"
+        ],
+        "lights": {
+          "lights@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "lights@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "r_lights@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "r_lights@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "d_red@L": [
+            "tail",
+            "brake"
+          ],
+          "d_red@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.12,
+          0.95,
+          -0.36
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.8,
+                    0.22
+                  ],
+                  [
+                    0.8,
+                    0.72
+                  ],
+                  [
+                    0.42,
+                    1.06
+                  ],
+                  [
+                    -0.36,
+                    1.07
+                  ],
+                  [
+                    -0.43,
+                    0.8
+                  ],
+                  [
+                    -0.43,
+                    0.3
+                  ],
+                  [
+                    -0.3,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  -1.2,
+                  -0.4
+                ],
+                "min": 0.8
+              },
+              {
+                "side": [
+                  [
+                    0.78,
+                    0.7
+                  ],
+                  [
+                    0.42,
+                    1.06
+                  ],
+                  [
+                    -0.36,
+                    1.07
+                  ],
+                  [
+                    -0.43,
+                    0.7
+                  ]
+                ],
+                "z": [
+                  -1.2,
+                  -0.45
+                ],
+                "mat": "^d_glass$",
+                "cut": "^d_glass$"
+              }
+            ],
+            "hinge": "front",
+            "style": "dihedral"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.8,
+                    0.22
+                  ],
+                  [
+                    0.8,
+                    0.72
+                  ],
+                  [
+                    0.42,
+                    1.06
+                  ],
+                  [
+                    -0.36,
+                    1.07
+                  ],
+                  [
+                    -0.43,
+                    0.8
+                  ],
+                  [
+                    -0.43,
+                    0.3
+                  ],
+                  [
+                    -0.3,
+                    0.22
+                  ]
+                ],
+                "z": [
+                  0.4,
+                  1.2
+                ],
+                "min": 0.8
+              },
+              {
+                "side": [
+                  [
+                    0.78,
+                    0.7
+                  ],
+                  [
+                    0.42,
+                    1.06
+                  ],
+                  [
+                    -0.36,
+                    1.07
+                  ],
+                  [
+                    -0.43,
+                    0.7
+                  ]
+                ],
+                "z": [
+                  0.45,
+                  1.2
+                ],
+                "mat": "^d_glass$",
+                "cut": "^d_glass$"
+              }
+            ],
+            "hinge": "front",
+            "style": "dihedral"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    0.95,
+                    -0.62
+                  ],
+                  [
+                    1.75,
+                    -0.6
+                  ],
+                  [
+                    2.05,
+                    -0.35
+                  ],
+                  [
+                    2.05,
+                    0.35
+                  ],
+                  [
+                    1.75,
+                    0.6
+                  ],
+                  [
+                    0.95,
+                    0.62
+                  ]
+                ],
+                "y": [
+                  0.5,
+                  1.3
+                ],
+                "cut": "^body$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.45,
+                    -0.75
+                  ],
+                  [
+                    -2,
+                    -0.65
+                  ],
+                  [
+                    -2,
+                    0.65
+                  ],
+                  [
+                    -0.45,
+                    0.75
+                  ]
+                ],
+                "y": [
+                  0.78,
+                  1.3
+                ],
+                "cut": "^(body|carbon)$"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Hybrid hypercar",
+      "specs": {
+        "length": 4560,
+        "weight": 1590,
+        "layout": "Mid engine, rear-wheel drive, Koenigsegg Direct Drive",
+        "power": "1300 kW (1500 PS) combined",
+        "engine": "5.0 L twin-turbo V8 + three electric motors"
+      }
+    },
+    {
+      "id": "bugatti-divo",
+      "name": "Bugatti Divo",
+      "source": {
+        "sketchfabUid": "faf0a138e0874965ba3310c75b19257e",
+        "title": "Bugatti divo",
+        "url": "https://sketchfab.com/3d-models/bugatti-divo-faf0a138e0874965ba3310c75b19257e",
+        "author": "MattDoesBlender",
+        "authorUrl": "https://sketchfab.com/MattDoesBlender",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.641,
+        "maxTriangles": 600000,
+        "liteTriangles": 300000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^Color_M09$",
+          "DefaultMaterial"
+        ],
+        "split": {
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Light": "xz",
+          "Bugatti_Divo110_2019_Modified_CSB_GlassRed": "z",
+          "Bugatti_Divo110_2019_Modified_CSB_GlassClear": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.22,
+                  -0.02,
+                  0.34
+                ],
+                [
+                  0.45,
+                  0.31,
+                  0.71
+                ]
+              ],
+              "material": "Wheel1A_(Rim|Tire|Rotor)",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.22,
+                  -0.02,
+                  0.34
+                ],
+                [
+                  0.45,
+                  0.31,
+                  0.71
+                ]
+              ],
+              "material": "Calliper",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.45,
+                  -0.02,
+                  0.34
+                ],
+                [
+                  -0.22,
+                  0.31,
+                  0.71
+                ]
+              ],
+              "material": "Wheel1A_(Rim|Tire|Rotor)",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -0.45,
+                  -0.02,
+                  0.34
+                ],
+                [
+                  -0.22,
+                  0.31,
+                  0.71
+                ]
+              ],
+              "material": "Calliper",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.22,
+                  -0.02,
+                  -0.74
+                ],
+                [
+                  0.45,
+                  0.31,
+                  -0.36
+                ]
+              ],
+              "material": "Wheel1A_(Rim|Tire|Rotor)",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.22,
+                  -0.02,
+                  -0.74
+                ],
+                [
+                  0.45,
+                  0.31,
+                  -0.36
+                ]
+              ],
+              "material": "Calliper",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.45,
+                  -0.02,
+                  -0.74
+                ],
+                [
+                  -0.22,
+                  0.31,
+                  -0.36
+                ]
+              ],
+              "material": "Wheel1A_(Rim|Tire|Rotor)",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -0.45,
+                  -0.02,
+                  -0.74
+                ],
+                [
+                  -0.22,
+                  0.31,
+                  -0.36
+                ]
+              ],
+              "material": "Calliper",
+              "tri": true
+            }
+          ]
+        },
+        "smooth": {
+          "materials": [
+            "."
+          ],
+          "angle": 40
+        },
+        "dropBoxes": [
+          {
+            "box": [
+              [
+                -0.9,
+                0.3,
+                -0.75
+              ],
+              [
+                1.1,
+                1.25,
+                0.75
+              ]
+            ],
+            "material": "^Color_H05$",
+            "tri": true
+          }
+        ]
+      },
+      "file": "cars/bugatti-divo/car.glb",
+      "fileLite": "cars/bugatti-divo/car-lite.glb",
+      "baked": {
+        "bytes": 7798304,
+        "triangles": 457768,
+        "sourceTriangles": 472677,
+        "drawCalls": 128,
+        "liteTriangles": 297871,
+        "liteBytes": 1998480,
+        "materials": 87,
+        "textures": 28,
+        "size": [
+          4.641,
+          1.199,
+          2.192
+        ]
+      },
+      "fileMobile": "cars/bugatti-divo/car-mobile.glb",
+      "mobile": {
+        "bytes": 7359340,
+        "triangles": 422284,
+        "textureSize": 1024
+      },
+      "runtime": {
+        "paintColor": "#23264a",
+        "engineProfile": "divo",
+        "materials": {
+          "paint": [
+            "Bugatti_Divo110_2019_Modified_CSB_CSR2_CarPaint"
+          ],
+          "glass": [
+            "Bugatti_Divo110_2019_Modified_CSB_Window",
+            "Bugatti_Divo110_2019_Modified_CSB_WindowDark"
+          ]
+        },
+        "overrides": {
+          "Color_H05": {
+            "color": "#c9ccd1",
+            "roughness": 0.35,
+            "metalness": 0.4
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_GlassClear@FL": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_GlassClear@FR": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_GlassClear@BL": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_GlassClear@BR": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_CarPaint": {
+            "map": null,
+            "normalMap": null,
+            "roughnessMap": null,
+            "metalnessMap": null,
+            "aoMap": null
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_Window": {
+            "map": null,
+            "normalMap": null,
+            "roughnessMap": null,
+            "metalnessMap": null,
+            "aoMap": null
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_WindowDark": {
+            "map": null,
+            "normalMap": null,
+            "roughnessMap": null,
+            "metalnessMap": null,
+            "aoMap": null
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_25": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_52": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_26": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_53": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_27": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_34": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_50": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_29": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_31": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_33": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_InteriorA_Zone2": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2": {
+            "color": "#1f1f22",
+            "map": null,
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior": {
+            "color": "#1f1f22",
+            "map": null,
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_InteriorTilling": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_InteriorA": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_36": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_38": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_30": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_19": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_21": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_37": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_46": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_51": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_54": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_20": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_22": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_48": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_28": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_39": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_41": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_44": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_23": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_40": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_43": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_24": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_35": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_42": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_49": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_Zone2_32": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_45": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Interior_47": {
+            "color": "#1f1f22",
+            "roughness": 0.7,
+            "metalness": 0
+          }
+        },
+        "shell": [
+          "Bugatti_Divo110_2019_Modified_CSB_GlassClear@FL",
+          "Bugatti_Divo110_2019_Modified_CSB_GlassClear@FR"
+        ],
+        "lights": {
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Light@FL": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Light@FR": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Light@BL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "Bugatti_Divo110_2019_Modified_CSB_CSR2_Light@BR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "Bugatti_Divo110_2019_Modified_CSB_GlassRed@L": [
+            "tail",
+            "brake"
+          ],
+          "Bugatti_Divo110_2019_Modified_CSB_GlassRed@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          0,
+          0.98,
+          -0.36
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.86,
+                    0.12
+                  ],
+                  [
+                    0.86,
+                    0.55
+                  ],
+                  [
+                    0.75,
+                    0.82
+                  ],
+                  [
+                    0.5,
+                    1.08
+                  ],
+                  [
+                    -0.15,
+                    1.12
+                  ],
+                  [
+                    -0.42,
+                    1.1
+                  ],
+                  [
+                    -0.02,
+                    0.12
+                  ]
+                ],
+                "z": [
+                  -1.2,
+                  -0.45
+                ],
+                "min": 0.8
+              },
+              {
+                "side": [
+                  [
+                    0.86,
+                    0.12
+                  ],
+                  [
+                    0.86,
+                    0.55
+                  ],
+                  [
+                    0.75,
+                    0.82
+                  ],
+                  [
+                    0.5,
+                    1.08
+                  ],
+                  [
+                    -0.15,
+                    1.12
+                  ],
+                  [
+                    -0.42,
+                    1.1
+                  ],
+                  [
+                    -0.02,
+                    0.12
+                  ]
+                ],
+                "z": [
+                  -1.2,
+                  -0.45
+                ],
+                "mat": "CarPaint|Textured2|Coloured|Window",
+                "cut": "CarPaint|Textured2|Coloured|Window"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.86,
+                    0.12
+                  ],
+                  [
+                    0.86,
+                    0.55
+                  ],
+                  [
+                    0.75,
+                    0.82
+                  ],
+                  [
+                    0.5,
+                    1.08
+                  ],
+                  [
+                    -0.15,
+                    1.12
+                  ],
+                  [
+                    -0.42,
+                    1.1
+                  ],
+                  [
+                    -0.02,
+                    0.12
+                  ]
+                ],
+                "z": [
+                  0.45,
+                  1.2
+                ],
+                "min": 0.8
+              },
+              {
+                "side": [
+                  [
+                    0.86,
+                    0.12
+                  ],
+                  [
+                    0.86,
+                    0.55
+                  ],
+                  [
+                    0.75,
+                    0.82
+                  ],
+                  [
+                    0.5,
+                    1.08
+                  ],
+                  [
+                    -0.15,
+                    1.12
+                  ],
+                  [
+                    -0.42,
+                    1.1
+                  ],
+                  [
+                    -0.02,
+                    0.12
+                  ]
+                ],
+                "z": [
+                  0.45,
+                  1.2
+                ],
+                "mat": "CarPaint|Textured2|Coloured|Window",
+                "cut": "CarPaint|Textured2|Coloured|Window"
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    0.95,
+                    -0.55
+                  ],
+                  [
+                    1.75,
+                    -0.45
+                  ],
+                  [
+                    1.75,
+                    0.45
+                  ],
+                  [
+                    0.95,
+                    0.55
+                  ]
+                ],
+                "y": [
+                  0.6,
+                  1.4
+                ],
+                "cut": "."
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.55,
+                    -0.55
+                  ],
+                  [
+                    -1.95,
+                    -0.5
+                  ],
+                  [
+                    -1.95,
+                    0.5
+                  ],
+                  [
+                    -0.55,
+                    0.55
+                  ]
+                ],
+                "y": [
+                  0.92,
+                  1.4
+                ],
+                "cut": "."
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Hypercar",
+      "specs": {
+        "length": 4641,
+        "weight": 1960,
+        "layout": "Mid engine, all-wheel drive",
+        "power": "1103 kW (1500 PS)",
+        "engine": "8.0 L quad-turbo W16"
+      }
+    },
+    {
+      "id": "porsche-718-cayman-gt4",
+      "name": "Porsche 718 Cayman GT4",
+      "source": {
+        "sketchfabUid": "ed3df4f78ebf49f0a1dd3cf850beba4e",
+        "title": "Porsche 718 Cayman GT4",
+        "url": "https://sketchfab.com/3d-models/porsche-718-cayman-gt4-ed3df4f78ebf49f0a1dd3cf850beba4e",
+        "author": "SeKali",
+        "authorUrl": "https://sketchfab.com/zh.200.c",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-z",
+        "up": "+y",
+        "lengthM": 4.456,
+        "centerX": -333.65,
+        "maxTriangles": 1200000,
+        "liteTriangles": 400000,
+        "textureSize": 2048,
+        "split": {
+          "Frontlights": "xz",
+          "Material.006": "xz",
+          "Material.008": "z",
+          "Material.011": "z",
+          "Material.007": "z",
+          "Material.010": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            "/(Circle|Circle\\.00[1235]|Plane\\.001|Text)/"
+          ],
+          "wheelFR": [
+            "/(Circle\\.01[5679]|Plane\\.024|Text\\.003)/"
+          ],
+          "wheelRL": [
+            "/(Circle\\.00[4789]|Circle\\.006|Plane\\.019|Text\\.001)/"
+          ],
+          "wheelRR": [
+            "/(Circle\\.01[01234]|Plane\\.022|Text\\.002)/"
+          ],
+          "brakeFL": [
+            "/Plane\\.018/"
+          ],
+          "brakeFR": [
+            "/Plane\\.031/"
+          ],
+          "brakeRL": [
+            "/Plane\\.020/"
+          ],
+          "brakeRR": [
+            "/Plane\\.023/"
+          ]
+        },
+        "dropMaterials": [
+          "^Material\\.053$"
+        ],
+        "dropNodes": [
+          "/Text\\.004/"
+        ]
+      },
+      "file": "cars/porsche-718-cayman-gt4/car.glb",
+      "fileLite": "cars/porsche-718-cayman-gt4/car-lite.glb",
+      "baked": {
+        "bytes": 13156544,
+        "triangles": 1289250,
+        "sourceTriangles": 1405434,
+        "drawCalls": 59,
+        "liteTriangles": 410584,
+        "liteBytes": 2536088,
+        "materials": 30,
+        "textures": 1,
+        "size": [
+          4.456,
+          1.286,
+          1.987
+        ]
+      },
+      "fileMobile": "cars/porsche-718-cayman-gt4/car-mobile.glb",
+      "mobile": {
+        "bytes": 2546624,
+        "triangles": 365790,
+        "textureSize": 1024
+      },
+      "runtime": {
+        "paintColor": "#e8b400",
+        "engineProfile": "caymangt4",
+        "materials": {
+          "paint": [
+            "Material.002"
+          ],
+          "glass": [
+            "Material.004"
+          ]
+        },
+        "overrides": {
+          "Material.014": {
+            "color": "#121212",
+            "roughness": 0.5,
+            "metalness": 0
+          },
+          "Material": {
+            "color": "#1a1a1b",
+            "roughness": 0.6,
+            "metalness": 0
+          },
+          "Material.005": {
+            "color": "#2c2e31",
+            "roughness": 0.35,
+            "metalness": 0.85
+          },
+          "Material.016": {
+            "color": "#121212",
+            "roughness": 0.9,
+            "metalness": 0
+          },
+          "Material.018": {
+            "color": "#b3121a",
+            "roughness": 0.4,
+            "metalness": 0.1
+          },
+          "Material.003": {
+            "color": "#c8c8c8",
+            "roughness": 0.2,
+            "metalness": 1
+          },
+          "Material.013": {
+            "color": "#0e0e0e",
+            "roughness": 0.6,
+            "metalness": 0
+          },
+          "Material.015": {
+            "color": "#1c1c1e",
+            "roughness": 0.7,
+            "metalness": 0
+          },
+          "Material.020": {
+            "color": "#5a0000",
+            "roughness": 0.1,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.7
+          },
+          "Material.008@L": {
+            "color": "#5a0000",
+            "roughness": 0.05,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.6,
+            "depthWrite": false
+          },
+          "Material.008@R": {
+            "color": "#5a0000",
+            "roughness": 0.05,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.6,
+            "depthWrite": false
+          },
+          "Material.011@L": {
+            "color": "#8a0000",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "Material.011@R": {
+            "color": "#8a0000",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "Material.007@L": {
+            "color": "#f0f0f0",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "Material.007@R": {
+            "color": "#f0f0f0",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "Frontlights@FL": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "Frontlights@FR": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "Frontlights@BL": {
+            "color": "#3a0000",
+            "roughness": 0.1,
+            "metalness": 0
+          },
+          "Frontlights@BR": {
+            "color": "#3a0000",
+            "roughness": 0.1,
+            "metalness": 0
+          },
+          "Material.006@FL": {
+            "color": "#d8d8d8",
+            "roughness": 0.15,
+            "metalness": 1
+          },
+          "Material.006@FR": {
+            "color": "#d8d8d8",
+            "roughness": 0.15,
+            "metalness": 1
+          },
+          "Material.006@BL": {
+            "color": "#600000",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "Material.006@BR": {
+            "color": "#600000",
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          "Material.001": {
+            "color": "#151515",
+            "roughness": 0.5,
+            "metalness": 0.2
+          },
+          "Material.010@L": {
+            "color": "#151515",
+            "roughness": 0.5,
+            "metalness": 0.2
+          },
+          "Material.010@R": {
+            "color": "#151515",
+            "roughness": 0.5,
+            "metalness": 0.2
+          },
+          "Mirror": {
+            "color": "#e0e0e0",
+            "roughness": 0.02,
+            "metalness": 1
+          },
+          "Material.019": {
+            "color": "#cfcfcf",
+            "roughness": 0.5,
+            "metalness": 0
+          }
+        },
+        "shell": [
+          "Frontlights@FL",
+          "Frontlights@FR"
+        ],
+        "lights": {
+          "Material.007@L": [
+            "drl",
+            "head",
+            "indicatorL"
+          ],
+          "Material.007@R": [
+            "drl",
+            "head",
+            "indicatorR"
+          ],
+          "Material.011@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "Material.011@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "Material.008@L": [
+            "tail",
+            "brake"
+          ],
+          "Material.008@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.4,
+          1.06,
+          -0.36
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.75,
+                    0.2
+                  ],
+                  [
+                    0.75,
+                    0.95
+                  ],
+                  [
+                    0.35,
+                    1.16
+                  ],
+                  [
+                    -0.55,
+                    1.12
+                  ],
+                  [
+                    -0.58,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  -1.1,
+                  -0.45
+                ],
+                "min": 0.8
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.75,
+                    0.2
+                  ],
+                  [
+                    0.75,
+                    0.95
+                  ],
+                  [
+                    0.35,
+                    1.16
+                  ],
+                  [
+                    -0.55,
+                    1.12
+                  ],
+                  [
+                    -0.58,
+                    0.2
+                  ]
+                ],
+                "z": [
+                  0.45,
+                  1.1
+                ],
+                "min": 0.8
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    0.95,
+                    -0.62
+                  ],
+                  [
+                    2.2,
+                    -0.45
+                  ],
+                  [
+                    2.2,
+                    0.45
+                  ],
+                  [
+                    0.95,
+                    0.62
+                  ]
+                ],
+                "y": [
+                  0.55,
+                  1.2
+                ],
+                "min": 0.8
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.75,
+                    -0.58
+                  ],
+                  [
+                    -1.84,
+                    -0.58
+                  ],
+                  [
+                    -1.84,
+                    0.58
+                  ],
+                  [
+                    -0.75,
+                    0.58
+                  ]
+                ],
+                "y": [
+                  0.82,
+                  1.3
+                ],
+                "min": 0.8
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Mid-engine sports car",
+      "specs": {
+        "length": 4456,
+        "weight": 1420,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "309 kW (420 PS)",
+        "engine": "4.0 L flat-six (naturally aspirated)"
+      }
+    },
+    {
+      "id": "aston-martin-valhalla",
+      "name": "Aston Martin Valhalla",
+      "source": {
+        "sketchfabUid": "f552d798d5fa41f8be7a1479d287cbab",
+        "title": "Aston Martin Valhalla (AM-RB 002)",
+        "url": "https://sketchfab.com/3d-models/aston-martin-valhalla-am-rb-002-f552d798d5fa41f8be7a1479d287cbab",
+        "author": "Mona x Supercars",
+        "authorUrl": "https://sketchfab.com/Car2022",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.727,
+        "centerX": -0.08,
+        "maxTriangles": 1000000,
+        "liteTriangles": 380000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^EXT_PLATE",
+          "^polosa_body$",
+          "^andro$"
+        ],
+        "retag": {
+          "headLensL": [
+            {
+              "box": [
+                [
+                  0,
+                  0.4,
+                  1.4
+                ],
+                [
+                  1.2,
+                  0.8,
+                  2.3
+                ]
+              ],
+              "material": "^windows$"
+            }
+          ],
+          "headLensR": [
+            {
+              "box": [
+                [
+                  -1.2,
+                  0.4,
+                  1.4
+                ],
+                [
+                  0,
+                  0.8,
+                  2.3
+                ]
+              ],
+              "material": "^windows$"
+            }
+          ],
+          "tailLens": [
+            {
+              "box": [
+                [
+                  -1.2,
+                  0.6,
+                  -2.6
+                ],
+                [
+                  1.2,
+                  0.95,
+                  -1.95
+                ]
+              ],
+              "material": "^windows$"
+            }
+          ]
+        },
+        "split": {
+          "material_20": "z",
+          "glass_red": "z",
+          "metalGold": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  0.9
+                ],
+                [
+                  1.05,
+                  0.8,
+                  1.7
+                ]
+              ],
+              "material": "^(tire|rim_black|logo_rim|material_44|EXT_BRAKEDISC|black_ext)$"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  0.9
+                ],
+                [
+                  1.05,
+                  0.8,
+                  1.7
+                ]
+              ],
+              "material": "^EXT_Caliper"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.05,
+                  -0.05,
+                  0.9
+                ],
+                [
+                  -0.55,
+                  0.8,
+                  1.7
+                ]
+              ],
+              "material": "^(tire|rim_black|logo_rim|material_44|EXT_BRAKEDISC|black_ext)$"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.05,
+                  -0.05,
+                  0.9
+                ],
+                [
+                  -0.55,
+                  0.8,
+                  1.7
+                ]
+              ],
+              "material": "^EXT_Caliper"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  -1.9
+                ],
+                [
+                  1.05,
+                  0.8,
+                  -1
+                ]
+              ],
+              "material": "^(tire|rim_black|logo_rim|material_44|EXT_BRAKEDISC|black_ext)$"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  -1.9
+                ],
+                [
+                  1.05,
+                  0.8,
+                  -1
+                ]
+              ],
+              "material": "^EXT_Caliper"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.05,
+                  -0.05,
+                  -1.9
+                ],
+                [
+                  -0.55,
+                  0.8,
+                  -1
+                ]
+              ],
+              "material": "^(tire|rim_black|logo_rim|material_44|EXT_BRAKEDISC|black_ext)$"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.05,
+                  -0.05,
+                  -1.9
+                ],
+                [
+                  -0.55,
+                  0.8,
+                  -1
+                ]
+              ],
+              "material": "^EXT_Caliper"
+            }
+          ]
+        }
+      },
+      "file": "cars/aston-martin-valhalla/car.glb",
+      "fileLite": "cars/aston-martin-valhalla/car-lite.glb",
+      "baked": {
+        "bytes": 10342996,
+        "triangles": 931516,
+        "sourceTriangles": 935019,
+        "drawCalls": 75,
+        "liteTriangles": 355533,
+        "liteBytes": 4939304,
+        "materials": 50,
+        "textures": 27,
+        "size": [
+          4.727,
+          1.226,
+          2.172
+        ]
+      },
+      "fileMobile": "cars/aston-martin-valhalla/car-mobile.glb",
+      "mobile": {
+        "bytes": 5885772,
+        "triangles": 400525,
+        "textureSize": 1024
+      },
+      "runtime": {
+        "paintColor": "#1d4a3a",
+        "engineProfile": "valhalla",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "windows"
+          ]
+        },
+        "overrides": {
+          "headLensL": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "headLensR": {
+            "color": "#ffffff",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.25,
+            "depthWrite": false
+          },
+          "tailLens": {
+            "color": "#5a0000",
+            "roughness": 0.02,
+            "metalness": 0,
+            "transparent": true,
+            "opacity": 0.5,
+            "depthWrite": false
+          }
+        },
+        "shell": [
+          "headLensL",
+          "headLensR",
+          "tailLens"
+        ],
+        "lights": {
+          "metalGold@L": [
+            "head",
+            "drl",
+            "indicatorL"
+          ],
+          "metalGold@R": [
+            "head",
+            "drl",
+            "indicatorR"
+          ],
+          "material_20@L": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "material_20@R": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "glass_red@L": [
+            "tail",
+            "brake"
+          ],
+          "glass_red@R": [
+            "tail",
+            "brake"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          -0.15,
+          0.95,
+          -0.32
+        ],
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.82,
+                    0.25
+                  ],
+                  [
+                    0.85,
+                    0.55
+                  ],
+                  [
+                    0.6,
+                    1.14
+                  ],
+                  [
+                    -0.4,
+                    1.16
+                  ],
+                  [
+                    -0.4,
+                    0.75
+                  ],
+                  [
+                    -0.15,
+                    0.25
+                  ]
+                ],
+                "z": [
+                  -1.15,
+                  -0.45
+                ],
+                "min": 0.8
+              },
+              {
+                "side": [
+                  [
+                    0.82,
+                    0.25
+                  ],
+                  [
+                    0.85,
+                    0.55
+                  ],
+                  [
+                    0.6,
+                    1.14
+                  ],
+                  [
+                    -0.4,
+                    1.16
+                  ],
+                  [
+                    -0.4,
+                    0.75
+                  ],
+                  [
+                    -0.15,
+                    0.25
+                  ]
+                ],
+                "z": [
+                  -1.15,
+                  -0.45
+                ],
+                "cut": "^carpaint$",
+                "mat": "^carpaint$"
+              }
+            ],
+            "hinge": "front",
+            "style": "dihedral"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.82,
+                    0.25
+                  ],
+                  [
+                    0.85,
+                    0.55
+                  ],
+                  [
+                    0.6,
+                    1.14
+                  ],
+                  [
+                    -0.4,
+                    1.16
+                  ],
+                  [
+                    -0.4,
+                    0.75
+                  ],
+                  [
+                    -0.15,
+                    0.25
+                  ]
+                ],
+                "z": [
+                  0.45,
+                  1.15
+                ],
+                "min": 0.8
+              },
+              {
+                "side": [
+                  [
+                    0.82,
+                    0.25
+                  ],
+                  [
+                    0.85,
+                    0.55
+                  ],
+                  [
+                    0.6,
+                    1.14
+                  ],
+                  [
+                    -0.4,
+                    1.16
+                  ],
+                  [
+                    -0.4,
+                    0.75
+                  ],
+                  [
+                    -0.15,
+                    0.25
+                  ]
+                ],
+                "z": [
+                  0.45,
+                  1.15
+                ],
+                "cut": "^carpaint$",
+                "mat": "^carpaint$"
+              }
+            ],
+            "hinge": "front",
+            "style": "dihedral"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.15,
+                    -0.55
+                  ],
+                  [
+                    1.9,
+                    -0.55
+                  ],
+                  [
+                    2.3,
+                    -0.3
+                  ],
+                  [
+                    2.3,
+                    0.3
+                  ],
+                  [
+                    1.9,
+                    0.55
+                  ],
+                  [
+                    1.15,
+                    0.55
+                  ]
+                ],
+                "y": [
+                  0.55,
+                  1.4
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -0.42,
+                    -0.6
+                  ],
+                  [
+                    -1.95,
+                    -0.6
+                  ],
+                  [
+                    -1.95,
+                    0.6
+                  ],
+                  [
+                    -0.42,
+                    0.6
+                  ]
+                ],
+                "y": [
+                  0.88,
+                  1.5
+                ],
+                "cut": "^(carpaint|carbon|windows)$"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      },
+      "class": "Hybrid hypercar",
+      "specs": {
+        "length": 4727,
+        "weight": 1655,
+        "layout": "Mid engine plug-in hybrid, all-wheel drive",
+        "power": "735 kW (1079 PS) combined",
+        "engine": "4.0 L twin-turbo flat-plane V8 + three electric motors"
+      }
     }
   ]
 }

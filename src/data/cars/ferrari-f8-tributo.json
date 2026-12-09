@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-f8-tributo",
+  "name": "Ferrari F8 Tributo",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2019–2023",
+  "class": "Mid-engine supercar",
+  "tagline": "A tribute to Ferrari's most successful V8: the 488 Pista's engine in a road car, with the F40-style louvred rear screen.",
+  "specs": {
+    "engine": "3.9 L twin-turbo V8 (F154CD), flat-plane crank",
+    "power": "720 cv (530 kW) at 8,000 rpm",
+    "torque": "770 Nm at 3,250 rpm",
+    "zeroTo100": "2.9 s",
+    "topSpeed": "340 km/h",
+    "weight": "1,330 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Aluminium spaceframe",
+    "production": "2019–2023 (Maranello)"
+  },
+  "history": [
+    "Shown at Geneva in 2019, the F8 Tributo replaced the 488 GTB. Its name is a tribute to the twin-turbo V8 that won International Engine of the Year four times in a row.",
+    "It uses the 488 Pista's engine almost unchanged and is 40 kg lighter than the 488 GTB. It was the last pure-combustion mid-engine V8 Ferrari before the hybrid 296 GTB."
+  ],
+  "highlights": [
+    "An S-Duct in the nose sends air from under the bumper up over the bonnet, adding front downforce.",
+    "The Lexan rear screen with three louvres recalls the F40, and the twin round tail lamps per side return from the 308 era.",
+    "Side Slip Control 6.1 lets the driver hold controlled drifts with brake-based assistance (Ferrari Dynamic Enhancer)."
+  ],
+  "facts": [
+    "Ferrari moved the engine-cooling radiators to the front and fed the intakes from the rear spoiler, so the intake air is cooler."
+  ]
+}

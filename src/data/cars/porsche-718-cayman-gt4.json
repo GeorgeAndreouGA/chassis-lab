@@ -1,0 +1,33 @@
+{
+  "id": "porsche-718-cayman-gt4",
+  "name": "Porsche 718 Cayman GT4",
+  "maker": "Porsche",
+  "country": "Germany",
+  "years": "2019–2023",
+  "class": "Mid-engine sports car",
+  "tagline": "A naturally aspirated 4.0 L flat-six, a six-speed manual and GT3 suspension in the mid-engine Cayman.",
+  "specs": {
+    "engine": "4.0 L flat-six, naturally aspirated",
+    "power": "420 PS (309 kW) at 7,600 rpm",
+    "torque": "420 Nm at 5,000–6,800 rpm",
+    "zeroTo100": "4.4 s",
+    "topSpeed": "304 km/h",
+    "weight": "1,420 kg (DIN)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "6-speed manual (7-speed PDK from 2020)",
+    "chassis": "Steel and aluminium unibody",
+    "production": "2019–2023 (Zuffenhausen / Osnabrück)"
+  },
+  "history": [
+    "The second-generation Cayman GT4 arrived in 2019. Where the rest of the 718 range moved to turbocharged flat-fours, the GT4 kept six cylinders with a new 4.0 L engine.",
+    "It shares its front axle and much of its brake hardware with the 911 GT3, and Porsche quoted a 7:28 lap of the Nürburgring Nordschleife."
+  ],
+  "highlights": [
+    "A working rear diffuser produces about 30% of the car's total downforce, an unusual share for a road car.",
+    "The engine uses cylinder deactivation, switching off one bank at light loads to save fuel.",
+    "The rear wing is mounted on swan-neck struts so the airflow under the wing stays clean."
+  ],
+  "facts": [
+    "The 4.0 L flat-six is a naturally aspirated cousin of the turbocharged 3.0 L engine in the 911 Carrera."
+  ]
+}

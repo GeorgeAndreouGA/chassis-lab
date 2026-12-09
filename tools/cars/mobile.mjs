@@ -32,6 +32,29 @@ import { readManifest, writeManifest, carById, ROOT } from './manifest.mjs';
 
 export const MOBILE_DEFAULTS = { triangles: 400000, textureSize: 1024, error: 0.004 };
 
+/** Sloppy-simplifies primitives that are still big and mostly unwelded. */
+function sloppyUnwelded(doc, ratio, minTris) {
+  let n = 0;
+  for (const mesh of doc.getRoot().listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      const idx = prim.getIndices();
+      const pos = prim.getAttribute('POSITION');
+      if (!idx || !pos || prim.getMode() !== 4) continue;
+      const tris = idx.getCount() / 3;
+      if (tris < minTris || pos.getCount() < tris * 1.2) continue;
+      const src = new Uint32Array(idx.getArray());
+      const p = pos.getArray();
+      const positions = p instanceof Float32Array ? p : Float32Array.from(p);
+      const target = Math.max(300, Math.floor(tris * ratio)) * 3;
+      const [out] = MeshoptSimplifier.simplifySloppy(src, positions, pos.getElementSize(), null, target, 0.02);
+      if (!out.length) continue;
+      idx.setArray(out);
+      n++;
+    }
+  }
+  return n;
+}
+
 let io = null;
 async function getIO() {
   if (io) return io;
@@ -58,6 +81,13 @@ export async function bakeMobile(car) {
       weld(),
       simplify({ simplifier: MeshoptSimplifier, ratio, error: cfg.error }),
     );
+    // Sources with unwelded triangles (every corner its own vertex because of
+    // UV/normal seams) don't simplify at all: meshopt treats each edge as a border.
+    // Those primitives fall back to sloppy (topology-free) simplification.
+    if (countTriangles(doc) > cfg.triangles * 1.25) {
+      const n = sloppyUnwelded(doc, ratio, cfg.minSloppy ?? 4000);
+      console.log(`${car.id}: sloppy-simplified ${n} unwelded primitives`);
+    }
   }
   await doc.transform(
     prune(),
