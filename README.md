@@ -204,6 +204,20 @@ changed live in the app.
   decade), with the answer explained. Finished tours and the best score per car are
   remembered in the browser. Both are written from each car's data (`src/learn/`), so
   every car has them.
+- **Photo mode:** the **Photo** button in the top bar (key `O`) clears the screen and
+  turns the view into a camera. Framed **angles** per car (hero, low, front, rear ¾,
+  profile, high, top, wheel, tail, cabin), then a **free camera** that orbits, pans
+  and zooms past the normal limits (`WASD` + `Q`/`E` fly on a keyboard). **Lens**:
+  focal length 16-200 mm (dolly zoom, so the car keeps its size), tilt, **depth of
+  field** with aperture f/1.4-16 and tap-to-focus. **Light**: exposure, headlights,
+  light glow. **Look**: Natural, Vivid, Cinematic, Noir, Film, Arctic, Golden and
+  Vintage, plus contrast, saturation, warmth, vignette and grain. **Frame**: crop
+  (16:9, 3:2, 4:3, 1:1, 4:5, 9:16) with a guide and thirds grid, size Screen / HD / 4K
+  (8K on desktop GPUs), JPEG or PNG, an optional name badge. The shutter (`Space`)
+  renders the shot again off screen at that size; **Save** downloads it and **Share**
+  opens the phone's share sheet (where the browser can share files: phones and
+  tablets over HTTPS). Nothing is allocated until photo mode opens, and depth of
+  field is skipped while the camera moves on the Pi and phones.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone
   model of each car (see below).
 
@@ -231,6 +245,7 @@ changed live in the app.
 | `C` | About this car |
 | `P` | 3D print (export the car as STL / 3MF) |
 | `Q` | Learn: guided tour and quiz (`←` `→` move through the tour, `Enter` next question) |
+| `O` | Photo mode (`Space` shutter, `U` hide controls, `WASD` `Q` `E` fly, `Esc` leave) |
 | `I` | Show the selected part on its own (360° view) |
 | `←` `→` or `[` `]` | Previous / next part in the part card |
 | `Esc` | Close the card |
@@ -508,7 +523,8 @@ src/
   data/              part texts, part details, engine profiles, cars/<id>.json descriptions
   learn/             learn mode: guided tour + quiz written from each car's data, part glow
   print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
-  ui/                control panel, car hub, part inspector, About card, 3D print card, credits, touch layout
+  photo/             photo mode render pipeline: depth of field, glow, develop (looks), high-res capture
+  ui/                control panel, car hub, part inspector, About card, 3D print card, photo mode, credits, touch layout
   compare/           compare.html: two light car models side by side + spec overlay
   charts/            charts.html: spec ranking, scatter, table (no WebGL)
 ```
