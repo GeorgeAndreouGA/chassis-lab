@@ -94,7 +94,8 @@ best quiz score per car) is kept in `localStorage` (`chassis.learn`).
 | area | files | owner |
 | --- | --- | --- |
 | Real car models (loader, lamps, rigging), model pipeline, credits + integration (main, camera, env, render modes, UI shell) | `car/model.js`, `tools/cars/*`, `public/cars/*`, `ui/credits.js`, `car/Car.js`, `main.js`, `core/*` except quality | body/integration |
-| Mechanical + exploded view | `car/mechanical.js`, `car/exploded.js` | mechanical |
+| Mechanical + exploded view | `car/mechanical.js`, `car/exploded.js`, `car/mech/gears.js`, `car/mech/combustion.js` | mechanical |
+| Ghost cutaway (the X / "Ghost" render mode) | `car/ghost.js` | mechanical |
 | Configurator: paint, wheels, materials | `config/*`, `car/wheels.js` | configurator |
 | Animations | `car/animations.js` | lights & animations |
 | Engine sound, horn, rev counter, background music | `audio/*`, `tools/music/*`, `data/engineProfiles.js` | sound |
