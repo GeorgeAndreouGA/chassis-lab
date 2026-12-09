@@ -1,5 +1,5 @@
 import { solidify } from './solid.js';
-import { weld, placeOnBed, stl, threeMF, zip, compact } from './formats.js';
+import { weld, placeOnBed, stl, threeMF, zip, compact, dropDuplicateFaces, splitNonManifold, checkClosed } from './formats.js';
 import { MeshoptSimplifier } from 'meshoptimizer';
 
 /**
@@ -24,7 +24,7 @@ const say = (f, text) => self.postMessage({ type: 'progress', f, text });
 
 async function run(pieces, o) {
   const ext = o.format === '3mf' ? '3mf' : 'stl';
-  const stats = { triangles: 0, files: 0, voxel: null, size: null };
+  const stats = { triangles: 0, files: 0, voxel: null, size: null, open: 0, over: 0 };
 
   /** One piece (or the merged car) → indexed mesh, solid or as modelled. */
   const build = async (tris, f0, f1, label) => {
@@ -42,7 +42,20 @@ async function run(pieces, o) {
     say(f0 + (f1 - f0) * 0.85, `${label}: simplifying`);
     await MeshoptSimplifier.ready;
     const [idx] = MeshoptSimplifier.simplify(m.idx, m.pos, 3, 0, Math.min(0.05, m.voxel * 0.15), ['ErrorAbsolute']);
-    return { ...compact({ pos: m.pos, idx }), voxel: m.voxel };
+    // where the simplifier squeezed a thin wall flat or pinched two walls together,
+    // put the surface right again (slicers would flag those edges)
+    const flat = compact({ pos: m.pos, idx: dropDuplicateFaces(idx) });
+    let fixed = splitNonManifold(flat);
+    if (fixed !== flat) fixed = compact(fixed);
+    let c = checkClosed(fixed);
+    if (c.open && fixed.idx !== flat.idx) {
+      // a pinch the split could not untangle: a pinched edge beats a hole
+      fixed = flat;
+      c = checkClosed(flat);
+    }
+    stats.open += c.open;
+    stats.over += c.over;
+    return { pos: fixed.pos, idx: fixed.idx, voxel: m.voxel };
   };
 
   const write = async (objects, title) => {
@@ -84,7 +97,7 @@ async function run(pieces, o) {
   const lines = [
     `${o.title} — printable parts`,
     `Scale 1:${o.scale}, millimetres, Z up. Pose: ${o.pose}.`,
-    o.solid ? 'Each part is a closed solid (watertight), ready to slice.' : 'Parts are the original model surfaces: they may need a repair pass (most slicers do it on import).',
+    o.solid ? 'Each part is a closed solid (watertight), ready to slice. Flat parts (doors, lids, wheels) are laid flat on the bed.' : 'Parts are the original model surfaces: they may need a repair pass (most slicers do it on import).',
     '',
   ];
   for (const [i, p] of pieces.entries()) {
@@ -94,6 +107,7 @@ async function run(pieces, o) {
     const m = await build(p.tris, f0 * 0.92, f1 * 0.92, p.label);
     p.tris = null;
     if (!m.idx.length) continue;
+    layFlat(m);
     const size = placeOnBed([m]);
     const file = `${String(i + 1).padStart(2, '0')}-${slug(p.label)}.${ext}`;
     const data = await write([{ ...m, name: p.label, color: p.color }], `${o.title} - ${p.label}`);
@@ -104,6 +118,34 @@ async function run(pieces, o) {
   say(0.95, 'Packing the zip');
   const data = await zip(entries);
   return { blob: new Blob(data, { type: 'application/zip' }), name: `${o.base}-parts-${ext}.zip`, stats };
+}
+
+/**
+ * Turns a part so its thinnest side is its height (a door or a wheel lies flat on
+ * the bed instead of standing on its edge): 90° about X or Y, never mirrored.
+ */
+function layFlat({ pos }) {
+  const lo = [Infinity, Infinity, Infinity];
+  const hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < pos.length; i += 3) {
+    for (let k = 0; k < 3; k++) {
+      if (pos[i + k] < lo[k]) lo[k] = pos[i + k];
+      if (pos[i + k] > hi[k]) hi[k] = pos[i + k];
+    }
+  }
+  const d = hi.map((v, k) => v - lo[k]);
+  const thin = d[0] < d[1] ? 0 : 1;
+  if (d[thin] > 0.6 * d[2]) return;
+  for (let i = 0; i < pos.length; i += 3) {
+    const x = pos[i], y = pos[i + 1], z = pos[i + 2];
+    if (thin === 1) {
+      pos[i + 1] = -z; // about X: y → z
+      pos[i + 2] = y;
+    } else {
+      pos[i] = -z; // about Y: x → z
+      pos[i + 2] = x;
+    }
+  }
 }
 
 function mime(ext) {
