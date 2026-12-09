@@ -1,0 +1,33 @@
+{
+  "id": "koenigsegg-regera",
+  "name": "Koenigsegg Regera",
+  "maker": "Koenigsegg",
+  "country": "Sweden",
+  "years": "2016–2022",
+  "class": "Hybrid megacar",
+  "tagline": "1,500 PS and no gearbox: a twin-turbo V8 and three electric motors drive the rear wheels through one fixed ratio.",
+  "specs": {
+    "engine": "5.0 L twin-turbo V8 + three YASA electric motors",
+    "power": "1,500 PS (1,100 kW) combined",
+    "torque": "2,000 Nm combined",
+    "zeroTo100": "2.8 s",
+    "topSpeed": "410 km/h (limited)",
+    "weight": "1,628 kg (curb)",
+    "layout": "Mid engine, rear-wheel drive, hybrid",
+    "transmission": "Koenigsegg Direct Drive (single fixed ratio)",
+    "chassis": "Carbon fibre monocoque with aluminium honeycomb",
+    "production": "80 cars (Ängelholm)"
+  },
+  "history": [
+    "Unveiled at Geneva in 2015, the Regera was Koenigsegg's luxury grand tourer, built alongside the Agera and limited to 80 cars.",
+    "In 2019 a Regera set a 0–400–0 km/h record of 31.49 s, showing that a car without gear changes can still accelerate brutally."
+  ],
+  "highlights": [
+    "Koenigsegg Direct Drive replaces the gearbox: at low speed the electric motors and a hydraulic coupling bridge the gap until the engine is fully coupled.",
+    "One motor sits on the crankshaft as starter and generator, and one drives each rear wheel for torque vectoring.",
+    "Every body panel, including the doors, bonnet and rear clamshell, opens hydraulically at the press of a button."
+  ],
+  "facts": [
+    "Regera means 'to reign' in Swedish."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "aston-martin-valhalla",
+  "name": "Aston Martin Valhalla",
+  "maker": "Aston Martin",
+  "country": "United Kingdom",
+  "years": "2024–present",
+  "class": "Mid-engine hybrid hypercar",
+  "tagline": "Aston Martin's first series mid-engine car: an AMG-derived flat-plane V8, three electric motors and dihedral doors.",
+  "specs": {
+    "engine": "4.0 L twin-turbo V8, flat-plane crank + 3 electric motors",
+    "power": "1,079 PS (794 kW) combined",
+    "torque": "1,100 Nm combined",
+    "zeroTo100": "2.5 s",
+    "topSpeed": "350 km/h",
+    "weight": "1,655 kg (dry)",
+    "layout": "Mid engine, all-wheel drive, plug-in hybrid",
+    "transmission": "8-speed dual-clutch, electric reverse",
+    "chassis": "Carbon fibre tub",
+    "production": "999 cars (Gaydon)"
+  },
+  "history": [
+    "First shown as the AM-RB 003 concept in 2019, the Valhalla was meant to sit below the Valkyrie with a new Aston-built V6. That engine was dropped and the production car arrived in 2024 with a Mercedes-AMG-based V8.",
+    "Production is limited to 999 cars. It is Aston Martin's first plug-in hybrid and its first all-wheel-drive mid-engine car."
+  ],
+  "highlights": [
+    "Two front motors drive the front axle and allow torque vectoring; a third in the gearbox adds rear power and reverses the car.",
+    "An active rear wing and front flaps produce up to 600 kg of downforce at 240 km/h.",
+    "The exhaust exits through the top of the engine cover, just behind the cabin."
+  ],
+  "facts": [
+    "The pushrod front suspension with inboard dampers is borrowed from Formula One practice."
+  ]
+}

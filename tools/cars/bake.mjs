@@ -216,6 +216,26 @@ if (opaqueMat) {
   }
 }
 
+// `smooth`: { materials: [regexes], angle: degrees (default 40) } rebuilds the
+// normals of game exports that ship every triangle flat-shaded (each corner its own
+// vertex with the face normal). Under the app's glossy paint and glass such a body
+// shows every triangle as a facet. A corner takes the area-weighted average of the
+// faces around its position that bend less than `angle` from its own face, so panel
+// creases stay sharp.
+if (cfg.smooth) {
+  const rx = re(cfg.smooth.materials);
+  const cosMax = Math.cos(((cfg.smooth.angle ?? 40) * Math.PI) / 180);
+  let n = 0;
+  for (const mesh of doc.getRoot().listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      if (!rx.test(prim.getMaterial()?.getName() ?? '') || prim.getMode() !== 4) continue;
+      smoothPrimitive(prim, cosMax);
+      n++;
+    }
+  }
+  console.log(`smooth: rebuilt normals of ${n} primitives`);
+}
+
 // ---- 3. orient + scale + place: car space, nose +X, roof +Y, tyres on y = 0 ----
 const rot = new Float32Array(16);
 {
@@ -649,6 +669,69 @@ function splitPrimitive(prim, axes) {
     if (axes.includes('z')) key += z < 0 ? 'L' : 'R'; // car space: -Z is the left side
     return key;
   });
+}
+
+/** Smooth normals for a flat-shaded triangle primitive (see `smooth`). Unwelds it
+ * first so every corner gets its own normal; the weld step merges them again. */
+function smoothPrimitive(prim, cosMax) {
+  const idx = prim.getIndices();
+  const pos0 = prim.getAttribute('POSITION');
+  const count = idx ? idx.getCount() : pos0.getCount();
+  const get = (i) => (idx ? idx.getScalar(i) : i);
+  for (const sem of prim.listSemantics()) {
+    const acc = prim.getAttribute(sem);
+    const size = acc.getElementSize();
+    const el = new Array(size);
+    const out = new Float32Array(count * size);
+    for (let i = 0; i < count; i++) {
+      acc.getElement(get(i), el);
+      for (let k = 0; k < size; k++) out[i * size + k] = el[k];
+    }
+    prim.setAttribute(sem, doc.createAccessor().setType(acc.getType()).setArray(out));
+  }
+  prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(Uint32Array.from({ length: count }, (_, i) => i)));
+  const P = prim.getAttribute('POSITION').getArray();
+  const tris = count / 3;
+  const fn = new Float32Array(tris * 3); // area-weighted face normals
+  const byPos = new Map();
+  for (let t = 0; t < tris; t++) {
+    const o = t * 9;
+    const ux = P[o + 3] - P[o], uy = P[o + 4] - P[o + 1], uz = P[o + 5] - P[o + 2];
+    const vx = P[o + 6] - P[o], vy = P[o + 7] - P[o + 1], vz = P[o + 8] - P[o + 2];
+    fn[t * 3] = uy * vz - uz * vy;
+    fn[t * 3 + 1] = uz * vx - ux * vz;
+    fn[t * 3 + 2] = ux * vy - uy * vx;
+    for (let k = 0; k < 3; k++) {
+      const key = `${Math.round(P[o + k * 3] * 1e5)},${Math.round(P[o + k * 3 + 1] * 1e5)},${Math.round(P[o + k * 3 + 2] * 1e5)}`;
+      if (!byPos.has(key)) byPos.set(key, []);
+      byPos.get(key).push(t);
+    }
+  }
+  const unit = (t) => {
+    const l = Math.hypot(fn[t * 3], fn[t * 3 + 1], fn[t * 3 + 2]) || 1;
+    return [fn[t * 3] / l, fn[t * 3 + 1] / l, fn[t * 3 + 2] / l];
+  };
+  const N = new Float32Array(count * 3);
+  for (let t = 0; t < tris; t++) {
+    const own = unit(t);
+    for (let k = 0; k < 3; k++) {
+      const o = t * 9 + k * 3;
+      const key = `${Math.round(P[o] * 1e5)},${Math.round(P[o + 1] * 1e5)},${Math.round(P[o + 2] * 1e5)}`;
+      let x = 0, y = 0, z = 0;
+      for (const f of byPos.get(key)) {
+        const u = unit(f);
+        if (u[0] * own[0] + u[1] * own[1] + u[2] * own[2] < cosMax) continue;
+        x += fn[f * 3];
+        y += fn[f * 3 + 1];
+        z += fn[f * 3 + 2];
+      }
+      const l = Math.hypot(x, y, z) || 1;
+      N[(t * 3 + k) * 3] = x / l;
+      N[(t * 3 + k) * 3 + 1] = y / l;
+      N[(t * 3 + k) * 3 + 2] = z / l;
+    }
+  }
+  prim.setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(N));
 }
 
 /** Split a triangle primitive by keyOf(triangle centroid) → [[key, primitive], ...]. */

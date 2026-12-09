@@ -1,0 +1,33 @@
+{
+  "id": "bugatti-divo",
+  "name": "Bugatti Divo",
+  "maker": "Bugatti",
+  "country": "France",
+  "years": "2019–2021",
+  "class": "Track-focused hypercar",
+  "tagline": "A Chiron sharpened for corners: 35 kg lighter, 90 kg more downforce, and only 40 built.",
+  "specs": {
+    "engine": "8.0 L quad-turbo W16",
+    "power": "1,500 PS (1,103 kW) at 6,700 rpm",
+    "torque": "1,600 Nm at 2,000–6,000 rpm",
+    "zeroTo100": "2.4 s",
+    "topSpeed": "380 km/h (limited)",
+    "weight": "1,961 kg (curb)",
+    "layout": "Mid engine, all-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Carbon fibre monocoque",
+    "production": "40 cars (Molsheim)"
+  },
+  "history": [
+    "Revealed in 2018, the Divo is named after Albert Divo, who won the Targa Florio twice in a Bugatti Type 35 in 1928 and 1929.",
+    "All 40 cars, at about €5 million each, were sold before it was shown. It lapped the Nardò handling circuit eight seconds faster than the Chiron."
+  ],
+  "highlights": [
+    "A NACA duct in the roof feeds air to the engine, and a roof scoop splits the flow over a central fin.",
+    "The rear wing is 23% wider than the Chiron's and doubles as an air brake.",
+    "Lateral acceleration rises to 1.6 g thanks to stiffer suspension and more camber."
+  ],
+  "facts": [
+    "The Divo's top speed is limited to 380 km/h, 40 km/h less than the Chiron, because of its extra downforce."
+  ]
+}

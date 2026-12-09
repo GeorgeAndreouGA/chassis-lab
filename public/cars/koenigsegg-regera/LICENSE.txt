@@ -1,0 +1,11 @@
+Model Information:
+* title:	Koenigsegg Regera
+* source:	https://sketchfab.com/3d-models/koenigsegg-regera-c4046d3ecd34406e91ce7b883076cc8d
+* author:	Savelliy 07 (https://sketchfab.com/savelliy07)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Koenigsegg Regera" (https://sketchfab.com/3d-models/koenigsegg-regera-c4046d3ecd34406e91ce7b883076cc8d) by Savelliy 07 (https://sketchfab.com/savelliy07) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

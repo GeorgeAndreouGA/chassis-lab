@@ -1,0 +1,33 @@
+{
+  "id": "mclaren-artura",
+  "name": "McLaren Artura",
+  "maker": "McLaren",
+  "country": "United Kingdom",
+  "years": "2022–present",
+  "class": "Mid-engine hybrid supercar",
+  "tagline": "McLaren's first series-production plug-in hybrid: a new 120° V6, an electric motor inside the gearbox, and a new carbon tub.",
+  "specs": {
+    "engine": "3.0 L twin-turbo V6 (M630) + axial-flux electric motor",
+    "power": "680 PS (500 kW) combined",
+    "torque": "720 Nm combined",
+    "zeroTo100": "3.0 s",
+    "topSpeed": "330 km/h",
+    "weight": "1,395 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive, plug-in hybrid",
+    "transmission": "8-speed dual-clutch, no reverse gear (the motor reverses)",
+    "chassis": "McLaren Carbon Lightweight Architecture (MCLA) tub",
+    "production": "In production (Woking)"
+  },
+  "history": [
+    "The Artura replaced the 570S sports series in 2022. It was the first McLaren on the new MCLA carbon platform, built at the company's own composites centre in Sheffield.",
+    "It can drive up to about 30 km on electric power alone, and its 7.4 kWh battery sits under the floor behind the seats."
+  ],
+  "highlights": [
+    "The 120° V6 puts the turbos inside the vee (a hot vee), keeping the engine short and low.",
+    "The axial-flux motor is packed into the gearbox bell housing and fills torque gaps during gear changes.",
+    "Ethernet wiring cuts the car's wiring loom weight by about a tenth compared with earlier McLarens."
+  ],
+  "facts": [
+    "Because the electric motor drives the car backwards, the 8-speed gearbox has no reverse gear at all."
+  ]
+}
