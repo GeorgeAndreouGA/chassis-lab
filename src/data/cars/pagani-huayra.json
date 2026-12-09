@@ -10,6 +10,8 @@
     "engine": "6.0 L twin-turbo V12 (Mercedes-AMG M158)",
     "power": "764 CV (562 kW); 800 CV in the Roadster BC",
     "torque": "1,000 Nm",
+    "zeroTo100": "about 3 s",
+    "topSpeed": "about 360 km/h",
     "weight": "1,280 kg (dry)",
     "layout": "Mid engine, rear-wheel drive",
     "transmission": "7-speed automated single-clutch (Xtrac)",

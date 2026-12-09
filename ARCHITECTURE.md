@@ -49,6 +49,15 @@ car: a new car also needs `npm run car:thumbs -- <id>`. Picking reloads with `?c
 Without `?car=` the app opens on the hub as a landing page (`app.landing`): no car model loads
 and the car rig is hidden until one is picked; the last car is kept in `localStorage` (`chassis.lastCar`).
 
+Photo mode (`ui/photoMode.js` + `photo/pipeline.js`): while it is open, main.js calls
+`photo.render()` instead of `renderModes.render()`. The pipeline draws the scene into a
+mipmapped HDR target with a depth texture, then depth of field (one gather pass on that
+depth, no second scene render), UnrealBloomPass glow and a develop pass (Neutral tone
+mapping + sRGB + the look). The shutter runs the same pipeline once off screen at the
+photo size, with `camera.setViewOffset` for the crop, and reads it back. Everything is
+built on open and disposed on close. The rig gets `setPhoto()` (free limits),
+`flyTo()` and `lens` (horizontal FOV override).
+
 3D print export (`ui/printPanel.js` + `src/print/`): `print/collect.js` reads the car's
 meshes as they stand (full-detail model, chosen wheel style, open bays, optionally the
 whole mechanical layer) into print space (mm, Z up) and groups them into pieces by the
@@ -63,17 +72,41 @@ writes binary STL, 3MF and ZIP. `print/stand.js` builds the display stand + name
 meshes that are not part of the car** (floor decals, glows) must use an additive or
 `visible: false` material, or a name in `SKIP_NAMES`, or they end up in prints.
 
+## Compare mode and spec charts
+
+Two extra pages, each its own page load like a car in the garage: `compare.html`
+(`src/compare/`) and `charts.html` (`src/charts/`, no WebGL). Both read the lineup
+from `data/lineup.js`: the manifest joined with numbers that `data/specs.js` parses
+from the `specs` text of each description file (PS, Nm, kg, s, km/h, first year;
+kW and hp are converted). A new car shows up on both pages with no extra work; if
+one of its texts cannot be read as a number, add the number to `OVERRIDES` in
+`data/specs.js` rather than rewording the text. Compare loads only the light model
+copy of each car (`compare/loadCar.js`), so two cars there use less memory than one
+full-detail car in the garage.
+Learn mode (`src/learn/`, Learn button in the top bar or `Q`): a guided tour and a 10-question
+quiz for every car. `learn/content.js` writes both from data each car already has (its
+`powertrains.js` entry, its `cars/<id>.json` description, the part ids it registered and the
+car-specific part text from `mech/describe.js`), so **a new car gets a tour and a quiz with no extra
+work**. `learn/index.js` stages each stop (camera fly-to via `rig.focus(..., { dir })`, x-ray or
+exploded view, engine running) and puts the user's settings back on exit; `learn/highlight.js`
+makes parts glow with additive copies that share the parts' geometry. Progress (tours finished,
+best quiz score per car) is kept in `localStorage` (`chassis.learn`).
+
 ## Ownership (parallel work)
 
 | area | files | owner |
 | --- | --- | --- |
 | Real car models (loader, lamps, rigging), model pipeline, credits + integration (main, camera, env, render modes, UI shell) | `car/model.js`, `tools/cars/*`, `public/cars/*`, `ui/credits.js`, `car/Car.js`, `main.js`, `core/*` except quality | body/integration |
-| Mechanical + exploded view | `car/mechanical.js`, `car/exploded.js` | mechanical |
+| Mechanical + exploded view | `car/mechanical.js`, `car/exploded.js`, `car/mech/gears.js`, `car/mech/combustion.js` | mechanical |
+| Ghost cutaway (the X / "Ghost" render mode) | `car/ghost.js` | mechanical |
 | Configurator: paint, wheels, materials | `config/*`, `car/wheels.js` | configurator |
 | Animations | `car/animations.js` | lights & animations |
 | Engine sound, horn, rev counter, background music | `audio/*`, `tools/music/*`, `data/engineProfiles.js` | sound |
 | Adaptive quality, post-processing | `core/quality.js`, render hook in `core/renderModes.js` | quality |
 | 3D print export | `ui/printPanel.*`, `print/*` | 3D print |
+| Compare mode, spec charts, numeric specs | `compare.html`, `charts.html`, `compare/*`, `charts/*`, `data/specs.js`, `data/lineup.js`, `ui/labLinks.*` | compare & charts |
+| Learn mode (guided tour + quiz) | `learn/*` | learn |
+| Photo mode | `ui/photoMode.*`, `photo/*` (+ free-camera / lens hooks in `core/cameraRig.js`) | photo |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 
 Shared files (`dimensions.js`, `materials.js`, `state.js`, `data/parts.js`,

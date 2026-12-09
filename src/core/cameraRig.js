@@ -34,6 +34,8 @@ export class CameraRig {
     this.current = 'exterior';
     this.fit = 1; // >1 pulls orbit views back on narrow (portrait) screens, see setAspect
     this.baseFov = camera.fov;
+    this.photo = false; // photo mode (ui/photoMode.js): free-camera limits
+    this.lens = null; // photo mode lens: field of view in degrees along the long screen edge
     this.#applyLimits(VIEWS.exterior);
     camera.position.set(...VIEWS.exterior.pos);
     this.controls.target.set(...VIEWS.exterior.target);
@@ -75,8 +77,33 @@ export class CameraRig {
     this.controls.enabled = false;
   }
 
-  #applyLimits(v) {
+  /**
+   * Photo mode: fly to an arbitrary pose (world space) and orbit freely from there,
+   * close in, low down and with panning. `setPhoto(false)` restores the normal limits.
+   */
+  setPhoto(on) {
+    this.photo = !!on;
+    if (!on) this.lens = null;
+    if (!this.tween && !this.inspecting) this.#applyLimits(VIEWS[this.current] ?? {});
+  }
+
+  flyTo(toPos, toTarget, { dur = 1.1 } = {}) {
+    this.inspecting = null;
+    this.controls.autoRotate = false;
+    this.current = 'photo';
+    this.state.set('hoist', 0);
+    this.tween = { t: 0, dur, fromPos: this.camera.position.clone(), fromTarget: this.controls.target.clone(), toPos, toTarget, view: {} };
+    this.controls.enabled = false;
+  }
+
+  #applyLimits(v = {}) {
     const c = this.controls;
+    if (this.photo && !v.cabin) {
+      Object.assign(c, { enableZoom: true, enablePan: true, minDistance: 0.25, maxDistance: MAX_DISTANCE, rotateSpeed: 0.5 });
+      c.minPolarAngle = 0.02;
+      c.maxPolarAngle = Math.PI * 0.6; // a little past horizontal: low shots looking up
+      return;
+    }
     if (v.cabin) {
       Object.assign(c, { enableZoom: false, enablePan: false, minDistance: 0.01, maxDistance: 0.2, rotateSpeed: -0.35 });
       c.minPolarAngle = 0.3;
@@ -95,6 +122,16 @@ export class CameraRig {
    * the car still fits across. Call on resize; re-frames the current view.
    */
   setAspect(aspect, carRoot) {
+    if (this.lens) {
+      // photo mode lens: the angle spans the screen width (36 mm of film), so the car
+      // fits across a portrait phone the same as across a landscape screen
+      const t = Math.tan(THREE.MathUtils.degToRad(this.lens / 2));
+      this.camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(t / aspect));
+      this.camera.aspect = aspect;
+      this.camera.updateProjectionMatrix();
+      this.invalidate();
+      return;
+    }
     const ref = Math.tan(THREE.MathUtils.degToRad(this.baseFov / 2)) * 1.35 * 0.9; // ~90% of a 4:3 frame
     const k = THREE.MathUtils.clamp((1.35 - aspect) / 0.7, 0, 1);
     const fov = this.baseFov + (56 - this.baseFov) * k;
@@ -125,18 +162,21 @@ export class CameraRig {
    * Full 360° rotation (all azimuths, pole to pole), zoom in close, optional auto-spin.
    * `release()` returns to the view that was active before.
    */
-  focus(center, radius, { autoRotate = true, fit = 1 } = {}) {
+  focus(center, radius, { autoRotate = true, fit = 1, dir: from = null } = {}) {
     const r = Math.max(0.04, radius);
     const half = THREE.MathUtils.degToRad(this.camera.fov / 2);
     const halfH = Math.atan(Math.tan(half) * Math.min(1, this.camera.aspect));
     const dist = (r / Math.sin(Math.min(half, halfH))) * 1.18 * fit;
     // keep the current viewing direction, slightly from above, so the fly-in reads as a zoom
-    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
-    if (Math.abs(dir.y) > 0.9 || !Number.isFinite(dir.x)) dir.set(0.75, 0.35, 0.55).normalize();
-    dir.y = Math.max(dir.y, 0.25);
-    dir.normalize();
+    // `dir` (world space, optional): look at the part from this side (learn mode's tours)
+    const dir = from ? from.clone().normalize() : this.camera.position.clone().sub(this.controls.target).normalize();
+    if (!from) {
+      if (Math.abs(dir.y) > 0.9 || !Number.isFinite(dir.x)) dir.set(0.75, 0.35, 0.55).normalize();
+      dir.y = Math.max(dir.y, 0.25);
+      dir.normalize();
+    }
     const toTarget = center.clone();
-    const toPos = center.clone().addScaledVector(dir, dist);
+    const toPos = center.clone().addScaledVector(dir, Math.min(dist, MAX_DISTANCE - 0.3));
     this.inspecting = { dist, radius: r, autoRotate };
     this.tween = { t: 0, dur: 0.9, fromPos: this.camera.position.clone(), fromTarget: this.controls.target.clone(), toPos, toTarget, view: null };
     this.controls.enabled = false;

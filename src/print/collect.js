@@ -49,9 +49,9 @@ export function collectPieces(ctx, opts) {
   const { anchors } = car;
   const model = car.model;
   const s = 1000 / opts.scale;
-  const run = () => gather();
-  // x-ray ghosts every shell material (transparent paint would read as glass):
-  // measure the car with its real materials, then put the view back
+  // the ghost cutaway swaps materials, and x-ray ghosts every shell material
+  // (transparent paint would read as glass): collect from the real ones
+  const run = () => (car.ghost ? car.ghost.withReal(gather) : gather());
   const mode = ctx.state.get('renderMode');
   if (mode === 'xray') ctx.state.set('renderMode', 'realistic');
   try {
@@ -85,6 +85,7 @@ export function collectPieces(ctx, opts) {
     const box = new THREE.Box3();
     anchors.root.traverse((o) => {
       if (!(o.isMesh || o.isInstancedMesh) || o.isSkinnedMesh || SKIP_NAMES.has(o.name)) return;
+      if (o.userData.ghostKeep) return; // gears, motor rotors, combustion glow: sealed inside their cases
       if (!onScreen(o)) return;
       const mats = [o.material].flat();
       if (mats.every(skipMaterial)) return;

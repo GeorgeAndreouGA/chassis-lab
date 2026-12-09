@@ -7,6 +7,8 @@ import { buildCooling } from './mech/cooling.js';
 import { buildChassis } from './mech/chassis.js';
 import { computeLayout, toCar } from './mech/layout.js';
 import { describeCar } from './mech/describe.js';
+import { buildCombustion } from './mech/combustion.js';
+import { poseGearTrain } from './mech/gears.js';
 import { powertrainFor } from '../data/powertrains.js';
 import { VIEWS } from '../core/cameraRig.js';
 
@@ -28,10 +30,21 @@ import { VIEWS } from '../core/cameraRig.js';
  * Every part is merged to one mesh per material and registered with an explode
  * offset. A different car (car:loaded with another id) rebuilds everything.
  *
- * Animation (render-on-demand friendly: update() returns true only while moving):
- *  - engineRunning: crank, pistons/rods (slider-crank per bank), cams at half speed,
- *    pulleys, flywheel + clutch, turbos, fans; Wankel rotors orbit at 1/3 speed.
- *    Slow motion: state.engineSlowMo × real rpm, so it reads at 30 fps.
+ * Animation (render-on-demand friendly: update() returns true only while moving and
+ * the mechanical layer is on screen):
+ *  - The engine follows the SOUND's engine model (audio/engineModel.js, handed over
+ *    by main.js as 'engine:model'): the same rpm the rev counter shows, starter
+ *    cranking, idle, free revs, the limiter, gear changes, run-down when switched off.
+ *    Without it (no audio module) a simple idle / speed estimate stands in.
+ *  - crank, pistons/rods (slider-crank per bank), cams at half speed, pulleys,
+ *    flywheel + clutch, fans; Wankel rotors orbit at 1/3 speed; a combustion glow in
+ *    each cylinder as it fires (mech/combustion.js, in firing order, none during an
+ *    ignition cut); turbos spin with boost.
+ *  - the gearbox: input gears with the crank, every output gear at input / ratio,
+ *    the engaged gear lit and locked to the output shaft (mech/gears.js); automatics
+ *    show planetary sets.
+ *  - electric motors: rotors at road speed × reduction.
+ *  - Slow motion: state.engineSlowMo × real speed for all of it, so it reads at 30 fps.
  *  - driving: propshafts and half shafts follow the wheels.
  */
 const IDLE_RPM = 850;
@@ -44,6 +57,10 @@ export function createMechanical(ctx) {
   let theta = 0;
   let rpm = 0;
   let lastWheel = null;
+  let engineModel = null; // audio/engineModel.js, the one the sound and the rev counter use
+  let outAngle = 0; // gearbox output shaft
+  let motorAngle = 0; // electric motor rotors
+  bus?.on('engine:model', (m) => (engineModel = m));
 
   function part(id, explode, delay, build, parent = anchors.mechanical) {
     const g = new THREE.Group();
@@ -68,6 +85,8 @@ export function createMechanical(ctx) {
     }
     for (const geo of geos) geo.dispose();
     for (const m of built.mats) m.dispose();
+    for (const m of built.driveline?.gears?.mats ?? []) m.dispose();
+    built.combustion?.dispose();
     if (built.frame) built.frame.removeFromParent();
     built = null;
   }
@@ -123,6 +142,8 @@ export function createMechanical(ctx) {
     built.cooling = buildCooling(kit, L, engine ?? {});
     buildChassis(kit, L);
     built.redline = spec.engine.redline ?? 6500;
+    built.combustion = engine ? buildCombustion(engine) : null;
+    if (built.combustion) built.groups.push(built.combustion.mesh);
     describeCar(spec, info);
     if (engine) poseEngine(engine, theta);
 
@@ -143,7 +164,8 @@ export function createMechanical(ctx) {
 
   ui?.section('Motion', 'Engine')
     .slider('engineSlowMo', 'Animation speed', 0.02, 1, 0.01, (v) => (v >= 0.995 ? 'real time' : `×${v.toFixed(2)} slow-mo`))
-    .note('Turn the engine on and open the exploded view to watch pistons, crank and cams move.');
+    .toggle('combustion', 'Combustion glow')
+    .note('Turn the engine on and pick Ghost (or the exploded view): pistons fire, the crank, cams, gears and turbos turn in step with the engine sound and the rev counter. Real time matches the sound; slow-mo lets you follow every stroke.');
 
   return {
     get rpm() {
@@ -154,27 +176,66 @@ export function createMechanical(ctx) {
     },
     update(dt) {
       if (!built) return false;
-      let changed = false;
+      const m = engineModel;
+      const slow = state.get('engineSlowMo') ?? 0.1;
+      const onScreen = anchors.mechanical.visible;
 
-      // ---- engine speed ----
-      const running = state.get('engineRunning');
-      const driving = state.get('driving');
-      const max = built.redline * 0.9;
-      const target = running ? (driving ? clamp(state.get('speedKmh') * 38, IDLE_RPM, max) : IDLE_RPM) : 0;
-      if (rpm !== target) {
-        rpm = damp(rpm, target, running ? 3 : 1.5, dt);
-        if (Math.abs(rpm - target) < 5) rpm = target;
+      // ---- engine speed: the sound's engine model, else a simple estimate ----
+      let firing = false;
+      if (m) {
+        rpm = m.p?.electric ? 0 : m.rpm;
+        firing = m.phase === 'run' && m.cut < 0.5 && m.overrun < 0.5; // no fuel on the limiter, upshift cuts or overrun
+      } else {
+        const running = state.get('engineRunning');
+        const max = built.redline * 0.9;
+        const target = running ? (state.get('driving') ? clamp(state.get('speedKmh') * 38, IDLE_RPM, max) : IDLE_RPM) : 0;
+        if (rpm !== target) {
+          rpm = damp(rpm, target, running ? 3 : 1.5, dt);
+          if (Math.abs(rpm - target) < 5) rpm = target;
+        }
+        firing = running && rpm > IDLE_RPM * 0.6;
       }
+      firing = firing && state.get('combustion') !== false;
+      const omega = (rpm / 60) * Math.PI * 2 * slow;
+      let moved = false;
       if (rpm > 0) {
-        const slow = state.get('engineSlowMo') ?? 0.1;
-        const omega = (rpm / 60) * Math.PI * 2 * slow;
         theta = (theta + omega * dt) % (Math.PI * 12);
-        poseEngine(built.engine, theta);
-        for (const s of built.driveline.crankSpinners) s.rotation.x = theta;
-        for (const t of built.engine?.turbos ?? []) t.rotation.x += omega * dt * 6 * (rpm / 3000);
-        if (built.cooling.fan) built.cooling.fan.rotation.x -= Math.min(omega, 40) * dt * 0.8;
-        changed = true;
+        moved = true;
       }
+
+      // ---- road speed → output shaft, motors ----
+      const speed = m ? m.speed : state.get('driving') ? state.get('speedKmh') / 3.6 : 0;
+      const tyreR = m?.p?.tyreRadius ?? 0.33;
+      const wheelOmega = (speed / tyreR) * slow; // rad/s, slowed like the engine
+      const gears = built.driveline.gears;
+      const nGears = gears?.n ?? 0;
+      const profGears = m?.p?.gears?.length ?? nGears;
+      const gear = m && m.gear > 0 && nGears ? Math.max(1, Math.min(nGears, Math.round((m.gear * nGears) / Math.max(1, profGears)))) : 0;
+      if (speed > 0.01) {
+        const fd = m?.p?.finalDrive ?? 3.5;
+        outAngle = (outAngle - wheelOmega * fd * dt) % (Math.PI * 1e3);
+        motorAngle = (motorAngle + wheelOmega * (m?.p?.electric ? (m.p.gears?.[0] ?? 1) * fd : 9) * dt) % (Math.PI * 1e3);
+        moved = true;
+      }
+
+      if (!onScreen) return false; // hidden under the closed body: nothing to draw
+      if (moved || built.combustionLit) {
+        if (built.engine) poseEngine(built.engine, theta);
+        for (const s of built.driveline.crankSpinners) s.rotation.x = theta;
+        if (gears) {
+          const locked = gears.kind === 'layshaft' && gear > 0 ? -theta / gears.pairs[gear - 1].ratio + gears.pairs[gear - 1].out.userData.offset : outAngle;
+          poseGearTrain(gears, theta, locked, gear);
+        }
+        for (const r of built.driveline.rotors) {
+          if (r.axis === 'x') r.pivot.rotation.x = motorAngle * r.dir;
+          else r.pivot.rotation.z = -motorAngle * r.dir;
+        }
+        // turbos: shaft speed follows boost (spooled) on top of exhaust flow (rpm)
+        const boost = m?.boost ?? 0;
+        for (const t of built.engine?.turbos ?? []) t.rotation.x += omega * dt * (2 + 10 * boost) * (0.4 + rpm / 6000);
+        if (built.cooling.fan) built.cooling.fan.rotation.x -= Math.min(omega, 40) * dt * 0.8;
+      }
+      built.combustionLit = built.combustion?.pose(theta, firing && rpm > 0) ?? false;
 
       // ---- driveline follows the wheels ----
       const w = anchors.corners.RR.spin.rotation.z;
@@ -182,9 +243,9 @@ export function createMechanical(ctx) {
         lastWheel = w;
         for (const h of built.driveline.halfShafts) h.pivot.rotation.z = w; // every wheel turns the same way in car space
         for (const p of built.driveline.props) p.spin.rotation.x = -w * p.ratio;
-        changed = true;
+        moved = true;
       }
-      return changed;
+      return moved || built.combustionLit;
     },
   };
 }

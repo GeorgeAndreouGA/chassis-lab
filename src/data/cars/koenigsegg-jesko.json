@@ -10,6 +10,7 @@
     "engine": "5.0 L twin-turbo V8 with flat-plane crankshaft, 8,500 rpm",
     "power": "1,625 PS (1,195 kW) on E85, about 1,300 PS on petrol",
     "torque": "1,500 Nm",
+    "zeroTo100": "about 2.5 s (estimated)",
     "topSpeed": "over 480 km/h (calculated, Absolut version)",
     "weight": "about 1,420 kg",
     "layout": "Mid engine, rear-wheel drive",

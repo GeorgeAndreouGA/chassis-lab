@@ -141,7 +141,16 @@ changed live in the app.
   (automatic under hard braking) and hazards, on the model's own lamps.
 - **Motion:** Ackermann steering, driving on a rolling road with body pitch and
   roll, a turntable, and a hoist for the underbody view.
-- **Render modes:** realistic, x-ray, clay and blueprint.
+- **Render modes:** realistic, ghost cutaway, clay and blueprint.
+- **Ghost cutaway (X):** the body turns into a see-through outline so the engine,
+  gearbox, motors and suspension show where they really sit. A slider cuts away the
+  side facing you; engine, gearbox and motor cases turn to amber glass; parts can be
+  coloured by system.
+- **Animated powertrain:** with the engine on, pistons, conrods, crank, cams, turbos,
+  the gearbox (constant-mesh gear pairs with the engaged gear lit, or planetary sets
+  in automatics) and electric motor rotors move in step with the engine sound and
+  the rev counter, with a combustion glow in each cylinder in firing order. Real
+  time or slow motion (Motion › Engine).
 - **Adaptive quality:** low, medium, high and ultra tiers, picked automatically
   from the GPU and frame rate, with dynamic resolution while moving and a sharp
   frame once you stop.
@@ -171,6 +180,48 @@ changed live in the app.
   card says whether the car (or the largest part) fits the bed, with a one-tap scale
   that does. In every-part mode flat parts (doors, lids, wheels) are laid flat. The
   work runs in a background worker (`src/print/`), about 6-25 s for a whole car.
+- **Compare mode:** `compare.html?a=<id>&b=<id>`, or **Compare two cars** in the
+  car hub. Two cars stand side by side in the garage at true scale with their specs
+  overlaid: power, torque, power to weight, 0–100, top speed and weight as paired
+  bars with the winner and the gap, plus length, width, height and wheelbase measured
+  from the 3D models. Views 3/4, front, side and top (the cars rearrange so both stay
+  in sight), and **Overlay**, which puts car B on the same spot as an orange ghost to
+  show which is longer, lower or wider. Pick either car from the top pickers or swap
+  them. To stay inside the Pi's memory it loads only the light copies of both cars
+  (`car-mobile.glb`), one after the other, never the full-detail models.
+- **Spec charts:** `charts.html`, or **Spec charts** in the car hub. The whole
+  lineup ranked by power, torque, power to weight, 0–100, top speed or weight; a
+  scatter plot of any two specs (colour and shape show petrol, hybrid or electric);
+  a sortable table; and the leaders. Filter by class, power source, drive and era.
+  Tap a car for its numbers and its rank, then open it in the garage or compare
+  it. No 3D on this page, so it is light everywhere. Numbers are read from the car
+  description files (`src/data/specs.js`); approximate figures are marked ≈ and
+  announced-only ones *.
+- **Learn mode:** the **Learn** button in the top bar (key `Q`) has a **guided tour**
+  and a **quiz** for every car. The tour walks through about a dozen stops (layout,
+  engine, inside the running engine, turbo or supercharger, hybrid hardware, gearbox,
+  driveline, cooling, suspension, brakes, cabin, exploded view): the camera flies to
+  each part, the car switches to x-ray or the exploded view, the parts glow and a card
+  explains them with the car's own numbers. Auto-play steps through on its own. The
+  quiz asks ten questions: name the glowing part on the car, then its engine layout,
+  induction, gearbox, brakes, suspension and numbers (0–100, top speed, power,
+  decade), with the answer explained. Finished tours and the best score per car are
+  remembered in the browser. Both are written from each car's data (`src/learn/`), so
+  every car has them.
+- **Photo mode:** the **Photo** button in the top bar (key `O`) clears the screen and
+  turns the view into a camera. Framed **angles** per car (hero, low, front, rear ¾,
+  profile, high, top, wheel, tail, cabin), then a **free camera** that orbits, pans
+  and zooms past the normal limits (`WASD` + `Q`/`E` fly on a keyboard). **Lens**:
+  focal length 16-200 mm (dolly zoom, so the car keeps its size), tilt, **depth of
+  field** with aperture f/1.4-16 and tap-to-focus. **Light**: exposure, headlights,
+  light glow. **Look**: Natural, Vivid, Cinematic, Noir, Film, Arctic, Golden and
+  Vintage, plus contrast, saturation, warmth, vignette and grain. **Frame**: crop
+  (16:9, 3:2, 4:3, 1:1, 4:5, 9:16) with a guide and thirds grid, size Screen / HD / 4K
+  (8K on desktop GPUs), JPEG or PNG, an optional name badge. The shutter (`Space`)
+  renders the shot again off screen at that size; **Save** downloads it and **Share**
+  opens the phone's share sheet (where the browser can share files: phones and
+  tablets over HTTPS). Nothing is allocated until photo mode opens, and depth of
+  field is skipped while the camera moves on the Pi and phones.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone
   model of each car (see below).
 
@@ -197,6 +248,8 @@ changed live in the app.
 | `X` | X-ray on/off |
 | `C` | About this car |
 | `P` | 3D print (export the car as STL / 3MF) |
+| `Q` | Learn: guided tour and quiz (`←` `→` move through the tour, `Enter` next question) |
+| `O` | Photo mode (`Space` shutter, `U` hide controls, `WASD` `Q` `E` fly, `Esc` leave) |
 | `I` | Show the selected part on its own (360° view) |
 | `←` `→` or `[` `]` | Previous / next part in the part card |
 | `Esc` | Close the card |
@@ -472,8 +525,12 @@ src/
   audio/             engine synth, engine model, horn, background music
   config/            configurator: paint, textures, presets
   data/              part texts, part details, engine profiles, cars/<id>.json descriptions
+  learn/             learn mode: guided tour + quiz written from each car's data, part glow
   print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
-  ui/                control panel, car hub, part inspector, About card, 3D print card, credits, touch layout
+  photo/             photo mode render pipeline: depth of field, glow, develop (looks), high-res capture
+  ui/                control panel, car hub, part inspector, About card, 3D print card, photo mode, credits, touch layout
+  compare/           compare.html: two light car models side by side + spec overlay
+  charts/            charts.html: spec ranking, scatter, table (no WebGL)
 ```
 
 ## Licences

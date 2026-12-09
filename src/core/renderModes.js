@@ -149,7 +149,7 @@ const bgTmp = new THREE.Color();
 const fogSaved = new THREE.Color();
 
 /** Inverse of three's NeutralToneMapping toe for dark linear colours (in place). */
-function untone(c, toneMapping) {
+export function untone(c, toneMapping) {
   if (toneMapping !== THREE.NeutralToneMapping) return c;
   const inv = (y) => (y < 0.04 ? Math.sqrt(y / 6.25) : y + 0.04);
   return c.setRGB(inv(c.r), inv(c.g), inv(c.b));
