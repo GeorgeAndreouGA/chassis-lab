@@ -1,0 +1,33 @@
+{
+  "id": "mercedes-sls-amg",
+  "name": "Mercedes-Benz SLS AMG",
+  "maker": "Mercedes-Benz",
+  "country": "Germany",
+  "years": "2010–2014",
+  "class": "Front-mid-engine grand tourer",
+  "tagline": "The first car developed entirely by AMG, with gullwing doors in tribute to the 1954 300 SL.",
+  "specs": {
+    "engine": "6.2 L V8 (M159), naturally aspirated",
+    "power": "571 PS (420 kW) at 6,800 rpm",
+    "torque": "650 Nm at 4,750 rpm",
+    "zeroTo100": "3.8 s",
+    "topSpeed": "317 km/h",
+    "weight": "1,620 kg (DIN)",
+    "layout": "Front-mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch, rear transaxle",
+    "chassis": "Aluminium spaceframe",
+    "production": "2010–2014 (Affalterbach / Sindelfingen)"
+  },
+  "history": [
+    "Shown at Frankfurt in 2009, the SLS AMG revived the gullwing doors of the 300 SL. It was the first Mercedes developed from scratch by AMG.",
+    "It also served as the Formula One safety car from 2010 to 2014, and later versions included the lighter Black Series and the all-electric SLS AMG Electric Drive."
+  ],
+  "highlights": [
+    "The engine sits behind the front axle and the gearbox at the rear axle, joined by a carbon-fibre torque tube, for a 47:53 weight split.",
+    "Explosive bolts release the gullwing doors' hinges if the car ends up on its roof, so the occupants can get out.",
+    "The M159 is a dry-sump version of AMG's 6.2 L V8 with forged pistons and a new intake."
+  ],
+  "facts": [
+    "Each engine was hand-built by a single technician at Affalterbach, who signed a plate on the cover."
+  ]
+}

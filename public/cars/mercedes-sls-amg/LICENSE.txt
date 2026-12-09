@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mercedes-Benz-SLS-AMG-Coupe-2012
+* source:	https://sketchfab.com/3d-models/mercedes-benz-sls-amg-coupe-2012-2020f04e67ba4bc7abbd284db40f9d6b
+* author:	Munawar-Khan (https://sketchfab.com/munawar-khan)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mercedes-Benz-SLS-AMG-Coupe-2012" (https://sketchfab.com/3d-models/mercedes-benz-sls-amg-coupe-2012-2020f04e67ba4bc7abbd284db40f9d6b) by Munawar-Khan (https://sketchfab.com/munawar-khan) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

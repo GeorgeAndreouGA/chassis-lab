@@ -32,8 +32,33 @@ import { readManifest, writeManifest, carById, ROOT } from './manifest.mjs';
 
 export const MOBILE_DEFAULTS = { triangles: 400000, textureSize: 1024, error: 0.004 };
 
+/**
+ * UV sets that no texture reads still split vertices along their seams, which
+ * stops the simplifier at every seam: drop them before welding. Tangents go too
+ * (three.js rebuilds what it needs from normals).
+ */
+function stripUnusedUVs(doc) {
+  for (const mesh of doc.getRoot().listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      const mat = prim.getMaterial();
+      const used = new Set();
+      if (mat) {
+        for (const info of [mat.getBaseColorTextureInfo(), mat.getNormalTextureInfo(), mat.getMetallicRoughnessTextureInfo(), mat.getOcclusionTextureInfo(), mat.getEmissiveTextureInfo()]) {
+          if (info && info.getTexCoord() !== undefined) used.add(info.getTexCoord());
+        }
+        if (!mat.getBaseColorTexture() && !mat.getNormalTexture() && !mat.getMetallicRoughnessTexture() && !mat.getOcclusionTexture() && !mat.getEmissiveTexture()) used.clear();
+        else used.add(0);
+      }
+      for (const sem of prim.listSemantics()) {
+        const m = /^TEXCOORD_(\d+)$/.exec(sem);
+        if ((m && !used.has(+m[1])) || sem === 'TANGENT') prim.setAttribute(sem, null);
+      }
+    }
+  }
+}
+
 /** Sloppy-simplifies primitives that are still big and mostly unwelded. */
-function sloppyUnwelded(doc, ratio, minTris) {
+function sloppyUnwelded(doc, ratio, minTris, any = false, skip = null) {
   let n = 0;
   for (const mesh of doc.getRoot().listMeshes()) {
     for (const prim of mesh.listPrimitives()) {
@@ -41,7 +66,9 @@ function sloppyUnwelded(doc, ratio, minTris) {
       const pos = prim.getAttribute('POSITION');
       if (!idx || !pos || prim.getMode() !== 4) continue;
       const tris = idx.getCount() / 3;
-      if (tris < minTris || pos.getCount() < tris * 1.2) continue;
+      if (tris < minTris || (!any && pos.getCount() < tris * 1.2)) continue;
+      const mname = prim.getMaterial()?.getName() ?? '';
+      if (skip && (skip.test(mname) || /wheel|rim|tire|tyre|spoke/i.test(mname))) continue;
       const src = new Uint32Array(idx.getArray());
       const p = pos.getArray();
       const positions = p instanceof Float32Array ? p : Float32Array.from(p);
@@ -77,6 +104,7 @@ export async function bakeMobile(car) {
   const before = countTriangles(doc);
   if (before > cfg.triangles) {
     const ratio = cfg.triangles / before;
+    stripUnusedUVs(doc);
     await doc.transform(
       weld(),
       simplify({ simplifier: MeshoptSimplifier, ratio, error: cfg.error }),
@@ -84,9 +112,25 @@ export async function bakeMobile(car) {
     // Sources with unwelded triangles (every corner its own vertex because of
     // UV/normal seams) don't simplify at all: meshopt treats each edge as a border.
     // Those primitives fall back to sloppy (topology-free) simplification.
+    // Welded meshes with many UV seams stop at the error cap: allow a coarser
+    // error before falling back to sloppy simplification.
+    if (countTriangles(doc) > cfg.triangles * 1.25) {
+      const now = countTriangles(doc);
+      await doc.transform(simplify({ simplifier: MeshoptSimplifier, ratio: cfg.triangles / now, error: cfg.retryError ?? 0.03 }));
+    }
     if (countTriangles(doc) > cfg.triangles * 1.25) {
       const n = sloppyUnwelded(doc, ratio, cfg.minSloppy ?? 4000);
       console.log(`${car.id}: sloppy-simplified ${n} unwelded primitives`);
+    }
+    // Models built from thousands of tiny separate parts can't collapse with
+    // normal simplification either: sloppy-simplify the big non-paint, non-glass
+    // primitives (sloppy shading on large smooth panels looks wrong).
+    const left = countTriangles(doc);
+    if (left > cfg.triangles * 1.25) {
+      const keep = [...(car.runtime?.materials?.paint ?? []), ...(car.runtime?.materials?.glass ?? [])];
+      const skip = keep.length ? new RegExp(`^(${keep.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`) : null;
+      const n = sloppyUnwelded(doc, Math.max(0.2, cfg.triangles / left), cfg.minSloppy ?? 4000, true, skip);
+      console.log(`${car.id}: sloppy-simplified ${n} more primitives (paint and glass kept)`);
     }
   }
   await doc.transform(

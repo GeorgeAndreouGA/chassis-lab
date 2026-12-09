@@ -1,0 +1,33 @@
+{
+  "id": "bmw-i8",
+  "name": "BMW i8",
+  "maker": "BMW",
+  "country": "Germany",
+  "years": "2014–2020",
+  "class": "Plug-in hybrid sports car",
+  "tagline": "A plug-in hybrid with a three-cylinder engine at the back, an electric motor at the front and a carbon passenger cell.",
+  "specs": {
+    "engine": "1.5 L turbo inline-3 + front electric motor",
+    "power": "374 PS (275 kW) combined (2018 on)",
+    "torque": "570 Nm combined",
+    "zeroTo100": "4.4 s",
+    "topSpeed": "250 km/h (limited)",
+    "weight": "1,535 kg (DIN)",
+    "layout": "Mid engine, all-wheel drive through the road (engine rear, motor front)",
+    "transmission": "6-speed automatic (engine), 2-speed (motor)",
+    "chassis": "Carbon-fibre passenger cell on an aluminium drive module",
+    "production": "About 20,500 built (Leipzig)"
+  },
+  "history": [
+    "The i8 grew out of the 2009 Vision EfficientDynamics concept and went on sale in 2014. BMW sold it as the best-selling plug-in hybrid sports car of its time.",
+    "A 2018 update brought a larger battery (11.6 kWh), more electric range and a Roadster version, before production ended in 2020."
+  ],
+  "highlights": [
+    "The engine drives the rear wheels and the motor drives the front, so the car is all-wheel drive with no propshaft between them.",
+    "Butterfly doors swing up and forward, hinged at the A-pillar.",
+    "The battery runs down the central tunnel, keeping the centre of gravity low."
+  ],
+  "facts": [
+    "The i8 was one of the first production cars offered with laser headlights."
+  ]
+}

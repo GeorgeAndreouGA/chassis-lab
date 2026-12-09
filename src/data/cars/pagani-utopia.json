@@ -1,0 +1,33 @@
+{
+  "id": "pagani-utopia",
+  "name": "Pagani Utopia",
+  "maker": "Pagani",
+  "country": "Italy",
+  "years": "2023–present",
+  "class": "Hypercar",
+  "tagline": "Pagani's third car: a twin-turbo AMG V12, a choice of a seven-speed manual, and no hybrid assistance at all.",
+  "specs": {
+    "engine": "6.0 L twin-turbo V12 (Mercedes-AMG M158)",
+    "power": "864 PS (635 kW) at 6,000 rpm",
+    "torque": "1,100 Nm at 2,800–5,900 rpm",
+    "zeroTo100": "about 3 s (not quoted officially)",
+    "topSpeed": "about 350 km/h",
+    "weight": "1,280 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed Xtrac automated manual or 7-speed manual",
+    "chassis": "Carbo-titanium and carbo-triax monocoque",
+    "production": "99 coupés (San Cesario sul Panaro)"
+  },
+  "history": [
+    "Revealed in Milan in September 2022, the Utopia followed the Zonda (1999) and Huayra (2011). Horacio Pagani's brief was a car that is light and simple to drive, at a time when rivals were turning hybrid.",
+    "All 99 coupés were sold before the reveal. A Roadster followed in 2024 that weighs the same as the coupé."
+  ],
+  "highlights": [
+    "Customers can order a real seven-speed manual with an exposed gear linkage, a rarity for a hypercar this powerful.",
+    "The front and rear clamshells open in one piece, showing the suspension and the engine as if they were sculpture.",
+    "Active flaps at the front and rear manage downforce without a large fixed wing."
+  ],
+  "facts": [
+    "The steering wheel is milled from a single block of aluminium, and the switchgear uses no touchscreens."
+  ]
+}
