@@ -52,6 +52,213 @@ export function weld(tris) {
   return { pos: pos.slice(0, nv * 3), idx: idx.slice(0, w) };
 }
 
+/**
+ * Removes every triangle that has a twin on the same three vertices. When the
+ * simplifier squeezes a thin wall flat, its two sides end up as such twin pairs
+ * (facing opposite ways), which slicers flag as non-manifold; dropping both keeps
+ * the surface closed.
+ */
+export function dropDuplicateFaces(idx) {
+  const n = idx.length / 3;
+  let size = 1;
+  while (size < n * 2) size <<= 1;
+  const mask = size - 1;
+  const table = new Int32Array(size).fill(-1);
+  const twin = new Uint8Array(n);
+  let any = false;
+  const key = (t) => {
+    let a = idx[t * 3], b = idx[t * 3 + 1], c = idx[t * 3 + 2], x;
+    if (a > b) { x = a; a = b; b = x; }
+    if (b > c) { x = b; b = c; c = x; }
+    if (a > b) { x = a; a = b; b = x; }
+    return [a, b, c];
+  };
+  for (let t = 0; t < n; t++) {
+    const [a, b, c] = key(t);
+    let h = (Math.imul(a, 73856093) ^ Math.imul(b, 19349663) ^ Math.imul(c, 83492791)) & mask;
+    for (;;) {
+      const u = table[h];
+      if (u < 0) {
+        table[h] = t;
+        break;
+      }
+      const [p, q, r] = key(u);
+      if (p === a && q === b && r === c) {
+        twin[u] = twin[t] = 1;
+        any = true;
+        break;
+      }
+      h = (h + 1) & mask;
+    }
+  }
+  if (!any) return idx;
+  const out = new Uint32Array(idx.length);
+  let w = 0;
+  for (let t = 0; t < n; t++) {
+    if (twin[t]) continue;
+    out[w++] = idx[t * 3];
+    out[w++] = idx[t * 3 + 1];
+    out[w++] = idx[t * 3 + 2];
+  }
+  return out.slice(0, w);
+}
+
+/**
+ * Splits pinches: where two parts of a closed surface touch along an edge (an edge
+ * with 4 triangles), each part gets its own copy of the shared vertices, so every
+ * edge has exactly two triangles again. Corners of triangles that meet across a
+ * proper (2-triangle) edge stay on one vertex; the rest are copied.
+ * @returns { pos, idx, split } (the input when nothing needed splitting)
+ */
+export function splitNonManifold({ pos, idx }) {
+  const nv = pos.length / 3;
+  const nt = idx.length / 3;
+  const edges = new Map(); // key -> [faces]
+  for (let t = 0; t < nt; t++) {
+    for (let k = 0; k < 3; k++) {
+      const a = idx[t * 3 + k];
+      const b = idx[t * 3 + ((k + 1) % 3)];
+      const key = a < b ? a * nv + b : b * nv + a;
+      const f = edges.get(key);
+      if (f) f.push(t);
+      else edges.set(key, [t]);
+    }
+  }
+  let bad = false;
+  for (const f of edges.values()) if (f.length > 2) bad = true;
+  if (!bad) return { pos, idx, split: 0 };
+
+  // union-find over triangle corners (corner = t * 3 + k)
+  const parent = new Int32Array(nt * 3);
+  for (let i = 0; i < parent.length; i++) parent[i] = i;
+  const find = (x) => {
+    while (parent[x] !== x) x = parent[x] = parent[parent[x]];
+    return x;
+  };
+  const corner = (t, v) => (idx[t * 3] === v ? t * 3 : idx[t * 3 + 1] === v ? t * 3 + 1 : t * 3 + 2);
+  const join = (f0, f1, a, b) => {
+    for (const v of [a, b]) {
+      const x = find(corner(f0, v));
+      const y = find(corner(f1, v));
+      if (x !== y) parent[x] = y;
+    }
+  };
+  for (const [key, f] of edges) {
+    const a = Math.floor(key / nv);
+    const b = key - a * nv;
+    if (f.length === 2) join(f[0], f[1], a, b);
+    else if (f.length % 2 === 0) for (const [f0, f1] of pairAround(pos, idx, a, b, f)) join(f0, f1, a, b);
+  }
+  // the first group of corners around a vertex keeps it, every other group gets a copy
+  const owner = new Int32Array(nv).fill(-1); // vertex -> root that keeps it
+  const copyOf = new Map(); // root -> new vertex
+  const copyAt = []; // copy -> a corner of the original vertex
+  const extra = [];
+  const out = new Uint32Array(idx.length);
+  for (let c = 0; c < idx.length; c++) {
+    const v = idx[c];
+    const r = find(c);
+    if (owner[v] < 0) owner[v] = r;
+    if (owner[v] === r) {
+      out[c] = v;
+      continue;
+    }
+    let nvx = copyOf.get(r);
+    if (nvx === undefined) {
+      nvx = nv + extra.length / 3;
+      copyOf.set(r, nvx);
+      copyAt.push(c);
+      extra.push(pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]);
+    }
+    out[c] = nvx;
+  }
+  // where a split leaves holes (a tangle the pairing got wrong), merge that
+  // vertex's copies back: a pinched edge there beats a hole
+  for (let round = 0; round < 4; round++) {
+    const { openVerts } = checkClosed({ idx: out }, true);
+    if (!openVerts.size) break;
+    const back = new Set();
+    for (const v of openVerts) back.add(v >= nv ? source(v) : v);
+    for (let c = 0; c < out.length; c++) {
+      const v = out[c];
+      if (v >= nv && back.has(source(v))) out[c] = source(v);
+    }
+  }
+  function source(v) {
+    return idx[copyAt[v - nv]];
+  }
+  const p = new Float32Array(pos.length + extra.length);
+  p.set(pos);
+  p.set(extra, pos.length);
+  // slicers weld STL vertices by position, which would pinch the copies again:
+  // pull each copy a few microns into its own side of the surface
+  const n = new Float32Array(extra.length);
+  for (let t = 0; t < nt; t++) {
+    const i = out[t * 3], j = out[t * 3 + 1], k = out[t * 3 + 2];
+    if (i < nv && j < nv && k < nv) continue;
+    const ux = p[j * 3] - p[i * 3], uy = p[j * 3 + 1] - p[i * 3 + 1], uz = p[j * 3 + 2] - p[i * 3 + 2];
+    const vx = p[k * 3] - p[i * 3], vy = p[k * 3 + 1] - p[i * 3 + 1], vz = p[k * 3 + 2] - p[i * 3 + 2];
+    const fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;
+    for (const v of [i, j, k]) {
+      if (v < nv) continue;
+      const o = (v - nv) * 3;
+      n[o] += fx;
+      n[o + 1] += fy;
+      n[o + 2] += fz;
+    }
+  }
+  const EPS = 0.004; // mm
+  for (let o = 0; o < n.length; o += 3) {
+    const l = Math.hypot(n[o], n[o + 1], n[o + 2]) || 1;
+    p[pos.length + o] -= (n[o] / l) * EPS;
+    p[pos.length + o + 1] -= (n[o + 1] / l) * EPS;
+    p[pos.length + o + 2] -= (n[o + 2] / l) * EPS;
+  }
+  return { pos: p, idx: out, split: extra.length / 3 };
+}
+
+/**
+ * Around an edge shared by 4 (or 6…) triangles, pairs the triangles that bound the
+ * same solid wedge: sorted by angle around the edge, a triangle whose solid side
+ * faces the next one pairs with it.
+ */
+function pairAround(pos, idx, a, b, faces) {
+  const P = (v) => [pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]];
+  const sub = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
+  const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  const cross = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+  const norm = (p) => {
+    const l = Math.hypot(...p) || 1;
+    return [p[0] / l, p[1] / l, p[2] / l];
+  };
+  const A = P(a);
+  const e = norm(sub(P(b), A));
+  const u1 = norm(Math.abs(e[0]) < 0.9 ? cross(e, [1, 0, 0]) : cross(e, [0, 1, 0]));
+  const u2 = cross(e, u1);
+  const items = faces.map((t) => {
+    const [i, j, k] = [idx[t * 3], idx[t * 3 + 1], idx[t * 3 + 2]];
+    const third = i !== a && i !== b ? i : j !== a && j !== b ? j : k;
+    const r = sub(P(third), A);
+    const w = norm(sub(r, e.map((c) => c * dot(r, e))));
+    const n = cross(sub(P(j), P(i)), sub(P(k), P(i)));
+    // +1: the solid lies toward increasing angle (the normal points the other way)
+    const side = dot(n, cross(e, w)) > 0 ? 1 : -1;
+    return { t, angle: Math.atan2(dot(w, u2), dot(w, u1)), side };
+  });
+  items.sort((p, q) => p.angle - q.angle);
+  const pairs = [];
+  const used = new Set();
+  for (let i = 0; i < items.length; i++) {
+    const p = items[i];
+    const q = items[(i + 1) % items.length];
+    if (p.side === 1 && q.side === -1 && !used.has(p.t) && !used.has(q.t)) {
+      pairs.push([p.t, q.t]);
+      used.add(p.t).add(q.t);
+    }
+  }
+  return pairs;
+}
+
 /** Drops vertices no triangle uses (after simplification). */
 export function compact({ pos, idx }) {
   const map = new Int32Array(pos.length / 3).fill(-1);
@@ -268,21 +475,29 @@ export async function zip(entries) {
 }
 
 /** Edges used by exactly one triangle (0 = closed surface) and by more than two (non-manifold). */
-export function checkClosed({ idx }) {
+export function checkClosed({ idx }, wantVerts = false) {
+  let nv = 0;
+  for (let i = 0; i < idx.length; i++) if (idx[i] >= nv) nv = idx[i] + 1;
   const edges = new Map();
   for (let i = 0; i < idx.length; i += 3) {
     for (let k = 0; k < 3; k++) {
       const a = idx[i + k];
       const b = idx[i + ((k + 1) % 3)];
-      const key = a < b ? a * 4294967296 + b : b * 4294967296 + a;
+      const key = a < b ? a * nv + b : b * nv + a; // exact below 2^53
       edges.set(key, (edges.get(key) ?? 0) + 1);
     }
   }
   let open = 0;
   let over = 0;
-  for (const n of edges.values()) {
-    if (n === 1) open++;
-    else if (n > 2) over++;
+  const openVerts = new Set();
+  for (const [key, n] of edges) {
+    if (n === 1) {
+      open++;
+      if (wantVerts) {
+        const a = Math.floor(key / nv);
+        openVerts.add(a).add(key - a * nv);
+      }
+    } else if (n > 2) over++;
   }
-  return { open, over };
+  return wantVerts ? { open, over, openVerts } : { open, over };
 }

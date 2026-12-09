@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { PARTS } from '../data/parts.js';
+import { buildStand } from './stand.js';
 
 /**
  * 3D PRINT: gathers the triangles of the car as it stands, in print space.
@@ -39,17 +40,25 @@ const FIXED = {
 
 /**
  * @param ctx  { car, parts, materials, state } from main.js
- * @param opts { scale (denominator, e.g. 24), mechanical, glass, axles, minSize (mm), keys?: Set, dry }
- * @returns { pieces: [{ key, label, color, order, tris: Float32Array | null, count }], size: [x, y, z] mm }
+ * @param opts { scale (denominator, e.g. 24), mechanical, glass, axles, minSize (mm), keys?: Set,
+ *               stand, font (for the nameplate, stand.js loadFont), dry (count and measure only) }
+ * @returns { pieces: [{ key, label, color, order, tris: Float32Array | null, count, lo, hi }], size: [x, y, z] mm }
  */
 export function collectPieces(ctx, opts) {
   const { car, parts, materials: M } = ctx;
   const { anchors } = car;
   const model = car.model;
   const s = 1000 / opts.scale;
-  // the ghost cutaway swaps materials: collect from the real ones
+  // the ghost cutaway swaps materials, and x-ray ghosts every shell material
+  // (transparent paint would read as glass): collect from the real ones
   const run = () => (car.ghost ? car.ghost.withReal(gather) : gather());
-  return model.withLod ? model.withLod('full', run) : run();
+  const mode = ctx.state.get('renderMode');
+  if (mode === 'xray') ctx.state.set('renderMode', 'realistic');
+  try {
+    return model.withLod ? model.withLod('full', run) : run();
+  } finally {
+    if (mode === 'xray') ctx.state.set('renderMode', mode);
+  }
 
   function gather() {
     anchors.root.updateMatrixWorld(true);
@@ -66,10 +75,11 @@ export function collectPieces(ctx, opts) {
 
     const piece = (key, label, order, color) => {
       let p = pieces.get(key);
-      if (!p) pieces.set(key, (p = { key, label, order, color, chunks: [], count: 0 }));
+      if (!p) pieces.set(key, (p = { key, label, order, color, chunks: [], count: 0, lo: [Infinity, Infinity, Infinity], hi: [-Infinity, -Infinity, -Infinity] }));
       return p;
     };
 
+    const dryBox = new THREE.Box3();
     const mesh = new THREE.Matrix4();
     const inst = new THREE.Matrix4();
     const box = new THREE.Box3();
@@ -111,12 +121,24 @@ export function collectPieces(ctx, opts) {
     const list = [...pieces.values()]
       .filter((p) => p.count > 0)
       .sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
-    const lo = [Infinity, Infinity, Infinity];
-    const hi = [-Infinity, -Infinity, -Infinity];
     for (const p of list) {
       p.tris = opts.dry ? null : concat(p.chunks, p.count * 9);
       delete p.chunks;
-      if (p.tris) bounds(p.tris, lo, hi);
+      if (p.tris) bounds(p.tris, p.lo, p.hi);
+    }
+    const lo = [Infinity, Infinity, Infinity];
+    const hi = [-Infinity, -Infinity, -Infinity];
+    for (const p of list) grow({ lo, hi }, p.lo, p.hi);
+
+    // display stand with the car's name, under the whole car (its own part file
+    // in "every part" mode); the car's tyres sink 0.3 mm into it so they fuse
+    if (opts.stand && lo[0] !== Infinity && (!opts.keys || opts.keys.has('stand') || opts.keys.has('nameplate'))) {
+      const name = `${model.info?.name ?? 'Car'}  1:${opts.scale}`;
+      for (const part of buildStand(opts.standBounds ?? { lo: [...lo], hi: [...hi] }, name, opts.font, opts.dry)) {
+        if (opts.keys && !opts.keys.has(part.key)) continue;
+        list.push(part);
+        grow({ lo, hi }, part.lo, part.hi);
+      }
     }
     return { pieces: list, size: lo[0] === Infinity ? [0, 0, 0] : hi.map((v, i) => v - lo[i]) };
 
@@ -195,7 +217,13 @@ export function collectPieces(ctx, opts) {
         const n = Math.max(0, Math.floor((a1 - a0) / 3));
         if (!n) continue;
         t.count += n;
-        if (dry) continue;
+        if (dry) {
+          // a dry run only measures: the mesh's box is close enough
+          if (!geo.boundingBox) geo.computeBoundingBox();
+          dryBox.copy(geo.boundingBox).applyMatrix4(mtx);
+          grow(t, dryBox.min.toArray(), dryBox.max.toArray());
+          continue;
+        }
         const out = new Float32Array(n * 9);
         let w = 0;
         for (let i = a0; w < out.length; i += 3) {
@@ -239,7 +267,14 @@ export function collectPieces(ctx, opts) {
       geos.push(post);
     }
     if (o.dry) {
-      p.count += geos.reduce((n, g) => n + g.index.count / 3, 0);
+      const m = toPrint.clone().multiply(anchors.root.matrixWorld);
+      for (const g of geos) {
+        p.count += g.index.count / 3;
+        g.computeBoundingBox();
+        const b = g.boundingBox.applyMatrix4(m);
+        grow(p, b.min.toArray(), b.max.toArray());
+        g.dispose();
+      }
       return;
     }
     for (const g of geos) {
@@ -282,6 +317,13 @@ function concat(chunks, n) {
     o += c.length;
   }
   return out;
+}
+
+function grow(b, lo, hi) {
+  for (let k = 0; k < 3; k++) {
+    if (lo[k] < b.lo[k]) b.lo[k] = lo[k];
+    if (hi[k] > b.hi[k]) b.hi[k] = hi[k];
+  }
 }
 
 function bounds(t, lo, hi) {
