@@ -50,6 +50,15 @@
 .print-go:disabled { opacity: 0.45; cursor: default; }
 .print-save { color: var(--accent) !important; border-color: rgba(79, 195, 255, 0.45) !important; background: var(--accent-soft) !important; }
 
+.print-printer {
+  width: 100%; padding: 8px 10px; border-radius: 9px; font: inherit; font-size: 13px; color: var(--text);
+  background: rgba(0, 0, 0, 0.3); border: 1px solid var(--glass-border);
+}
+.print-fit-text { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: #8fdc9a; }
+.print-fit.bad .print-fit-text { color: #ffb36b; }
+.print-fit-fix { margin: 6px 0 0; padding: 6px 12px; font-size: 12px; color: var(--accent) !important; border-color: rgba(79, 195, 255, 0.45) !important; }
+.print-fit-fix[hidden] { display: none; }
+
 /* phones / tablets */
 body.touch .print-card { top: calc(var(--safe-t) + 70px); right: calc(var(--safe-r) + var(--gap)); max-height: calc(100% - var(--safe-t) - 90px); }
 body.phone .print-card {
@@ -62,6 +71,7 @@ body.touch .print-card .info-close { font-size: 26px; padding: 4px 10px; top: 4p
 body.touch .print-row .seg button { padding: 9px 6px; }
 body.touch .print-item { padding: 9px 6px; }
 body.touch .print-item input { width: 20px; height: 20px; }
+body.touch .print-printer { padding: 11px 10px; font-size: 15px; }
 body.phone .print-row .seg { flex-wrap: wrap; }
 body.phone .print-row .seg button { flex: 1 0 auto; }
 @media (orientation: landscape) and (max-height: 520px) {

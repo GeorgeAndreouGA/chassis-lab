@@ -56,7 +56,10 @@ part registry (body split by material into body / windows / lamps / trim, doors 
 wheels and tyres per corner, each mechanical part). `print/worker.js` turns the pieces
 into files off the main thread: `print/solid.js` makes a closed solid (distance field on a
 voxel grid, outside-air flood fill, marching cubes, Taubin smoothing) that is then
-simplified with meshoptimizer; `print/formats.js` writes binary STL, 3MF and ZIP. **New
+simplified with meshoptimizer, after which `formats.js` drops twin faces and splits pinched
+edges (nudging the copies 4 µm apart so slicers do not weld them back); `print/formats.js`
+writes binary STL, 3MF and ZIP. `print/stand.js` builds the display stand + nameplate
+(font loaded lazily). **New
 meshes that are not part of the car** (floor decals, glows) must use an additive or
 `visible: false` material, or a name in `SKIP_NAMES`, or they end up in prints.
 

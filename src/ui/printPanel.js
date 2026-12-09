@@ -1,5 +1,5 @@
-import * as THREE from 'three';
 import { collectPieces } from '../print/collect.js';
+import { loadFont } from '../print/stand.js';
 import './printPanel.css';
 
 /**
@@ -21,7 +21,20 @@ const SCALES = [8, 12, 18, 24, 32, 43, 64];
 const DETAIL = { draft: 0.5, normal: 0.3, fine: 0.18 }; // voxel size, mm
 const PANELS = ['doorL', 'doorR', 'hood', 'trunk'];
 const KEY = 'chassis.print';
-const DEFAULTS = { what: 'whole', pose: 'closed', scale: 24, solid: true, detail: 'normal', format: 'stl', glass: true, mechanical: false, axles: true, tiny: true };
+const DEFAULTS = { what: 'whole', pose: 'closed', scale: 24, solid: true, detail: 'normal', format: 'stl', glass: true, mechanical: false, axles: true, tiny: true, stand: false, printer: 'a1' };
+
+/** Build volumes (mm, X × Y × Z) of common printers, for the fit check. */
+const PRINTERS = [
+  ['a1mini', 'Bambu Lab A1 mini', [180, 180, 180]],
+  ['a1', 'Bambu Lab A1 / P1S / X1C', [256, 256, 256]],
+  ['h2d', 'Bambu Lab H2D', [325, 320, 325]],
+  ['mk4', 'Prusa MK4S', [250, 210, 220]],
+  ['mini', 'Prusa MINI+', [180, 180, 180]],
+  ['ender3', 'Creality Ender-3 V3', [220, 220, 250]],
+  ['k1max', 'Creality K1 Max', [300, 300, 300]],
+  ['neptune4', 'Elegoo Neptune 4 Pro', [225, 225, 265]],
+  ['saturn4', 'Elegoo Saturn 4 Ultra (resin)', [218, 122, 220]],
+];
 
 export function createPrintPanel(topbar, app) {
   const { car, state, bus, device, invalidate } = app;
@@ -96,7 +109,27 @@ export function createPrintPanel(topbar, app) {
   rows.mechanical = sw('mechanical', 'Engine, gearbox & chassis parts');
   rows.axles = sw('axles', 'Axles to hold the wheels on');
   rows.tiny = sw('tiny', 'Leave out specks under 0.6 mm');
-  toggles.append(rows.glass, rows.mechanical, rows.axles, rows.tiny);
+  rows.stand = sw('stand', 'Display stand with the car’s name');
+  toggles.append(rows.stand, rows.glass, rows.mechanical, rows.axles, rows.tiny);
+
+  // ---- printer bed fit check ----
+  const fitRow = el('div', 'print-row print-fit');
+  const select = document.createElement('select');
+  select.className = 'print-printer';
+  select.setAttribute('aria-label', 'Your printer');
+  for (const [id, name, b] of PRINTERS) {
+    const o = document.createElement('option');
+    o.value = id;
+    o.textContent = name; // the bed size is in the fit line below
+    select.append(o);
+  }
+  select.addEventListener('change', () => set('printer', select.value));
+  const fitText = el('p', 'print-fit-text', '');
+  const fitFix = el('button', 'btn print-fit-fix', '');
+  fitFix.type = 'button';
+  fitFix.hidden = true;
+  fitRow.append(el('span', 'print-label', 'Your printer'), select, fitText, fitFix);
+  let measured = null; // { size: [x, y, z] mm at opts.scale, label }
 
   const listWrap = el('section', 'print-parts');
   const listHead = el('div', 'print-parts-head');
@@ -117,7 +150,7 @@ export function createPrintPanel(topbar, app) {
   listWrap.append(listHead, list);
 
   const tip = el('p', 'print-note', '');
-  body.append(rows.what, rows.pose, rows.scale, rows.solid, rows.detail, rows.format, toggles, listWrap, tip);
+  body.append(rows.what, rows.pose, rows.scale, fitRow, rows.solid, rows.detail, rows.format, toggles, listWrap, tip);
 
   const go = el('button', 'btn print-go', 'Make print file');
   go.type = 'button';
@@ -169,8 +202,11 @@ export function createPrintPanel(topbar, app) {
     if (busy) return;
     opts[key] = value;
     store(opts);
-    if (key === 'pose') applyPose(value);
-    if (['pose', 'mechanical', 'glass', 'what'].includes(key)) refreshParts();
+    if (key === 'pose') {
+      applyPose(value);
+      setTimeout(refreshParts, 1800); // measure again once the doors have arrived
+    }
+    if (['pose', 'mechanical', 'glass', 'what', 'stand', 'axles', 'scale'].includes(key)) refreshParts();
     sync();
   }
 
@@ -184,8 +220,10 @@ export function createPrintPanel(topbar, app) {
     rows.axles.hidden = parts;
     rows.tiny.hidden = opts.solid;
     listWrap.hidden = !parts;
-    const d = carSize();
-    rows.size.textContent = d ? `Car ≈ ${d.map((v) => Math.round((v * 1000) / opts.scale)).join(' × ')} mm (L × W × H)` : '';
+    const d = measured?.size;
+    rows.size.textContent = d ? `${parts ? `Largest part (${measured.label})` : opts.stand ? 'Car on its stand' : 'Car'} ≈ ${d.map((v) => Math.round(v)).join(' × ')} mm (L × W × H)` : '';
+    select.value = opts.printer;
+    fit();
     tip.textContent = opts.solid
       ? parts
         ? 'Each part becomes a closed, watertight solid on its own build plate. Doors, lids and wheels print separately and can be glued on.'
@@ -219,12 +257,57 @@ export function createPrintPanel(topbar, app) {
     sync();
   }
 
+  /** Dry run: the part list and the sizes, in the current pose. */
   function refreshParts() {
-    if (!ready || opts.what !== 'parts') return;
-    const { pieces } = collectPieces(app, { ...collectOpts(), axles: false, dry: true });
-    partList = pieces.map(({ key, label, count }) => ({ key, label, count }));
-    if (chosen) chosen = new Set([...chosen].filter((k) => partList.some((p) => p.key === k)));
-    renderList();
+    if (!ready || card.hidden) return;
+    const parts = opts.what === 'parts';
+    const { pieces, size } = collectPieces(app, { ...collectOpts(), ...(parts ? { axles: false } : {}), dry: true });
+    if (parts) {
+      let big = null;
+      for (const p of pieces) {
+        if (chosen && !chosen.has(p.key)) continue;
+        const d = p.hi.map((v, k) => v - p.lo[k]);
+        if (!big || d[0] * d[1] > big.size[0] * big.size[1]) big = { size: d, label: p.label };
+      }
+      measured = big;
+      partList = pieces.map(({ key, label, count }) => ({ key, label, count }));
+      if (chosen) chosen = new Set([...chosen].filter((k) => partList.some((p) => p.key === k)));
+      renderList();
+    } else {
+      measured = { size, label: 'Car' };
+      sync();
+    }
+  }
+
+  /** Does it fit the printer's bed (turned either way on the plate)? Offers a scale that does. */
+  function fit() {
+    const printer = PRINTERS.find((p) => p[0] === opts.printer) ?? PRINTERS[1];
+    const [name, bed] = [printer[1], printer[2]];
+    const d = measured?.size;
+    fitFix.hidden = true;
+    if (!d || !d[0]) {
+      fitText.textContent = '';
+      return;
+    }
+    const fits = (dims) => {
+      const a = Math.max(dims[0], dims[1]) + 2;
+      const b = Math.min(dims[0], dims[1]) + 2;
+      return a <= Math.max(bed[0], bed[1]) && b <= Math.min(bed[0], bed[1]) && dims[2] + 1 <= bed[2];
+    };
+    fitRow.classList.toggle('bad', !fits(d));
+    if (fits(d)) {
+      const spare = Math.round(Math.max(bed[0], bed[1]) - Math.max(d[0], d[1]));
+      fitText.textContent = `✓ Fits on the ${name} (${spare} mm to spare along the long side).`;
+      return;
+    }
+    // sizes scale with 1 / scale: find the largest model that fits
+    const ok = SCALES.find((sc) => fits(d.map((v) => (v * opts.scale) / sc)));
+    fitText.textContent = `✗ Too big for the ${name}: ${d.map((v) => Math.round(v)).join(' × ')} mm on a ${bed.join(' × ')} mm bed.${ok ? '' : ' No listed scale fits.'}`;
+    if (ok) {
+      fitFix.textContent = `Use 1:${ok} (fits)`;
+      fitFix.hidden = false;
+      fitFix.onclick = () => set('scale', ok);
+    }
   }
 
   function collectOpts() {
@@ -234,23 +317,8 @@ export function createPrintPanel(topbar, app) {
       mechanical: opts.mechanical,
       axles: opts.what === 'whole' && opts.axles,
       minSize: !opts.solid && opts.tiny ? 0.6 : 0,
+      stand: opts.stand,
     };
-  }
-
-  let sizeCache = null;
-  function carSize() {
-    if (!ready) return null;
-    if (!sizeCache) {
-      const b = new THREE.Box3();
-      const holder = car.anchors.body.getObjectByName('realCar');
-      if (!holder) return null;
-      // closed car, precise=false uses the meshes' bounding boxes (cheap)
-      b.setFromObject(holder);
-      for (const c of Object.values(car.anchors.corners)) b.expandByObject(c.group);
-      const s = b.getSize(new THREE.Vector3());
-      sizeCache = [s.x, s.z, s.y];
-    }
-    return sizeCache;
   }
 
   // ---- pose ----
@@ -283,7 +351,10 @@ export function createPrintPanel(topbar, app) {
     let result;
     try {
       const keys = opts.what === 'parts' && chosen ? new Set(chosen) : undefined;
-      const { pieces } = collectPieces(app, { ...collectOpts(), keys });
+      const font = opts.stand ? await loadFont() : null;
+      // the stand is sized to the whole car, even when only some parts are picked
+      const standBounds = opts.stand && keys ? whole(collectPieces(app, { ...collectOpts(), dry: true, stand: false }).pieces) : undefined;
+      const { pieces } = collectPieces(app, { ...collectOpts(), keys, font, standBounds });
       if (!pieces.length) throw new Error('Nothing to print with these settings.');
       const transfer = pieces.map((p) => p.tris.buffer);
       const worker = new Worker(new URL('../print/worker.js', import.meta.url), { type: 'module' });
@@ -332,7 +403,7 @@ export function createPrintPanel(topbar, app) {
     save.download = result.name;
     save.textContent = `Save ${result.name.endsWith('.zip') ? 'zip' : 'file'} (${mb(result.blob.size)})`;
     const s = result.stats;
-    const bits = [`${tris(s.triangles)}`, s.files > 1 ? `${s.files} parts` : null, s.size ? `${s.size.map((v) => v.toFixed(0)).join(' × ')} mm` : null, s.voxel ? `${s.voxel.toFixed(2)} mm voxels, watertight` : 'original surfaces'];
+    const bits = [`${tris(s.triangles)}`, s.files > 1 ? `${s.files} parts` : null, s.size ? `${s.size.map((v) => v.toFixed(0)).join(' × ')} mm` : null, s.voxel ? `${s.voxel.toFixed(2)} mm voxels, ${s.open ? `${s.open} open edges` : 'watertight'}${s.over ? ` (${s.over} pinched edges)` : ''}` : 'original surfaces'];
     setBusy(false, `Ready: ${result.name} · ${bits.filter(Boolean).join(' · ')}`);
     save.hidden = false;
     save.click(); // download right away; the button stays for phones that block it
@@ -389,7 +460,6 @@ export function createPrintPanel(topbar, app) {
 
   bus.on('car:loaded', (info) => {
     ready = true;
-    sizeCache = null;
     btn.hidden = false;
     title.textContent = `3D print · ${info.name}`;
     sub.textContent = 'Turn this car into a file for your 3D printer: one piece, or every part on its own.';
@@ -401,6 +471,18 @@ export function createPrintPanel(topbar, app) {
   return { toggle, get options() {
     return { ...opts };
   } };
+}
+
+function whole(pieces) {
+  const lo = [Infinity, Infinity, Infinity];
+  const hi = [-Infinity, -Infinity, -Infinity];
+  for (const p of pieces) {
+    for (let k = 0; k < 3; k++) {
+      lo[k] = Math.min(lo[k], p.lo[k]);
+      hi[k] = Math.max(hi[k], p.hi[k]);
+    }
+  }
+  return { lo, hi };
 }
 
 function store(opts) {

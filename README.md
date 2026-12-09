@@ -165,8 +165,12 @@ changed live in the app.
   for multi-colour printers). **Printable solid** (default) rebuilds the model as a
   closed, watertight solid that slicers accept as is: thin panels are thickened, the
   cabin is filled behind the glass (or left open without the windows), and axles
-  hold the wheels on. **Original surfaces** exports the model's own triangles. The
-  work runs in a background worker (`src/print/`), about 10-30 s for a whole car.
+  hold the wheels on. **Original surfaces** exports the model's own triangles. Options:
+  a **display stand** with the car's name and scale raised on the front (its own part,
+  and its own colour in 3MF), and **Your printer**: pick one of 9 common printers and the
+  card says whether the car (or the largest part) fits the bed, with a one-tap scale
+  that does. In every-part mode flat parts (doors, lids, wheels) are laid flat. The
+  work runs in a background worker (`src/print/`), about 6-25 s for a whole car.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone
   model of each car (see below).
 
