@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-458-italia",
+  "name": "Ferrari 458 Italia",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2009–2015",
+  "class": "Mid-engine supercar",
+  "tagline": "A 9,000 rpm naturally aspirated V8 and Ferrari's first dual-clutch mid-engine car, styled by Pininfarina.",
+  "specs": {
+    "engine": "4.5 L V8 (F136F), flat-plane crank, naturally aspirated",
+    "power": "570 cv (419 kW) at 9,000 rpm",
+    "torque": "540 Nm at 6,000 rpm",
+    "zeroTo100": "3.4 s",
+    "topSpeed": "325 km/h",
+    "weight": "1,380 kg (dry)",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Aluminium spaceframe",
+    "production": "2009–2015 (Maranello)"
+  },
+  "history": [
+    "The 458 Italia replaced the F430 at Frankfurt in 2009. Michael Schumacher, then a Ferrari consultant, worked on its development.",
+    "It was the last mid-engine V8 Ferrari without turbochargers. Its successor, the 488 GTB, moved to a twin-turbo 3.9 L V8."
+  ],
+  "highlights": [
+    "Deformable winglets in the front grille bend at speed to cut drag, a trick Ferrari used to get round its own rule of no moving aero parts.",
+    "Almost all controls, including the indicators and wipers, are buttons on the steering wheel, as on Ferrari's F1 cars.",
+    "The three exhaust pipes are grouped in the centre of the rear bumper."
+  ],
+  "facts": [
+    "Its F136 V8 won the International Engine of the Year award for the best performance engine in 2011."
+  ]
+}
