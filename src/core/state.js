@@ -56,6 +56,13 @@ export const DEFAULTS = Object.freeze({
   ghostColors: false, // ghost: colour the mechanical parts by system
   combustion: true, // engine animation: glow in each cylinder as it fires
 
+  // Aero view (src/aero/)
+  aero: false, // the Aero view is open (key A)
+  aeroSpeed: 200, // km/h shown by the view: drives the arrows, the numbers and how fast the air streams
+  aeroLines: true, // animated airflow lines
+  aeroPressure: false, // body painted by surface pressure
+  aeroForces: true, // downforce and drag arrows
+
   // Quality
   quality: 'auto', // auto | low | medium | high | ultra
   carDetail: 'auto', // auto | mobile | full  which car file loads (core/device.js); changing it reloads

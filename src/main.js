@@ -26,6 +26,7 @@ import { freeOnLeave } from './core/unload.js';
 import { addLabLinks } from './ui/labLinks.js';
 import './ui/labLinks.css';
 import { createLearn } from './learn/index.js';
+import { createAero } from './aero/index.js';
 
 const canvas = document.getElementById('viewport');
 const renderer = createRenderer(canvas);
@@ -49,6 +50,7 @@ const rig = new CameraRig(camera, canvas, state, invalidate);
 let inspector = { solo: false, apply() {} }; // part inspector, created once the car exists
 let learn = { active: false, update() {} }; // learn mode (src/learn), created with the top bar
 let photo = null; // photo mode (ui/photoMode.js), created with the other top-bar cards
+let aero = { active: false, update: () => false }; // Aero view (src/aero), created with the top bar
 
 // No ?car= in the URL: open on the car hub (landing page) and load no car until one is picked.
 const landing = !new URLSearchParams(location.search).get('car');
@@ -62,6 +64,7 @@ inspector = createPartInspector({ ...app, rig, car });
 freeOnLeave({ renderer, scene, audio }); // one car in memory, even with the back/forward cache
 bus.on('inspect:change', resize);
 bus.on('learn:change', resize);
+bus.on('aero:change', resize);
 
 // ---------- quality tier → renderer ----------
 function applyQuality() {
@@ -221,7 +224,8 @@ function resize() {
   // portrait phones: wider FOV + pulled-back views (cameraRig), and the image nudged
   // up so the car sits above the drive dock instead of behind it
   // the part inspector's bottom sheet covers more: lift the part further
-  if (device.touch && h > w && !photo?.active) camera.setViewOffset(w, h, 0, h * (inspector.solo || learn?.active ? 0.2 : 0.06), w, h);
+  if (device.touch && h > w && !photo?.active) camera.setViewOffset(w, h, 0, h * (inspector.solo || learn?.active || aero.active ? 0.2 : 0.06), w, h);
+  else if (aero.active && w > 820 && !photo?.active && w > h) camera.setViewOffset(w, h, -Math.min(210, w * 0.16), 0, w, h); // wide screens: the Aero card stands on the left, push the car right of it
   else camera.clearViewOffset();
   rig.setAspect(w / h, car.anchors.root);
   renderer.setPixelRatio(quality.pixelRatio);
@@ -240,7 +244,8 @@ function frame() {
   const time = clock.elapsedTime;
   const flew = photo?.update(dt) ?? false;
   const moved = rig.update(dt) || flew;
-  const animating = car.update(dt, time);
+  const aeroMoving = aero.update(dt); // the airflow lines never rest while the Aero view is open
+  const animating = car.update(dt, time) || aeroMoving;
   audio.update(dt);
   // full-detail model when still, light copy while moving (model.js)
   const lodChanged = car.model.setMoving?.(moved || animating) ?? false;
@@ -281,6 +286,8 @@ createCredits(document.querySelector('.topbar'), loadManifest);
 const print = createPrintPanel(document.querySelector('.topbar'), { ...app, car }); // 3D print export (P)
 learn = createLearn(app, { rig, car, setView }); // guided tour + quiz (Q)
 photo = createPhotoMode(document.querySelector('.topbar'), { ...app, car, rig, setView }); // photo mode (O)
+aero = createAero(app, { rig, car, setView }); // airflow, body pressure, downforce (A)
+car.aero = aero;
 const loaderEl = document.querySelector('.loader');
 bus.on('car:loaded', (info) => {
   document.querySelector('.brand small').textContent = info.name;
@@ -319,4 +326,4 @@ setView('exterior');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.
-window.chassis = { THREE, app, car, rig, setView, print, learn, photo };
+window.chassis = { THREE, app, car, rig, setView, print, learn, photo, aero };
