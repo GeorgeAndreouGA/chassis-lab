@@ -181,8 +181,11 @@ export function createAtmosphere({ state, bus, env, scene, spill, lampFx, rain, 
     scene.environmentIntensity = v[OFFSET.envI] * dip * (1 + f * 1.2);
     out.exposure = v[OFFSET.exposure];
     const fogC = rgb('fog');
-    scene.fog.color.setRGB(fogC[0] * (1 + f * 1.5), fogC[1] * (1 + f * 1.5), fogC[2] * (1 + f * 1.8));
-    scene.fog.density = v[OFFSET.fogD];
+    if (scene.fog) {
+      // (AR takes the fog away while the camera shows the real room)
+      scene.fog.color.setRGB(fogC[0] * (1 + f * 1.5), fogC[1] * (1 + f * 1.5), fogC[2] * (1 + f * 1.8));
+      scene.fog.density = v[OFFSET.fogD];
+    }
     // lamps + rain
     lampFx.setMood({
       spill: v[OFFSET.spill],
@@ -352,8 +355,27 @@ export function createAtmosphere({ state, bus, env, scene, spill, lampFx, rain, 
     return changing || flash > 0 || animating || lit;
   }
 
+  /**
+   * AR (ar/session.js) draws the car in the room the camera sees and runs its own frame loop:
+   * no rain streaks, lamp glare or beams (they are placed for the garage), no rain sound.
+   * The wet paint stays and keeps following the car; the light of the chosen mood stays too.
+   */
+  function setAr(on) {
+    lampFx.setSuspended(on);
+    rain.setSuppressed(on || suppressed);
+    const w = WEATHERS[state.get('weather')];
+    bus.emit('weather:change', on ? { weather: 'clear', rain: 0, storm: false } : { weather: state.get('weather'), rain: w.rain, storm: !!w.storm });
+    invalidate();
+  }
+  /** one AR frame: the water on the paint tracks the car's pose (it is drawn in car space) */
+  function tickAr(dt) {
+    rain.update(dt);
+  }
+
   return {
     update,
+    setAr,
+    tickAr,
     get exposure() {
       return out.exposure;
     },

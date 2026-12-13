@@ -33,7 +33,7 @@ const _s = new THREE.Vector3();
 const _up = new THREE.Vector3();
 const _m = new THREE.Matrix4();
 
-export function createArSession(app, { car, audio, modes, leaveOtherModes }) {
+export function createArSession(app, { car, audio, modes, weather, leaveOtherModes }) {
   const { renderer, scene, state, bus, env, parts, device, invalidate } = app;
   const camera = new THREE.PerspectiveCamera(60, 1, 0.02, 80);
 
@@ -281,7 +281,8 @@ export function createArSession(app, { car, audio, modes, leaveOtherModes }) {
     scene.background = null;
     scene.fog = null;
     renderer.setClearAlpha(0); // transparent where nothing is drawn: that is where the camera image shows
-    renderer.toneMappingExposure = 1;
+    renderer.toneMappingExposure = weather?.exposure ?? 1; // the Scene tab's mood keeps its own exposure
+    weather?.setAr(true); // no garage rain, glare or beams around the car
     anchor.add(root, env.contactShadow);
     root.rotation.y = 0;
     car.model.pinLod?.('lite'); // the phone camera never holds still: the light copy
@@ -311,6 +312,7 @@ export function createArSession(app, { car, audio, modes, leaveOtherModes }) {
     env.key.castShadow = saved.cast;
     scene.background = saved.background;
     scene.fog = saved.fog;
+    weather?.setAr(false);
     renderer.toneMappingExposure = saved.exposure;
     renderer.setClearAlpha(saved.clearAlpha);
     if (saved.turntable) state.set('turntable', true);
@@ -394,6 +396,7 @@ export function createArSession(app, { car, audio, modes, leaveOtherModes }) {
 
     car.update(dt, clock.elapsedTime);
     audio.update(dt);
+    weather?.tickAr(dt);
     // everything the page might switch back while the camera is live
     if (scene.background) scene.background = null;
     if (env.garage.visible) env.garage.visible = false;

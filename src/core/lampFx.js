@@ -43,6 +43,7 @@ export function createLampFx({ scene, camera, state, car, spill, device, invalid
   let ready = false; // the car model is in (nothing to light on the landing page)
   const mood = { spill: 1, glare: 1, haze: 0.06 }; // set by core/atmosphere.js
   const hide = { mode: false };
+  let suspended = false; // AR: the glare and beams are drawn for the garage, not for the room the camera sees
 
   // ---------- glare sprites ----------
   const glareTex = paintGlare();
@@ -211,7 +212,7 @@ export function createLampFx({ scene, camera, state, car, spill, device, invalid
     const wantShow = any && !off;
     if (wantShow !== shown) {
       shown = wantShow;
-      group.visible = shown;
+      group.visible = shown && !suspended;
       invalidate();
     }
     if (!shown) return moving;
@@ -294,6 +295,11 @@ export function createLampFx({ scene, camera, state, car, spill, device, invalid
     /** hide everything in the clay and blueprint views (they override every material) */
     setSuppressed(v) {
       hide.mode = v;
+    },
+    /** AR puts the car in a real room and stops the frame loop that places the glare: hide it meanwhile */
+    setSuspended(v) {
+      suspended = v;
+      group.visible = shown && !v;
     },
     /** once the car model is in, place the lamps from its real lamp positions */
     refresh() {

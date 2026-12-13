@@ -311,7 +311,7 @@ createCredits(document.querySelector('.topbar'), loadManifest);
 const print = createPrintPanel(document.querySelector('.topbar'), { ...app, car }); // 3D print export (P)
 learn = createLearn(app, { rig, car, setView }); // guided tour + quiz (Q)
 photo = createPhotoMode(document.querySelector('.topbar'), { ...app, car, rig, setView }); // photo mode (O)
-ar = createArPanel(document.querySelector('.topbar'), app, { car, audio, modes }); // AR in your room (A)
+ar = createArPanel(document.querySelector('.topbar'), app, { car, audio, modes, weather: atmosphere }); // AR in your room (A)
 const loaderEl = document.querySelector('.loader');
 bus.on('car:loaded', (info) => {
   document.querySelector('.brand small').textContent = info.name;

@@ -243,7 +243,7 @@ changed live in the app.
   desk, or the **1:1** button cycles real size, 1:4, 1:10, 1:24), tap a door or lid to
   open it. Buttons switch doors, lights, engine, horn, ghost view, exploded view and
   paint colour, and your paint, wheels and open doors come along; the engine sound and
-  horn play. On **iPhone and iPad** (no WebXR in Safari) the car as it looks right now is
+  horn play (the Scene tab's light and wet paint come along; rain, glare and beams stay in the garage). On **iPhone and iPad** (no WebXR in Safari) the car as it looks right now is
   built into a USDZ file in the browser (about 90k triangles, 8-10 MB, a second or two)
   and opens in **AR Quick Look**. On a computer the card shows a QR code that opens the
   same car on the phone. Android needs https (see *AR on phones* below); iPhone does not.

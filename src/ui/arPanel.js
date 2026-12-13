@@ -15,7 +15,7 @@ import './arPanel.css';
  * the session code is part of the page, but the USDZ exporter and the QR code are fetched
  * on demand.
  */
-export function createArPanel(topbar, app, { car, audio, modes }) {
+export function createArPanel(topbar, app, { car, audio, modes, weather }) {
   const { state, bus, device } = app;
 
   // ---- top bar button ----
@@ -61,6 +61,7 @@ export function createArPanel(topbar, app, { car, audio, modes }) {
     car,
     audio,
     modes,
+    weather,
     leaveOtherModes: () => {
       // one Escape closes whatever else is open (photo mode, learn, cards, the hub)
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
