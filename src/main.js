@@ -26,6 +26,11 @@ import { freeOnLeave } from './core/unload.js';
 import { addLabLinks } from './ui/labLinks.js';
 import './ui/labLinks.css';
 import { createLearn } from './learn/index.js';
+import { createSpill } from './core/spill.js';
+import { createLampFx } from './core/lampFx.js';
+import { createRain } from './core/rain.js';
+import { createAtmosphere } from './core/atmosphere.js';
+import { createScenePanel } from './ui/scenePanel.js';
 
 const canvas = document.getElementById('viewport');
 const renderer = createRenderer(canvas);
@@ -43,7 +48,8 @@ const ui = new Panel(document.querySelector('.panel'), state);
 let needsRender = true;
 const invalidate = () => (needsRender = true);
 
-const env = createEnvironment(renderer, scene, quality);
+const spill = createSpill(); // what the car's lamps light up in the room (core/spill.js)
+const env = createEnvironment(renderer, scene, quality, { patch: spill.patch });
 const materials = createMaterials();
 const rig = new CameraRig(camera, canvas, state, invalidate);
 let inspector = { solo: false, apply() {} }; // part inspector, created once the car exists
@@ -54,6 +60,9 @@ let photo = null; // photo mode (ui/photoMode.js), created with the other top-ba
 const landing = !new URLSearchParams(location.search).get('car');
 const app = { renderer, scene, camera, state, bus, parts, quality, materials, ui, env, invalidate, gpu, device, landing };
 const car = createCar(app);
+const lampFx = createLampFx({ scene, camera, state, car, spill, device, invalidate }); // glare, beams, room light
+const rain = createRain({ scene, camera, renderer, anchors: car.anchors, materials, device, gpu, spill, invalidate });
+const atmosphere = createAtmosphere({ state, bus, env, scene, spill, lampFx, rain, invalidate }); // time of day + weather
 const modes = createRenderModes(app);
 const audio = createAudio(app);
 bus.emit('engine:model', audio.model); // the animated powertrain follows the sound's rpm and gear (car/mechanical.js)
@@ -98,6 +107,8 @@ ui.section('Lights', 'Exterior')
   .toggle('drl', 'Daytime running lights')
   .toggle('brakeLights', 'Brake lights')
   .toggle('hazards', 'Hazard lights');
+
+createScenePanel(ui, atmosphere);
 
 ui.section('Motion', 'Body')
   .toggle('doorL', 'Driver door')
@@ -235,12 +246,15 @@ const hud = document.querySelector('.hud');
 const CABIN_EXPOSURE = 1.9;
 const clock = new THREE.Clock();
 let lastPixelRatio = 0;
+let lastWeatherDraw = 0;
+const weakDraw = gpu.isPi || device.lowMemory || device.phone;
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.1);
   const time = clock.elapsedTime;
   const flew = photo?.update(dt) ?? false;
   const moved = rig.update(dt) || flew;
   const animating = car.update(dt, time);
+  const weather = atmosphere.update(dt); // light changing, rain falling, lamps fading
   audio.update(dt);
   // full-detail model when still, light copy while moving (model.js)
   const lodChanged = car.model.setMoving?.(moved || animating) ?? false;
@@ -249,12 +263,20 @@ function frame() {
   env.platform.rotation.z = car.anchors.root.rotation.y;
   // cabin view: the cockpit only gets the light that comes in through the glass, so
   // most interiors (black leather, carbon) read as a black hole; open the exposure up
-  const exposure = (rig.current === 'cabin' && !rig.inspecting ? CABIN_EXPOSURE : 1) * (photo?.exposure ?? 1);
+  const exposure = (rig.current === 'cabin' && !rig.inspecting ? CABIN_EXPOSURE : 1) * (photo?.exposure ?? 1) * atmosphere.exposure;
   if (renderer.toneMappingExposure !== exposure) {
     renderer.toneMappingExposure = exposure;
     needsRender = true;
   }
-  if (moved || animating || needsRender || lodChanged) {
+  // rain and storms redraw by themselves; on weak hardware that is capped at 30 fps
+  const still = moved || animating || needsRender || lodChanged;
+  const weatherOnly = weather && !still;
+  if (weatherOnly && weakDraw && time * 1000 - lastWeatherDraw < 30) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  if (still || weather) {
+    if (weatherOnly) lastWeatherDraw = time * 1000;
     if (quality.pixelRatio !== lastPixelRatio) {
       lastPixelRatio = quality.pixelRatio;
       renderer.setPixelRatio(lastPixelRatio);
@@ -266,7 +288,7 @@ function frame() {
     quality.beginFrame();
     if (photo?.active) photo.render(moved || animating);
     else modes.render();
-    quality.endFrame(dt * 1000, moved || animating);
+    quality.endFrame(dt * 1000, moved || animating || weather);
     needsRender = false;
     hud.textContent = `${quality.tier.toUpperCase()} · ${Math.round(quality.fps)} fps · ${(performance.now() - t0).toFixed(1)} ms cpu`;
   }
@@ -294,6 +316,7 @@ bus.on('car:loaded', (info) => {
     if (text && car.model.labels?.[k]) text.textContent = car.model.labels[k];
   }
   loaderEl.classList.add('done');
+  atmosphere.refreshLamps(); // glare and beams sit on the model's real lamps
   rememberCar(info.id);
   invalidate();
 });
@@ -319,4 +342,4 @@ setView('exterior');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.
-window.chassis = { THREE, app, car, rig, setView, print, learn, photo };
+window.chassis = { THREE, app, car, rig, setView, print, learn, photo, atmosphere, lampFx, rain, spill };

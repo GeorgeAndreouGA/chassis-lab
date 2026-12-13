@@ -16,12 +16,15 @@ import { createGarage } from './garage.js';
  */
 const PROBE = new THREE.Vector3(0, 1.0, 0);
 
-export function createEnvironment(renderer, scene, quality) {
+export function createEnvironment(renderer, scene, quality, { patch } = {}) {
   const tier = quality?.settings ?? {};
   const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const garage = createGarage({ texScale: tier.garageTex ?? 1, anisotropy });
+  // the room picks up the car's headlights (core/spill.js); patched before the first compile
+  if (patch) for (const m of [...garage.shell, garage.floorMat, garage.platformMat, ...garage.furnitureMats]) patch(m);
 
-  const envTex = bakeEnvironment(renderer, garage.group, tier.envSize ?? 256);
+  const envSize = tier.envSize ?? 256;
+  const envTex = bakeEnvironment(renderer, garage.group, envSize, 0.6);
   scene.add(garage.group);
   scene.environment = envTex;
   scene.environmentIntensity = 1.0;
@@ -29,7 +32,10 @@ export function createEnvironment(renderer, scene, quality) {
   // Only visible through the cutaway when the camera leaves the room.
   const bg = new THREE.Color('#07080a');
   scene.background = bg;
-  scene.fog = null;
+  // Mist and rain (core/atmosphere.js) fade the room with exponential fog. It is created
+  // once, at density 0, and never removed: switching scene.fog on or off changes every
+  // shader, and recompiling the whole car on a Pi is a stall worth avoiding.
+  scene.fog = new THREE.FogExp2('#0b0d12', 0);
 
   // Key light ≈ the hex panel above the car (soft, slightly in front).
   const key = new THREE.DirectionalLight(0xffffff, 1.35);
@@ -56,8 +62,25 @@ export function createEnvironment(renderer, scene, quality) {
   contactShadow.raycast = () => {};
   scene.add(contactShadow);
 
-  return {
+  /**
+   * Capture the garage again with whatever tint it has now (core/atmosphere.js calls this
+   * after the time of day changed: the paint reflects the room, so the room's reflection
+   * must change with it). ~one start-up bake: a few hundred ms on a Pi, so only on a change.
+   */
+  function rebake(ambient = 0.6) {
+    const wasVisible = garage.group.visible;
+    garage.group.visible = true;
+    const next = bakeEnvironment(renderer, garage.group, envSize, ambient);
+    scene.add(garage.group); // the capture scene took it
+    garage.group.visible = wasVisible;
+    const old = result.envTex;
+    result.envTex = scene.environment = next;
+    old.dispose();
+  }
+
+  const result = {
     envTex,
+    rebake,
     key,
     hemi,
     garage: garage.group,
@@ -66,18 +89,27 @@ export function createEnvironment(renderer, scene, quality) {
     platform: garage.platform,
     contactShadow,
     background: bg,
+    // tint handles for core/atmosphere.js
+    shell: garage.shell,
+    ledMats: garage.ledMats,
+    signMat: garage.signMat,
+    furnitureMats: garage.furnitureMats,
+    floorMat: garage.floorMat,
+    platformMat: garage.platformMat,
+    lightMapIntensity: garage.lightMapIntensity,
   };
+  return result;
 }
 
 /**
  * Capture the garage from the car's position into an HDR cube map and pre-filter it
  * (PMREM) for every roughness level. Runs once at start-up.
  */
-function bakeEnvironment(renderer, garageGroup, size) {
+function bakeEnvironment(renderer, garageGroup, size, ambient) {
   const capture = new THREE.Scene();
   capture.background = new THREE.Color('#050506');
   // The PBR floor and furniture have no environment yet: give them a dim fill.
-  capture.add(new THREE.AmbientLight(0xffffff, 0.6));
+  capture.add(new THREE.AmbientLight(0xffffff, ambient));
   capture.add(garageGroup);
   const cubeRT = new THREE.WebGLCubeRenderTarget(size, { type: THREE.HalfFloatType, generateMipmaps: false });
   const cubeCam = new THREE.CubeCamera(0.05, 60, cubeRT);

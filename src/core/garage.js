@@ -111,28 +111,31 @@ export function createGarage({ texScale = 1, anisotropy = 4 } = {}) {
   platform.receiveShadow = true;
   group.add(platform);
 
-  // ---------------- LED fixtures (one draw call) ----------------
-  const led = new QuadBuilder();
-  buildHexLight(led);
-  for (const z of [-6.4, 6.4]) led.strip([-10.5, H - 0.02, z], [10.5, H - 0.02, z], 0.07, [0, -1, 0], LED.ceiling);
+  // ---------------- LED fixtures ----------------
+  // One merged mesh per kind of fixture (7 draw calls), so the atmosphere (core/atmosphere.js)
+  // can dim and tint each kind on its own: the ceiling hex stays lit for a spotlight look
+  // while the wall strips go out, and so on.
+  const groups = Object.fromEntries(['hex', 'ceiling', 'wall', 'cove', 'door', 'warm', 'ring'].map((k) => [k, new QuadBuilder()]));
+  buildHexLight(groups.hex);
+  for (const z of [-6.4, 6.4]) groups.ceiling.strip([-10.5, H - 0.02, z], [10.5, H - 0.02, z], 0.07, [0, -1, 0], LED.ceiling);
   for (const side of [-1, 1]) {
     const z = side * (RZ - 0.01);
     const n = [0, 0, -side];
-    for (const x of SIDE_STRIPS) led.strip([x, 0.35, z], [x, H - 0.55, z], 0.045, n, LED.wall);
+    for (const x of SIDE_STRIPS) groups.wall.strip([x, 0.35, z], [x, H - 0.55, z], 0.045, n, LED.wall);
     // floor and ceiling coves
-    led.strip([-RX, 0.1, z], [RX, 0.1, z], 0.025, n, LED.cove);
-    led.strip([-RX, H - 0.32, z], [RX, H - 0.32, z], 0.025, n, LED.cove);
+    groups.cove.strip([-RX, 0.1, z], [RX, 0.1, z], 0.025, n, LED.cove);
+    groups.cove.strip([-RX, H - 0.32, z], [RX, H - 0.32, z], 0.025, n, LED.cove);
     // pillar channels
     for (const x of PILLARS) {
       const zf = side * (RZ - 0.4 - 0.005);
-      led.strip([x, 0.3, zf], [x, H - 0.45, zf], 0.05, n, LED.wall);
+      groups.wall.strip([x, 0.3, zf], [x, H - 0.45, zf], 0.05, n, LED.wall);
     }
   }
   for (const sx of [-1, 1]) {
     const x = sx * (RX - 0.01);
     const n = [-sx, 0, 0];
-    led.strip([x, 0.1, -RZ], [x, 0.1, RZ], 0.025, n, LED.cove);
-    led.strip([x, H - 0.32, -RZ], [x, H - 0.32, RZ], 0.025, n, LED.cove);
+    groups.cove.strip([x, 0.1, -RZ], [x, 0.1, RZ], 0.025, n, LED.cove);
+    groups.cove.strip([x, H - 0.32, -RZ], [x, H - 0.32, RZ], 0.025, n, LED.cove);
   }
   // door frame on the front wall
   {
@@ -140,24 +143,25 @@ export function createGarage({ texScale = 1, anisotropy = 4 } = {}) {
     const n = [-1, 0, 0];
     const w = DOOR.w / 2 + 0.12;
     const top = DOOR.h + 0.12;
-    led.strip([x, 0.02, -w], [x, top, -w], 0.04, n, LED.door);
-    led.strip([x, 0.02, w], [x, top, w], 0.04, n, LED.door);
-    led.strip([x, top, -w], [x, top, w], 0.04, n, LED.door);
+    groups.door.strip([x, 0.02, -w], [x, top, -w], 0.04, n, LED.door);
+    groups.door.strip([x, 0.02, w], [x, top, w], 0.04, n, LED.door);
+    groups.door.strip([x, top, -w], [x, top, w], 0.04, n, LED.door);
   }
   // warm backsplash above the workbench
-  led.strip([CABINETS.x0, CABINETS.height + 0.04, -RZ + 0.012], [CABINETS.x1, CABINETS.height + 0.04, -RZ + 0.012], 0.02, [0, 0, 1], LED.warm);
+  groups.warm.strip([CABINETS.x0, CABINETS.height + 0.04, -RZ + 0.012], [CABINETS.x1, CABINETS.height + 0.04, -RZ + 0.012], 0.02, [0, 0, 1], LED.warm);
   // turntable ring
-  led.ring(PLATFORM_R + 0.005, PLATFORM_R + 0.035, 0.0025, 128, LED.ring);
-  const ledMesh = new THREE.Mesh(led.geometry(), new THREE.MeshBasicMaterial({ vertexColors: true }));
-  ledMesh.name = 'garageLights';
-  group.add(ledMesh);
+  groups.ring.ring(PLATFORM_R + 0.005, PLATFORM_R + 0.035, 0.0025, 128, LED.ring);
+  const ledMats = {};
+  for (const [name, builder] of Object.entries(groups)) {
+    ledMats[name] = new THREE.MeshBasicMaterial({ vertexColors: true });
+    const m = new THREE.Mesh(builder.geometry(), ledMats[name]);
+    m.name = name === 'hex' ? 'garageLights' : `garageLights-${name}`;
+    group.add(m);
+  }
 
   // ---------------- backlit sign ----------------
-  const sign = plane(
-    SIGN.w,
-    SIGN.h,
-    new THREE.MeshBasicMaterial({ map: tex(paintSign()), transparent: true, depthWrite: false, color: new THREE.Color(2.4, 2.4, 2.5) }),
-  );
+  const signMat = new THREE.MeshBasicMaterial({ map: tex(paintSign()), transparent: true, depthWrite: false, color: new THREE.Color(2.4, 2.4, 2.5) });
+  const sign = plane(SIGN.w, SIGN.h, signMat);
   sign.rotation.y = Math.PI / 2;
   sign.position.set(-RX + 0.02, SIGN.y, 0);
   group.add(sign);
@@ -179,6 +183,7 @@ export function createGarage({ texScale = 1, anisotropy = 4 } = {}) {
     [metal, new THREE.MeshStandardMaterial({ color: '#c3c7cc', roughness: 0.3, metalness: 1 })],
     [rubber, new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.85, metalness: 0 })],
   ];
+  const furnitureMats = furniture.map(([, mat]) => mat);
   for (const [geos, mat] of furniture) {
     const m = new THREE.Mesh(mergeGeometries(geos.map(nonIndexed)), mat);
     m.receiveShadow = true;
@@ -195,7 +200,10 @@ export function createGarage({ texScale = 1, anisotropy = 4 } = {}) {
     }
   });
 
-  return { group, floor, platform, floorMat, platformMat, tileMap };
+  // Handles for core/atmosphere.js: it tints these to change the time of day. Every material
+  // here is baked or emissive, so a colour multiplier is a complete relighting of the room.
+  const shell = [wallMinus, wallPlus, back, front, ceiling].map((m) => m.material);
+  return { group, floor, platform, floorMat, platformMat, tileMap, shell, ledMats, signMat, furnitureMats, lightMapIntensity: FLOOR_LIGHTMAP };
 }
 
 // ====================================================================== geometry
