@@ -222,6 +222,19 @@ changed live in the app.
   opens the phone's share sheet (where the browser can share files: phones and
   tablets over HTTPS). Nothing is allocated until photo mode opens, and depth of
   field is skipped while the camera moves on the Pi and phones.
+- **Aero view:** the **Aero** button in the top bar (key `A`) shows how the air flows
+  around the car. Animated **airflow lines** follow the car's own shape: they pile up
+  on the nose, race over the roof and under the floor, bend around wings and mirrors
+  and swirl in a slow wake behind, coloured by air speed. **Body pressure** paints the
+  same solution on the car like a CFD plot (red where air piles up, blue where it is
+  fast and the pressure drops). **Force arrows** show the downforce on the nose, the
+  floor and diffuser, and the wing or spoiler, plus drag, in kilograms and newtons.
+  A speed slider (50-350 km/h) scales the arrows and the numbers (they grow with
+  speed squared): drag, the engine power it eats, downforce as a share of the car's
+  weight, and the front/rear balance, plus what aero parts the car has. The airflow is
+  computed once per car in a worker (about a second; ideal flow plus a modelled wake,
+  `src/aero/`), the drag coefficient and downforce are approximate per-car figures in
+  `src/data/aero.js`. Nothing is allocated until the view opens.
 - **Time of day and weather:** the **Scene** tab changes the light in the same
   garage. **Showroom** is the default, **Golden**, **Dusk**, **Night** and **Spot**
   (one light over the car) re-tint the walls, floor and LEDs, and the reflections in
@@ -236,7 +249,7 @@ changed live in the app.
   (`?time=night&weather=rain` in the URL sets it for a link). Rain is the only thing
   that redraws by itself: switch **Animate the rain** off for a crisp still or to
   rest a Pi; on weak hardware it is drawn at 30 fps.
-- **AR on phones:** the **AR** button in the top bar (key `A`) puts the car in your
+- **AR on phones:** the **AR** button in the top bar (key `V`) puts the car in your
   room at real size. On **Android** (Chrome with Google Play Services for AR) it opens
   the camera: aim at the floor and the car follows a ring that shows the room it needs,
   tap to put it down, drag to turn it, pinch to resize it (1:1 down to a model on a
@@ -275,7 +288,8 @@ changed live in the app.
 | `P` | 3D print (export the car as STL / 3MF) |
 | `Q` | Learn: guided tour and quiz (`←` `→` move through the tour, `Enter` next question) |
 | `O` | Photo mode (`Space` shutter, `U` hide controls, `WASD` `Q` `E` fly, `Esc` leave) |
-| `A` | AR: the car in your room at real size (phones; a QR code on a computer) |
+| `V` | AR: the car in your room at real size (phones; a QR code on a computer) |
+| `A` | Aero view: airflow, body pressure and downforce (`Esc` leaves) |
 | `I` | Show the selected part on its own (360° view) |
 | `←` `→` or `[` `]` | Previous / next part in the part card |
 | `Esc` | Close the card |
@@ -311,7 +325,7 @@ screen, with no address bar. Android Chrome also gets a fullscreen button.
 
 ## AR on phones
 
-The **AR** button (top bar, key `A`) opens a card that checks what the device can do:
+The **AR** button (top bar, key `V`) opens a card that checks what the device can do:
 
 | Device | What happens |
 | --- | --- |
@@ -612,6 +626,7 @@ src/
   print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
   photo/             photo mode render pipeline: depth of field, glow, develop (looks), high-res capture
   ar/                AR: WebXR session (Android), USDZ export for Quick Look (iPhone), on-screen controls
+  aero/              Aero view: voxelise the car, solve the airflow (worker), streamline ribbons, force arrows, pressure paint
   ui/                control panel, Scene tab, car hub, part inspector, About card, 3D print card, photo mode, credits, touch layout
   compare/           compare.html: two light car models side by side + spec overlay
   charts/            charts.html: spec ranking, scatter, table (no WebGL)

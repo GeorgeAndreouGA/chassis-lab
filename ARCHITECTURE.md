@@ -72,7 +72,7 @@ writes binary STL, 3MF and ZIP. `print/stand.js` builds the display stand + name
 meshes that are not part of the car** (floor decals, glows) must use an additive or
 `visible: false` material, or a name in `SKIP_NAMES`, or they end up in prints.
 
-AR (`ui/arPanel.js` + `src/ar/`, the AR button or `A`): `ar/support.js` decides what the device can do
+AR (`ui/arPanel.js` + `src/ar/`, the AR button or `V`): `ar/support.js` decides what the device can do
 (WebXR immersive-ar, iOS Quick Look, https missing, none, desktop). **WebXR** (`ar/session.js`): the
 session reparents `anchors.root` and the contact shadow under an `arAnchor` group, hides the garage,
 sets the clear alpha to 0 and draws the *same scene* with its own `PerspectiveCamera` (so the orbit camera
@@ -88,6 +88,39 @@ materials, as shown) are merged per material in car space, simplified with mesho
 and written by three's `USDZExporter` (loaded on demand; glass becomes a thin transparent surface). The card
 turns the blob into `<a rel="ar" href="blob:…"><img></a>`. New meshes that must not appear in the AR file
 follow the same rules as 3D print (additive or invisible material, `SKIP_NAMES`, floor/decal/shadow/beam names).
+
+## Aero view
+
+The Aero view (`src/aero/`, Aero button or `A`) shows the airflow around the car, the
+pressure on its body and its downforce. `state.aero` opens it; `aero/index.js` owns the
+card and stages the scene (plain render mode, doors and lids closed, control panel
+folded away; all of it put back on close). **Nothing is built until it opens and it is
+cached per car.** The steps:
+
+1. `voxel.js` takes the visible car (light copy, wheels, wings, mirrors; not the
+   mechanical layer, floor decals or additive glows) and samples its triangles into a
+   grid of 5 cm cells in *flow space* (air along +i, only the right half of the car:
+   it is symmetric).
+2. `flow.js`, run by `worker.js` (`client.js` falls back to the main thread): fills the
+   inside of the car (flood from outside; gaps in the shell are closed and, if the car is
+   still hollow, its envelope is used), adds a dead-water **wake** teardrop behind it, and
+   solves **potential flow** (∇²φ = 0, SOR, coarse grid first) for the speed field. It
+   traces streamlines from a seed plane ahead of the nose (`job.js`), and returns a
+   pressure-coefficient field and the frontal area. About one second per car on a PC,
+   a few on the Pi (`device`/`gpu` pick a coarser, thinner job).
+3. `lines.js` draws every streamline as one camera-facing ribbon mesh, one draw call; the
+   dashes run along the lines at the air's real local speed. Lines between the camera and
+   the car fade, so the car stays visible. `pressure.js` swaps every mesh to one shader
+   that reads the Cp 3D texture. `forces.js` hangs the arrows and labels on the car's
+   measured height profile.
+4. `data/aero.js` holds the per-car Cd, downforce at 200 km/h and aero kit (splitter,
+   floor, diffuser, wing, active aero, spoiler). **A new car works without an entry (a
+   plain default is used), but add one** (`npm run check:cars` warns). Numbers are
+   approximate and say so in the card.
+
+The aero meshes live in the scene (not under the car root) in a group named `aeroFx`; they
+raise `raycast` to nothing, so a tap goes through the smoke. While the view is open the
+app renders every frame, which switches the car to its light model (see `setMoving`).
 
 ## Compare mode and spec charts
 
@@ -142,6 +175,7 @@ best quiz score per car) is kept in `localStorage` (`chassis.learn`).
 | Learn mode (guided tour + quiz) | `learn/*` | learn |
 | Photo mode | `ui/photoMode.*`, `photo/*` (+ free-camera / lens hooks in `core/cameraRig.js`) | photo |
 | AR (WebXR on Android, Quick Look on iPhone) | `ui/arPanel.*`, `ar/*` (+ `pinLod` in `car/model.js`, `refresh` in `core/renderModes.js`) | AR |
+| Aero view (airflow, pressure, downforce) | `aero/*`, `data/aero.js` | aero |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 | Time of day, weather, lamp light and rain | `core/atmosphere.js`, `core/lampFx.js`, `core/spill.js`, `core/rain.js`, `ui/scenePanel.js`, `audio/weather.js` | atmosphere |
 

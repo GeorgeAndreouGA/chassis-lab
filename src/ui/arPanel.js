@@ -25,7 +25,7 @@ export function createArPanel(topbar, app, { car, audio, modes, weather }) {
   btn.hidden = true;
   btn.setAttribute('aria-haspopup', 'dialog');
   btn.setAttribute('aria-label', 'View in AR');
-  btn.title = 'View in AR (A)';
+  btn.title = 'View in AR (V)';
   btn.innerHTML = `${ICON}<span>AR</span>`;
   const anchorBtn = topbar.querySelector('.photo-btn') ?? topbar.querySelector('.print-btn') ?? topbar.querySelector('.about-btn');
   if (anchorBtn) anchorBtn.after(btn);
@@ -65,6 +65,7 @@ export function createArPanel(topbar, app, { car, audio, modes, weather }) {
     leaveOtherModes: () => {
       // one Escape closes whatever else is open (photo mode, learn, cards, the hub)
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      if (state.get('aero')) state.set('aero', false); // the airflow lines belong to the garage scene
       card.hidden = true;
       btn.classList.remove('active');
     },
@@ -272,6 +273,7 @@ export function createArPanel(topbar, app, { car, audio, modes, weather }) {
     document.querySelector('.credits-card:not([hidden])')?.setAttribute('hidden', '');
     document.querySelector('.print-card:not([hidden])')?.setAttribute('hidden', '');
     document.querySelector('.print-btn.active')?.classList.remove('active');
+    if (state.get('aero')) state.set('aero', false); // its pressure paint would end up in the file
     if (device.phone) document.querySelector('.panel.sheet:not(.collapsed)')?.classList.add('collapsed');
     if (support.kind === 'pending') {
       await render();
@@ -285,7 +287,7 @@ export function createArPanel(topbar, app, { car, audio, modes, weather }) {
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.ctrlKey || e.metaKey || e.altKey) return;
     if (session.active) return;
     if (e.key === 'Escape' && !card.hidden && !busy) toggle(false);
-    else if ((e.key === 'a' || e.key === 'A') && ready && !document.body.classList.contains('photo')) toggle();
+    else if ((e.key === 'v' || e.key === 'V') && ready && !document.body.classList.contains('photo')) toggle();
   });
   // a part card and this card would stack on a phone: the newest wins
   bus.on('part:select', (sel) => {

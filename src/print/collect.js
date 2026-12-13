@@ -20,7 +20,7 @@ import { buildStand } from './stand.js';
  * panels are left out.
  */
 
-const SKIP_NAMES = new Set(['panelInner', 'rollingRoad', 'lightFloorFx']);
+const SKIP_NAMES = new Set(['panelInner', 'rollingRoad', 'lightFloorFx', 'aeroFx']);
 const SIDE = { FL: 'front left', FR: 'front right', RL: 'rear left', RR: 'rear right' };
 
 /** Sorting and colour of the fixed pieces (mechanical parts follow). */
@@ -51,7 +51,8 @@ export function collectPieces(ctx, opts) {
   const s = 1000 / opts.scale;
   // the ghost cutaway swaps materials, and x-ray ghosts every shell material
   // (transparent paint would read as glass): collect from the real ones
-  const run = () => (car.ghost ? car.ghost.withReal(gather) : gather());
+  const real = () => (car.ghost ? car.ghost.withReal(gather) : gather());
+  const run = () => (car.aero?.withReal ? car.aero.withReal(real) : real()); // the Aero view's pressure paint swaps materials too
   const mode = ctx.state.get('renderMode');
   if (mode === 'xray') ctx.state.set('renderMode', 'realistic');
   try {
