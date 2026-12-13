@@ -133,6 +133,15 @@ export const AERO = {
   // ---- classics ----
   'ferrari-250-gto': T(0.36, -30, 'spoiler', 'The small tail lip was added after wind-tunnel tests to keep the tail down at high speed.', true),
   'ferrari-testarossa': T(0.36, -40, '', 'The side "strakes" are there to guide air into the side radiators.', true),
+  'porsche-917k': T(0.5, 150, 'spoiler', 'The short tail ends in raised edges that press the rear wheels onto the road, a compromise for twisty circuits.', true),
+  'porsche-962c': T(0.4, 750, 'splitter floor diffuser wing', 'Two tunnels under the car (ground effect) suck it onto the road, and the big wing adds to that.', true),
+  'ford-gt40-mk2': T(0.4, 20, 'spoiler', 'A low, smooth shape and a small tail lip: this car was built for straight-line speed, not for downforce.', true),
+  'mazda-787b': T(0.42, 800, 'splitter floor diffuser wing', 'A tall rear wing and underbody tunnels keep the car planted through the Porsche curves, at the price of drag on the straights.', true),
+  'mclaren-f1-gtr': T(0.38, 300, 'splitter diffuser wing', 'The long tail, big rear wing and front splitter of the Longtail F1 give a flat, stable car at over 300 km/h.', true),
+  'mercedes-clk-gtr': T(0.37, 280, 'splitter floor diffuser wing', 'A deep splitter, flat floor and a wide rear wing: a road-going version of the GT1 racer.', true),
+  'ferrari-499p': T(0.5, 950, 'splitter canards floor diffuser wing', 'Prototypes make most of their downforce with the floor and diffuser; the wing balances it and the canards steer air around the front wheels.', true),
+  'porsche-963': T(0.5, 950, 'splitter canards floor diffuser wing', 'A long, low shape with a big diffuser and a high rear wing: it needs a lot of downforce for the Mulsanne straight and the fast curves.', true),
+  'jaguar-xjr-9': T(0.4, 800, 'splitter floor diffuser wing', 'Ground-effect tunnels under the car and a big rear wing press it down; the long tail also keeps the air attached.', true),
 };
 
 /** Fallback for a car that has no entry yet. */

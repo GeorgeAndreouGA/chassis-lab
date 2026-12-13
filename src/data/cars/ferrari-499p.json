@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-499p",
+  "name": "Ferrari 499P",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2023–",
+  "class": "Le Mans hypercar",
+  "tagline": "Ferrari's return to the top class at Le Mans in 2023, with a twin-turbo V6, a hybrid front axle and the number 50 of the 2024 winner.",
+  "specs": {
+    "engine": "3.0 L twin-turbo V6 with a front electric motor",
+    "power": "about 500 kW (680 PS), set by the rules",
+    "zeroTo100": "about 2.5 s",
+    "topSpeed": "about 340 km/h",
+    "weight": "at least 1,030 kg",
+    "layout": "Mid engine, hybrid all-wheel drive",
+    "transmission": "7-speed sequential",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "Ferrari returned to the top class of endurance racing in 2023, 50 years after its last prototype. The car is named 499P after the displacement of a single cylinder, nearly 500 cc, and the P for prototype.",
+    "It won Le Mans in 2023, the 100th anniversary of the race, and again in 2024 in the number 50 car shown here."
+  ],
+  "highlights": [
+    "The twin-turbo V6 drives the rear wheels, and an electric motor on the front axle adds drive in short bursts when the rules allow it.",
+    "The body is sculpted around the wheels and the floor to produce downforce while keeping drag low.",
+    "The tall rear wing and the vertical fins keep the car stable at 340 km/h.",
+    "The headlight panels are formed of many tiny LEDs behind the nose."
+  ],
+  "facts": [
+    "The 499P has no road-going version, since the class for Le Mans Hypercars does not need one.",
+    "The V6 sits inside the carbon tub and is part of the structure of the car."
+  ]
+}

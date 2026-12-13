@@ -1,0 +1,33 @@
+{
+  "id": "porsche-963",
+  "name": "Porsche 963 LMDh",
+  "maker": "Porsche",
+  "country": "Germany",
+  "years": "2023–",
+  "class": "Le Mans hypercar",
+  "tagline": "Porsche's return to the top class of endurance racing: a twin-turbo V8 with a standard hybrid unit, in the livery of the number 5 Penske car.",
+  "specs": {
+    "engine": "4.6 L twin-turbo V8 with a hybrid unit",
+    "power": "about 500 kW (680 PS), set by the rules",
+    "zeroTo100": "about 2.5 s",
+    "topSpeed": "about 340 km/h",
+    "weight": "at least 1,030 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed sequential",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "The 963 is Porsche's car for the LMDh class (Le Mans Daytona hybrid), which uses a chassis built by an approved maker, a standard hybrid unit and the maker's own engine. It brought Porsche back to the top class of Le Mans in 2023.",
+    "Porsche Penske Motorsport runs the number 5 car, which is painted in the white and red colours shown here."
+  ],
+  "highlights": [
+    "The twin-turbo V8 sits behind the driver, with the two turbos in the vee between the cylinder banks.",
+    "A standard hybrid unit adds a short burst of power and recovers energy under braking.",
+    "A huge diffuser and a tall rear wing produce most of the downforce.",
+    "The nose and the front wheel arches are shaped to guide air over and around the front tyres."
+  ],
+  "facts": [
+    "The class rules for LMDh let a car use the same chassis builders and the same hybrid kit as its rivals.",
+    "Porsche has won races with the 963, including the Daytona 24 Hours in 2024."
+  ]
+}

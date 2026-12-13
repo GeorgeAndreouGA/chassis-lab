@@ -1,0 +1,34 @@
+{
+  "id": "mazda-787b",
+  "name": "Mazda 787B",
+  "maker": "Mazda",
+  "country": "Japan",
+  "years": "1991",
+  "class": "Le Mans race car",
+  "tagline": "The only rotary-powered car ever to win Le Mans, and the first Japanese make to do it: a four-rotor Wankel that screams to 9,000 rpm.",
+  "specs": {
+    "engine": "2.6 L four-rotor Wankel (R26B)",
+    "power": "about 515 kW (700 PS)",
+    "torque": "about 607 Nm",
+    "zeroTo100": "about 3 s",
+    "topSpeed": "about 340 km/h, depending on gearing",
+    "weight": "about 830 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "Mazda raced rotary-engined prototypes at Le Mans for years. The 787B of 1991, painted in the orange and green of its sponsor, was the final and best of them: a light carbon car with a four-rotor engine.",
+    "The rules changed for 1992 and no longer suited rotary engines, so the number 55 car's victory is also the last one for that kind of engine. The car and its drivers, Volker Weidler, Johnny Herbert and Bertrand Gachot, became famous overnight."
+  ],
+  "highlights": [
+    "Instead of pistons, each of the four rotors is a triangle that spins inside an oval housing.",
+    "The engine makes about 700 horsepower from only 2.6 litres, and it revs to about 9,000 rpm.",
+    "The sound is unlike a piston engine: a smooth, high-pitched scream.",
+    "A wide carbon body with a huge rear wing keeps the car stable at speed."
+  ],
+  "facts": [
+    "A rotary engine has no valves, camshafts or connecting rods in the usual sense, so it has far fewer moving parts than a piston engine.",
+    "Mazda keeps the winning car and shows it at its museum in Hiroshima."
+  ]
+}

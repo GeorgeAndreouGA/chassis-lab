@@ -55,8 +55,8 @@ export function describeCar(spec, info) {
   } else if (e.kind === 'rotary') {
     set('rotor-housings', {
       name: `${e.code}: rotor housings`,
-      description: `${car} uses a Wankel rotary instead of pistons: two rotors turn in figure-of-eight shaped housings, stacked between cast-iron end and centre plates. It is mounted ${layoutText}. Tiny for its power, it revs smoothly because nothing goes up and down.`,
-      specs: [['Rotors', '2 × 654 cc'], ['Displacement', disp], ['Power', e.power], ['Torque', e.torque], ['Redline', `${e.redline.toLocaleString('en-GB')} rpm`], ['Induction', indText]],
+      description: `${car} uses a Wankel rotary instead of pistons: ${e.cyl === 4 ? 'four' : 'two'} rotors turn in figure-of-eight shaped housings, stacked between cast-iron end and centre plates. It is mounted ${layoutText}. Tiny for its power, it revs smoothly because nothing goes up and down.`,
+      specs: [['Rotors', `${e.cyl} × 654 cc`], ['Displacement', disp], ['Power', e.power], ['Torque', e.torque], ['Redline', `${e.redline.toLocaleString('en-GB')} rpm`], ['Induction', indText]],
     });
   } else {
     set('engine-block', {
@@ -133,7 +133,7 @@ export function describeCar(spec, info) {
   if (spec.hybrid?.motor) {
     set('electric-motor', {
       name: spec.awd === 'electric' ? 'Electric motors (front axle + MGU-K)' : 'Hybrid electric motor',
-      description: `${spec.awd === 'electric' ? `${awdText} ` : ''}On the engine side: ${spec.hybrid.motor}. It adds torque to the engine's output, ${ind.type === 'turbo' ? 'fills the gaps while the turbos spool' : 'fills in low-rev torque'}, ${spec.awd === 'electric' ? 'lets the car drive on electricity alone' : 'starts the engine'} and recharges the battery under braking.`,
+      description: spec.hybrid.text ? `${spec.awd === 'electric' ? `${awdText} ` : ''}${spec.hybrid.text}` : `${spec.awd === 'electric' ? `${awdText} ` : ''}On the engine side: ${spec.hybrid.motor}. It adds torque to the engine's output, ${ind.type === 'turbo' ? 'fills the gaps while the turbos spool' : 'fills in low-rev torque'}, ${spec.awd === 'electric' ? 'lets the car drive on electricity alone' : 'starts the engine'} and recharges the battery under braking.`,
       specs: [['Motors', `${spec.hybrid.motors ?? (spec.awd === 'electric' ? (spec.frontMotors ?? 2) + 1 : 1)}`], ['Battery', `${spec.hybrid.battery} kWh`], ['Combined output', e.power]],
     });
     set('hv-battery', { name: `${spec.hybrid.battery} kWh hybrid battery`, specs: [['Capacity', `${spec.hybrid.battery} kWh`], ['Position', { floor: 'Under the cabin floor', tunnel: 'In the centre tunnel', 'behind-seats': 'Behind the seats' }[spec.hybrid.batteryPos]], ['Chemistry', 'Lithium-ion']] });

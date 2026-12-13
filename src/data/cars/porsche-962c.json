@@ -1,0 +1,33 @@
+{
+  "id": "porsche-962c",
+  "name": "Porsche 962 C",
+  "maker": "Porsche",
+  "country": "Germany",
+  "years": "1985–1991",
+  "class": "Group C race car",
+  "tagline": "Porsche's long-running Group C prototype, with a twin-turbo flat-6 behind the driver and ground-effect tunnels under the floor.",
+  "specs": {
+    "engine": "3.0 L twin-turbo flat-6",
+    "power": "about 480 kW (650 PS) in race trim",
+    "zeroTo100": "about 3 s",
+    "topSpeed": "about 350 km/h, depending on gearing",
+    "weight": "about 850 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Aluminium monocoque with a glass-fibre and carbon body"
+  },
+  "history": [
+    "The 962 followed the 956 and was built around a longer wheelbase, so the driver's feet sat behind the front axle for safety. Its Group C version, the 962 C, raced from 1985 and became one of the most successful prototypes ever.",
+    "Porsche won Le Mans every year from 1981 to 1987, and the 962 C took the 1986 and 1987 races. The white, blue and red Rothmans livery on this model is one of the best-known paint schemes in racing."
+  ],
+  "highlights": [
+    "Two tunnels in the underbody use the ground effect: air speeds up under the car, so the road pulls it down.",
+    "The engine is turbocharged twice, with one turbo for each side of the flat-6.",
+    "A big rear wing and a long tail add stability on the Mulsanne straight.",
+    "The wheels carry aerodynamic covers on the rim, which smooth the air around the tyre."
+  ],
+  "facts": [
+    "Group C rules limited the amount of fuel for a race, so these cars had to be fast and thrifty at the same time.",
+    "The 962 C raced into the 1990s, long after the sport had moved on to newer designs."
+  ]
+}

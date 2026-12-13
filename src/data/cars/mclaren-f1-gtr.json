@@ -1,0 +1,33 @@
+{
+  "id": "mclaren-f1-gtr",
+  "name": "McLaren F1 GT",
+  "maker": "McLaren",
+  "country": "United Kingdom",
+  "years": "1995–1997",
+  "class": "GT1 race car",
+  "tagline": "A road-legal version of the long-tail F1 GTR racer: the centre-seat McLaren F1 with its V12 and a huge rear wing.",
+  "specs": {
+    "engine": "6.1 L V12 (BMW S70/2)",
+    "power": "about 450 kW (610 PS)",
+    "zeroTo100": "about 3.5 s",
+    "topSpeed": "over 300 km/h",
+    "weight": "about 1,020 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "6-speed manual",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "McLaren built the F1 as a road car, but customers asked for a racing version. The F1 GTR won the 1995 Le Mans 24 Hours at its first attempt, beating purpose-built prototypes.",
+    "For 1997 McLaren made a longer, more aerodynamic F1 GTR. To satisfy the rule that GT1 cars must be based on a road car, it also built a few road-legal versions called the F1 GT, which is what this model shows."
+  ],
+  "highlights": [
+    "The driver sits in the centre of the car, with a passenger seat on each side behind.",
+    "A BMW V12 sits behind the cabin, and the engine bay is famously lined with gold foil to reflect heat.",
+    "The carbon-fibre body is stretched at the tail and has a big wing for stability.",
+    "The wheels have five spokes and sit under wide, flared arches."
+  ],
+  "facts": [
+    "The F1 GTR long-tail was built on the road car's carbon monocoque but with a new nose, tail and a bigger wing.",
+    "The F1 held the record for the fastest production car for several years."
+  ]
+}
