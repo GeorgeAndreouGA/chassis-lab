@@ -142,6 +142,12 @@ export const AERO = {
   'ferrari-499p': T(0.5, 950, 'splitter canards floor diffuser wing', 'Prototypes make most of their downforce with the floor and diffuser; the wing balances it and the canards steer air around the front wheels.', true),
   'porsche-963': T(0.5, 950, 'splitter canards floor diffuser wing', 'A long, low shape with a big diffuser and a high rear wing: it needs a lot of downforce for the Mulsanne straight and the fast curves.', true),
   'jaguar-xjr-9': T(0.4, 800, 'splitter floor diffuser wing', 'Ground-effect tunnels under the car and a big rear wing press it down; the long tail also keeps the air attached.', true),
+  'ferrari-sf23': T(0.9, 1300, 'splitter canards floor diffuser wing activeWing', 'Since 2022 the floor does most of the work: two tunnels under the car suck it onto the road. The rear flap opens (DRS) on the straights.', true),
+  'mclaren-mcl60': T(0.9, 1300, 'splitter canards floor diffuser wing activeWing', 'A wide front wing and the tunnels under the floor press the car down; the rear flap opens (DRS) on the straights.', true),
+  'mercedes-w14': T(0.9, 1300, 'splitter canards floor diffuser wing activeWing', 'The floor and diffuser make most of the downforce. The wings steer the air around the wheels and the rear flap opens (DRS) on the straights.', true),
+  'redbull-rb19': T(0.9, 1350, 'splitter canards floor diffuser wing activeWing', 'The most efficient car of its year: strong downforce from the floor, with the rear flap opening (DRS) on the straights.', true),
+  'ferrari-f2004': T(0.85, 1000, 'splitter canards floor diffuser wing', 'No tunnels under the floor in 2004: the wings and the rear diffuser make the downforce, and the nose and barge boards guide the air.', true),
+  'mclaren-mp4-4': T(0.9, 600, 'wing canards', 'A flat floor, a front wing with end plates and a single rear wing. Without ground effect the car lives on its wings.', true),
 };
 
 /** Fallback for a car that has no entry yet. */

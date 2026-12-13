@@ -1,0 +1,33 @@
+{
+  "id": "mercedes-w14",
+  "name": "Mercedes-AMG W14",
+  "maker": "Mercedes-AMG",
+  "country": "Germany",
+  "years": "2023",
+  "class": "Formula 1 car",
+  "tagline": "Mercedes' black Formula 1 car of 2023, drawn with very narrow sidepods after the problems of the year before.",
+  "specs": {
+    "engine": "1.6 L turbo V6 hybrid",
+    "power": "about 750 kW (1,000 PS) with the hybrid boost",
+    "zeroTo100": "about 2.6 s",
+    "topSpeed": "over 340 km/h",
+    "weight": "at least 798 kg with the driver",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "8-speed sequential",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "After a hard 2022, Mercedes built the W14 with very narrow sidepods, but the car was hard to set up and bounced on the straights. Halfway through the season the team replaced the floor and the sidepods with a new design.",
+    "Mercedes finished second in the constructors' championship and went through 2023 without a race win."
+  ],
+  "highlights": [
+    "The car is left in raw black carbon, which saves the weight of the paint.",
+    "The narrow sidepods were meant to give the air a clear path to the rear of the car.",
+    "The V6 hybrid power unit sits behind the driver and drives the rear wheels only.",
+    "The halo above the cockpit protects the driver's head."
+  ],
+  "facts": [
+    "Lewis Hamilton, who finished third in the 2023 drivers' championship, drove the number 44 car.",
+    "Mercedes won the constructors' championship eight years in a row, from 2014 to 2021, before this car."
+  ]
+}

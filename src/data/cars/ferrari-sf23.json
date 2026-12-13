@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-sf23",
+  "name": "Ferrari SF-23",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2023",
+  "class": "Formula 1 car",
+  "tagline": "Ferrari's Formula 1 car of 2023, the one that won in Singapore with Carlos Sainz at the wheel.",
+  "specs": {
+    "engine": "1.6 L turbo V6 hybrid",
+    "power": "about 750 kW (1,000 PS) with the hybrid boost",
+    "zeroTo100": "about 2.6 s",
+    "topSpeed": "over 340 km/h",
+    "weight": "at least 798 kg with the driver",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "8-speed sequential",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "The SF-23 followed Ferrari's 2022 car and had to cope with Red Bull's dominance. It was quick on one lap but hard on its tyres, and its best moment came in Singapore, where Carlos Sainz won, the only race of 2023 that Red Bull did not win.",
+    "Formula 1's rules since 2022 make the cars use ground effect: shaped tunnels under the floor make a low pressure that holds the car to the road."
+  ],
+  "highlights": [
+    "A titanium halo above the cockpit protects the driver's head.",
+    "The V6 hybrid power unit sits behind the driver and drives the rear wheels only.",
+    "The floor and its tunnels make more downforce than the wings.",
+    "The car has to weigh at least 798 kg with the driver in it."
+  ],
+  "facts": [
+    "An F1 car can brake from 300 km/h to a standstill in about four seconds.",
+    "The number 55 on this model is Carlos Sainz's racing number."
+  ]
+}

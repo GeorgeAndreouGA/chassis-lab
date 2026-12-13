@@ -1,0 +1,33 @@
+{
+  "id": "mclaren-mp4-4",
+  "name": "McLaren MP4/4",
+  "maker": "McLaren",
+  "country": "United Kingdom",
+  "years": "1988",
+  "class": "Formula 1 car",
+  "tagline": "Ayrton Senna and Alain Prost's turbo car of 1988: it won 15 of the 16 races of the season.",
+  "specs": {
+    "engine": "1.5 L twin-turbo V6 (Honda)",
+    "power": "about 500 kW (680 PS) in race trim",
+    "zeroTo100": "about 2.5 s",
+    "topSpeed": "over 300 km/h",
+    "weight": "about 540 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "6-speed manual",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "The MP4/4 was designed by Steve Nichols and Gordon Murray. It was low and compact, with the driver lying almost flat to make the nose small. Its Honda turbo V6 was one of the best engines of the turbo era.",
+    "It won 15 of the 16 races of 1988, and Ayrton Senna took the drivers' title, with Alain Prost second. The only race it did not win was the Italian Grand Prix."
+  ],
+  "highlights": [
+    "Two turbochargers push air into the little 1.5 litre V6 at up to 2.5 bar of boost.",
+    "The driver sits in a very reclined position to keep the car low.",
+    "There is no ground effect: the front and rear wings do the work.",
+    "This was the last season in which turbo engines were allowed for many years."
+  ],
+  "facts": [
+    "Senna drove the number 12 car and Prost the number 11; the red and white colours came from the sponsor Marlboro.",
+    "Turbo engines were banned after 1988, so this is one of the last turbo F1 cars."
+  ]
+}
