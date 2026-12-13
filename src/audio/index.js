@@ -4,6 +4,7 @@ import { EngineModel } from './engineModel.js';
 import { EngineSynth } from './engineSynth.js';
 import { Horn } from './horn.js';
 import { Music } from './music.js';
+import { Weather } from './weather.js';
 
 /**
  * Car audio: synthesized engine (follows rpm, throttle, gears, turbo boost) and
@@ -63,13 +64,15 @@ export function createAudio(app) {
     const horn = new Horn(ac, dc); // the horn is outside the cabin filter: it is loud everywhere
     // music skips the engine compressor, so revs do not pump it; it ducks itself instead
     const music = new Music(ac, ac.destination);
-    audio = { ac, master, cabin, synth, horn, music };
+    const weather = new Weather(ac, ac.destination); // rain + thunder (Scene tab), also outside the engine compressor
+    audio = { ac, master, cabin, synth, horn, music, weather };
     bornAt = performance.now();
     applyProfile();
     applyVolume();
     applyView();
     mixMusic();
     applyMusic();
+    applyWeather();
     return audio;
   }
   const unlock = () => ensureAudio();
@@ -95,6 +98,19 @@ export function createAudio(app) {
     const v = state.get('sound') ? state.get('soundVolume') : 0;
     audio.master.gain.setTargetAtTime(v * v, audio.ac.currentTime, 0.05);
   }
+  let rainLevel = 0; // from 'weather:change' (core/atmosphere.js)
+  function applyWeather() {
+    if (!audio) return;
+    const v = state.get('soundVolume');
+    audio.weather.set(rainLevel, state.get('sound') && state.get('weatherSound') ? 0.35 + 0.65 * v : 0);
+  }
+  bus.on('weather:change', (w) => {
+    rainLevel = w.rain;
+    applyWeather();
+  });
+  bus.on('weather:thunder', ({ delay }) => {
+    if (audio && state.get('sound') && state.get('weatherSound')) audio.weather.thunder(delay);
+  });
   function applyMusic() {
     if (!audio) return;
     if (state.get('music')) audio.music.play();
@@ -178,14 +194,21 @@ export function createAudio(app) {
     const p = engineProfile(state.get('engineProfile'));
     infoEl.textContent = `${p.engine}. Synthesized live from ${p.electric ? 'motor' : 'engine'} physics; no recordings.`;
   }, true);
-  state.on('sound', applyVolume);
+  state.on('sound', () => {
+    applyVolume();
+    applyWeather();
+  });
+  state.on('weatherSound', applyWeather);
   state.on('music', () => {
     applyMusic();
     saveMusicPrefs(state);
   });
   state.on('musicVolume', () => saveMusicPrefs(state));
   createMusicButton(state, toggleMusic);
-  state.on('soundVolume', applyVolume);
+  state.on('soundVolume', () => {
+    applyVolume();
+    applyWeather();
+  });
   bus.on('view:change', ({ name }) => {
     view = name;
     applyView();

@@ -94,6 +94,9 @@ export function createCar(app) {
     anchors,
     model: ctx.carModel,
     ghost,
+    get vehicle() {
+      return ctx.vehicle; // speed, accel, braking... (animations.js)
+    },
     update(dt, time) {
       let changed = false;
       for (const mod of modules) if (mod.update?.(dt, time)) changed = true;
