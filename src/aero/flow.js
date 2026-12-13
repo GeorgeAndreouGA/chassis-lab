@@ -30,10 +30,13 @@ const cell = (g, i, j, k) => i + g.nx * (j + g.ny * k);
 
 /**
  * Solid cells = the surface plus everything the outside air cannot reach (flooded
- * from the domain boundary, through cells that are not surface). A hole in a model
- * would let the flood into the cabin: then the surface is thickened by one cell and
- * flooded again, and if that fails too, the solid is the car's envelope (everything
- * between the lowest and highest surface in each column).
+ * from the domain boundary, through cells that are not surface). Car models are thin
+ * shells with gaps in them (between a tyre and its arch, grilles, missing inner
+ * panels), and a flood that gets in through a gap would leave the car hollow. So when
+ * the result holds much less than the car's envelope (everything between the lowest
+ * and highest surface in each column), the gaps are closed (a morphological closing,
+ * 1 then 2 cells, which only fills narrow gaps and leaves the outline alone) and the
+ * flood is tried again. If even that leaves a hollow car, the envelope is used.
  */
 export function fillSolid(g) {
   const { nx, ny, nz, surf } = g;
@@ -47,74 +50,67 @@ export function fillSolid(g) {
     const solid = new Uint8Array(N);
     let count = 0;
     for (let n = 0; n < N; n++) {
-      if (surf[n] || !reached[n]) {
+      if (barrier[n] || !reached[n]) {
         solid[n] = 1;
         count++;
       }
     }
-    return { solid, count, reached };
+    return { solid, count };
   };
 
-  let r = attempt(surf);
+  let best = attempt(surf);
   let how = 'filled';
-  // a healthy car holds most of its envelope; a leak shows as a much emptier one
-  if (r.count < envCount * 0.62) {
-    const thick = thicken(g, surf);
-    const t = attempt(thick);
-    // cells that only the thickening made solid, next to air the outside can reach, go back to air
-    const solid = t.solid;
+  if (best.count < envCount * 0.93) {
+    for (const r of [1, 2]) {
+      const t = attempt(closing(g, surf, r));
+      if (t.count > best.count * 1.02) {
+        best = t;
+        how = `sealed${r}`;
+      }
+      if (best.count >= envCount * 0.93) break;
+    }
+  }
+  // still hollow: a car does not hold less than ~70% of its envelope. Roadsters (open cockpit) and cars with tunnels can, so only a really empty result falls back
+  if (best.count < envCount * 0.6) {
+    best = { solid: envelope, count: envCount };
+    how = 'envelope';
+  }
+  return { solid: best.solid, how, cells: best.count, envelope: envCount };
+}
+
+/** Morphological closing: dilate the cells r times, then erode r times (the ground and centre plane count as solid). */
+function closing(g, cells, r) {
+  const { nx, ny, nz } = g;
+  const N = nx * ny * nz;
+  let a = new Uint8Array(cells);
+  const step = (src, dilate) => {
+    const out = new Uint8Array(N);
     for (let k = 0; k < nz; k++) {
       for (let j = 0; j < ny; j++) {
         for (let i = 0; i < nx; i++) {
-          const n = cell(g, i, j, k);
-          if (!solid[n] || surf[n]) continue;
-          if (thick[n] && touches(g, t.reached, i, j, k)) solid[n] = 0;
+          const n = i + nx * (j + ny * k);
+          const here = src[n];
+          if (dilate) {
+            if (here || (i > 0 && src[n - 1]) || (i < nx - 1 && src[n + 1]) || (j > 0 && src[n - nx]) || (j < ny - 1 && src[n + nx]) || (k > 0 && src[n - nx * ny]) || (k < nz - 1 && src[n + nx * ny])) out[n] = 1;
+          } else if (
+            here &&
+            (i === 0 || src[n - 1]) &&
+            (i === nx - 1 || src[n + 1]) &&
+            (j === 0 || src[n - nx]) &&
+            (j === ny - 1 || src[n + nx]) &&
+            (k === 0 || src[n - nx * ny]) &&
+            (k === nz - 1 || src[n + nx * ny])
+          ) out[n] = 1;
         }
       }
     }
-    let c = 0;
-    for (let n = 0; n < N; n++) c += solid[n];
-    if (c >= envCount * 0.62) {
-      r = { solid, count: c };
-      how = 'sealed';
-    } else {
-      r = { solid: envelope, count: envCount };
-      how = 'envelope';
-    }
-  }
-  return { solid: r.solid, how, cells: r.count, envelope: envCount };
-}
-
-function touches(g, flag, i, j, k) {
-  const { nx, ny, nz } = g;
-  return (
-    (i > 0 && flag[cell(g, i - 1, j, k)]) ||
-    (i < nx - 1 && flag[cell(g, i + 1, j, k)]) ||
-    (j > 0 && flag[cell(g, i, j - 1, k)]) ||
-    (j < ny - 1 && flag[cell(g, i, j + 1, k)]) ||
-    (k > 0 && flag[cell(g, i, j, k - 1)]) ||
-    (k < nz - 1 && flag[cell(g, i, j, k + 1)])
-  );
-}
-
-function thicken(g, surf) {
-  const { nx, ny, nz } = g;
-  const out = new Uint8Array(surf);
-  for (let k = 0; k < nz; k++) {
-    for (let j = 0; j < ny; j++) {
-      for (let i = 0; i < nx; i++) {
-        const n = cell(g, i, j, k);
-        if (!surf[n]) continue;
-        if (i > 0) out[n - 1] = 1;
-        if (i < nx - 1) out[n + 1] = 1;
-        if (j > 0) out[n - nx] = 1;
-        if (j < ny - 1) out[n + nx] = 1;
-        if (k > 0) out[n - nx * ny] = 1;
-        if (k < nz - 1) out[n + nx * ny] = 1;
-      }
-    }
-  }
-  return out;
+    return out;
+  };
+  for (let t = 0; t < r; t++) a = step(a, true);
+  for (let t = 0; t < r; t++) a = step(a, false);
+  // a closing never removes what was there
+  for (let n = 0; n < N; n++) if (cells[n]) a[n] = 1;
+  return a;
 }
 
 /** Cells the outside air reaches without crossing `barrier` (6-connected flood from the open faces). */
@@ -576,6 +572,28 @@ export function pressureField(g, blocked, vel, carSolid) {
       cp[add[a]] = add[a + 1];
       known[add[a]] = 1;
     }
+  }
+  // the grid leaves stripes (the speed jumps from cell to cell next to a wall): blur them out
+  const tmp = new Float32Array(N);
+  for (let pass = 0; pass < 3; pass++) {
+    for (let k = 0; k < nz; k++) {
+      for (let j = 0; j < ny; j++) {
+        for (let i = 0; i < nx; i++) {
+          const n = i + nx * (j + ny * k);
+          if (!known[n]) continue;
+          let sum = 0;
+          let c = 0;
+          if (i > 0 && known[n - 1]) (sum += cp[n - 1]), c++;
+          if (i < nx - 1 && known[n + 1]) (sum += cp[n + 1]), c++;
+          if (j > 0 && known[n - sy]) (sum += cp[n - sy]), c++;
+          if (j < ny - 1 && known[n + sy]) (sum += cp[n + sy]), c++;
+          if (k > 0 && known[n - sz]) (sum += cp[n - sz]), c++;
+          if (k < nz - 1 && known[n + sz]) (sum += cp[n + sz]), c++;
+          tmp[n] = c ? 0.4 * cp[n] + 0.6 * (sum / c) : cp[n];
+        }
+      }
+    }
+    cp.set(tmp);
   }
   const out = new Uint8Array(N);
   for (let n = 0; n < N; n++) out[n] = known[n] ? Math.round(((cp[n] + 2.5) / 3.5) * 255) : Math.round((2.5 / 3.5) * 255);

@@ -17,7 +17,7 @@ const GREEN = '#37e08c';
 const RED = '#ff5a4a';
 const ORANGE = '#ffa43a';
 
-export function createForces() {
+export function createForces({ labelScale = 1 } = {}) {
   const group = new THREE.Group();
   group.name = 'aeroForces';
   const shaftGeo = new THREE.CylinderGeometry(1, 1, 1, 14, 1, false);
@@ -30,7 +30,7 @@ export function createForces() {
     const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: through ? 0.55 : 0.95, depthTest: !through, depthWrite: false, toneMapped: false });
     const shaft = new THREE.Mesh(shaftGeo, mat);
     const head = new THREE.Mesh(headGeo, mat);
-    const label = makeLabel();
+    const label = makeLabel(labelScale);
     const g = new THREE.Group();
     g.add(shaft, head);
     group.add(label.sprite); // in car space, not turned with the arrow
@@ -63,8 +63,8 @@ export function createForces() {
     a.mat.color.set(color);
     // the label: above a downforce arrow's tail, below a lift arrow's, above the middle of a horizontal one
     const lp = a.label.sprite.position;
-    if (Math.abs(dir.y) > 0.5) lp.copy(dir.y < 0 ? base : tip).add(new THREE.Vector3(0, dir.y < 0 ? 0.13 : 0.13, 0));
-    else lp.copy(tip).addScaledVector(dir, -len / 2).add(new THREE.Vector3(0, 0.15, 0));
+    if (Math.abs(dir.y) > 0.5) lp.copy(dir.y < 0 ? base : tip).add(new THREE.Vector3(0, 0.13 * labelScale, 0));
+    else lp.copy(tip).addScaledVector(dir, -len / 2).add(new THREE.Vector3(0, 0.15 * labelScale, 0));
     a.g.visible = true;
     a.label.sprite.visible = true;
   };
@@ -97,7 +97,7 @@ export function createForces() {
       }
       // drag: tip on the nose, tail ahead of it
       const d = arrows.drag;
-      const dl = THREE.MathUtils.clamp((f.dragN / 900) * 0.6, 0.18, 1.3);
+      const dl = THREE.MathUtils.clamp((f.dragN / 900) * 0.4, 0.16, 0.6);
       place(d, new THREE.Vector3(geo.xmax + 0.03, geo.ymax * 0.5, 0), new THREE.Vector3(-1, 0, 0), dl, ORANGE);
       d.label.set(`Drag  ${f.dragLabel}`, ORANGE);
     },
@@ -113,7 +113,7 @@ export function createForces() {
 }
 
 /** A text sprite: rounded dark plate, coloured text, redrawn when the text changes. */
-function makeLabel() {
+function makeLabel(scale = 1) {
   const canvas = document.createElement('canvas');
   canvas.width = 384;
   canvas.height = 80;
@@ -124,7 +124,7 @@ function makeLabel() {
   tex.generateMipmaps = false;
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
   const sprite = new THREE.Sprite(mat);
-  sprite.scale.set(0.84, 0.175, 1);
+  sprite.scale.set(0.84 * scale, 0.175 * scale, 1);
   let last = '';
   return {
     sprite,

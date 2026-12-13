@@ -225,7 +225,7 @@ function resize() {
   // up so the car sits above the drive dock instead of behind it
   // the part inspector's bottom sheet covers more: lift the part further
   if (device.touch && h > w && !photo?.active) camera.setViewOffset(w, h, 0, h * (inspector.solo || learn?.active || aero.active ? 0.2 : 0.06), w, h);
-  else if (aero.active && w > 820 && !photo?.active && w > h) camera.setViewOffset(w, h, -Math.min(210, w * 0.16), 0, w, h); // wide screens: the Aero card stands on the left, push the car right of it
+  else if (aero.active && w > 820 && !photo?.active && w > h) camera.setViewOffset(w, h, -Math.min(150, w * 0.11), 0, w, h); // wide screens: the Aero card stands on the left, push the car right of it
   else camera.clearViewOffset();
   rig.setAspect(w / h, car.anchors.root);
   renderer.setPixelRatio(quality.pixelRatio);

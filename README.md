@@ -222,6 +222,19 @@ changed live in the app.
   opens the phone's share sheet (where the browser can share files: phones and
   tablets over HTTPS). Nothing is allocated until photo mode opens, and depth of
   field is skipped while the camera moves on the Pi and phones.
+- **Aero view:** the **Aero** button in the top bar (key `A`) shows how the air flows
+  around the car. Animated **airflow lines** follow the car's own shape: they pile up
+  on the nose, race over the roof and under the floor, bend around wings and mirrors
+  and swirl in a slow wake behind, coloured by air speed. **Body pressure** paints the
+  same solution on the car like a CFD plot (red where air piles up, blue where it is
+  fast and the pressure drops). **Force arrows** show the downforce on the nose, the
+  floor and diffuser, and the wing or spoiler, plus drag, in kilograms and newtons.
+  A speed slider (50-350 km/h) scales the arrows and the numbers (they grow with
+  speed squared): drag, the engine power it eats, downforce as a share of the car's
+  weight, and the front/rear balance, plus what aero parts the car has. The airflow is
+  computed once per car in a worker (about a second; ideal flow plus a modelled wake,
+  `src/aero/`), the drag coefficient and downforce are approximate per-car figures in
+  `src/data/aero.js`. Nothing is allocated until the view opens.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone
   model of each car (see below).
 
@@ -250,6 +263,7 @@ changed live in the app.
 | `P` | 3D print (export the car as STL / 3MF) |
 | `Q` | Learn: guided tour and quiz (`←` `→` move through the tour, `Enter` next question) |
 | `O` | Photo mode (`Space` shutter, `U` hide controls, `WASD` `Q` `E` fly, `Esc` leave) |
+| `A` | Aero view: airflow, body pressure and downforce (`Esc` leaves) |
 | `I` | Show the selected part on its own (360° view) |
 | `←` `→` or `[` `]` | Previous / next part in the part card |
 | `Esc` | Close the card |
@@ -528,6 +542,7 @@ src/
   learn/             learn mode: guided tour + quiz written from each car's data, part glow
   print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
   photo/             photo mode render pipeline: depth of field, glow, develop (looks), high-res capture
+  aero/              Aero view: voxelise the car, solve the airflow (worker), streamline ribbons, force arrows, pressure paint
   ui/                control panel, car hub, part inspector, About card, 3D print card, photo mode, credits, touch layout
   compare/           compare.html: two light car models side by side + spec overlay
   charts/            charts.html: spec ranking, scatter, table (no WebGL)
