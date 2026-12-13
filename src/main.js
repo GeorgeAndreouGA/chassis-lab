@@ -224,7 +224,12 @@ function resize() {
   // portrait phones: wider FOV + pulled-back views (cameraRig), and the image nudged
   // up so the car sits above the drive dock instead of behind it
   // the part inspector's bottom sheet covers more: lift the part further
-  if (device.touch && h > w && !photo?.active) camera.setViewOffset(w, h, 0, h * (inspector.solo || learn?.active || aero.active ? 0.2 : 0.06), w, h);
+  if (device.touch && h > w && !photo?.active) {
+    if (aero.active) { // phone: pull back a little so the force labels stay on screen, car above the sheet
+      const z = 0.8, fw = w * z, fh = h * z; // <1: the image is virtually smaller than the window = zoomed out
+      camera.setViewOffset(fw, fh, (fw - w) / 2 + w * 0.05, (fh - h) / 2 + h * 0.2, w, h);
+    } else camera.setViewOffset(w, h, 0, h * (inspector.solo || learn?.active ? 0.2 : 0.06), w, h);
+  }
   else if (aero.active && w > 820 && !photo?.active && w > h) camera.setViewOffset(w, h, -Math.min(150, w * 0.11), 0, w, h); // wide screens: the Aero card stands on the left, push the car right of it
   else camera.clearViewOffset();
   rig.setAspect(w / h, car.anchors.root);

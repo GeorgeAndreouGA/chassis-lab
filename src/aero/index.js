@@ -63,7 +63,7 @@ export function createAero(app, { rig, car, setView }) {
   fx.name = 'aeroFx';
   fx.visible = false;
   scene.add(fx);
-  const forces = createForces({ labelScale: device?.phone ? 1.35 : 1 });
+  const forces = createForces({ labelScale: device?.phone ? 1.6 : 1 });
   forces.group.visible = false;
   fx.add(forces.group);
   const pressure = createPressure({ anchors });
