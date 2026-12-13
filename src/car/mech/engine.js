@@ -527,10 +527,10 @@ function buildRotary(kit, L) {
   const R = eng.rotorR;
   const wall = 0.035;
   const plate = 0.025;
-  // housing / plate x positions from the rear: plate, housing, plate, housing, plate
+  // housing / plate x positions from the rear: plate, housing, plate, housing, plate (one housing per rotor)
   const xs = [];
   let x = -H + 0.03;
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 2 * eng.cyl + 1; i++) {
     const w = i % 2 ? eng.housingW : plate;
     xs.push({ x: x + w / 2, w, housing: i % 2 === 1 });
     x += w;

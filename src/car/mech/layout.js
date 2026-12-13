@@ -49,7 +49,7 @@ export function computeLayout(spec, car) {
     eng.rotorE = 0.015; // eccentricity
     eng.rotorR = 0.105; // generating radius (rotor centre to apex)
     eng.housingW = 0.08;
-    eng.len = 2 * eng.housingW + 3 * 0.025 + 0.06;
+    eng.len = e.cyl * eng.housingW + (e.cyl + 1) * 0.025 + 0.06; // e.cyl = number of rotors
     eng.width = 0.42;
     eng.height = 0.36;
   } else {

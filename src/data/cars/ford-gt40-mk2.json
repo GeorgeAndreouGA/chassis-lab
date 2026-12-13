@@ -1,0 +1,33 @@
+{
+  "id": "ford-gt40-mk2",
+  "name": "Ford GT40 Mk II",
+  "maker": "Ford",
+  "country": "United States",
+  "years": "1966–1967",
+  "class": "Le Mans race car",
+  "tagline": "The Ford that ended Ferrari's winning streak at Le Mans in 1966, powered by a huge 7.0 litre V8.",
+  "specs": {
+    "engine": "7.0 L (427 cu in) V8",
+    "power": "about 360 kW (485 PS)",
+    "zeroTo100": "about 4.5 s",
+    "topSpeed": "about 340 km/h, depending on gearing",
+    "weight": "about 1,200 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "4-speed manual",
+    "chassis": "Steel monocoque with a glass-fibre body"
+  },
+  "history": [
+    "Ford set out to beat Ferrari at Le Mans after a failed attempt to buy the Italian company. The GT40, named for its height of 40 inches, started as a British-built coupé, and the Mk II put a big American V8 in it.",
+    "At Le Mans in 1966 three Mk IIs crossed the line side by side, in first, second and third place. The win was the first of four in a row for the GT40 family."
+  ],
+  "highlights": [
+    "A 7.0 litre V8 sits right behind the driver, fed by carburettors and breathing through huge exhaust pipes.",
+    "The body is only about one metre tall and has big scoops to cool the brakes and the engine.",
+    "Two doors cut into the roof let the driver get in under a low roofline.",
+    "The tyres are narrow compared with a modern car, so the grip came from the weight and the low centre of gravity."
+  ],
+  "facts": [
+    "The GT40's name comes from its height: 40 inches, a little over a metre.",
+    "The weathered, blue-grey paint of this model matches the look of a car that has raced hard."
+  ]
+}

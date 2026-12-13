@@ -1,0 +1,33 @@
+{
+  "id": "jaguar-xjr-9",
+  "name": "Jaguar XJR-9",
+  "maker": "Jaguar",
+  "country": "United Kingdom",
+  "years": "1988–1989",
+  "class": "Group C race car",
+  "tagline": "The car that ended Porsche's winning streak: Jaguar's V12 prototype won Le Mans in 1988, its first victory there for more than thirty years.",
+  "specs": {
+    "engine": "7.0 L V12",
+    "power": "about 550 kW (750 PS)",
+    "zeroTo100": "about 3 s",
+    "topSpeed": "about 360 km/h, depending on gearing",
+    "weight": "about 900 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Carbon-fibre and aluminium monocoque"
+  },
+  "history": [
+    "Tom Walkinshaw's team built the XJR-9 to take on Porsche in Group C. The car used a huge 7.0 litre V12 that grew out of the engine of a Jaguar road car.",
+    "In 1988 the number 2 XJR-9 won Le Mans, driven by Jan Lammers, Johnny Dumfries and Andy Wallace. It was Jaguar's first win there since 1957, and Porsche's run of wins came to an end."
+  ],
+  "highlights": [
+    "A naturally aspirated V12 sits behind the driver, in a world of turbocharged rivals.",
+    "The body has underbody tunnels and a large rear wing, tuned for the long Mulsanne straight.",
+    "The engine has twelve cylinders and only two valves for each, so it is simple and very strong.",
+    "A long tail gives the airflow room to leave the car cleanly."
+  ],
+  "facts": [
+    "The V12 grew from 5.3 litres in the road car to 7.0 litres for racing.",
+    "Jaguar won Le Mans again in 1990 with the XJR-12."
+  ]
+}

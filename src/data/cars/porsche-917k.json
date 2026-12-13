@@ -1,0 +1,33 @@
+{
+  "id": "porsche-917k",
+  "name": "Porsche 917K",
+  "maker": "Porsche",
+  "country": "Germany",
+  "years": "1969–1971",
+  "class": "Le Mans race car",
+  "tagline": "The car that gave Porsche its first Le Mans win: an air-cooled flat-12 with a short, stubby tail, shown here in the red-and-white Salzburg colours of 1970.",
+  "specs": {
+    "engine": "4.5 L air-cooled flat-12",
+    "power": "about 430 kW (580 PS)",
+    "zeroTo100": "about 2.5 s",
+    "topSpeed": "over 330 km/h, depending on gearing",
+    "weight": "about 800 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Aluminium tube space frame with a glass-fibre body"
+  },
+  "history": [
+    "Porsche built the 917 to win Le Mans outright, something it had never done. The first cars of 1969 were fast but unstable, and a shorter, upswept tail (the K stands for Kurzheck, short tail) helped calm the handling for 1970.",
+    "In 1970 the red-and-white Salzburg car number 23 gave Porsche its first overall Le Mans victory, driven by Hans Herrmann and Richard Attwood. Porsche won again in 1971."
+  ],
+  "highlights": [
+    "The flat-12 sits behind the driver and is air-cooled: a big fan on top blows air over the cylinders instead of a radiator.",
+    "The frame is a lattice of thin aluminium tubes under a glass-fibre skin, so the whole car weighs well under a tonne.",
+    "The raised edges of the short tail press the rear wheels down, a trade-off between grip and top speed.",
+    "The driver sits far forward in a tiny cockpit, with the engine and gearbox well behind."
+  ],
+  "facts": [
+    "The 1971 film Le Mans made the 917 famous: its star car is a 917K in the blue and orange Gulf colours.",
+    "A flat-12 is two flat-sixes joined at the crankshaft, which keeps the engine low and the weight centred."
+  ]
+}

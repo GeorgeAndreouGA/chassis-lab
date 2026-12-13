@@ -1,0 +1,33 @@
+{
+  "id": "mercedes-clk-gtr",
+  "name": "Mercedes-Benz CLK GTR",
+  "maker": "Mercedes-Benz",
+  "country": "Germany",
+  "years": "1998–1999",
+  "class": "GT1 race car",
+  "tagline": "A racing car with number plates: Mercedes had to build road versions of its GT1 racer, and this is the white road-going CLK GTR.",
+  "specs": {
+    "engine": "6.9 L V12",
+    "power": "about 450 kW (612 PS)",
+    "zeroTo100": "about 3.8 s",
+    "topSpeed": "about 345 km/h",
+    "weight": "about 1,440 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "6-speed sequential",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "In 1997 Mercedes entered the new GT1 class with the CLK GTR, a racing car dressed as a CLK coupé. The rules asked for road versions, so the company built a small number of them.",
+    "The racing car won the 1998 FIA GT Championship, and the road version used the same carbon monocoque and a larger V12."
+  ],
+  "highlights": [
+    "A 6.9 litre V12 sits behind the seats and sends power to the rear wheels through a sequential gearbox.",
+    "The body is carbon fibre, with a flat floor, a deep splitter and a wide rear wing.",
+    "Four round headlights look like those of an ordinary CLK from the front, but the rest of the car is pure racer.",
+    "The cabin has only two seats and little more than the essentials."
+  ],
+  "facts": [
+    "Only a small number of road cars exist, which makes the CLK GTR one of the rarest cars of its time.",
+    "The road car's V12 is a bigger version of the 6.0 litre V12 that Mercedes also used in its road cars."
+  ]
+}
