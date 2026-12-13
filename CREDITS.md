@@ -88,6 +88,11 @@ use only.
 
 Each model's original licence text is next to it: `public/cars/<id>/LICENSE.txt`.
 
+## Software
+
+Three.js (MIT) and meshoptimizer (MIT) are bundled; `qrcode-generator` by Kazuhiko Arase (MIT) makes the
+QR code on the AR card. Their licence texts are in `node_modules/` and in the built files' headers.
+
 ## Music
 
 “Night Garage” (`public/audio/music.mp3`) was composed for Chassis Lab in code

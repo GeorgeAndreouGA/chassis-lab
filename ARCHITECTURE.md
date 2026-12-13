@@ -72,6 +72,23 @@ writes binary STL, 3MF and ZIP. `print/stand.js` builds the display stand + name
 meshes that are not part of the car** (floor decals, glows) must use an additive or
 `visible: false` material, or a name in `SKIP_NAMES`, or they end up in prints.
 
+AR (`ui/arPanel.js` + `src/ar/`, the AR button or `V`): `ar/support.js` decides what the device can do
+(WebXR immersive-ar, iOS Quick Look, https missing, none, desktop). **WebXR** (`ar/session.js`): the
+session reparents `anchors.root` and the contact shadow under an `arAnchor` group, hides the garage,
+sets the clear alpha to 0 and draws the *same scene* with its own `PerspectiveCamera` (so the orbit camera
+is untouched) from `renderer.setAnimationLoop`; main.js skips its loop while `ar.session.active`.
+A hit test from the viewer finds a floor (normal within ~37° of up), a tap places, gestures come from the
+DOM-overlay surface (`ar/overlay.js`, `beforexrselect` cancelled; without DOM overlay a plain XR `select`
+places/moves). `car.update` and `audio.update` still run every XR frame, the car is pinned to its light LOD
+(`carModel.pinLod`), shadows and the garage key light are off, and `XREstimatedLight` supplies the room's
+light where the phone has it. Everything is put back when the session ends (`renderModes.refresh()` restores
+the mode's background and overrides). **Quick Look** (`ar/usdz.js`): the visible meshes (light LOD, real
+materials, as shown) are merged per material in car space, simplified with meshoptimizer (position-only +
+`Permissive`: with normals in the error metric these baked models barely reduce) to ~90k triangles on phones,
+and written by three's `USDZExporter` (loaded on demand; glass becomes a thin transparent surface). The card
+turns the blob into `<a rel="ar" href="blob:…"><img></a>`. New meshes that must not appear in the AR file
+follow the same rules as 3D print (additive or invisible material, `SKIP_NAMES`, floor/decal/shadow/beam names).
+
 ## Aero view
 
 The Aero view (`src/aero/`, Aero button or `A`) shows the airflow around the car, the
@@ -157,6 +174,7 @@ best quiz score per car) is kept in `localStorage` (`chassis.learn`).
 | Compare mode, spec charts, numeric specs | `compare.html`, `charts.html`, `compare/*`, `charts/*`, `data/specs.js`, `data/lineup.js`, `ui/labLinks.*` | compare & charts |
 | Learn mode (guided tour + quiz) | `learn/*` | learn |
 | Photo mode | `ui/photoMode.*`, `photo/*` (+ free-camera / lens hooks in `core/cameraRig.js`) | photo |
+| AR (WebXR on Android, Quick Look on iPhone) | `ui/arPanel.*`, `ar/*` (+ `pinLod` in `car/model.js`, `refresh` in `core/renderModes.js`) | AR |
 | Aero view (airflow, pressure, downforce) | `aero/*`, `data/aero.js` | aero |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 | Time of day, weather, lamp light and rain | `core/atmosphere.js`, `core/lampFx.js`, `core/spill.js`, `core/rain.js`, `ui/scenePanel.js`, `audio/weather.js` | atmosphere |

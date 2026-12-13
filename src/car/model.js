@@ -69,6 +69,7 @@ export function createModel(ctx) {
   const lods = { full: [], lite: [] };
   let showing = null;
   let first = true;
+  let pinned = null; // a detail level held by AR (pinLod)
 
   ctx.carModel.ready = (async () => {
     // landing page (no ?car= in the URL): the car hub is shown first and nothing
@@ -96,7 +97,8 @@ export function createModel(ctx) {
       holder.add(model);
       model.updateMatrixWorld(true);
       install(model, info.runtime ?? {}, lod);
-      show(lod === 'full' ? 'full' : 'lite');
+      // (a pinned detail level, AR, stays while the other copy finishes loading)
+      show(pinned && lods.full.length && lods.lite.length ? pinned : lod === 'full' ? 'full' : 'lite');
       bus.emit('car:loaded', info);
       invalidate();
     }
@@ -116,9 +118,16 @@ export function createModel(ctx) {
   /** Called every frame by main.js; returns true when the detail level changed. */
   ctx.carModel.setMoving = (moving) => {
     if (!lods.full.length || !lods.lite.length) return false;
+    if (pinned) return show(pinned);
     const tier = ctx.quality?.tier;
     const lite = moving && tier !== 'high' && tier !== 'ultra';
     return show(lite ? 'lite' : 'full');
+  };
+
+  /** Hold one detail level (AR keeps the light copy: the phone camera never stops moving); null lets the tiers choose again. */
+  ctx.carModel.pinLod = (lod) => {
+    pinned = lod;
+    return lod && lods.full.length && lods.lite.length ? show(lod) : false;
   };
 
   /**

@@ -61,6 +61,8 @@ export function createRenderModes({ renderer, scene, camera, state, materials: M
       if (post.active()) post.render();
       else renderer.render(scene, camera);
     },
+    /** Puts the background / garage / override material of the current mode back (after AR changed them). */
+    refresh: () => apply(state.get('renderMode')),
   };
 }
 

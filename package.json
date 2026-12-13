@@ -17,6 +17,7 @@
     "music:render": "node tools/music/render.mjs"
   },
   "dependencies": {
+    "qrcode-generator": "2.0.4",
     "three": "0.170.0"
   },
   "devDependencies": {

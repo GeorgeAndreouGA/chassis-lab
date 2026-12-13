@@ -17,6 +17,7 @@ import { createCredits } from './ui/credits.js';
 import { createCarHub } from './ui/carHub.js';
 import { createPrintPanel } from './ui/printPanel.js';
 import { createPhotoMode } from './ui/photoMode.js';
+import { createArPanel } from './ui/arPanel.js';
 import { loadManifest } from './car/model.js';
 import { createRenderModes } from './core/renderModes.js';
 import { ghostControls } from './car/ghost.js';
@@ -56,6 +57,7 @@ const rig = new CameraRig(camera, canvas, state, invalidate);
 let inspector = { solo: false, apply() {} }; // part inspector, created once the car exists
 let learn = { active: false, update() {} }; // learn mode (src/learn), created with the top bar
 let photo = null; // photo mode (ui/photoMode.js), created with the other top-bar cards
+let ar = null; // AR (ui/arPanel.js + ar/session.js): while its camera session runs, it owns the frame loop
 let aero = { active: false, update: () => false }; // Aero view (src/aero), created with the top bar
 
 // No ?car= in the URL: open on the car hub (landing page) and load no car until one is picked.
@@ -258,6 +260,12 @@ let lastPixelRatio = 0;
 let lastWeatherDraw = 0;
 const weakDraw = gpu.isPi || device.lowMemory || device.phone;
 function frame() {
+  if (ar?.session.active) {
+    // WebXR AR draws the scene itself (ar/session.js); keep the clock moving so nothing jumps on return
+    clock.getDelta();
+    requestAnimationFrame(frame);
+    return;
+  }
   const dt = Math.min(clock.getDelta(), 0.1);
   const time = clock.elapsedTime;
   const flew = photo?.update(dt) ?? false;
@@ -313,6 +321,7 @@ createCredits(document.querySelector('.topbar'), loadManifest);
 const print = createPrintPanel(document.querySelector('.topbar'), { ...app, car }); // 3D print export (P)
 learn = createLearn(app, { rig, car, setView }); // guided tour + quiz (Q)
 photo = createPhotoMode(document.querySelector('.topbar'), { ...app, car, rig, setView }); // photo mode (O)
+ar = createArPanel(document.querySelector('.topbar'), app, { car, audio, modes, weather: atmosphere }); // AR in your room (V)
 aero = createAero(app, { rig, car, setView }); // airflow, body pressure, downforce (A)
 car.aero = aero;
 const loaderEl = document.querySelector('.loader');
@@ -354,4 +363,4 @@ setView('exterior');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.
-window.chassis = { THREE, app, car, rig, setView, print, learn, photo, aero, atmosphere, lampFx, rain, spill };
+window.chassis = { THREE, app, car, rig, setView, print, learn, photo, ar, aero, atmosphere, lampFx, rain, spill };
