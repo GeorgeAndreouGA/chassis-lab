@@ -1,0 +1,11 @@
+Model Information:
+* title:	peugeot_205_pikes_peak
+* source:	https://sketchfab.com/3d-models/peugeot-205-pikes-peak-67397a7d2165432cae3660abb6ef02f6
+* author:	Dave Love SketchFab (https://sketchfab.com/Tyler_Dave)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "peugeot_205_pikes_peak" (https://sketchfab.com/3d-models/peugeot-205-pikes-peak-67397a7d2165432cae3660abb6ef02f6) by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

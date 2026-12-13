@@ -1,0 +1,35 @@
+{
+  "id": "lancia-037",
+  "name": "Lancia 037 Rally",
+  "maker": "Lancia",
+  "country": "Italy",
+  "years": "1982–1985",
+  "class": "Group B rally car",
+  "tagline": "The last rear-wheel-drive car to win the World Rally Championship, beating the four-wheel-drive Audi quattros in 1983.",
+  "specs": {
+    "engine": "2.0 L supercharged inline-4 with 16 valves",
+    "power": "about 200 kW (270 PS) at 7,500 rpm",
+    "torque": "about 300 Nm",
+    "zeroTo100": "about 5 s",
+    "topSpeed": "about 220 km/h, depending on gearing",
+    "weight": "about 960 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "5-speed manual transaxle",
+    "chassis": "Steel monocoque with tubular subframes and glass-fibre clamshells",
+    "production": "about 200 cars including road versions"
+  },
+  "history": [
+    "Abarth built the 037 for the new Group B rules, using the central tub of the Lancia Beta Montecarlo with a tubular frame at each end and glass-fibre bodywork designed by Pininfarina. The engine is a supercharged four, chosen because a blower gives power at once, with no turbo lag.",
+    "In 1983 the 037 won the manufacturers' title against the faster four-wheel-drive Audi quattro, helped by a light chassis and by drivers such as Walter Röhrl, who won the Monte Carlo Rally in it."
+  ],
+  "highlights": [
+    "The front and rear bodywork are one-piece clamshells that lift away from the tub, so the mechanics can reach every part quickly.",
+    "A mid-mounted engine and rear-wheel drive make the car very agile on tarmac, but it struggles for traction on loose surfaces against four-wheel-drive rivals.",
+    "The belt-driven Roots supercharger gives instant response, a loud whine and a strong top end.",
+    "The big rear wing and spoilers were developed to keep the car stable at high speed."
+  ],
+  "facts": [
+    "'037' is simply the project code Abarth used for the car during development.",
+    "It was the last rear-wheel-drive car ever to win the World Rally Championship."
+  ]
+}

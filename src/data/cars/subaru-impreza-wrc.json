@@ -1,0 +1,34 @@
+{
+  "id": "subaru-impreza-wrc",
+  "name": "Subaru Impreza WRC",
+  "maker": "Subaru",
+  "country": "Japan",
+  "years": "1997–2001",
+  "class": "World Rally car",
+  "tagline": "The blue-and-gold turbo boxer that Prodrive built for the World Rally Championship, famous for its flat-four burble and four-wheel-drive grip.",
+  "specs": {
+    "engine": "2.0 L turbocharged flat-4 (EJ20)",
+    "power": "about 220 kW (300 PS)",
+    "torque": "about 550 Nm",
+    "zeroTo100": "about 4 s",
+    "topSpeed": "about 200 km/h, depending on gearing",
+    "weight": "about 1,230 kg",
+    "layout": "Front engine, four-wheel drive",
+    "transmission": "Sequential manual",
+    "chassis": "Reinforced steel shell with a roll cage"
+  },
+  "history": [
+    "From 1997 the World Rally Championship was contested by 'World Rally Cars', road-based models that could be heavily modified. Prodrive turned the Impreza into one, with a wide body, a big rear wing and a turbocharged flat-four engine.",
+    "Subaru won the manufacturers' title three years in a row from 1995 to 1997, and Colin McRae won the drivers' title in 1995 with the earlier Group A car."
+  ],
+  "highlights": [
+    "A flat-four 'boxer' engine sits low in the car and gives the car a lower centre of gravity.",
+    "Permanent four-wheel drive with adjustable differentials keeps the car stable on gravel, snow and tarmac.",
+    "Large air intakes in the bonnet cool the turbocharger's intercooler.",
+    "The huge rear wing and the wide wheel arches are typical of the World Rally Car rules."
+  ],
+  "facts": [
+    "The boxer engine's uneven exhaust note gives the Impreza its 'burble'.",
+    "The air restrictor required by the rules limits how much air the engine can take in."
+  ]
+}

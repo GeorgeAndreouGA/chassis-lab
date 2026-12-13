@@ -2533,6 +2533,287 @@ export const ENGINE_PROFILES = {
     horn: [410, 515],
     hornTone: 0.55,
   },
+
+  delta: {
+    name: 'Lancia Delta HF Integrale Evo 2',
+    engine: '2.0 L turbocharged inline-4 (Lancia 16v), 16 valves',
+    firings: 4,
+    cycleRevs: 2,
+    idle: 900,
+    redline: 6500,
+    limiter: 6700,
+    revUp: 9000,
+    revDown: 6500,
+    // 5-speed manual, transverse
+    gears: [3.58, 2.06, 1.45, 1.09, 0.86],
+    finalDrive: 3.9,
+    tyreRadius: 0.297,
+    tone: {
+      // small-bore turbo four: a gruff, raspy beat with a loud whistle from the
+      // big Garrett turbo and the crackle of a rally exhaust on the overrun
+      rolloff: 0.8,
+      uneven: 0.2,
+      halfOrder: 0.1,
+      drive: 0.7,
+      lp: [950, 6200],
+      q: 1.5,
+      formant: [720, 6, 1.1],
+      noise: 0.32,
+      intake: 0.45,
+    },
+    turbo: { whine: [1700, 5800], gain: 0.1, spool: 0.85, bov: 1.0 },
+    pops: 0.7,
+    gain: 0.95,
+    horn: [415, 520],
+    hornTone: 0.5,
+  },
+
+
+  quattro: {
+    name: 'Audi Sport Quattro S1 (E2)',
+    engine: '2.1 L turbocharged inline-5, 20 valves',
+    firings: 5,
+    cycleRevs: 2,
+    idle: 1100,
+    redline: 8000,
+    limiter: 8200,
+    revUp: 11000,
+    revDown: 7500,
+    // 5-speed manual, permanent four-wheel drive
+    gears: [3.0, 2.0, 1.45, 1.1, 0.88],
+    finalDrive: 4.1,
+    tyreRadius: 0.3135,
+    tone: {
+      // the famous five-cylinder warble: an uneven 1-2-4-5-3 firing order, a hard
+      // turbo rasp and loud anti-lag crackles and bangs when the driver lifts
+      rolloff: 0.8,
+      uneven: 0.3,
+      halfOrder: 0.18,
+      drive: 0.78,
+      lp: [1100, 7200],
+      q: 1.6,
+      formant: [820, 6, 1.1],
+      noise: 0.34,
+      intake: 0.45,
+    },
+    turbo: { whine: [2000, 7000], gain: 0.1, spool: 0.8, bov: 1.0 },
+    pops: 0.95,
+    gain: 1.0,
+    horn: [395, 500],
+    hornTone: 0.5,
+  },
+
+
+  stratos: {
+    name: 'Lancia Stratos HF',
+    engine: '2.4 L Ferrari Dino V6, naturally aspirated',
+    firings: 6,
+    cycleRevs: 2,
+    idle: 1100,
+    redline: 8000,
+    limiter: 8200,
+    revUp: 13000,
+    revDown: 7500,
+    // 5-speed ZF transaxle
+    gears: [2.92, 1.94, 1.38, 1.06, 0.84],
+    finalDrive: 4.1,
+    tyreRadius: 0.29,
+    tone: {
+      // the Dino V6 in a short rally car with the engine right behind the seats:
+      // a hard, high-pitched howl with a lot of intake and mechanical noise
+      rolloff: 0.74,
+      uneven: 0.12,
+      halfOrder: 0.1,
+      drive: 0.75,
+      lp: [1300, 8200],
+      q: 1.7,
+      formant: [1050, 6, 1.2],
+      noise: 0.32,
+      intake: 0.65,
+    },
+    turbo: null,
+    pops: 0.55,
+    gain: 1.0,
+    horn: [430, 540],
+    hornTone: 0.55,
+  },
+
+
+  l037: {
+    name: 'Lancia 037 Rally',
+    engine: '2.0 L supercharged inline-4 (Abarth), 16 valves',
+    firings: 4,
+    cycleRevs: 2,
+    idle: 1000,
+    redline: 8000,
+    limiter: 8200,
+    revUp: 12000,
+    revDown: 8000,
+    // 5-speed ZF transaxle
+    gears: [2.92, 1.94, 1.38, 1.06, 0.84],
+    finalDrive: 4.0,
+    tyreRadius: 0.31,
+    tone: {
+      // a high-revving four with a Roots supercharger right behind the driver's ears:
+      // a sharp mechanical bark with a loud blower whine, and no turbo lag
+      rolloff: 0.78,
+      uneven: 0.12,
+      halfOrder: 0.1,
+      drive: 0.72,
+      lp: [1200, 7600],
+      q: 1.6,
+      formant: [900, 6, 1.1],
+      noise: 0.3,
+      intake: 0.55,
+    },
+    // belt-driven Volumex blower: whine follows revs exactly, no spool lag
+    turbo: { whine: [2800, 9000], gain: 0.09, spool: 0.05, bov: 0 },
+    pops: 0.6,
+    gain: 1.0,
+    horn: [420, 530],
+    hornTone: 0.5,
+  },
+
+
+  t16: {
+    name: 'Peugeot 205 Turbo 16',
+    engine: '1.8 L turbocharged inline-4 (Peugeot XU8T), 16 valves',
+    firings: 4,
+    cycleRevs: 2,
+    idle: 1100,
+    redline: 7800,
+    limiter: 8000,
+    revUp: 10000,
+    revDown: 7000,
+    // 5-speed gearbox behind the mid-mounted, reversed engine
+    gears: [2.62, 1.76, 1.26, 0.98, 0.78],
+    finalDrive: 3.8,
+    tyreRadius: 0.318,
+    tone: {
+      // a short-stroke turbo four right behind the seats: a hard, flat bark with
+      // a shrill turbo whistle and the crackle of anti-lag on the overrun
+      rolloff: 0.78,
+      uneven: 0.15,
+      halfOrder: 0.1,
+      drive: 0.72,
+      lp: [1100, 7200],
+      q: 1.6,
+      formant: [820, 6, 1.1],
+      noise: 0.34,
+      intake: 0.5,
+    },
+    turbo: { whine: [1900, 6400], gain: 0.1, spool: 0.8, bov: 1.0 },
+    pops: 0.85,
+    gain: 1.0,
+    horn: [430, 540],
+    hornTone: 0.5,
+  },
+
+
+  rs200: {
+    name: 'Ford RS200 Evolution',
+    engine: '1.8 L turbocharged inline-4 (Cosworth BDT), 16 valves',
+    firings: 4,
+    cycleRevs: 2,
+    idle: 1100,
+    redline: 8000,
+    limiter: 8200,
+    revUp: 10500,
+    revDown: 7500,
+    // 5-speed gearbox in front of the cabin, drive to all four wheels
+    gears: [2.62, 1.8, 1.32, 1.04, 0.84],
+    finalDrive: 4.1,
+    tyreRadius: 0.323,
+    tone: {
+      // a Cosworth short-stroke four with a big turbo: sharp and busy, with a
+      // loud whistle and a fierce crackle from the anti-lag system
+      rolloff: 0.78,
+      uneven: 0.14,
+      halfOrder: 0.1,
+      drive: 0.74,
+      lp: [1150, 7400],
+      q: 1.6,
+      formant: [840, 6, 1.1],
+      noise: 0.34,
+      intake: 0.5,
+    },
+    turbo: { whine: [2000, 6800], gain: 0.11, spool: 0.8, bov: 1.0 },
+    pops: 0.9,
+    gain: 1.0,
+    horn: [420, 530],
+    hornTone: 0.5,
+  },
+
+
+  impreza: {
+    name: 'Subaru Impreza WRC',
+    engine: '2.0 L turbocharged flat-4 (Subaru EJ20), 16 valves',
+    firings: 4,
+    cycleRevs: 2,
+    idle: 1000,
+    redline: 7500,
+    limiter: 7700,
+    revUp: 9500,
+    revDown: 7000,
+    // sequential gearbox, drive to all four wheels
+    gears: [2.46, 1.74, 1.34, 1.08, 0.88, 0.74],
+    finalDrive: 4.4,
+    tyreRadius: 0.34,
+    tone: {
+      // the boxer's unequal-length exhaust gives its uneven, burbling beat, topped
+      // with a hard turbo whistle and the pops of the anti-lag system
+      rolloff: 0.8,
+      uneven: 0.55,
+      halfOrder: 0.12,
+      drive: 0.7,
+      lp: [1000, 6800],
+      q: 1.5,
+      formant: [760, 6, 1.1],
+      noise: 0.32,
+      intake: 0.5,
+    },
+    turbo: { whine: [1700, 5600], gain: 0.1, spool: 0.8, bov: 1.0 },
+    pops: 0.9,
+    gain: 1.0,
+    horn: [420, 530],
+    hornTone: 0.5,
+  },
+
+
+  yaris: {
+    name: 'Toyota GR Yaris Rally1',
+    engine: '1.6 L turbocharged inline-3 hybrid (Toyota G16E-GTS)',
+    firings: 3,
+    cycleRevs: 2,
+    idle: 1100,
+    redline: 8000,
+    limiter: 8200,
+    revUp: 10000,
+    revDown: 7000,
+    // 5-speed sequential gearbox, drive to all four wheels
+    gears: [2.45, 1.72, 1.32, 1.06, 0.88],
+    finalDrive: 4.3,
+    tyreRadius: 0.345,
+    tone: {
+      // a small three-cylinder with a big turbo: a rasping, rapid-fire bark with a
+      // sharp whistle and the pops and bangs of the anti-lag system
+      rolloff: 0.8,
+      uneven: 0.28,
+      halfOrder: 0.14,
+      drive: 0.74,
+      lp: [1100, 7400],
+      q: 1.6,
+      formant: [800, 6, 1.1],
+      noise: 0.34,
+      intake: 0.5,
+    },
+    turbo: { whine: [1800, 6200], gain: 0.1, spool: 0.8, bov: 1.0 },
+    pops: 0.95,
+    gain: 1.0,
+    horn: [430, 540],
+    hornTone: 0.5,
+  },
+
 };
 
 export const DEFAULT_ENGINE_PROFILE = 'gt3';

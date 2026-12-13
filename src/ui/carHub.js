@@ -31,6 +31,7 @@ const CLASSES = [
   ['super', 'Supercars', (c) => /supercar/i.test(c)],
   ['sports', 'Sports cars', (c) => /sports|coupé|coupe/i.test(c)],
   ['gt', 'GT & muscle', (c) => /grand tourer|muscle/i.test(c)],
+  ['race', 'Race & rally', (c) => /rally|race car|racing car|le mans|formula|single-seater|group c/i.test(c)],
 ];
 const SORTS = [
   ['brand', 'Brand'],

@@ -1,0 +1,35 @@
+{
+  "id": "lancia-stratos",
+  "name": "Lancia Stratos HF",
+  "maker": "Lancia",
+  "country": "Italy",
+  "years": "1973–1978",
+  "class": "Rally car",
+  "tagline": "The first car designed from scratch to win rallies: a wedge-shaped, mid-engined Ferrari-powered sprinter that won three world championships in a row.",
+  "specs": {
+    "engine": "2.4 L Ferrari Dino V6, naturally aspirated",
+    "power": "about 206 kW (280 PS) in Group 4 rally tune",
+    "torque": "about 280 Nm",
+    "zeroTo100": "about 5 s",
+    "topSpeed": "about 230 km/h",
+    "weight": "about 980 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "5-speed manual transaxle",
+    "chassis": "Steel monocoque with a tubular rear subframe and glass-fibre body panels",
+    "production": "about 500 road cars for homologation"
+  },
+  "history": [
+    "Lancia asked the designer Marcello Gandini at Bertone to draw a car that could only be a rally car. The result, shown as a concept in 1970, was a very short, very wide wedge with a wraparound windscreen. The wheelbase of just 2.18 m made it extremely agile.",
+    "Lancia had to build about 500 road cars to make the Stratos legal for Group 4. With the Ferrari Dino V6 behind the seats it won the manufacturers' championship in 1974, 1975 and 1976, and Sandro Munari won the Monte Carlo Rally three times in a row with it."
+  ],
+  "highlights": [
+    "A very short wheelbase and wide track make the Stratos turn almost on the spot, but also make it twitchy at the limit.",
+    "The whole nose and tail are glass-fibre clamshells that lift off in one piece, so mechanics can reach every part quickly.",
+    "The engine sits low and right behind the driver, which gives the car its sharp handling.",
+    "Large wheel arches allow wide rally wheels and long suspension travel."
+  ],
+  "facts": [
+    "The windscreen curves round so far that the door windows are tiny and the driver sees the road through glass shaped like a visor.",
+    "The model shown wears the Alitalia livery that became the car's trademark."
+  ]
+}
