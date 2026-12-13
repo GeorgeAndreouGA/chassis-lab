@@ -120,6 +120,16 @@ export const AERO = {
   'mitsubishi-lancer-evo-ix': T(0.35, 30, 'splitter wing', 'The big wing and front lip are tuned for rally stages, not top speed.', true),
   'subaru-impreza-wrx-sti': T(0.35, 30, 'splitter wing', 'A tall wing above the roofline gets clean air.', true),
 
+  // ---- rally cars ----
+  'lancia-delta-integrale': T(0.4, 10, 'spoiler', 'A boxy hatchback with a roof spoiler: easy to build, but plenty of drag.', true),
+  'lancia-stratos': T(0.4, 30, 'splitter spoiler', 'The short wedge shape and a small rear spoiler keep the car steady for rally speeds.', true),
+  'lancia-037': T(0.4, 50, 'splitter wing', 'A tall rear wing and rear spoilers help hold the tail down on fast stages.', true),
+  'audi-sport-quattro-s1': T(0.43, 80, 'splitter wing', 'The huge rear wing and the front splitter add downforce, and a lot of drag.', true),
+  'peugeot-205-t16': T(0.45, 120, 'splitter canards wing', 'This Pikes Peak version has a front wing, canards and a huge rear wing. Hill-climb speeds make all of it worth the drag.', true),
+  'ford-rs200': T(0.4, 70, 'splitter wing', 'Big ducts feed the radiators, and the rear wing balances the nose.', true),
+  'subaru-impreza-wrc': T(0.4, 70, 'splitter wing', 'The bonnet scoop feeds the intercooler, and the tall wing gets clean air.', true),
+  'toyota-gr-yaris-wrc': T(0.4, 100, 'splitter canards diffuser wing', 'Rally1 rules allow a big wing, front dive planes and a rear diffuser. The wide arches also guide air around the wheels.', true),
+
   // ---- classics ----
   'ferrari-250-gto': T(0.36, -30, 'spoiler', 'The small tail lip was added after wind-tunnel tests to keep the tail down at high speed.', true),
   'ferrari-testarossa': T(0.36, -40, '', 'The side "strakes" are there to guide air into the side radiators.', true),
