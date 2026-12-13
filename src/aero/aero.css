@@ -1,0 +1,96 @@
+/* Aero view: airflow, body pressure, downforce (src/aero/index.js). Flat fills, no backdrop blur (costly on the Pi). */
+.aero-btn { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.aero-btn[hidden] { display: none; }
+.aero-btn.active { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+body.phone .aero-btn span { display: none; }
+body.phone .aero-btn { padding: 6px; }
+
+.aero-card {
+  /* desktop: a column on the left, so the car in the middle of the screen stays clear */
+  position: fixed; z-index: 5; left: 16px; bottom: 16px;
+  width: min(410px, calc(100% - 32px)); max-height: calc(100% - 150px);
+  display: flex; flex-direction: column;
+  background-color: rgba(16, 18, 24, 0.95); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+.aero-card[hidden] { display: none; }
+.aero-head { position: relative; padding: 14px 44px 4px 18px; }
+.aero-kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.aero-title { margin: 4px 0 0; font-size: 18px; line-height: 1.25; }
+
+.aero-status { padding: 10px 18px 18px; }
+.aero-status[hidden], .aero-main[hidden], .aero-retry[hidden], .aero-bar[hidden] { display: none; }
+.aero-status-text { margin: 0 0 10px; font-size: 13.5px; color: #c7ccd4; }
+.aero-bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.aero-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0.02); transition: transform 0.25s ease-out; }
+.aero-retry { margin-top: 6px; }
+
+.aero-main { overflow: auto; padding: 4px 18px 14px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+.aero-speed { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin: 6px 0 10px; font-size: 13px; }
+.aero-speed span { color: var(--muted); }
+.aero-speed output { min-width: 4.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.aero-speed input { width: 100%; min-width: 0; accent-color: var(--accent); }
+
+.aero-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.aero-tile { padding: 7px 10px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); min-width: 0; }
+.aero-tile .k { display: block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.aero-tile .v { display: block; margin-top: 1px; font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.aero-tile .s { display: block; margin-top: 1px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.aero-tile.drag .v { color: #ffa43a; }
+.aero-tile.down .v { color: #37e08c; }
+.aero-tile.down.lift .v { color: #ff5a4a; }
+
+.aero-zones { display: flex; height: 7px; margin: 10px 0 4px; border-radius: 4px; overflow: hidden; gap: 2px; }
+.aero-zones i { display: block; flex: 1 1 0; min-width: 0; }
+.aero-zones .f, .aero-zone-key .f::before { background: #3fc4ff; }
+.aero-zones .m, .aero-zone-key .m::before { background: #37e08c; }
+.aero-zones .r, .aero-zone-key .r::before { background: #ffd23f; }
+.aero-zone-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--muted); }
+.aero-zone-key span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: -0.5px; }
+
+.aero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+.aero-chip {
+  min-height: 34px; padding: 6px 13px; border-radius: 999px; font-size: 13px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); color: var(--muted);
+}
+.aero-chip.on { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.4); }
+
+.aero-legend { display: grid; gap: 8px; margin: 4px 0 10px; }
+.aero-legend[hidden], .aero-leg[hidden] { display: none; }
+.aero-leg .bar { height: 7px; border-radius: 4px; }
+.aero-leg .lab { display: flex; justify-content: space-between; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+
+.aero-kit { margin: 6px 0 4px; font-size: 12.5px; line-height: 1.5; }
+.aero-kit summary { cursor: pointer; color: var(--accent); padding: 4px 0; list-style: none; }
+.aero-kit summary::-webkit-details-marker { display: none; }
+.aero-kit summary::before { content: '›'; display: inline-block; margin-right: 6px; transition: transform 0.15s; }
+.aero-kit[open] summary::before { transform: rotate(90deg); }
+.aero-kit ul { margin: 2px 0 6px; padding-left: 18px; color: #c7ccd4; }
+.aero-kit li { margin: 0 0 6px; }
+.aero-kit li b { color: var(--text); font-weight: 600; }
+.aero-note { margin: 0 0 6px; padding: 8px 11px; border-radius: 10px; font-size: 12.5px; line-height: 1.5; color: #c7ccd4; background: rgba(79, 195, 255, 0.07); border: 1px solid rgba(79, 195, 255, 0.2); }
+.aero-note[hidden] { display: none; }
+.aero-foot { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+
+/* while the view is open, the bottom of the screen belongs to its card */
+body.aero-on .hint, body.aero-on .tach { display: none !important; }
+
+/* phones / tablets: bottom sheet over the hidden drive dock, big tap targets */
+body.touch.aero-on .dock { display: none; }
+body.touch .aero-card { left: calc(var(--safe-l, 0px) + var(--gap, 10px)); bottom: calc(var(--safe-b, 0px) + var(--gap, 10px)); }
+body.touch .aero-card .info-close { font-size: 26px; padding: 4px 10px; top: 4px; right: 4px; }
+body.touch .aero-chip { min-height: 40px; }
+body.touch .aero-speed input { height: 28px; }
+body.phone .aero-card {
+  left: calc(var(--safe-l, 0px) + var(--gap, 10px)); right: calc(var(--safe-r, 0px) + var(--gap, 10px)); width: auto;
+  max-height: 46%; z-index: 6;
+}
+body.phone .aero-title { font-size: 16px; }
+body.phone .aero-tile .v { font-size: 17px; }
+body.phone .aero-tile .s { font-size: 10.5px; }
+body.phone .aero-main { padding: 2px 14px 12px; }
+body.phone .aero-head { padding-left: 14px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  body.phone .aero-card { left: auto; width: min(400px, 52vw); top: calc(var(--safe-t, 0px) + 64px); max-height: none; }
+}
