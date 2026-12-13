@@ -1,0 +1,33 @@
+{
+  "id": "ferrari-f2004",
+  "name": "Ferrari F2004",
+  "maker": "Ferrari",
+  "country": "Italy",
+  "years": "2004",
+  "class": "Formula 1 car",
+  "tagline": "Michael Schumacher's car of 2004: it won 15 of the 18 races of the year with a screaming 3.0 litre V10.",
+  "specs": {
+    "engine": "3.0 L V10",
+    "power": "about 650 kW (880 PS)",
+    "zeroTo100": "about 2.7 s",
+    "topSpeed": "over 360 km/h",
+    "weight": "at least 605 kg with the driver",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed semi-automatic",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "The F2004 came out of a team led by Ross Brawn and Rory Byrne at the end of Ferrari's best years. It won 15 of the 18 races of 2004; Michael Schumacher took 13 of them and a seventh drivers' title, and Ferrari won the constructors' championship.",
+    "In 2004 a new rule made each engine last for a whole race weekend, so the V10 was built to be much more robust than before."
+  ],
+  "highlights": [
+    "The 3.0 litre V10 spins to about 19,000 rpm, much higher than any road car.",
+    "Carbon-fibre brake discs stop the car from 300 km/h in a few seconds.",
+    "The nose and front wing steer the air around the front tyres.",
+    "The driver changes gear with paddles behind the steering wheel."
+  ],
+  "facts": [
+    "Ferrari painted the car Rosso Corsa red, the racing colour of Italy.",
+    "Schumacher clinched the 2004 title at the Belgian Grand Prix with four races still to go."
+  ]
+}

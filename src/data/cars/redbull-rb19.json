@@ -1,0 +1,33 @@
+{
+  "id": "redbull-rb19",
+  "name": "Red Bull RB19",
+  "maker": "Red Bull Racing",
+  "country": "Austria",
+  "years": "2023",
+  "class": "Formula 1 car",
+  "tagline": "The most dominant Formula 1 car ever: it won 21 of the 22 races of 2023.",
+  "specs": {
+    "engine": "1.6 L turbo V6 hybrid (Honda RBPT power unit)",
+    "power": "about 750 kW (1,000 PS) with the hybrid boost",
+    "zeroTo100": "about 2.6 s",
+    "topSpeed": "over 340 km/h",
+    "weight": "at least 798 kg with the driver",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "8-speed sequential",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "The RB19 was designed under Adrian Newey and built around the ground-effect rules of 2022. It won 21 of the 22 races of 2023, 19 of them with Max Verstappen, who took his third world title.",
+    "Its win rate of nearly 96 per cent is the highest of any car in a season in Formula 1."
+  ],
+  "highlights": [
+    "It was efficient at both ends of the speed range: strong downforce in the corners and low drag on the straights.",
+    "The rear flap opens on the straights (the drag reduction system, DRS) to cut drag.",
+    "The power unit was built by Honda and ran under the Red Bull Powertrains name.",
+    "The car stays within the budget cap that all teams have to follow."
+  ],
+  "facts": [
+    "Verstappen's 19 wins in 2023 are the most any driver has won in one season.",
+    "Red Bull won the constructors' championship in 2023, too."
+  ]
+}

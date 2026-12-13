@@ -1,0 +1,33 @@
+{
+  "id": "mclaren-mcl60",
+  "name": "McLaren MCL60",
+  "maker": "McLaren",
+  "country": "United Kingdom",
+  "years": "2023",
+  "class": "Formula 1 car",
+  "tagline": "McLaren's car for its 60th anniversary season, a slow start that turned into a run of podium finishes after a big mid-season upgrade.",
+  "specs": {
+    "engine": "1.6 L turbo V6 hybrid (Mercedes power unit)",
+    "power": "about 750 kW (1,000 PS) with the hybrid boost",
+    "zeroTo100": "about 2.6 s",
+    "topSpeed": "over 340 km/h",
+    "weight": "at least 798 kg with the driver",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "8-speed sequential",
+    "chassis": "Carbon-fibre monocoque"
+  },
+  "history": [
+    "The MCL60 is named for McLaren's 60th year of racing. It started the 2023 season far off the pace, but a package of new parts brought to the Austrian Grand Prix made it a front-runner.",
+    "After that Lando Norris, driving the number 4 car shown here, took a string of podium finishes, and his team-mate Oscar Piastri won the sprint race in Qatar."
+  ],
+  "highlights": [
+    "The model wears the number 4 of Lando Norris in McLaren's orange livery.",
+    "The power unit comes from Mercedes and is fitted behind the driver.",
+    "A wide, multi-part front wing steers the air around the front wheels.",
+    "The wheels are covered, which cuts the turbulence at the sides of the car."
+  ],
+  "facts": [
+    "McLaren was founded in 1963 by the New Zealander Bruce McLaren.",
+    "The car had a big upgrade in the middle of the season, which is allowed because teams may bring new parts to any race."
+  ]
+}

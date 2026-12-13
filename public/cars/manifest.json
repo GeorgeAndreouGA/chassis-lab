@@ -35700,7 +35700,7 @@
         "driverEye": [
           0.1,
           0.9,
-          0.0
+          0
         ],
         "materials": {
           "paint": [
@@ -36286,7 +36286,7 @@
       "bake": {
         "forward": "+z",
         "up": "+y",
-        "lengthM": 5.0,
+        "lengthM": 5,
         "maxTriangles": 1000000,
         "liteTriangles": 350000,
         "textureSize": 2048,
@@ -36447,7 +36447,7 @@
         "driverEye": [
           0.15,
           0.85,
-          0.0
+          0
         ],
         "materials": {
           "paint": [
@@ -36689,6 +36689,823 @@
       "mobile": {
         "bytes": 2989948,
         "triangles": 218067,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "ferrari-sf23",
+      "name": "Ferrari SF-23",
+      "file": "cars/ferrari-sf23/car.glb",
+      "source": {
+        "sketchfabUid": "ecb0f812bc454331bbe721655b0780ec",
+        "title": "Scuderia Ferrari F1 SF23 2023",
+        "url": "https://sketchfab.com/3d-models/scuderia-ferrari-f1-sf23-2023-ecb0f812bc454331bbe721655b0780ec",
+        "author": "Redgrund",
+        "authorUrl": "https://sketchfab.com/redgrund",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "maxTriangles": 1000000,
+        "liteTriangles": 350000,
+        "textureSize": 2048,
+        "lengthM": 5.5,
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.54522,
+                  -0.004289,
+                  1.001061
+                ],
+                [
+                  0.84722,
+                  0.595789,
+                  1.601139
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.84722,
+                  -0.004289,
+                  1.001061
+                ],
+                [
+                  -0.54522,
+                  0.595789,
+                  1.601139
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.52105,
+                  -0.000212,
+                  -2.057132
+                ],
+                [
+                  0.87025,
+                  0.606252,
+                  -1.450668
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.87025,
+                  -0.000212,
+                  -2.057132
+                ],
+                [
+                  -0.52105,
+                  0.606252,
+                  -1.450668
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "engineProfile": "f1sf23",
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.32,
+          0.93,
+          0
+        ]
+      },
+      "class": "Formula 1 car",
+      "specs": {
+        "length": 5500,
+        "weight": 798,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "about 750 kW (1,000 PS) with the hybrid boost",
+        "engine": "1.6 L turbo V6 hybrid"
+      },
+      "fileLite": "cars/ferrari-sf23/car-lite.glb",
+      "baked": {
+        "bytes": 8167620,
+        "triangles": 713064,
+        "sourceTriangles": 713064,
+        "drawCalls": 5,
+        "liteTriangles": 325003,
+        "liteBytes": 3662888,
+        "materials": 1,
+        "textures": 4,
+        "size": [
+          5.5,
+          1.079,
+          1.984
+        ]
+      },
+      "fileMobile": "cars/ferrari-sf23/car-mobile.glb",
+      "mobile": {
+        "bytes": 3446076,
+        "triangles": 399994,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "mclaren-mcl60",
+      "name": "McLaren MCL60",
+      "file": "cars/mclaren-mcl60/car.glb",
+      "source": {
+        "sketchfabUid": "8340e27c325345e4aa92a6a31cc34b1e",
+        "title": "McLaren MCL60 F1 2023",
+        "url": "https://sketchfab.com/3d-models/mclaren-mcl60-f1-2023-8340e27c325345e4aa92a6a31cc34b1e",
+        "author": "Redgrund",
+        "authorUrl": "https://sketchfab.com/redgrund",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "maxTriangles": 1000000,
+        "liteTriangles": 350000,
+        "textureSize": 2048,
+        "lengthM": 5.5,
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.38722,
+                  -0.003843,
+                  1.160767
+                ],
+                [
+                  0.65962,
+                  0.492823,
+                  1.657433
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.65962,
+                  -0.003843,
+                  1.160767
+                ],
+                [
+                  -0.38722,
+                  0.492823,
+                  1.657433
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.38844,
+                  -0.008158,
+                  -1.293468
+                ],
+                [
+                  0.69164,
+                  0.497778,
+                  -0.787532
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.69164,
+                  -0.008158,
+                  -1.293468
+                ],
+                [
+                  -0.38844,
+                  0.497778,
+                  -0.787532
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "engineProfile": "f1mcl60",
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.38,
+          0.95,
+          0
+        ]
+      },
+      "class": "Formula 1 car",
+      "specs": {
+        "length": 5500,
+        "weight": 798,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "about 750 kW (1,000 PS) with the hybrid boost",
+        "engine": "1.6 L turbo V6 hybrid"
+      },
+      "fileLite": "cars/mclaren-mcl60/car-lite.glb",
+      "baked": {
+        "bytes": 8548268,
+        "triangles": 741712,
+        "sourceTriangles": 741712,
+        "drawCalls": 5,
+        "liteTriangles": 327975,
+        "liteBytes": 4179192,
+        "materials": 1,
+        "textures": 4,
+        "size": [
+          5.5,
+          1.15,
+          2.003
+        ]
+      },
+      "fileMobile": "cars/mclaren-mcl60/car-mobile.glb",
+      "mobile": {
+        "bytes": 3522196,
+        "triangles": 399989,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "mercedes-w14",
+      "name": "Mercedes-AMG W14",
+      "file": "cars/mercedes-w14/car.glb",
+      "source": {
+        "sketchfabUid": "26fda66f3e8a48d5a636056f8a64e299",
+        "title": "Mercedes F1 W14 [FREE!!]",
+        "url": "https://sketchfab.com/3d-models/mercedes-f1-w14-free-26fda66f3e8a48d5a636056f8a64e299",
+        "author": "3dblender_1",
+        "authorUrl": "https://sketchfab.com/3dblender_1",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "maxTriangles": 1000000,
+        "liteTriangles": 350000,
+        "textureSize": 2048,
+        "lengthM": 5.5,
+        "groups": {
+          "wheelFL": [
+            "/FL_6/"
+          ],
+          "wheelFR": [
+            "/FR_74/"
+          ],
+          "wheelRL": [
+            "/rear left_18/"
+          ],
+          "wheelRR": [
+            "/rear right_77/"
+          ]
+        }
+      },
+      "runtime": {
+        "engineProfile": "f1w14",
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.05,
+          0.92,
+          0
+        ]
+      },
+      "class": "Formula 1 car",
+      "specs": {
+        "length": 5500,
+        "weight": 798,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "about 750 kW (1,000 PS) with the hybrid boost",
+        "engine": "1.6 L turbo V6 hybrid"
+      },
+      "baked": {
+        "bytes": 2085052,
+        "triangles": 232202,
+        "sourceTriangles": 232202,
+        "drawCalls": 73,
+        "materials": 54,
+        "textures": 17,
+        "size": [
+          5.5,
+          1.238,
+          2.083
+        ]
+      },
+      "fileMobile": "cars/mercedes-w14/car-mobile.glb",
+      "mobile": {
+        "bytes": 2072232,
+        "triangles": 232202,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "redbull-rb19",
+      "name": "Red Bull RB19",
+      "file": "cars/redbull-rb19/car.glb",
+      "source": {
+        "sketchfabUid": "e4afe46f3aab4b23a418da06fc163821",
+        "title": "Oracle Red Bull F1 Car RB19 2023",
+        "url": "https://sketchfab.com/3d-models/oracle-red-bull-f1-car-rb19-2023-e4afe46f3aab4b23a418da06fc163821",
+        "author": "Redgrund",
+        "authorUrl": "https://sketchfab.com/redgrund",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "maxTriangles": 1000000,
+        "liteTriangles": 350000,
+        "textureSize": 2048,
+        "lengthM": 5.5,
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.39919,
+                  -0.0052925,
+                  1.1193275
+                ],
+                [
+                  0.68259,
+                  0.5112525,
+                  1.6358725
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.68259,
+                  -0.0052925,
+                  1.1193275
+                ],
+                [
+                  -0.39919,
+                  0.5112525,
+                  1.6358725
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.37901,
+                  -0.0080895,
+                  -1.2761895
+                ],
+                [
+                  0.69341,
+                  0.5164895,
+                  -0.7516105
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.69341,
+                  -0.0080895,
+                  -1.2761895
+                ],
+                [
+                  -0.37901,
+                  0.5164895,
+                  -0.7516105
+                ]
+              ],
+              "material": ".",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "runtime": {
+        "engineProfile": "f1rb19",
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.36,
+          0.95,
+          0
+        ]
+      },
+      "class": "Formula 1 car",
+      "specs": {
+        "length": 5500,
+        "weight": 798,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "about 750 kW (1,000 PS) with the hybrid boost",
+        "engine": "1.6 L turbo V6 hybrid"
+      },
+      "fileLite": "cars/redbull-rb19/car-lite.glb",
+      "baked": {
+        "bytes": 7688304,
+        "triangles": 674992,
+        "sourceTriangles": 674992,
+        "drawCalls": 5,
+        "liteTriangles": 330288,
+        "liteBytes": 3749772,
+        "materials": 1,
+        "textures": 3,
+        "size": [
+          5.5,
+          1.185,
+          2.041
+        ]
+      },
+      "fileMobile": "cars/redbull-rb19/car-mobile.glb",
+      "mobile": {
+        "bytes": 3561500,
+        "triangles": 399990,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "ferrari-f2004",
+      "name": "Ferrari F2004",
+      "file": "cars/ferrari-f2004/car.glb",
+      "source": {
+        "sketchfabUid": "827e64acecba4f008759ae30a5bfeecc",
+        "title": "2004 Ferrari F2004",
+        "url": "https://sketchfab.com/3d-models/2004-ferrari-f2004-827e64acecba4f008759ae30a5bfeecc",
+        "author": "Dave Love SketchFab",
+        "authorUrl": "https://sketchfab.com/Tyler_Dave",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "maxTriangles": 1000000,
+        "liteTriangles": 350000,
+        "textureSize": 2048,
+        "lengthM": 4.55,
+        "groups": {
+          "wheelFL": [
+            "f2004_wheel_fl_1/"
+          ],
+          "wheelFR": [
+            "f2004_wheel_fr_2/"
+          ],
+          "wheelRL": [
+            "f2004_wheel_rl_3/"
+          ],
+          "wheelRR": [
+            "f2004_wheel_rr_4/"
+          ]
+        }
+      },
+      "runtime": {
+        "engineProfile": "f1f2004",
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "driverEye": [
+          -0.08,
+          0.8,
+          0
+        ]
+      },
+      "class": "Formula 1 car",
+      "specs": {
+        "length": 4545,
+        "weight": 605,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "about 650 kW (880 PS)",
+        "engine": "3.0 L V10"
+      },
+      "baked": {
+        "bytes": 4854996,
+        "triangles": 262532,
+        "sourceTriangles": 262532,
+        "drawCalls": 58,
+        "materials": 58,
+        "textures": 24,
+        "size": [
+          4.55,
+          1.086,
+          1.727
+        ]
+      },
+      "fileMobile": "cars/ferrari-f2004/car-mobile.glb",
+      "mobile": {
+        "bytes": 4741236,
+        "triangles": 262532,
+        "textureSize": 1024
+      }
+    },
+    {
+      "id": "mclaren-mp4-4",
+      "name": "McLaren MP4/4",
+      "file": "cars/mclaren-mp4-4/car.glb",
+      "source": {
+        "sketchfabUid": "93951c2608ec402084db21955a67131c",
+        "title": "Mclaren MP4/4 1988 | www.vecarz.com",
+        "url": "https://sketchfab.com/3d-models/mclaren-mp44-1988-wwwvecarzcom-93951c2608ec402084db21955a67131c",
+        "author": "vecarz",
+        "authorUrl": "https://sketchfab.com/heynic",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "maxTriangles": 1000000,
+        "liteTriangles": 350000,
+        "textureSize": 2048,
+        "lengthM": 4.3,
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  1.2925,
+                  -0.4825,
+                  1.82
+                ],
+                [
+                  1.8625,
+                  0.5775,
+                  2.88
+                ]
+              ],
+              "material": "^light_glass_cover(_5[2-9])?$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  1.2925,
+                  -0.2925,
+                  2.01
+                ],
+                [
+                  1.8625,
+                  0.3875,
+                  2.69
+                ]
+              ],
+              "material": "^light_glass_cover_(48|49|50)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -1.8625,
+                  -0.4825,
+                  1.82
+                ],
+                [
+                  -1.2925,
+                  0.5775,
+                  2.88
+                ]
+              ],
+              "material": "^light_glass_cover(_5[2-9])?$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -1.8625,
+                  -0.2925,
+                  2.01
+                ],
+                [
+                  -1.2925,
+                  0.3875,
+                  2.69
+                ]
+              ],
+              "material": "^light_glass_cover_(48|49|50)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  1.069,
+                  -0.4775,
+                  -3.2175
+                ],
+                [
+                  1.847,
+                  0.5725,
+                  -2.1675
+                ]
+              ],
+              "material": "^light_glass_cover(_5[2-9])?$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  1.069,
+                  -0.2925,
+                  -3.0325
+                ],
+                [
+                  1.847,
+                  0.3875,
+                  -2.3525
+                ]
+              ],
+              "material": "^light_glass_cover_(48|49|50)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -1.847,
+                  -0.4775,
+                  -3.2175
+                ],
+                [
+                  -1.069,
+                  0.5725,
+                  -2.1675
+                ]
+              ],
+              "material": "^light_glass_cover(_5[2-9])?$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -1.847,
+                  -0.2925,
+                  -3.0325
+                ],
+                [
+                  -1.069,
+                  0.3875,
+                  -2.3525
+                ]
+              ],
+              "material": "^light_glass_cover_(48|49|50)$",
+              "tri": true
+            }
+          ]
+        },
+        "reground": true,
+        "dropBoxes": [
+          {
+            "box": [
+              [
+                -0.8,
+                -0.2,
+                -0.4
+              ],
+              [
+                1,
+                0.12,
+                0.4
+              ]
+            ],
+            "material": "^light_glass_cover$",
+            "tri": true
+          }
+        ],
+        "mobile": {
+          "triangles": 450000,
+          "error": 0.004,
+          "retryError": 0.006,
+          "minSloppy": 100000000
+        }
+      },
+      "runtime": {
+        "engineProfile": "f1mp44",
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "driverEye": [
+          0.0,
+          0.74,
+          0
+        ]
+      },
+      "class": "Formula 1 car",
+      "specs": {
+        "length": 4300,
+        "weight": 540,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "about 500 kW (680 PS) in race trim",
+        "engine": "1.5 L turbo V6"
+      },
+      "fileLite": "cars/mclaren-mp4-4/car-lite.glb",
+      "baked": {
+        "bytes": 13094652,
+        "triangles": 1021582,
+        "sourceTriangles": 1696215,
+        "drawCalls": 94,
+        "liteTriangles": 341236,
+        "liteBytes": 5923372,
+        "materials": 63,
+        "textures": 58,
+        "size": [
+          4.3,
+          1.212,
+          2.065
+        ]
+      },
+      "fileMobile": "cars/mclaren-mp4-4/car-mobile.glb",
+      "mobile": {
+        "bytes": 6630100,
+        "triangles": 459659,
         "textureSize": 1024
       }
     }
