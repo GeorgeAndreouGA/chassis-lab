@@ -10,6 +10,7 @@ const BASE = import.meta.env?.BASE_URL ?? './';
 
 /** Broad groups for the class filter (the descriptions use many class names). */
 export const GROUPS = [
+  ['race', 'Race & rally', /rally|race car|racing car|le mans|formula|single-seater|group c/i],
   ['hyper', 'Hypercars', /hyper/i],
   ['super', 'Supercars', /super/i],
   ['classic', 'Classics', /classic/i],

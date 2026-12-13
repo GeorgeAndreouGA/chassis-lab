@@ -4,8 +4,8 @@ A real-time 3D sports-car explorer for **engineering and education**. It runs in
 the browser and is tuned to look as good as the **Raspberry Pi 5 (8 GB)** GPU
 allows, on phones and tablets as well as on the Pi and desktops.
 
-Pick one of **75 sports cars**, from a 1954 300 SL Gullwing to the Valkyrie AMR
-Pro, walk around it in a luxury garage, sit in the driver's seat, open the doors
+Pick one of **83 sports and rally cars**, from a 1954 300 SL Gullwing to the Valkyrie AMR
+Pro and the Group B rally legends, walk around it in a luxury garage, sit in the driver's seat, open the doors
 and lids, start the engine and hear it rev, sound the horn, then pull the car apart in an exploded view and tap any part to study it on
 its own in a 360° view. You can change the paint, wheels and interior, and switch
 every light on.
@@ -42,16 +42,17 @@ engine sound, horn, description and opening doors and lids.
 | Make | Cars |
 | --- | --- |
 | Aston Martin | DB5 Vantage, V8 Vantage S, V12 Vantage, Valkyrie AMR Pro, Valhalla |
-| Audi | R8 |
+| Audi | R8, Sport Quattro S1 (Group B rally) |
 | BMW | M1, M3 CSL (E46), M4 CSL, i8 |
 | Bugatti | Veyron 16.4, Chiron Sport, Divo |
 | Chevrolet | Camaro ZL1 1LE, Corvette C8 Stingray |
 | Dodge | Challenger SRT Hellcat Widebody, Viper SRT |
 | Ferrari | 250 GTO, Testarossa, F40, Enzo, 488 Pista, LaFerrari, SF90 Stradale, SF90 XX Stradale, 296 GTB, F8 Tributo, 458 Italia |
-| Ford | GT, Mustang Shelby GT500 |
+| Ford | GT, Mustang Shelby GT500, RS200 (Group B rally) |
 | Honda | NSX (NC1), S2000 |
 | Koenigsegg | Agera R, One:1, Jesko, Regera |
 | Lamborghini | Miura P400 SV, Countach LP5000 QV, Murciélago LP 640, Aventador SVJ Roadster, Huracán STO, Centenario, Revuelto |
+| Lancia | Delta HF Integrale, Stratos, 037 Rally (Group B rally) |
 | Lexus | LFA |
 | Lotus | Emira, Evija (electric) |
 | Mazda | RX-7 |
@@ -61,11 +62,12 @@ engine sound, horn, description and opening doors and lids.
 | Mitsubishi | Lancer Evolution IX |
 | Nissan | 350Z, GT-R Nismo (R35), Silvia S15, Skyline GT-R R34 |
 | Pagani | Zonda C12, Huayra Roadster, Utopia |
+| Peugeot | 205 Turbo 16 (Group B rally) |
 | Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT, 918 Spyder, 718 Cayman GT4 |
 | Rimac | Nevera (electric) |
-| Subaru | Impreza WRX STI |
+| Subaru | Impreza WRX STI, Impreza WRC |
 | Tesla | Roadster (electric) |
-| Toyota | AE86 Sprinter Trueno, Supra Mk4, GR Supra |
+| Toyota | AE86 Sprinter Trueno, Supra Mk4, GR Supra, GR Yaris Rally1 |
 
 The list is generated from [`public/cars/manifest.json`](public/cars/manifest.json).
 There is one model per car, at the highest detail the source offers; the colour is

@@ -17,6 +17,7 @@ const DEG = Math.PI / 180;
 
 /** Crank-pin phase tables (degrees), one entry per crank throw. */
 const PIN_PHASES = {
+  inline3: [0, 240, 120],
   inline4: [0, 180, 180, 0],
   inline6: [0, 120, 240, 240, 120, 0],
   v6: [0, 120, 240],
@@ -96,7 +97,7 @@ export function computeLayout(spec, car) {
 
     // crank throws
     let phases;
-    if (e.kind === 'inline') phases = e.cyl === 6 ? PIN_PHASES.inline6 : PIN_PHASES.inline4;
+    if (e.kind === 'inline') phases = e.cyl === 6 ? PIN_PHASES.inline6 : e.cyl === 3 ? PIN_PHASES.inline3 : PIN_PHASES.inline4;
     else if (e.kind === 'flat') phases = e.cyl === 12 ? PIN_PHASES.v12 : e.cyl === 4 ? [0, 180] : PIN_PHASES.v6;
     else if (e.kind === 'w') phases = PIN_PHASES.w16;
     else if (e.cyl === 6) phases = PIN_PHASES.v6;

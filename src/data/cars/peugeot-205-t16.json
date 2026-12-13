@@ -1,0 +1,34 @@
+{
+  "id": "peugeot-205-t16",
+  "name": "Peugeot 205 Turbo 16",
+  "maker": "Peugeot",
+  "country": "France",
+  "years": "1984–1986",
+  "class": "Group B rally car",
+  "tagline": "A shopping hatchback in disguise: the mid-engined, four-wheel-drive 205 Turbo 16 won the 1985 and 1986 World Rally Championships.",
+  "specs": {
+    "engine": "1.8 L turbocharged inline-4 with 16 valves",
+    "power": "about 330 kW (450 PS) in rally trim",
+    "torque": "about 500 Nm",
+    "zeroTo100": "about 3.5 s on gravel",
+    "topSpeed": "about 200 km/h, depending on gearing",
+    "weight": "about 1,100 kg",
+    "layout": "Mid engine, four-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Steel and tube chassis with composite panels"
+  },
+  "history": [
+    "Peugeot Talbot Sport built the 205 Turbo 16 for the new Group B rules. It looks like the little 205 hatchback, but under the skin it is a tubular space-frame with the engine behind the seats and drive to all four wheels.",
+    "The car won the World Rally Championship manufacturers' title in 1985 and 1986, with Timo Salonen and Juha Kankkunen taking the drivers' titles. Group B was stopped after the 1986 season because the cars had grown too fast to be safe."
+  ],
+  "highlights": [
+    "The turbocharged engine sits across the car behind the cabin, turned round so the gearbox is at the front.",
+    "Double wishbones and long-travel dampers at each corner let it fly over crests and ruts.",
+    "The model shows the car with a huge rear wing and a front splitter, aero used for hill-climb racing.",
+    "A stripped cabin with a full roll cage, bucket seats and bare dash shows how little of the road car was kept."
+  ],
+  "facts": [
+    "Group B rules demanded 200 road-going cars, so Peugeot built road versions with a softer engine tune.",
+    "The turbo's lag was hard to drive around, so rally teams kept it spinning with anti-lag settings that make the exhaust crackle."
+  ]
+}

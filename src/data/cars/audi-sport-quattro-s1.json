@@ -1,0 +1,34 @@
+{
+  "id": "audi-sport-quattro-s1",
+  "name": "Audi Sport Quattro S1 (E2)",
+  "maker": "Audi",
+  "country": "Germany",
+  "years": "1985–1986",
+  "class": "Group B rally car",
+  "tagline": "A short-wheelbase five-cylinder turbo monster with permanent four-wheel drive, built when the rules for rally cars were almost anything goes.",
+  "specs": {
+    "engine": "2.1 L turbocharged inline-5, 20 valves",
+    "power": "about 350 kW (480 PS) at 8,000 rpm, more with big boost",
+    "torque": "about 550 Nm",
+    "zeroTo100": "about 3.1 s",
+    "topSpeed": "depends on gearing, about 220 km/h on a rally stage",
+    "weight": "about 1,090 kg",
+    "layout": "Front engine, all-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Steel and aluminium frame with Kevlar and carbon-fibre body panels"
+  },
+  "history": [
+    "Audi brought four-wheel drive to the World Rally Championship in 1981 with the original quattro. On loose gravel and snow it was so much better than rear-wheel-drive rivals that Audi won the manufacturers' title in 1982 and 1984.",
+    "For Group B in 1985 Audi shortened the wheelbase and added huge wings, a powerful turbo engine and a body made of light composite panels. This is the E2 version. Group B was stopped after 1986 because the cars had become too fast and dangerous for the stages and the crowds."
+  ],
+  "highlights": [
+    "The turbo five-cylinder engine sits well ahead of the front axle, which made the car nose-heavy but gave it huge traction.",
+    "Permanent four-wheel drive with locking differentials let it pull out of slippery corners.",
+    "The giant rear wing and front splitter add real downforce at speed, unusual for a rally car of its time.",
+    "The bonnet, doors and wings are light composite panels to save weight."
+  ],
+  "facts": [
+    "Audi's five-cylinder engines make a unique uneven warble because the cylinders fire at unequal intervals.",
+    "The model shown wears an HB livery like the cars that raced in 1985 and 1986."
+  ]
+}

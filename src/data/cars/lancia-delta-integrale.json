@@ -1,0 +1,33 @@
+{
+  "id": "lancia-delta-integrale",
+  "name": "Lancia Delta HF Integrale Evoluzione 2",
+  "maker": "Lancia",
+  "country": "Italy",
+  "years": "1993–1994",
+  "class": "Rally-bred hot hatch",
+  "tagline": "A five-door family hatchback turned into the most successful rally car of its time: Lancia won six world titles in a row with it.",
+  "specs": {
+    "engine": "2.0 L turbocharged inline-4 with 16 valves",
+    "power": "215 PS (158 kW) at 5,750 rpm",
+    "torque": "300 Nm",
+    "zeroTo100": "about 5.7 s",
+    "topSpeed": "about 220 km/h",
+    "weight": "about 1,300 kg",
+    "layout": "Front engine (transverse), all-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Steel monocoque with wide flared arches"
+  },
+  "history": [
+    "Lancia built the Delta HF 4WD in 1986 for the new Group A rules, and it won the World Rally Championship for manufacturers every year from 1987 to 1992. Drivers such as Juha Kankkunen and Miki Biasion won titles in it.",
+    "The Evoluzione 2 was the last and most powerful road version, sold so that the rally car could stay legal. Its wide arches, big wheels and stiff chassis came straight from the competition cars. The Martini roof lettering recalls the team's famous livery."
+  ],
+  "highlights": [
+    "A permanent all-wheel-drive system with a Torsen centre differential sends more torque to the rear axle, so the car feels lively in corners.",
+    "The Garrett turbocharger and the intercooler under the nose give strong mid-range pull.",
+    "The wide arches are not decoration: they let the car use wide rally wheels and tyres."
+  ],
+  "facts": [
+    "The Delta was designed by Giorgetto Giugiaro, the same designer as the first Volkswagen Golf.",
+    "The model on screen carries Martini roof lettering, a nod to the colours Lancia's works team ran in the 1980s and early 1990s."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "toyota-gr-yaris-wrc",
+  "name": "Toyota GR Yaris Rally1",
+  "maker": "Toyota",
+  "country": "Japan",
+  "years": "2022–present",
+  "class": "Rally1 hybrid rally car",
+  "tagline": "The three-cylinder, plug-in hybrid rally car that won the World Rally Championship in 2022 and 2023.",
+  "specs": {
+    "engine": "1.6 L turbocharged inline-3 with a hybrid unit",
+    "power": "about 285 kW (390 PS) with the hybrid boost",
+    "torque": "about 500 Nm",
+    "zeroTo100": "about 3.5 s on gravel",
+    "topSpeed": "about 200 km/h, depending on gearing",
+    "weight": "about 1,260 kg",
+    "layout": "Front engine, four-wheel drive",
+    "transmission": "5-speed sequential manual",
+    "chassis": "Steel safety cell with a tubular space-frame"
+  },
+  "history": [
+    "From 2022 the top class of the World Rally Championship, called Rally1, uses hybrid cars. Toyota built the GR Yaris Rally1 around a tubular safety cell, with a turbocharged three-cylinder engine and an electric motor that adds extra power for a short time.",
+    "Toyota won the manufacturers' championship in 2022 and 2023, and Kalle Rovanperä, who drove car number 69, took the drivers' title in both years."
+  ],
+  "highlights": [
+    "A small hybrid system recovers energy under braking and adds extra power on demand.",
+    "The body is a skin over a tubular safety cell, so the car looks like the road GR Yaris but shares few parts with it.",
+    "Four-wheel drive with mechanical differentials keeps the car stable on gravel, snow and tarmac.",
+    "A huge rear wing and wide wheel arches create downforce and make room for long-travel suspension."
+  ],
+  "facts": [
+    "Rally1 cars must run a plug-in hybrid unit that is the same for every team.",
+    "The 36 mm air restrictor in the engine's intake limits how much power the engine can make."
+  ]
+}

@@ -1,0 +1,11 @@
+Model Information:
+* title:	ford_rs200_grb
+* source:	https://sketchfab.com/3d-models/ford-rs200-grb-dba7fdc60c794c299926b4869cea470c
+* author:	Dave Love SketchFab (https://sketchfab.com/Tyler_Dave)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "ford_rs200_grb" (https://sketchfab.com/3d-models/ford-rs200-grb-dba7fdc60c794c299926b4869cea470c) by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -92,6 +92,24 @@ if (INSPECT) {
   process.exit(0);
 }
 
+// Rigged sources (game rips with a skeleton): the bind pose is what we want, so drop the
+// skins and joint weights and let the flatten step bake the node transforms into the meshes.
+{
+  let skinned = 0;
+  for (const node of doc.getRoot().listNodes()) {
+    if (!node.getSkin()) continue;
+    node.setSkin(null);
+    skinned++;
+  }
+  for (const mesh of doc.getRoot().listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      for (const sem of prim.listSemantics().filter((x) => /^(JOINTS|WEIGHTS)_/.test(x))) prim.setAttribute(sem, null);
+    }
+  }
+  for (const skin of doc.getRoot().listSkins()) skin.dispose();
+  if (skinned) console.log(`unskinned ${skinned} nodes`);
+}
+
 const before = countTriangles();
 // Output uses meshopt only: drop source compression extensions (Draco etc.).
 for (const ext of doc.getRoot().listExtensionsUsed()) {

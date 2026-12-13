@@ -1,0 +1,34 @@
+{
+  "id": "ford-rs200",
+  "name": "Ford RS200",
+  "maker": "Ford",
+  "country": "United Kingdom",
+  "years": "1984–1986",
+  "class": "Group B rally car",
+  "tagline": "Ford's only purpose-built Group B rally car, with a mid-mounted turbo engine and four-wheel drive, built in just 200 road-going copies.",
+  "specs": {
+    "engine": "1.8 L turbocharged inline-4 (Cosworth BDT)",
+    "power": "about 330 kW (450 PS) in rally trim",
+    "torque": "about 500 Nm",
+    "zeroTo100": "about 4 s",
+    "topSpeed": "about 220 km/h, depending on gearing",
+    "weight": "about 1,180 kg",
+    "layout": "Mid engine, four-wheel drive",
+    "transmission": "5-speed manual",
+    "chassis": "Composite and aluminium honeycomb chassis with a glass-fibre body"
+  },
+  "history": [
+    "Ford designed the RS200 from the ground up for Group B, rather than adapting a road car. The body came from Ghia, the engine was a Cosworth-built turbo four, and the gearbox was placed at the front of the car to balance the weight.",
+    "The 200 road versions needed for homologation were finished in 1986, but the car had little time to prove itself: Group B was banned at the end of that year, after a run of serious accidents."
+  ],
+  "highlights": [
+    "The engine sits behind the driver and the transmission at the front, with propshafts to both axles.",
+    "A composite chassis with a glass-fibre skin keeps the car much lighter than a steel road car.",
+    "The model's rear engine cover is already lifted, so the engine bay and roll cage are in view.",
+    "Big air ducts and a tall rear wing show how important cooling and downforce were."
+  ],
+  "facts": [
+    "The RS200 name stands for Rally Sport 200, after the 200 cars needed for Group B.",
+    "Its drivetrain can send more drive to the front or the rear through an adjustable centre differential."
+  ]
+}
