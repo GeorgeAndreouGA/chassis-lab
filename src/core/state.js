@@ -25,6 +25,14 @@ export const DEFAULTS = Object.freeze({
   indicator: 'off', // off | left | right (self-cancels when the steering returns to centre)
   sequentialIndicators: true,
 
+  // Scene (core/atmosphere.js, Scene tab): the garage's light and the weather in it
+  timeOfDay: 'showroom', // showroom | golden | dusk | night | spot
+  weather: 'clear', // clear | mist | rain | storm
+  wetPaint: 0, // 0..1 water beads on the paint and glass (follows the weather, adjustable)
+  rainAnimate: true, // false freezes the rain: a crisp still, and no continuous drawing on a Pi
+  autoLights: true, // dusk and night switch the headlights on by themselves
+  weatherSound: true, // rain and thunder sound (follows the Sound switch and volume)
+
   // Animations (targets 0..1 unless noted)
   doorL: 0,
   doorR: 0,

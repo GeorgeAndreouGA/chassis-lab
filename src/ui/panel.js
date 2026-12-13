@@ -11,7 +11,7 @@
  * Controls bind to state keys, so they stay in sync with keyboard shortcuts.
  * Tabs are created on first use, in the order of TAB_ORDER.
  */
-const TAB_ORDER = ['Configure', 'Lights', 'Motion', 'Inspect', 'Quality'];
+const TAB_ORDER = ['Configure', 'Lights', 'Scene', 'Motion', 'Inspect', 'Quality'];
 
 export class Panel {
   constructor(root, state) {

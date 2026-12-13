@@ -235,6 +235,20 @@ changed live in the app.
   computed once per car in a worker (about a second; ideal flow plus a modelled wake,
   `src/aero/`), the drag coefficient and downforce are approximate per-car figures in
   `src/data/aero.js`. Nothing is allocated until the view opens.
+- **Time of day and weather:** the **Scene** tab changes the light in the same
+  garage. **Showroom** is the default, **Golden**, **Dusk**, **Night** and **Spot**
+  (one light over the car) re-tint the walls, floor and LEDs, and the reflections in
+  the paint change with them. Dusk and Night switch the headlights on by themselves
+  (a switch turns that off). In the dark the lamps light the room: pools on the
+  floor, light on the walls, a red wash behind the car when you brake, glare on the
+  lamps and soft beams in the haze (high beam too). **Weather** adds **Mist**,
+  **Rain** and a **Storm** with lightning: rain falls through the beams, water beads
+  and runs down the paint and glass (the **Water on the paint** slider works on its
+  own, too), the floor goes darker with rings where drops land (still matte, never
+  a mirror), with rain and thunder sound. The choice is remembered in the browser
+  (`?time=night&weather=rain` in the URL sets it for a link). Rain is the only thing
+  that redraws by itself: switch **Animate the rain** off for a crisp still or to
+  rest a Pi; on weak hardware it is drawn at 30 fps.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone
   model of each car (see below).
 
@@ -436,7 +450,13 @@ The app is built around the Pi 5's VideoCore VII (WebGL2):
   environment map captured from inside the garage once at start-up. The floor
   and turntable are matte (no reflections, no mirror pass), lit by a baked light
   map. The contact shadow is painted, not ray-traced or shadow-mapped.
-- **No real-time lamps.** Headlights and tail lights are emissive materials.
+- **No real-time lamps.** Headlights and tail lights are emissive materials. In the
+  dark their light on the room is analytic (a few cheap evaluations in the garage's
+  own materials, only while a lamp is on), the glare is a sprite per lamp and the
+  beams are one soft ray-marched volume each. The time of day is a re-tint of the
+  baked room plus one new reflection capture per change; rain is one instanced draw
+  that falls entirely on the GPU, and the wet paint shader is only compiled in the
+  first time the car gets wet.
 - **Models are baked offline.** Logos stripped, meshes merged per material,
   meshopt-compressed. Full models are up to 39 MB (the 911 GT3 keeps all of its
   2.5M triangles).
@@ -534,16 +554,16 @@ tools/check-cars.mjs lists cars without a description file
 tools/music/         background music: composed in code, rendered in Chromium, encoded to public/audio/music.mp3
 src/
   main.js            app shell: renderer, loop, picking, keyboard, UI wiring
-  core/              renderer, garage, camera rig, quality, render modes, device detection, state, unload
+  core/              renderer, garage, atmosphere (time of day, weather), lamp light + beams, rain, camera rig, quality, render modes, device detection, state, unload
   car/               model.js (loads a real car), mech/, wheels, animations, exploded view
-  audio/             engine synth, engine model, horn, background music
+  audio/             engine synth, engine model, horn, background music, rain and thunder
   config/            configurator: paint, textures, presets
   data/              part texts, part details, engine profiles, cars/<id>.json descriptions
   learn/             learn mode: guided tour + quiz written from each car's data, part glow
   print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
   photo/             photo mode render pipeline: depth of field, glow, develop (looks), high-res capture
   aero/              Aero view: voxelise the car, solve the airflow (worker), streamline ribbons, force arrows, pressure paint
-  ui/                control panel, car hub, part inspector, About card, 3D print card, photo mode, credits, touch layout
+  ui/                control panel, Scene tab, car hub, part inspector, About card, 3D print card, photo mode, credits, touch layout
   compare/           compare.html: two light car models side by side + spec overlay
   charts/            charts.html: spec ranking, scatter, table (no WebGL)
 ```

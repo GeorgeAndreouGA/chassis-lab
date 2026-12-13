@@ -194,6 +194,7 @@ export function createModel(ctx) {
 
     // ---- lamps ----
     lamps.bind(byName, rt.lights ?? {});
+    ctx.carModel.lampPoints ??= lamps.points(model);
 
     // ---- wheels: corners move to the model's wheel centres ----
     // Wheel groups (tyre, rim, disc, hub) spin; brake groups (calipers) only steer.
@@ -539,9 +540,54 @@ function createLamps(ctx) {
     }
   }
 
+  /**
+   * Where the head and tail lamps sit, in car space: { head: [{x,y,z}, ...], tail: [...] } with one
+   * point per side (the lens face), found from the meshes that carry a lamp material. The glare,
+   * beams and room light of core/lampFx.js are placed from this, so they work for every car
+   * without a per-car entry. Returns null when the model has no such lamp.
+   */
+  function points(model) {
+    const roles = new Map(lamps.map((l) => [l.mat, l.roles]));
+    const boxes = { head: [], tail: [] };
+    model.updateMatrixWorld(true);
+    const bodyBox = new THREE.Box3().setFromObject(model);
+    const bodyHalf = (bodyBox.max.z - bodyBox.min.z) / 2;
+    model.traverse((o) => {
+      if (!o.isMesh) return;
+      const r = [o.material].flat().map((m) => roles.get(m)).find(Boolean);
+      const kind = r?.some((x) => x === 'head' || x === 'highBeam') ? 'head' : r?.some((x) => x === 'tail' || x === 'brake') ? 'tail' : null;
+      if (!kind) return;
+      const b = new THREE.Box3().setFromObject(o);
+      if (!b.isEmpty()) boxes[kind].push(b);
+    });
+    const out = {};
+    for (const kind of ['head', 'tail']) {
+      if (!boxes[kind].length) continue;
+      // the lamps sit near the two outer ends of everything that carries a lamp material: this is
+      // right for a pair of separate lamps and for a light bar across the tail alike
+      const all = new THREE.Box3();
+      for (const b of boxes[kind]) all.union(b);
+      const c = all.getCenter(new THREE.Vector3());
+      const w = all.max.z - all.min.z;
+      const k = Math.min(0.14, w / 4);
+      // a little inside the lens face: blades and light guides often stick out past the lamp itself
+      const x = kind === 'head' ? c.x + 0.4 * (all.max.x - c.x) : c.x - 0.4 * (c.x - all.min.x);
+      // symmetric, and inside the body (a stray lamp-material mesh on a wing end plate or
+      // a mirror must not pull the glare outside the car)
+      const reach = Math.max(Math.abs(all.min.z), Math.abs(all.max.z)) - k;
+      const z = Math.min(reach, bodyHalf * 0.78);
+      out[kind] = [
+        { x, y: c.y, z: -z },
+        { x, y: c.y, z },
+      ];
+    }
+    return out.head?.length ? out : null;
+  }
+
   const _c = new THREE.Color();
   return {
     bind,
+    points,
     update(dt, time) {
       let changed = false;
       let blinking = false;

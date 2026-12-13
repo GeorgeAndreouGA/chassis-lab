@@ -116,6 +116,23 @@ one of its texts cannot be read as a number, add the number to `OVERRIDES` in
 `data/specs.js` rather than rewording the text. Compare loads only the light model
 copy of each car (`compare/loadCar.js`), so two cars there use less memory than one
 full-detail car in the garage.
+Time of day and weather (`core/atmosphere.js`, Scene tab from `ui/scenePanel.js`; state keys `timeOfDay`,
+`weather`, `wetPaint`, `rainAnimate`, `autoLights`, `weatherSound`). The garage is baked, so a mood is a colour
+multiplier on its materials (`core/garage.js` returns them: walls, floor, sign and one LED mesh per fixture kind)
+plus the key / hemisphere light, exposure and an exponential fog that exists at density 0 from start-up (turning
+`scene.fog` on later would recompile every shader). Because the paint reflects the room, `environment.js rebake()`
+captures it again once per change, hidden behind a short dip of `scene.environmentIntensity`. All values ease
+towards their target in one parameter vector. `update(dt)` returns true while anything moves on its own (a
+transition, rain, lightning, a lamp fading) and main.js keeps drawing then, at 30 fps on a Pi or phone.
+`core/lampFx.js` + `core/spill.js` make the lamps read in the dark without a real light: four analytic head/tail
+lamp spots (uniforms) that the garage materials pick up through `onBeforeCompile` (the room lights up where the
+beam falls, no shadows), a glare sprite per lamp and a ray-marched beam volume per head lamp. Lamp positions come
+from the model's own lamp materials (`car.model.lampPoints`, set in `car/model.js`), so a new car needs nothing.
+`core/rain.js` draws the rain as one instanced quad draw animated in the vertex shader (lit by the same spots), the
+floor rings, and patches the shared paint and glass materials with water beads and rivulets the first time the car
+gets wet. Everything these add lives outside the car's root and is hidden in the clay and blueprint views. Never
+add a reflective floor for the wet look: the floor stays matte.
+
 Learn mode (`src/learn/`, Learn button in the top bar or `Q`): a guided tour and a 10-question
 quiz for every car. `learn/content.js` writes both from data each car already has (its
 `powertrains.js` entry, its `cars/<id>.json` description, the part ids it registered and the
@@ -142,6 +159,7 @@ best quiz score per car) is kept in `localStorage` (`chassis.learn`).
 | Photo mode | `ui/photoMode.*`, `photo/*` (+ free-camera / lens hooks in `core/cameraRig.js`) | photo |
 | Aero view (airflow, pressure, downforce) | `aero/*`, `data/aero.js` | aero |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
+| Time of day, weather, lamp light and rain | `core/atmosphere.js`, `core/lampFx.js`, `core/spill.js`, `core/rain.js`, `ui/scenePanel.js`, `audio/weather.js` | atmosphere |
 
 Shared files (`dimensions.js`, `materials.js`, `state.js`, `data/parts.js`,
 `events.js`): add to them, do not rename or remove existing keys. Keep changes
