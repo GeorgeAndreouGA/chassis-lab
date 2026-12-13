@@ -236,6 +236,17 @@ changed live in the app.
   (`?time=night&weather=rain` in the URL sets it for a link). Rain is the only thing
   that redraws by itself: switch **Animate the rain** off for a crisp still or to
   rest a Pi; on weak hardware it is drawn at 30 fps.
+- **AR on phones:** the **AR** button in the top bar (key `A`) puts the car in your
+  room at real size. On **Android** (Chrome with Google Play Services for AR) it opens
+  the camera: aim at the floor and the car follows a ring that shows the room it needs,
+  tap to put it down, drag to turn it, pinch to resize it (1:1 down to a model on a
+  desk, or the **1:1** button cycles real size, 1:4, 1:10, 1:24), tap a door or lid to
+  open it. Buttons switch doors, lights, engine, horn, ghost view, exploded view and
+  paint colour, and your paint, wheels and open doors come along; the engine sound and
+  horn play. On **iPhone and iPad** (no WebXR in Safari) the car as it looks right now is
+  built into a USDZ file in the browser (about 90k triangles, 8-10 MB, a second or two)
+  and opens in **AR Quick Look**. On a computer the card shows a QR code that opens the
+  same car on the phone. Android needs https (see *AR on phones* below); iPhone does not.
 - **Phones and tablets:** a touch layout with a drive dock and a lighter phone
   model of each car (see below).
 
@@ -264,6 +275,7 @@ changed live in the app.
 | `P` | 3D print (export the car as STL / 3MF) |
 | `Q` | Learn: guided tour and quiz (`←` `→` move through the tour, `Enter` next question) |
 | `O` | Photo mode (`Space` shutter, `U` hide controls, `WASD` `Q` `E` fly, `Esc` leave) |
+| `A` | AR: the car in your room at real size (phones; a QR code on a computer) |
 | `I` | Show the selected part on its own (360° view) |
 | `←` `→` or `[` `]` | Previous / next part in the part card |
 | `Esc` | Close the card |
@@ -296,6 +308,57 @@ Tip: *Add to Home Screen* (iOS Share menu, Android browser menu) opens it full
 screen, with no address bar. Android Chrome also gets a fullscreen button.
 
 ![Phone: garage, car hub, doors open, exploded view, cabin](docs/img/phone.jpg)
+
+## AR on phones
+
+The **AR** button (top bar, key `A`) opens a card that checks what the device can do:
+
+| Device | What happens |
+| --- | --- |
+| Android, Chrome, ARCore phone, page on **https** | **Start AR**: the live scene over the camera (WebXR `immersive-ar`, `src/ar/session.js`) |
+| iPhone / iPad, Safari | **Prepare AR model** builds a USDZ from the car on screen, then **Open in AR** (AR Quick Look, `src/ar/usdz.js`) |
+| Android over plain **http** | The card explains that WebXR needs https and how to get it |
+| A computer | A QR code that opens the same car on the phone |
+
+In AR (Android): move the phone slowly over the floor; the car follows the aim point
+(a ring shows the room it needs, and the top line says how many metres). **Tap** to
+put it down. One finger **turns** it, two fingers turn and **resize** it, a tap on a
+door, hood or trunk opens it. **Move** picks it up again, the size button cycles real
+size / 1:4 / 1:10 / 1:24 (a model on your desk), the eye button hides the controls for
+a screenshot. Doors, lights, engine, horn (hold), ghost, explode and paint are buttons
+too. The car uses the light copy of the model so a phone keeps up, and the real room's
+light and reflections are used where the phone provides them.
+
+Quick Look cannot recolour or animate: the file is a snapshot of the car **as it is
+when you press Prepare** (paint, wheels, open doors, exploded view). Change something
+and the card says the file is older; press Prepare again.
+
+### Why Android needs https, and how to get it on the Pi
+
+Browsers only offer WebXR on `https://` pages (and `localhost`). The Pi is normally
+opened over plain `http://<pi-address>:8080`, so Android Chrome has no AR there (the
+card says so). iPhone and iPad are not affected. Ways to get https, easiest first:
+
+1. **Tailscale** (private, nothing public): install Tailscale on the Pi and on the
+   phone, turn on HTTPS certificates for the tailnet once in the Tailscale admin
+   console, then on the Pi run
+
+   ```sh
+   tailscale serve --bg 8080       # prints https://<pi-name>.<tailnet>.ts.net
+   tailscale serve status          # shows it again; `tailscale serve off` stops it
+   ```
+
+   Open that address on the phone. Only devices in your tailnet can reach it.
+   (Do not use `tailscale funnel`: that is public.)
+2. **A host with a certificate**: [`host_nginx.conf`](host_nginx.conf) is an nginx
+   reverse proxy that serves the app at `https://<your-host>/chassis-lab/`.
+3. **Just to try it** on one Android phone: in Chrome open
+   `chrome://flags/#unsafely-treat-insecure-origin-as-secure`, add the Pi's address
+   (for example `http://192.168.1.20:8080`), enable the flag and relaunch.
+
+The container's headers allow it (`Permissions-Policy: xr-spatial-tracking=(self)`);
+no other server setting is needed. `?ar=webxr|quicklook|insecure|none|desktop`
+forces a card for testing.
 
 ## Run it on a Raspberry Pi 5
 
@@ -419,7 +482,7 @@ for the files built into the image, plus `/healthz` for the health check.
 - **Headers:** a strict Content-Security-Policy (only this site's own scripts,
   no inline scripts, no third-party requests, cannot be framed),
   `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy: no-referrer`,
-  `Permissions-Policy` (camera, microphone, location off), and
+  `Permissions-Policy` (camera, microphone, location off; WebXR allowed for AR), and
   same-origin COOP/CORP.
 
 HTTPS is the reverse proxy's job; HSTS belongs there too.
@@ -548,6 +611,7 @@ src/
   learn/             learn mode: guided tour + quiz written from each car's data, part glow
   print/             3D print export: collect the car's parts, watertight remesh, STL / 3MF / zip writers (worker)
   photo/             photo mode render pipeline: depth of field, glow, develop (looks), high-res capture
+  ar/                AR: WebXR session (Android), USDZ export for Quick Look (iPhone), on-screen controls
   ui/                control panel, Scene tab, car hub, part inspector, About card, 3D print card, photo mode, credits, touch layout
   compare/           compare.html: two light car models side by side + spec overlay
   charts/            charts.html: spec ranking, scatter, table (no WebGL)
