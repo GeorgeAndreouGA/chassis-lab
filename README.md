@@ -4,7 +4,7 @@ A real-time 3D sports-car explorer for **engineering and education**. It runs in
 the browser and is tuned to look as good as the **Raspberry Pi 5 (8 GB)** GPU
 allows, on phones and tablets as well as on the Pi and desktops.
 
-Pick one of **98 sports, rally and race cars**, from a 1954 300 SL Gullwing to the Valkyrie AMR
+Pick one of **103 sports, rally and race cars**, from a 1954 300 SL Gullwing to the Valkyrie AMR
 Pro, the Group B rally legends, Le Mans winners and Formula 1 cars, walk around it in a luxury garage, sit in the driver's seat, open the doors
 and lids, start the engine and hear it rev, sound the horn, then pull the car apart in an exploded view and tap any part to study it on
 its own in a 360° view. You can change the paint, wheels and interior, and switch
@@ -47,12 +47,12 @@ engine sound, horn, description and opening doors and lids.
 | Bugatti | Veyron 16.4, Chiron Sport, Divo |
 | Chevrolet | Camaro ZL1 1LE, Corvette C8 Stingray |
 | Dodge | Challenger SRT Hellcat Widebody, Viper SRT |
-| Ferrari | 250 GTO, Testarossa, F40, Enzo, 488 Pista, LaFerrari, SF90 Stradale, SF90 XX Stradale, 296 GTB, F8 Tributo, 458 Italia, 499P (Le Mans), F2004 (Formula 1), SF-23 (Formula 1) |
+| Ferrari | 250 GTO, Testarossa, F40, Enzo, 488 Pista, LaFerrari, SF90 Stradale, SF90 XX Stradale, 296 GTB, F8 Tributo, 458 Italia, 499P (Le Mans), F2004 (Formula 1), SF-23 (Formula 1), F50 |
 | Ford | GT, Mustang Shelby GT500, GT40 Mk II (Le Mans), RS200 (Group B rally) |
 | Honda | NSX (NC1), S2000 |
-| Jaguar | XJR-9 (Group C, Le Mans) |
+| Jaguar | XJR-9 (Group C, Le Mans), XJ220, E-Type Series 1 4.2 |
 | Koenigsegg | Agera R, One:1, Jesko, Regera |
-| Lamborghini | Miura P400 SV, Countach LP5000 QV, Murciélago LP 640, Aventador SVJ Roadster, Huracán STO, Centenario, Revuelto |
+| Lamborghini | Miura P400 SV, Countach LP5000 QV, Murciélago LP 640, Aventador SVJ Roadster, Huracán STO, Centenario, Revuelto, Diablo VT |
 | Lancia | Delta HF Integrale, Stratos, 037 Rally (Group B rally) |
 | Lexus | LFA |
 | Lotus | Emira, Evija (electric) |
@@ -64,7 +64,7 @@ engine sound, horn, description and opening doors and lids.
 | Nissan | 350Z, GT-R Nismo (R35), Silvia S15, Skyline GT-R R34 |
 | Pagani | Zonda C12, Huayra Roadster, Utopia |
 | Peugeot | 205 Turbo 16 (Group B rally) |
-| Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT, 918 Spyder, 718 Cayman GT4, 917K, 962 C, 963 (Le Mans) |
+| Porsche | 911 GT3 (992), 911 Turbo (930), Carrera GT, 918 Spyder, 718 Cayman GT4, 917K, 962 C, 963 (Le Mans), 959 |
 | Red Bull | RB19 (Formula 1) |
 | Rimac | Nevera (electric) |
 | Subaru | Impreza WRX STI, Impreza WRC |

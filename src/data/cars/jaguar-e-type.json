@@ -1,0 +1,34 @@
+{
+  "id": "jaguar-e-type",
+  "name": "Jaguar E-Type Series 1 4.2",
+  "maker": "Jaguar",
+  "country": "United Kingdom",
+  "years": "1964–1967",
+  "class": "Classic sports car",
+  "tagline": "Malcolm Sayer's aerodynamic shape, with disc brakes and independent rear suspension, at a fraction of a Ferrari's price.",
+  "specs": {
+    "engine": "4.2 L inline-6 (XK), three SU carburettors",
+    "power": "265 bhp (198 kW, gross) at 5,400 rpm",
+    "torque": "384 Nm at 4,000 rpm",
+    "zeroTo100": "about 7.4 s",
+    "topSpeed": "about 240 km/h",
+    "weight": "about 1,300 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "4-speed all-synchromesh manual",
+    "chassis": "Steel monocoque with a tubular front subframe",
+    "production": "5,830 Series 1 4.2 fixed-head coupés"
+  },
+  "history": [
+    "Jaguar launched the E-Type in Geneva in March 1961 with a 3.8-litre engine. The 4.2-litre version followed in October 1964 with more torque and a better gearbox.",
+    "The fixed-head coupé has a rear hatch that swings open sideways."
+  ],
+  "highlights": [
+    "The whole nose tips forward in one piece, giving open access to the engine and front wheels.",
+    "Independent rear suspension with the rear disc brakes mounted inboard next to the differential.",
+    "Wire wheels held by a single knock-off spinner."
+  ],
+  "facts": [
+    "Enzo Ferrari is often quoted as calling it the most beautiful car ever made, though the quote has never been firmly confirmed.",
+    "Its XK straight-six traces back to the 1948 XK120."
+  ]
+}

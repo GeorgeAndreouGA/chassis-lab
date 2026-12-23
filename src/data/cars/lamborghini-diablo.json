@@ -1,0 +1,33 @@
+{
+  "id": "lamborghini-diablo",
+  "name": "Lamborghini Diablo VT",
+  "maker": "Lamborghini",
+  "country": "Italy",
+  "years": "1993–1998",
+  "class": "Supercar",
+  "tagline": "The Countach's successor, and the first Lamborghini supercar with four-wheel drive.",
+  "specs": {
+    "engine": "5.7 L naturally aspirated V12",
+    "power": "492 PS (362 kW) at 7,000 rpm",
+    "torque": "580 Nm at 5,200 rpm",
+    "zeroTo100": "about 4.1 s",
+    "topSpeed": "325 km/h",
+    "weight": "1,625 kg",
+    "layout": "Mid engine, four-wheel drive",
+    "transmission": "5-speed manual ahead of the engine",
+    "chassis": "Steel spaceframe with aluminium and composite panels",
+    "production": "about 400 VT coupés"
+  },
+  "history": [
+    "The Diablo replaced the Countach in 1990. Marcello Gandini drew it, and the design was toned down under Chrysler, which then owned Lamborghini.",
+    "The VT (Viscous Traction) version arrived in 1993 with four-wheel drive and power steering."
+  ],
+  "highlights": [
+    "Scissor doors, a Lamborghini signature since the Countach.",
+    "The gearbox sits ahead of the engine between the seats, so its weight stays inside the wheelbase.",
+    "A viscous coupling sends some drive to the front wheels only when the rears slip."
+  ],
+  "facts": [
+    "The name comes from a famous Spanish fighting bull, following Lamborghini's bullfighting tradition."
+  ]
+}
