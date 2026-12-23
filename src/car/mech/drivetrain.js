@@ -25,7 +25,18 @@ export function buildDrivetrain(kit, L, engAnim) {
   const eng = L.eng;
   const gb = spec.gearbox;
   const anim = { crankSpinners: [], props: [], halfShafts: [], rotors: [], gears: null };
+  const across = !!eng?.transverse;
   const d = -L.f; // direction (car x) from the engine's flywheel towards the gearbox
+  // a transverse engine's clutch and flywheel sit on its own (turned) crank axis
+  const crankHost = (g) => {
+    if (!across) return g;
+    const host = new THREE.Group();
+    host.position.set(eng.x, 0, eng.z);
+    host.rotation.y = eng.yaw;
+    g.add(host);
+    return host;
+  };
+  const push = (k) => (across ? [0, 0, -k] : [d * k, 0, 0]); // explode along the crank, towards the gearbox
   const RX = car.axleR;
   const FX = car.axleF;
   const wy = car.wheelY;
@@ -38,7 +49,7 @@ export function buildDrivetrain(kit, L, engAnim) {
     const b = new Batch();
     build(b);
     b.build(g.name || 'spinner', pivot);
-    g.add(pivot);
+    crankHost(g).add(pivot);
     anim.crankSpinners.push(pivot);
   };
   /**
@@ -86,7 +97,7 @@ export function buildDrivetrain(kit, L, engAnim) {
 
   // -------- flywheel / clutch / converter (at the engine's flywheel face) --------
   const hasEngine = !!eng;
-  const fx = hasEngine ? eng.flyX : 0;
+  const fx = hasEngine ? (across ? -eng.len / 2 : eng.flyX) : 0; // along the crank axis
   const cy = hasEngine ? eng.crankY : wy;
   const frontTransaxle = hasEngine && gb.pos === 'transaxle' && (spec.layout === 'front' || spec.layout === 'front-mid');
   // where the clutch / converter sits: on the engine, or at the front of a rear transaxle (GT-R, V12 Vantage)
@@ -96,7 +107,7 @@ export function buildDrivetrain(kit, L, engAnim) {
   const cyy = clutchAtBox ? wy + 0.02 : cy;
 
   if (hasEngine) {
-    part('flywheel', [d * 0.2, 0, 0], 0.36, (g) => {
+    part('flywheel', push(0.2), 0.36, (g) => {
       spinner(g, fx + d * 0.012, cy, (b) => {
         b.add(M.steel, cyl(0.14, 0.022, seg(36), 'x'));
         b.add(M.steel, cyl(0.147, 0.016, seg(36), 'x', [0, 0, 0], 0.147, true)); // ring gear
@@ -107,7 +118,7 @@ export function buildDrivetrain(kit, L, engAnim) {
       });
     });
     if (gb.type === 'auto') {
-      part('torque-converter', [d * 0.4, 0, 0], 0.38, (g) => {
+      part('torque-converter', push(0.4), 0.38, (g) => {
         spinner(g, cx + d * 0.09, cyy, (b) => {
           b.add(M.steel, lathe([[0.02, -0.07], [0.09, -0.07], [0.135, -0.04], [0.14, 0], [0.135, 0.04], [0.09, 0.07], [0.02, 0.07]], seg(32), 'x', [0, 0, 0], true));
           for (let i = 0; i < 6; i++) {
@@ -117,7 +128,7 @@ export function buildDrivetrain(kit, L, engAnim) {
         });
       });
     } else if (gb.type === 'dct' || gb.type === 'lst') {
-      part('dual-clutch', [d * 0.4, 0, 0], 0.38, (g) => {
+      part('dual-clutch', push(0.4), 0.38, (g) => {
         spinner(g, cx + d * 0.07, cyy, (b) => {
           // two concentric wet multi-plate clutches in one drum
           b.add(M.steel, lathe([[0.03, -0.06], [0.13, -0.06], [0.13, 0.06], [0.03, 0.06]], seg(32), 'x'));
@@ -127,7 +138,7 @@ export function buildDrivetrain(kit, L, engAnim) {
         });
       });
     } else if (gb.type !== 'single') {
-      part('clutch-disc', [d * 0.33, 0, 0], 0.38, (g) => {
+      part('clutch-disc', push(0.33), 0.38, (g) => {
         spinner(g, cx + d * 0.034, cyy, (b) => {
           b.add(spec.engine.code?.includes('ceramic') || gb.name.includes('ceramic') ? M.darkMetal : M.hose, lathe([[0.075, -0.0045], [0.122, -0.0045], [0.122, 0.0045], [0.075, 0.0045], [0.075, -0.0045]], seg(32), 'x'));
           b.add(M.steel, cyl(0.075, 0.003, seg(28), 'x'));
@@ -135,7 +146,7 @@ export function buildDrivetrain(kit, L, engAnim) {
           if (gb.name.includes('twin-plate')) b.add(M.darkMetal, lathe([[0.075, 0.012], [0.122, 0.012], [0.122, 0.02], [0.075, 0.02]], seg(32), 'x'));
         });
       });
-      part('pressure-plate', [d * 0.48, 0, 0], 0.4, (g) => {
+      part('pressure-plate', push(0.48), 0.4, (g) => {
         spinner(g, cx + d * 0.06, cyy, (b) => {
           b.add(M.steel, lathe([[0.06, -0.012], [0.135, -0.012], [0.135, 0.012], [0.06, 0.012], [0.06, -0.012]], seg(36), 'x'));
           for (let i = 0; i < 18; i++) {
@@ -159,11 +170,28 @@ export function buildDrivetrain(kit, L, engAnim) {
     return g.translate(x0, y, 0);
   };
   if (hasEngine && gb.pos !== 'none') {
-    part('gearbox', [d * 0.65, 0.04, 0], 0.4, (g) => {
+    part('gearbox', across ? [0, 0.04, -0.65] : [d * 0.65, 0.04, 0], 0.4, (g) => {
       const b = new Batch();
       let gt = null; // where the gear cluster sits inside the case
       const caseLen = gb.type === 'auto' ? 0.72 : gb.gears >= 8 ? 0.66 : 0.56;
-      if (gb.pos === 'behind') {
+      if (across) {
+        // transaxle on the end of a transverse engine, with the driven axle's
+        // differential built in; a four-wheel-drive car takes a propshaft from it
+        const fz = eng.z - eng.len / 2; // flywheel face
+        const bellEnd = fz - 0.1;
+        const zEnd = fz - 0.34;
+        b.add(M.aluminium, cyl(0.19, 0.1, seg(30), 'z', [eng.x, cy, fz - 0.05]));
+        b.add(M.aluminium, cyl(0.13, 0.24, seg(30), 'z', [eng.x, cy, bellEnd - 0.12]));
+        for (let i = 0; i < 4; i++) b.add(M.aluminium, cyl(0.138, 0.012, seg(30), 'z', [eng.x, cy, bellEnd - 0.03 - i * 0.06]));
+        const axleX = spec.layout === 'mid' ? RX : FX;
+        b.add(M.aluminium, rbox(Math.abs(axleX - eng.x) + 0.18, 0.2, 0.22, [(axleX + eng.x) / 2, wy + 0.02, fz - 0.16], 0.05, 3));
+        diffIntegrated = spec.layout === 'mid';
+        if (spec.awd === 'prop') {
+          if (spec.layout === 'mid') frontPropFrom = [eng.x + 0.16, wy - 0.04, fz - 0.12];
+          else rearPropFrom = [eng.x - 0.16, wy - 0.06, fz - 0.14];
+        }
+        gt = { from: [eng.x, cy, bellEnd], to: [eng.x, cy, zEnd + 0.02], room: 0.11 };
+      } else if (gb.pos === 'behind') {
         // conventional: bellhousing + case + tail, propshaft to a rear diff
         b.add(M.aluminium, latheX([[0.2, 0], [0.19, 0.04], [0.13, 0.2], [0.115, 0.2 + caseLen * 0.6], [0.08, 0.2 + caseLen], [0.05, 0.2 + caseLen + 0.1], [0, 0.2 + caseLen + 0.1]], fx, cy - 0.01, d, true));
         for (let i = 0; i < 4; i++) b.add(M.aluminium, cyl(0.122, 0.012, seg(28), 'x', [fx + d * (0.3 + i * 0.1), cy - 0.01, 0]));
@@ -291,7 +319,7 @@ export function buildDrivetrain(kit, L, engAnim) {
     halfShafts(RX, diffY, 0.155, ['RR', 'RL'], 0);
   }
   if (rearPropFrom) {
-    part('driveshaft', [0, -0.22, 0], 0.42, (g) => prop(g, rearPropFrom, [RX + 0.24, diffY + 0.005, 0], spec.reversed ? -3.4 : 3.4));
+    part('driveshaft', [0, -0.22, 0], 0.42, (g) => prop(g, rearPropFrom, [RX + 0.24, diffY + 0.005, 0], spec.reversed && !across ? -3.4 : 3.4));
   }
 
   // -------- front axle drive --------
@@ -299,12 +327,15 @@ export function buildDrivetrain(kit, L, engAnim) {
     if (spec.awd === 'prop') {
       part('front-differential', [0.1, -0.12, 0], 0.45, (g) => {
         const b = new Batch();
-        diffCase(b, FX, wyF, -1);
-        b.add(M.aluminium, cyl(0.09, 0.05, seg(24), 'x', [FX + 0.09, wyF, 0])); // viscous / multi-plate coupling
+        const inBox = across && spec.layout !== 'mid'; // inside the transverse gearbox
+        diffCase(b, FX, wyF, inBox ? 0 : -1);
+        if (!inBox) b.add(M.aluminium, cyl(0.09, 0.05, seg(24), 'x', [FX + 0.09, wyF, 0])); // viscous / multi-plate coupling
         b.build('front-differential', g);
       });
-      const from = frontPropFrom ?? [RX + 0.3, wy - 0.06, 0.16];
-      part('driveshaft', [0, -0.25, 0.1], 0.42, (g) => prop(g, from, [FX - 0.24, wyF, 0], -3.4, 0.028));
+      if (!(across && spec.layout !== 'mid')) {
+        const from = frontPropFrom ?? [RX + 0.3, wy - 0.06, 0.16];
+        part('driveshaft', [0, -0.25, 0.1], 0.42, (g) => prop(g, from, [FX - 0.24, wyF, 0], -3.4, 0.028));
+      }
       halfShafts(FX, wyF, 0.155, ['FR', 'FL'], 0);
     } else {
       // electric front axle: one motor per front wheel (torque vectoring)
@@ -393,21 +424,42 @@ export function buildDrivetrain(kit, L, engAnim) {
     const mx = rearEngine ? Math.max(rearX + 0.2, eng.x - L.f * 0) - 0.0 : Math.max(rearX + 0.3, RX - 0.45);
     const my = rearEngine ? eng.crankY - 0.12 : front ? 0.27 : wy + 0.14;
     const muffX = rearEngine ? rearX + 0.22 : mx;
+    const hasCat = spec.cat !== 'none' && spec.cat !== 'unknown';
+    const silencer = spec.silencer !== false;
     const cats = [];
-    part('catalytic-converter', [0, -0.12, 0.25], 0.32, (g) => {
-      const b = new Batch();
-      for (const c of cols) {
-        const s = Math.sign(c[2] || 1);
-        const z = s * 0.2;
-        const cat = front ? [c[0] - 0.35, 0.22, z] : rearEngine ? [c[0] - 0.12, c[1] - 0.05, c[2]] : [c[0] - 0.2, c[1], c[2]];
-        b.add(M.exhaust, pipe([c, [c[0] - 0.05, (c[1] + cat[1]) / 2, (c[2] + cat[2]) / 2], [cat[0] + 0.14, cat[1], cat[2]]], 0.028, seg(12), 14));
-        b.add(M.steel, lathe([[0.032, 0], [0.06, 0.04], [0.06, 0.2], [0.032, 0.24]], seg(20), 'x', [cat[0] - 0.12, cat[1], cat[2]], true));
-        cats.push([cat[0] - 0.12, cat[1], cat[2]]);
+    const downpipes = []; // collector → the point the main pipe starts from
+    for (const c of cols) {
+      const s = Math.sign(c[2] || 1);
+      const z = s * 0.2;
+      const cat = front ? [c[0] - 0.35, 0.22, z] : rearEngine ? [c[0] - 0.12, c[1] - 0.05, c[2]] : [c[0] - 0.2, c[1], c[2]];
+      downpipes.push([c, [c[0] - 0.05, (c[1] + cat[1]) / 2, (c[2] + cat[2]) / 2], [cat[0] + 0.14, cat[1], cat[2]]]);
+      cats.push([cat[0] - 0.12, cat[1], cat[2]]);
+    }
+    if (hasCat) {
+      part('catalytic-converter', [0, -0.12, 0.25], 0.32, (g) => {
+        const b = new Batch();
+        downpipes.forEach((pts, i) => {
+          b.add(M.exhaust, pipe(pts, 0.028, seg(12), 14));
+          b.add(M.steel, lathe([[0.032, 0], [0.06, 0.04], [0.06, 0.2], [0.032, 0.24]], seg(20), 'x', cats[i], true));
+        });
+        b.build('catalytic-converter', g);
+      });
+    }
+    const tips = (spec.engine.cyl ?? 4) >= 8 || spec.engine.kind === 'flat' ? [0.42, 0.3] : [0.38];
+    const half = Math.min(0.48, car.halfWidth - 0.35);
+    const tailpipes = (b) => {
+      for (const s of [1, -1]) {
+        for (const z of tips) {
+          const zz = Math.min(z, half + 0.02);
+          b.add(M.exhaust, pipe([[muffX - 0.04, my, s * zz], [rearX + 0.06, my, s * zz]], 0.034, seg(12), 4));
+          b.add(M.steel, lathe([[0.034, 0], [0.042, 0], [0.042, 0.09], [0.038, 0.09]], seg(16), 'x', [rearX - 0.02, my, s * zz]));
+        }
       }
-      b.build('catalytic-converter', g);
-    });
+    };
     part('exhaust-pipes', [0, -0.16, 0.1], 0.36, (g) => {
       const b = new Batch();
+      if (!hasCat) for (const [i, pts] of downpipes.entries()) b.add(M.exhaust, pipe([...pts, cats[i]], 0.028, seg(12), 20));
+      if (!silencer) tailpipes(b);
       for (const c of cats) {
         const s = Math.sign(c[2] || 1);
         const end = [muffX + 0.06, my, s * 0.36];
@@ -419,20 +471,12 @@ export function buildDrivetrain(kit, L, engAnim) {
       }
       b.build('exhaust-pipes', g);
     });
-    part('muffler', [-0.45, -0.05, 0], 0.4, (g) => {
+    if (silencer) part('muffler', [-0.45, -0.05, 0], 0.4, (g) => {
       const b = new Batch();
-      const half = Math.min(0.48, car.halfWidth - 0.35);
       const m = lathe([[0, -half], [0.05, -half], [0.075, -half + 0.03], [0.075, half - 0.03], [0.05, half], [0, half]], seg(26), 'z', [0, 0, 0], true);
       m.scale(1, 0.8, 1).translate(muffX, my, 0);
       b.add(M.steel, m);
-      const tips = (spec.engine.cyl ?? 4) >= 8 || spec.engine.kind === 'flat' ? [0.42, 0.3] : [0.38];
-      for (const s of [1, -1]) {
-        for (const z of tips) {
-          const zz = Math.min(z, half + 0.02);
-          b.add(M.exhaust, pipe([[muffX - 0.04, my, s * zz], [rearX + 0.06, my, s * zz]], 0.034, seg(12), 4));
-          b.add(M.steel, lathe([[0.034, 0], [0.042, 0], [0.042, 0.09], [0.038, 0.09]], seg(16), 'x', [rearX - 0.02, my, s * zz]));
-        }
-      }
+      tailpipes(b);
       b.build('muffler', g);
     });
   }
@@ -441,12 +485,16 @@ export function buildDrivetrain(kit, L, engAnim) {
   if (hasEngine) {
     part('fuel-tank', [0, -0.06, -0.45], 0.45, (g) => {
       const b = new Batch();
-      if (spec.layout === 'rear') {
-        // 911: tank in the nose, ahead of the footwell
+      if (spec.layout === 'rear' || spec.tank === 'front') {
+        // 911 (and the Miura): tank in the nose, ahead of the footwell
         b.add(M.blackPlastic, rbox(0.38, 0.2, 0.8, [FX - 0.12, wyF - 0.02, 0], 0.05, 3));
+      } else if (spec.tank === 'sills') {
+        // GT40: the tanks fill the sills on either side of the cockpit
+        const z = Math.min(0.7, car.halfWidth - 0.24);
+        for (const s of [1, -1]) b.add(M.blackPlastic, rbox((FX - RX) * 0.55, 0.16, 0.2, [(FX + RX) / 2, wy, s * z], 0.06, 3));
       } else if (spec.layout === 'mid') {
         // behind the seats, between cabin and engine (split saddle tanks)
-        const x = spec.reversed ? eng.x + eng.len / 2 + 0.72 : eng.x + eng.len / 2 + 0.16;
+        const x = across ? eng.x + eng.width / 2 + 0.16 : spec.reversed ? eng.x + eng.len / 2 + 0.72 : eng.x + eng.len / 2 + 0.16;
         for (const s of [1, -1]) b.add(M.blackPlastic, rbox(0.24, 0.36, 0.42, [x, wy + 0.1, s * 0.27], 0.05, 3));
         b.add(M.blackPlastic, rbox(0.18, 0.12, 0.2, [x, wy - 0.02, 0], 0.03));
       } else {

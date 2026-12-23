@@ -30,7 +30,9 @@ export function buildChassis(kit, L) {
   const RX = car.axleR;
   const hw = car.halfWidth;
   const susp = spec.susp ?? {};
-  const noBars = /no anti-roll|hydraulic|hydropneumatic/i.test(susp.note ?? '');
+  const noBars = spec.bars === false;
+  // torsion bars instead of coil springs (930, Ford GT, Formula 1)
+  const torsion = /torsion[- ]bar/i.test(susp.note ?? '') || spec.type === 'f1';
 
   // per-axle geometry from the real wheel centres
   const axle = (front) => {
@@ -45,7 +47,8 @@ export function buildChassis(kit, L) {
       yUp: wy + 0.2, // upper ball joint
       bjLo: half - 0.12,
       bjUp: half - 0.15,
-      type: front ? susp.front ?? 'wishbone' : susp.rear ?? 'multilink',
+      type: front ? susp.front ?? 'wishbone' : spec.rearAxle ?? susp.rear ?? 'multilink', // 'live' / 'swing' axles
+      pull: new RegExp(`pull-rods at the ${front ? 'front' : 'rear'}`).test(susp.note ?? ''),
     };
   };
   const AX = { front: axle(true), rear: axle(false) };
@@ -64,19 +67,22 @@ export function buildChassis(kit, L) {
     }
     b.build('crash-rails', g);
   });
-  part('bumper-beam', [0.45, 0.3, 0], 0.55, (g) => {
+  // single-seaters and prototypes have no bumpers or subframes: the crash structures
+  // and the suspension bolt straight to the tub and the gearbox
+  const tub = spec.type === 'f1' || spec.type === 'proto';
+  if (!tub) part('bumper-beam', [0.45, 0.3, 0], 0.55, (g) => {
     const b = new Batch();
     b.add(M.aluminium, curvedBeam(car.front - 0.12, AX.front.wy + 0.1, Math.min(1.1, hw * 2 - 0.5), 0.1, 0.05, 0.06, seg));
     b.build('bumper-beam', g);
   });
-  part('bumper-beam', [-0.45, 0.3, 0], 0.55, (g) => {
+  if (!tub) part('bumper-beam', [-0.45, 0.3, 0], 0.55, (g) => {
     const b = new Batch();
     b.add(M.aluminium, curvedBeam(car.rear + 0.12, AX.rear.wy + 0.1, Math.min(1.15, hw * 2 - 0.45), 0.09, 0.05, -0.05, seg));
     b.build('bumper-beam', g);
   });
 
   // ---------------- subframes ----------------
-  for (const front of [true, false]) {
+  for (const front of tub ? [] : [true, false]) {
     const A = front ? AX.front : AX.rear;
     part(front ? 'front-subframe' : 'rear-subframe', [0, -0.28, 0], 0.45, (g) => {
       const b = new Batch();
@@ -142,7 +148,7 @@ export function buildChassis(kit, L) {
   part('brake-booster', [0.1, 0.3, -0.25], 0.15, (g) => {
     const b = new Batch();
     const p = [FX - 0.4, F.wy + 0.27, -0.42];
-    b.add(M.darkMetal, lathe([[0, -0.04], [0.07, -0.04], [0.095, -0.025], [0.095, 0.025], [0.07, 0.04], [0, 0.04]], seg(26), 'x', p, true));
+    if (spec.servo !== false) b.add(M.darkMetal, lathe([[0, -0.04], [0.07, -0.04], [0.095, -0.025], [0.095, 0.025], [0.07, 0.04], [0, 0.04]], seg(26), 'x', p, true));
     b.add(M.aluminium, cyl(0.025, 0.16, seg(14), 'x', [p[0] + 0.12, p[1], p[2]]));
     b.add(M.aluminium, rbox(0.08, 0.05, 0.06, [p[0] + 0.12, p[1] + 0.05, p[2]], 0.012));
     const mc = [p[0] + 0.15, p[1] - 0.02, p[2]];
@@ -161,8 +167,10 @@ export function buildChassis(kit, L) {
     const upperBJ = [x, A.yUp, s * A.bjUp];
     const delay = 0.5;
 
-    // lower arm (all types except the semi-trailing arm)
-    if (type !== 'trailing') {
+    const solid = type === 'live' || type === 'swing';
+
+    // lower arm (all types except the semi-trailing arm and the beam / swing axles)
+    if (type !== 'trailing' && !solid) {
       part('lower-control-arm', [0, -0.06, s * 0.25], delay, (g) => {
         const b = new Batch();
         const inner = c.front ? 0.3 : 0.34;
@@ -213,27 +221,65 @@ export function buildChassis(kit, L) {
       });
     }
 
-    if (type === 'pushrod') {
-      // pushrod → rocker on the chassis → horizontal inboard coil-over across the car
+    if (solid) {
+      // one half of the axle on each side: tube (or swinging half-axle), its links, leaf spring
+      part('trailing-arm', [0, -0.06, s * 0.25], delay, (g) => {
+        const b = new Batch();
+        const hub = [x, A.wy, s * (A.half - 0.14)];
+        if (type === 'live') {
+          b.add(M.darkMetal, rod([x, A.wy, 0], hub, 0.045, 14));
+          b.add(M.darkMetal, sphere(0.1, [x, A.wy, 0], 16)); // diff housing half
+          if (spec.leaf) {
+            for (let i = 0; i < 4; i++) {
+              const half = 0.55 - i * 0.1;
+              const y = A.wy - 0.07 - i * 0.012;
+              b.add(M.spring, pipe([[x - half, y + 0.07 * (half / 0.55), s * (A.half - 0.34)], [x, y, s * (A.half - 0.34)], [x + half, y + 0.07 * (half / 0.55), s * (A.half - 0.34)]], 0.008, 6, 20));
+            }
+          } else {
+            b.add(M.steel, rod([x + 0.45, A.wy - 0.09, s * (A.half - 0.36)], [x, A.wy - 0.06, s * (A.half - 0.34)], 0.016, 8)); // lower trailing link
+            b.add(M.steel, rod([x + 0.3, A.wy + 0.14, s * 0.24], [x, A.wy + 0.09, s * 0.22], 0.014, 8)); // upper link
+          }
+          b.add(M.steel, rod([x - 0.08, A.wy + s * 0.05, 0], [x - 0.08, A.wy + s * 0.07, s * (A.half - 0.34)], 0.01, 8)); // Watt's linkage / lateral rod
+        } else {
+          b.add(M.darkMetal, rod([x, A.wy + 0.02, s * 0.07], hub, 0.034, 12)); // half-axle tube
+          b.add(M.steel, sphere(0.045, [x, A.wy + 0.02, s * 0.07], 12)); // pivot beside the differential
+          b.add(M.steel, rod([x + 0.42, A.wy - 0.06, s * 0.14], [x, A.wy - 0.02, s * (A.half - 0.28)], 0.016, 8));
+        }
+        b.build('trailing-arm', g);
+      });
+      part('coilover', [0, 0.38, s * 0.12], delay - 0.05, (g) => {
+        damper(g, new THREE.Vector3(x - 0.02, A.wy + 0.03, s * (A.half - 0.34)), new THREE.Vector3(x - 0.02, A.wy + 0.34, s * (A.half - 0.36)), 0.04);
+      });
+    } else if (type === 'pushrod') {
+      // pushrod (or pull-rod) → rocker on the chassis → horizontal inboard spring/damper
+      const rockerY = A.pull ? A.yLo + 0.02 : A.yUp + 0.08;
       part('pushrod', [0, 0.25, s * 0.1], delay - 0.05, (g) => {
         const b = new Batch();
-        const rocker = [x, A.yUp + 0.08, s * (A.half - 0.52)];
-        b.add(M.steel, rod([x, A.yLo + 0.02, s * (A.bjLo - 0.04)], rocker, 0.011, 8));
+        const rocker = [x, rockerY, s * (A.half - 0.52)];
+        const foot = A.pull ? [x, A.yUp - 0.02, s * (A.bjUp - 0.04)] : [x, A.yLo + 0.02, s * (A.bjLo - 0.04)];
+        b.add(M.steel, rod(foot, rocker, 0.011, 8));
         b.add(M.aluminium, rbox(0.04, 0.09, 0.09, rocker, 0.01));
         b.add(M.aluminium, cyl(0.016, 0.06, 10, 'x', rocker));
+        if (torsion) b.add(M.spring, rod(rocker, [c.front ? x - 0.42 : x + 0.42, rocker[1], rocker[2]], 0.014, 10));
         b.build('pushrod', g);
       });
       part('coilover', [0, 0.38, s * 0.05], delay - 0.05, (g) => {
-        const lo = new THREE.Vector3(x - 0.02, A.yUp + 0.12, s * (A.half - 0.56));
-        const hi = new THREE.Vector3(x - 0.02, A.yUp + 0.12, s * 0.06);
-        damper(g, lo, hi, 0.04);
+        const lo = new THREE.Vector3(x - 0.02, rockerY + 0.04, s * (A.half - 0.56));
+        const hi = new THREE.Vector3(x - 0.02, rockerY + 0.04, s * 0.06);
+        damper(g, lo, hi, 0.04, torsion);
       });
     } else if (type !== 'trailing') {
       part('coilover', [0, 0.38, s * 0.12], delay - 0.05, (g) => {
         const macph = type === 'macpherson';
         const lo = macph ? new THREE.Vector3(x - 0.02, A.wy + 0.06, s * (A.half - 0.2)) : new THREE.Vector3(x, A.yLo + 0.03, s * (A.bjLo - 0.08));
         const hi = new THREE.Vector3(x - (macph ? 0.05 : 0), A.wy + (macph ? 0.42 : 0.34), s * (A.half - (macph ? 0.27 : 0.3)));
-        damper(g, lo, hi, macph ? 0.06 : 0.047);
+        damper(g, lo, hi, macph ? 0.06 : 0.047, torsion);
+        if (torsion) {
+          // the spring is a bar twisted by the lower arm, running along the car
+          const bar = new Batch();
+          bar.add(M.spring, rod([x, A.yLo, s * 0.3], [c.front ? x - 0.6 : x + 0.6, A.yLo, s * 0.3], 0.014, 10));
+          bar.build('torsion-bar', g);
+        }
       });
     } else {
       part('coilover', [0, 0.38, s * 0.12], delay - 0.05, (g) => {
@@ -302,9 +348,13 @@ export function buildChassis(kit, L) {
   }
   const hubB = new Batch();
   hubB.add(M.steel, lathe([[0, 0.03], [0.07, 0.03], [0.07, 0.042], [0.03, 0.042], [0.03, 0.065], [0, 0.065]], seg(26), 'z'));
-  for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * Math.PI * 2;
-    hubB.add(M.steel, cyl(0.007, 0.05, 8, 'z', [Math.cos(a) * 0.056, Math.sin(a) * 0.056, 0.06]));
+  if (spec.hub === 'centre') {
+    hubB.add(M.steel, cyl(0.038, 0.045, 6, 'z', [0, 0, 0.078])); // single centre-lock nut
+  } else {
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      hubB.add(M.steel, cyl(0.007, 0.05, 8, 'z', [Math.cos(a) * 0.056, Math.sin(a) * 0.056, 0.06]));
+    }
   }
   const hubTemplate = hubB.build('wheel-hub');
 

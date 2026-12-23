@@ -8,13 +8,13 @@
   "tagline": "A short-wheelbase five-cylinder turbo monster with permanent four-wheel drive, built when the rules for rally cars were almost anything goes.",
   "specs": {
     "engine": "2.1 L turbocharged inline-5, 20 valves",
-    "power": "about 350 kW (480 PS) at 8,000 rpm, more with big boost",
-    "torque": "about 550 Nm",
+    "power": "350 kW (476 PS) at 8,000 rpm (official), more with big boost",
+    "torque": "480 Nm",
     "zeroTo100": "about 3.1 s",
     "topSpeed": "depends on gearing, about 220 km/h on a rally stage",
     "weight": "about 1,090 kg",
     "layout": "Front engine, all-wheel drive",
-    "transmission": "5-speed manual",
+    "transmission": "6-speed manual",
     "chassis": "Steel and aluminium frame with Kevlar and carbon-fibre body panels"
   },
   "history": [

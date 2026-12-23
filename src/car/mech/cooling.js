@@ -58,7 +58,7 @@ export function buildCooling(kit, L, engAnim) {
       }
       b.build('radiator', g);
     });
-    part('cooling-fan', [0.42, 0.05, 0], 0.1, (g) => {
+    if (spec.type !== 'f1') part('cooling-fan', [0.42, 0.05, 0], 0.1, (g) => {
       const b = new Batch();
       const fx = RAD_X - 0.035;
       b.add(M.blackPlastic, rbox(0.02, 0.36, radHalf * 2 - 0.04, [fx, radY, 0], 0.01));
@@ -109,7 +109,37 @@ export function buildCooling(kit, L, engAnim) {
       b.build('fan-shroud', g);
     });
   }
-  if (rads === 'none' && eng) {
+  // 917: the big fan lies flat on top of the flat-12; on the 911 it stands upright
+  const flatFan = rads === 'none' && spec.layout === 'mid';
+  if (flatFan && eng) {
+    part('cooling-fan', [0, 0.6, 0], 0.1, (g) => {
+      const b = new Batch();
+      const p = [eng.x, eng.crankY + 0.34, 0];
+      b.add(M.blackPlastic, lathe([[0.2, -0.04], [0.22, -0.04], [0.22, 0.04], [0.2, 0.04]], seg(36), 'y', p));
+      b.add(M.blackPlastic, rbox(eng.len, 0.05, 0.62, [eng.x, eng.crankY + 0.27, 0], 0.02));
+      b.build('fan-shroud', g);
+      const mount = new THREE.Group();
+      mount.position.fromArray(p);
+      mount.rotation.z = Math.PI / 2; // the fan's spin axis (x) points up
+      const fan = new THREE.Group();
+      const fb = new Batch();
+      for (let i = 0; i < 12; i++) fb.add(M.aluminium, xform(rbox(0.03, 0.13, 0.004, [0, 0.125, 0], 0.002), { r: [0.4, 0, 0] }).rotateX((i / 12) * Math.PI * 2));
+      fb.add(M.aluminium, cyl(0.07, 0.04, seg(18), 'x'));
+      fb.build('fan', fan);
+      mount.add(fan);
+      g.add(mount);
+      anim.fan = fan;
+    });
+    part('radiator', [0.65, 0.05, 0], 0.08, (g) => {
+      // engine oil coolers in the nose, oil lines down the sills
+      const b = new Batch();
+      const p = [car.front - 0.34, wy + 0.04, 0];
+      radiator(b, p, 0.5, 0.2);
+      for (const s of [1, -1]) b.add(M.hose, pipe([[p[0] - 0.03, p[1] - 0.05, s * 0.24], [car.axleF - 0.3, 0.18, s * 0.5], [car.axleR + 0.8, 0.18, s * 0.5], [eng.x + eng.len / 2, eng.crankY - 0.1, s * 0.2]], 0.014, seg(8), 40));
+      b.build('radiator', g);
+    });
+  }
+  if (rads === 'none' && eng && !flatFan) {
     // air-cooled: an upright blower on top of the engine, driven off the crank by a belt
     part('cooling-fan', [0, 0.6, 0], 0.1, (g) => {
       const p = toCar(L, [eng.len / 2 - 0.05, 0.36, 0]);

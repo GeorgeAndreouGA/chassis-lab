@@ -11,6 +11,10 @@
  * is placed at (eng.x, eng.crankY, 0) and turned 180° about Y when the engine
  * is reversed (flywheel towards the front of the car), so carX = eng.x + f·x,
  * carZ = f·z with f = ±1.
+ *
+ * A transverse engine lies across the car: the frame is turned by eng.yaw (−90°),
+ * timing end to the right, flywheel and gearbox to the left, so carX = eng.x − z,
+ * carZ = eng.z + x.
  */
 
 const DEG = Math.PI / 180;
@@ -19,6 +23,7 @@ const DEG = Math.PI / 180;
 const PIN_PHASES = {
   inline3: [0, 240, 120],
   inline4: [0, 180, 180, 0],
+  inline5: [0, 144, 216, 288, 72], // firing order 1-2-4-5-3
   inline6: [0, 120, 240, 240, 120, 0],
   v6: [0, 120, 240],
   v8cross: [0, 90, 270, 180],
@@ -34,7 +39,7 @@ const PIN_PHASES = {
  */
 export function computeLayout(spec, car) {
   const e = spec.engine;
-  const L = { spec, car, f: spec.reversed ? -1 : 1 };
+  const L = { spec, car, f: spec.reversed && !e.transverse ? -1 : 1 };
 
   if (e.kind === 'electric') {
     L.eng = null;
@@ -97,7 +102,7 @@ export function computeLayout(spec, car) {
 
     // crank throws
     let phases;
-    if (e.kind === 'inline') phases = e.cyl === 6 ? PIN_PHASES.inline6 : e.cyl === 3 ? PIN_PHASES.inline3 : PIN_PHASES.inline4;
+    if (e.kind === 'inline') phases = PIN_PHASES[`inline${e.cyl}`] ?? PIN_PHASES.inline4;
     else if (e.kind === 'flat') phases = e.cyl === 12 ? PIN_PHASES.v12 : e.cyl === 4 ? [0, 180] : PIN_PHASES.v6;
     else if (e.kind === 'w') phases = PIN_PHASES.w16;
     else if (e.cyl === 6) phases = PIN_PHASES.v6;
@@ -173,6 +178,14 @@ export function computeLayout(spec, car) {
     eng.x = axleR + 0.34 + len / 2;
   }
   eng.flyX = eng.x - L.f * (len / 2); // car-space x of the flywheel face
+  eng.z = 0;
+  if (e.transverse) {
+    eng.transverse = true;
+    eng.yaw = -Math.PI / 2;
+    eng.x = spec.layout === 'mid' ? axleR + 0.44 : axleF + 0.08;
+    eng.z = 0.12; // the gearbox takes the left-hand end
+    eng.flyX = eng.x;
+  }
 
   // crank height: dry sumps let the engine sit low
   const dry = e.sump === 'dry';
@@ -185,5 +198,6 @@ export function computeLayout(spec, car) {
 
 /** Engine-local → car-space point. */
 export function toCar(L, [x, y, z]) {
+  if (L.eng.transverse) return [L.eng.x - z, L.eng.crankY + y, L.eng.z + x];
   return [L.eng.x + L.f * x, L.eng.crankY + y, L.f * z];
 }

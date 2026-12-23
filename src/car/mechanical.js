@@ -130,8 +130,8 @@ export function createMechanical(ctx) {
       // engine frame: crank axis at (x, crankY, 0), turned round if the flywheel faces forward
       const frame = new THREE.Group();
       frame.name = 'engineFrame';
-      frame.position.set(L.eng.x, L.eng.crankY, 0);
-      if (L.f < 0) frame.rotation.y = Math.PI;
+      frame.position.set(L.eng.x, L.eng.crankY, L.eng.z);
+      frame.rotation.y = L.eng.yaw ?? (L.f < 0 ? Math.PI : 0);
       anchors.mechanical.add(frame);
       built.frame = frame;
       kit.frame = frame;
