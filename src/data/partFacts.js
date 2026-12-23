@@ -158,4 +158,9 @@ export const PART_FACTS = {
   'lamborghini-diablo': { twin: 'rear', steer: 'hyd', fuel: 'efi', diff: 'lsd', awdLink: 'A viscous coupling' },
   'jaguar-xj220': { steer: 'none', fuel: 'efi', diff: 'lsd', hub: 'bolts' },
   'jaguar-e-type': { twin: 'rear', shaftLink: true, carbs: 3, steer: 'none', fuel: 'carb', ign: 'dist', hub: 'centre', cat: 'none', ac: false },
+  'shelby-cobra-427': { carbs: 2, steer: 'none', fuel: 'carb', ign: 'dist', hub: 'centre', cat: 'none', ac: false, diff: 'lsd', discSize: false },
+  'chevrolet-corvette-c7-z06': { steer: 'elec', diff: 'ediff', hub: 'bolts' },
+  'maserati-mc20': { plugs: 2, diff: 'lsd', hub: 'bolts' },
+  'alfa-romeo-8c': { diff: 'lsd', hub: 'bolts' },
+  'alpine-a110': { steer: 'elec', diff: 'open', hub: 'bolts', discSize: false },
 };

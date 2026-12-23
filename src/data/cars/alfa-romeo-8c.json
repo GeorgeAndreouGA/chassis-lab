@@ -1,0 +1,34 @@
+{
+  "id": "alfa-romeo-8c",
+  "name": "Alfa Romeo 8C Competizione",
+  "maker": "Alfa Romeo",
+  "country": "Italy",
+  "years": "2007–2009",
+  "class": "Sports car",
+  "tagline": "A limited run coupé with a carbon-fibre body, a front-mid V8 and a gearbox between the rear wheels.",
+  "specs": {
+    "engine": "4.7 L V8 (F136 YC)",
+    "power": "450 PS (331 kW) at 7,000 rpm",
+    "torque": "480 Nm at 4,750 rpm",
+    "zeroTo100": "about 4.2 s",
+    "topSpeed": "292 km/h",
+    "weight": "1,585 kg",
+    "layout": "Front-mid engine, rear-wheel drive",
+    "transmission": "6-speed automated manual rear transaxle",
+    "chassis": "Carbon-fibre body and central cell on a steel chassis",
+    "production": "500 coupés"
+  },
+  "history": [
+    "First shown as a concept at the 2003 Frankfurt motor show, the 8C Competizione went into production in 2007 as a series of 500 coupés.",
+    "The name recalls the eight-cylinder Alfa Romeo racing and sports cars of the 1930s. An open 8C Spider followed."
+  ],
+  "highlights": [
+    "The V8 belongs to the engine family shared by Ferrari and Maserati.",
+    "The engine sits behind the front axle and the gearbox is at the rear, for balanced weight.",
+    "A lightweight carbon-fibre body."
+  ],
+  "facts": [
+    "It was Alfa Romeo's first rear-wheel-drive production car in well over a decade.",
+    "The gearbox is shifted with paddles behind the steering wheel: there is no clutch pedal."
+  ]
+}

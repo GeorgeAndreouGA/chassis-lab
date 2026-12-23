@@ -1,0 +1,34 @@
+{
+  "id": "alpine-a110",
+  "name": "Alpine A110",
+  "maker": "Alpine",
+  "country": "France",
+  "years": "2017–2026",
+  "class": "Sports car",
+  "tagline": "A small, light, mid-engined two-seater that revived the name of the 1960s rally winner.",
+  "specs": {
+    "engine": "1.8 L turbo inline-four",
+    "power": "252 PS (185 kW) at 6,000 rpm",
+    "torque": "320 Nm at 2,000–4,800 rpm",
+    "zeroTo100": "4.5 s",
+    "topSpeed": "250 km/h",
+    "weight": "1,098 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "7-speed dual-clutch",
+    "chassis": "Aluminium frame and body",
+    "production": "28,701 cars (2017–2026)"
+  },
+  "history": [
+    "The original A110 of the 1960s and 1970s was a small rear-engined coupé that won the first World Rally Championship for makes in 1973.",
+    "Renault brought the Alpine brand and the A110 name back in 2017. The new car was built in Dieppe, Alpine's home, until 2026."
+  ],
+  "highlights": [
+    "Almost all of the structure and body is aluminium, which keeps the weight near 1,100 kg.",
+    "Double wishbones at both ends, unusual for a car of this size.",
+    "A flat floor and rear diffuser instead of a wing."
+  ],
+  "facts": [
+    "The turbo engine is mounted across the car, just behind the seats.",
+    "The fuel tank is at the front, under the luggage space, to help spread the weight."
+  ]
+}

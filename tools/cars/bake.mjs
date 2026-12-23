@@ -22,7 +22,9 @@
  *     cut per triangle into "<name>@FL", "@FR", "@BL", "@BR" so each lamp can
  *     light on its own (indicators, brake vs. reverse).
  *  5. retag (`retag`): triangles of a material inside a box get their own material
- *     (lamp lenses that share a material with trim).
+ *     (lamp lenses that share a material with trim). `stripes` likewise moves
+ *     the white racing stripes painted into a body texture to their own material,
+ *     so the body colour can change under them.
  *     group: `groups` { name: [path regexes | boxes] } collects the parts the app
  *     moves (doors, lids, wheels, calipers, steering wheel) under named nodes. A box
  *     with `tri: true` cuts single triangles out of merged meshes (e.g. one mesh
@@ -223,6 +225,59 @@ for (const [rx, st] of Object.entries(cfg.restyle ?? {})) {
   }
 }
 
+// `stripes`: { "<material>": { name, color: '#rrggbb', min: 200 } } for sources that
+// draw white racing stripes into the body colour texture. Triangles whose texel is
+// near white get their own plain material, the rest lose the texture, so the paint
+// colour can be changed and the stripes stay white.
+for (const [mname, st] of Object.entries(cfg.stripes ?? {})) {
+  const body = doc.getRoot().listMaterials().find((m) => m.getName() === mname);
+  const tex = body?.getBaseColorTexture();
+  if (!tex) {
+    console.warn(`stripes: no textured material ${mname}`);
+    continue;
+  }
+  const { data, info } = await sharp(tex.getImage()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const rgb = [1, 3, 5].map((i) => (parseInt(st.color.slice(i, i + 2), 16) / 255) ** 2.2);
+  const stripe = body.clone().setName(st.name).setBaseColorTexture(null).setBaseColorFactor([...rgb, 1]);
+  body.setBaseColorTexture(null).setBaseColorFactor([1, 1, 1, 1]);
+  const min = st.min ?? 200;
+  const texel = (v, size) => Math.min(size - 1, Math.floor((v - Math.floor(v)) * size));
+  let n = 0;
+  for (const mesh of doc.getRoot().listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      if (prim.getMaterial() !== body) continue;
+      const uv = prim.getAttribute('TEXCOORD_0');
+      const idx = prim.getIndices();
+      const count = idx ? idx.getCount() : uv.getCount();
+      const lists = [[], []];
+      const t = [0, 0];
+      for (let i = 0; i < count; i += 3) {
+        const tri = [0, 1, 2].map((k) => (idx ? idx.getScalar(i + k) : i + k));
+        let u = 0;
+        let v = 0;
+        for (const j of tri) {
+          uv.getElement(j, t);
+          u += t[0] / 3;
+          v += t[1] / 3;
+        }
+        const o = (texel(v, info.height) * info.width + texel(u, info.width)) * info.channels;
+        lists[data[o] > min && data[o + 1] > min && data[o + 2] > min ? 1 : 0].push(...tri);
+      }
+      if (!lists[1].length) continue;
+      const indices = (list) => doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(list));
+      const white = prim.clone().setMaterial(stripe).setIndices(indices(lists[1]));
+      mesh.addPrimitive(white);
+      if (lists[0].length) prim.setIndices(indices(lists[0]));
+      else {
+        mesh.removePrimitive(prim);
+        prim.dispose();
+      }
+      n += lists[1].length / 3;
+    }
+  }
+  console.log(`stripes ${mname}: ${n} triangles → ${st.name}`);
+}
+
 // `opaque`: [material regexes] made fully opaque. Some exports mark every material
 // as alpha-blended at 25 % (a whole car seen as a ghost); glass keeps its own entry.
 const opaqueMat = re(cfg.opaque);
@@ -402,7 +457,7 @@ for (const [matName, axes] of Object.entries(cfg.split ?? {})) {
 
 // ---- 5. groups: runtime-addressable parts (doors, wheels, steering wheel) ----
 // An entry is a regex on the source node path, or { box: [[x,y,z], [x,y,z]],
-// material?: regex, not?: regex } in SOURCE coordinates: nodes whose bounds centre
+// material?: regex, not?: regex, node?: regex on the path } in SOURCE coordinates: nodes whose bounds centre
 // falls inside the box (and whose material matches) join the group. Boxes are for
 // models whose nodes are only named after their material.
 const toCar = (v) => {
@@ -454,6 +509,7 @@ const groups = Object.entries(cfg.groups ?? {}).map(([name, list]) => {
       max: a.map((v, i) => Math.max(v, c[i])),
       mat: e.material ? new RegExp(e.material) : null,
       not: e.not ? new RegExp(e.not) : null,
+      node: e.node ? new RegExp(e.node) : null,
       tri: !!e.tri,
     };
   });
@@ -471,6 +527,7 @@ const groupNode = (g) => {
 for (const g of groups) {
   for (const b of g.boxes.filter((bx) => bx.tri)) {
     for (const node of [...path.keys()]) {
+      if (b.node && !b.node.test(path.get(node))) continue;
       const mesh = node.getMesh();
       for (const prim of mesh.listPrimitives()) {
         const mname = prim.getMaterial()?.getName() ?? '';
@@ -496,7 +553,7 @@ for (const node of path.keys()) {
   const nb = getBounds(node);
   const c = nb.min.map((v, i) => (v + nb.max[i]) / 2);
   const mats = node.getMesh().listPrimitives().map((pr) => pr.getMaterial()?.getName() ?? '').join(' ');
-  const g = groups.find((gr) => gr.rx?.test(p) || gr.boxes.some((b) => !b.tri &&
+  const g = groups.find((gr) => gr.rx?.test(p) || gr.boxes.some((b) => !b.tri && (!b.node || b.node.test(p)) &&
     c.every((v, i) => v >= b.min[i] && v <= b.max[i]) && (!b.mat || b.mat.test(mats)) && !(b.not && b.not.test(mats))));
   if (!g) continue;
   scene.removeChild(node);
