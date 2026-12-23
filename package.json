@@ -14,6 +14,7 @@
     "car:mobile": "node tools/cars/mobile.mjs",
     "car:thumbs": "node tools/cars/thumbs.mjs",
     "check:cars": "node tools/check-cars.mjs",
+    "check:perf": "node tools/check-perf.mjs",
     "music:render": "node tools/music/render.mjs"
   },
   "dependencies": {

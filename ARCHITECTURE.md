@@ -122,6 +122,29 @@ The aero meshes live in the scene (not under the car root) in a group named `aer
 raise `raycast` to nothing, so a tap goes through the smoke. While the view is open the
 app renders every frame, which switches the car to its light model (see `setMoving`).
 
+## Test lab
+
+The test lab (`src/perf/`, Lab button or `K`) is the dyno, gear charts, test runs and
+size tools. `state.lab` opens it; `perf/index.js` owns the card. **A new car needs
+nothing:** `physics.js` builds its numbers from the description specs, the engine sound
+profile (rpm range, gears, tyre), `powertrains.js`, `aero.js` (Cd, downforce) and the
+manifest's baked size. It is pure JS, so `npm run check:perf` runs every car and
+compares the result with the published 0–100 and top speed (and fails on nonsense).
+
+- **Torque curve:** drawn through the published peak torque and power (and their rpm,
+  estimated when the text has none); power peaks at exactly the published figure.
+- **Runs:** point mass, tyre grip with weight transfer and downforce, force through the
+  gears, drag, rolling resistance, shift time. Launch grip is fitted (±18%) to the
+  official 0–100; braking uses the unfitted tyre estimate. Gear ratios are the sound
+  profile's, stretched (or for race and rally cars shortened) to the published top speed.
+- **Playing a run or pull** uses two hooks, both cleared when it ends:
+  `car.driveOverride = { speed }` (wheels, rolling road, squat and dive) and
+  `audio.model.override = { rpm, gear, speed, throttle, cut }` (sound, rev counter,
+  animated powertrain).
+- **Size** (`measure.js`) reads the visible car's triangles (`aero/voxel.js`) and the
+  wheel anchors. Its lines live in the scene, not under the car, so they are never
+  printed or exported; the numbers are DOM labels.
+
 ## Compare mode and spec charts
 
 Two extra pages, each its own page load like a car in the garage: `compare.html`
@@ -176,6 +199,7 @@ best quiz score per car) is kept in `localStorage` (`chassis.learn`).
 | Photo mode | `ui/photoMode.*`, `photo/*` (+ free-camera / lens hooks in `core/cameraRig.js`) | photo |
 | AR (WebXR on Android, Quick Look on iPhone) | `ui/arPanel.*`, `ar/*` (+ `pinLod` in `car/model.js`, `refresh` in `core/renderModes.js`) | AR |
 | Aero view (airflow, pressure, downforce) | `aero/*`, `data/aero.js` | aero |
+| Test lab (dyno, gears, test runs, size) | `perf/*`, `tools/check-perf.mjs` (+ `override` in `audio/engineModel.js`, `driveOverride` in `car/Car.js`) | test lab |
 | Garage environment (matte floor, no reflections) | `core/environment.js`, `core/garage.js` | environment |
 | Time of day, weather, lamp light and rain | `core/atmosphere.js`, `core/lampFx.js`, `core/spill.js`, `core/rain.js`, `ui/scenePanel.js`, `audio/weather.js` | atmosphere |
 

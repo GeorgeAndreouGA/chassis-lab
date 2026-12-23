@@ -20,4 +20,5 @@ export class EventBus {
  *  - 'render:mode'   { mode }           realistic | xray | clay | blueprint
  *  - 'learn:change'  { active, mode }   learn mode (tour / quiz) started or ended
  *  - 'aero:change'   { active }         the Aero view (src/aero/) opened or closed
+ *  - 'lab:change'    { active, tab }    the test lab (src/perf/) opened, closed or changed tab
  */
