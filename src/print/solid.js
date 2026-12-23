@@ -1,4 +1,5 @@
 import { edgeTable, triTable } from 'three/addons/objects/MarchingCubes.js';
+import { joinLoose } from './clean.js';
 
 /**
  * WATERTIGHT REMESH for 3D printing (runs in the print worker).
@@ -12,7 +13,8 @@ import { edgeTable, triTable } from 'three/addons/objects/MarchingCubes.js';
  *   2. voxels within one voxel of a triangle are wall: flood the air from outside
  *      through everything else; whatever the air cannot reach is solid
  *      (a closed cabin fills in; with the windows left out it stays open)
- *   3. extract the surface one voxel out from the model (marching cubes on the
+ *   3. strut loose pieces onto the rest and drop unprintable specks (clean.js)
+ *   4. extract the surface one voxel out from the model (marching cubes on the
  *      distance, so it is sub-voxel accurate: no terraces on smooth panels).
  *      Paper-thin panels come out two voxels thick, gaps under two voxels close.
  *
@@ -20,9 +22,10 @@ import { edgeTable, triTable } from 'three/addons/objects/MarchingCubes.js';
  *
  * @param tris   Float32Array, 9 floats per triangle, millimetres
  * @param voxel  wanted voxel size in mm; raised when the grid would exceed maxVoxels
- * @returns { pos: Float32Array, idx: Uint32Array, voxel }
+ * @param join   { maxGap (mm) } passed to joinLoose; null leaves pieces as they are
+ * @returns { pos: Float32Array, idx: Uint32Array, voxel, joined, loose }
  */
-export function solidify(tris, { voxel = 0.35, maxVoxels = 48e6, progress = () => {} } = {}) {
+export function solidify(tris, { voxel = 0.35, maxVoxels = 48e6, join = {}, progress = () => {} } = {}) {
   const lo = [Infinity, Infinity, Infinity];
   const hi = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < tris.length; i += 3) {
@@ -32,7 +35,7 @@ export function solidify(tris, { voxel = 0.35, maxVoxels = 48e6, progress = () =
       if (v > hi[k]) hi[k] = v;
     }
   }
-  if (lo[0] === Infinity) return { pos: new Float32Array(0), idx: new Uint32Array(0), voxel };
+  if (lo[0] === Infinity) return { pos: new Float32Array(0), idx: new Uint32Array(0), voxel, joined: 0, loose: 0 };
   const pad = 4;
   const span = hi.map((v, k) => Math.max(v - lo[k], 1e-3));
   let h = voxel;
@@ -130,11 +133,14 @@ export function solidify(tris, { voxel = 0.35, maxVoxels = 48e6, progress = () =
   // inside = walls + every pocket the air cannot reach (a closed cabin fills in)
   for (let i = 0; i < N; i++) if (seen[i] !== AIR && dist[i] > WALL) dist[i] = 0;
 
-  // ---- 3. surface at exactly one voxel from the model (sub-voxel accurate) ----
+  // ---- 3. no loose pieces ----
+  const joins = join ? joinLoose(dist, { nx, ny, nz, h, wall: WALL, q: Q }, join) : { joined: 0, loose: 0 };
+
+  // ---- 4. surface at exactly one voxel from the model (sub-voxel accurate) ----
   const mesh = march(dist, nx, ny, nz, WALL, [ox, oy, oz], h, (f) => progress(0.55 + 0.4 * f));
   taubin(mesh, 3); // irons out the marching-cubes facets
   progress(1);
-  return { ...mesh, voxel: h };
+  return { ...mesh, ...joins, voxel: h };
 }
 
 /** Squared distance from point (x, y, z) to triangle P[0..8] (Ericson, closest point). */
