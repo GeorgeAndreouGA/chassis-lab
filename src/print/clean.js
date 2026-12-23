@@ -292,8 +292,9 @@ function pinched(idx, nv) {
 }
 
 /**
- * Drops the leftover scraps of a mesh: shells smaller than `speck` mm across, or
- * with next to no volume. The largest shell always stays.
+ * Drops the leftover scraps of a mesh: shells smaller than `speck` mm across or
+ * with next to no volume, and inward-facing shells (sealed air pockets, which
+ * would trap resin), so those fill in solid. The largest shell always stays.
  */
 export function dropSpecks({ pos, idx }, speck = 1.6, minVolume = 0.3) {
   const nv = pos.length / 3;
@@ -335,7 +336,8 @@ export function dropSpecks({ pos, idx }, speck = 1.6, minVolume = 0.3) {
   for (const [root, s] of shells) {
     if (s === main) continue;
     const size = Math.max(s.hi[0] - s.lo[0], s.hi[1] - s.lo[1], s.hi[2] - s.lo[2]);
-    if (size < speck || Math.abs(s.vol) < minVolume) drop.add(root);
+    // an air pocket's volume has the opposite sign to the main shell's
+    if (size < speck || s.vol * Math.sign(main.vol) < minVolume) drop.add(root);
   }
   if (!drop.size) return { pos, idx };
   const out = new Uint32Array(idx.length);
