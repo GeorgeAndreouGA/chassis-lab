@@ -1,0 +1,35 @@
+{
+  "id": "shelby-cobra-427",
+  "name": "Shelby Cobra 427 S/C",
+  "maker": "Shelby",
+  "country": "United States",
+  "years": "1965–1967",
+  "class": "Classic sports car",
+  "tagline": "A small British roadster body around a seven-litre Ford V8, with side pipes and very little else.",
+  "specs": {
+    "engine": "7.0 L Ford FE V8, two four-barrel carburettors",
+    "power": "492 PS (362 kW, 485 hp gross) in S/C form",
+    "torque": "651 Nm at 3,700 rpm (standard 427)",
+    "zeroTo100": "about 4.5 s",
+    "topSpeed": "about 265 km/h",
+    "weight": "1,068 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "4-speed manual",
+    "chassis": "Steel twin-tube frame with an aluminium body",
+    "production": "fewer than 350 cars with the 427-series chassis"
+  },
+  "history": [
+    "The Cobra began in 1962, when Carroll Shelby put a Ford V8 into the AC Ace, a light two-seater built by AC Cars in England.",
+    "The 427 of 1965 was a much stronger redesign, with a wider frame of larger tubes and coil springs in place of the earlier leaf springs.",
+    "Too few 427s had been built to qualify for GT racing in 1965, so unsold competition cars were made road-legal and sold as the 427 S/C, for \"semi-competition\"."
+  ],
+  "highlights": [
+    "A very large engine in a car of about a tonne.",
+    "Rack-and-pinion steering and disc brakes on all four wheels.",
+    "Wheels held on by a single centre nut, as on racing cars of the time."
+  ],
+  "facts": [
+    "The FE 427 is known as a \"side oiler\": its main oil gallery runs along the side of the block and feeds the crankshaft first.",
+    "The cars were built on two continents: rolling chassis came from England, and Shelby American fitted the V8s in California."
+  ]
+}

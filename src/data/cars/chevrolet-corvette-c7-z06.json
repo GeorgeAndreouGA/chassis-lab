@@ -1,0 +1,36 @@
+{
+  "id": "chevrolet-corvette-c7-z06",
+  "name": "Chevrolet Corvette Z06 (C7)",
+  "maker": "Chevrolet",
+  "country": "United States",
+  "years": "2015–2019",
+  "class": "Sports car",
+  "tagline": "The seventh-generation Corvette with a supercharged V8: supercar pace from a front engine and a manual gearbox.",
+  "specs": {
+    "engine": "6.2 L supercharged V8 (LT4)",
+    "power": "650 hp (659 PS, 485 kW) at 6,400 rpm",
+    "torque": "881 Nm at 3,600 rpm",
+    "zeroTo100": "about 3.4 s (manual)",
+    "topSpeed": "about 298 km/h",
+    "weight": "1,598 kg",
+    "layout": "Front engine, rear-wheel drive",
+    "transmission": "7-speed manual rear transaxle",
+    "chassis": "Aluminium frame with composite body panels",
+    "production": "Z06 2015–2019, including 500 C7.R Edition cars for 2016"
+  },
+  "history": [
+    "The Z06 name goes back to 1963, when it was the order code for a racing package on the second-generation Corvette.",
+    "The C7 Z06 arrived for the 2015 model year and was the first Z06 with a supercharger.",
+    "The C7.R Edition of 2016 celebrated the Corvette Racing team and was offered in its yellow or in black."
+  ],
+  "highlights": [
+    "Gearbox at the back, joined to the engine by a torque tube, for balanced weight.",
+    "Electronic limited-slip differential and magnetorheological dampers.",
+    "The Z07 package adds carbon-ceramic brakes, stickier tyres and more aerodynamic parts."
+  ],
+  "facts": [
+    "It still uses a pushrod V8 with two valves per cylinder, which keeps a powerful engine compact and low.",
+    "Its springs are composite leaf springs mounted across the car, not coils.",
+    "Dry-sump lubrication keeps the oil where it is needed in long corners."
+  ]
+}
