@@ -239,6 +239,20 @@ changed live in the app.
   computed once per car in a worker (about a second; ideal flow plus a modelled wake,
   `src/aero/`), the drag coefficient and downforce are approximate per-car figures in
   `src/data/aero.js`. Nothing is allocated until the view opens.
+- **Test lab:** the **Lab** button in the top bar (key `K`), four tabs built from
+  each car's own data (`src/perf/`), so every car has them. **Dyno:** power and
+  torque curves with a live dot that follows the engine as you rev, a **dyno pull**
+  that sweeps the revs with sound, drag along the chart to read `P = T × ω` at any
+  rpm, and peak power, torque, power to weight and PS per litre. **Gears:** revs in
+  each gear against road speed, and the push at the tyres against air drag (where
+  they meet is top speed). **Runs:** 0–100, 0–200, quarter mile, top speed and
+  braking from 100 or 200 km/h, played on the car (wheels spin, the body squats and
+  dives, the engine sound follows the gears) with live speed, time, distance, g and
+  what is holding it back. **Size:** dimension lines for length, width, height,
+  wheelbase, tracks and overhangs, a 1.78 m person for scale and a tap-two-points
+  tape measure. The figures are a model, not measurements: the curves are drawn
+  through the published peaks, and the runs are a physics simulation whose launch
+  grip is set to meet the official 0–100 (`npm run check:perf` compares every car).
 - **Time of day and weather:** the **Scene** tab changes the light in the same
   garage. **Showroom** is the default, **Golden**, **Dusk**, **Night** and **Spot**
   (one light over the car) re-tint the walls, floor and LEDs, and the reflections in
@@ -294,6 +308,7 @@ changed live in the app.
 | `O` | Photo mode (`Space` shutter, `U` hide controls, `WASD` `Q` `E` fly, `Esc` leave) |
 | `V` | AR: the car in your room at real size (phones; a QR code on a computer) |
 | `A` | Aero view: airflow, body pressure and downforce (`Esc` leaves) |
+| `K` | Test lab: dyno, gears, test runs and size (`Esc` leaves) |
 | `I` | Show the selected part on its own (360° view) |
 | `←` `→` or `[` `]` | Previous / next part in the part card |
 | `Esc` | Close the card |

@@ -71,6 +71,9 @@ export const DEFAULTS = Object.freeze({
   aeroPressure: false, // body painted by surface pressure
   aeroForces: true, // downforce and drag arrows
 
+  // Test lab (src/perf/): dyno, gears, test runs, size
+  lab: false, // the test lab card is open (key K)
+
   // Quality
   quality: 'auto', // auto | low | medium | high | ultra
   carDetail: 'auto', // auto | mobile | full  which car file loads (core/device.js); changing it reloads

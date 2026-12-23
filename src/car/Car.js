@@ -97,6 +97,10 @@ export function createCar(app) {
     get vehicle() {
       return ctx.vehicle; // speed, accel, braking... (animations.js)
     },
+    /** { speed (m/s) } while a simulated run moves the car, else null (src/perf). */
+    set driveOverride(v) {
+      ctx.driveOverride = v;
+    },
     update(dt, time) {
       let changed = false;
       for (const mod of modules) if (mod.update?.(dt, time)) changed = true;

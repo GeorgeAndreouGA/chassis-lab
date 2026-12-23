@@ -190,7 +190,9 @@ export function createAnimations(ctx) {
       // ----- driving -----
       const target = state.get('driving') ? state.get('speedKmh') / 3.6 : 0;
       const prev = speed;
-      if (speed !== target) {
+      if (ctx.driveOverride) {
+        speed = ctx.driveOverride.speed; // a simulated run (src/perf) sets the road speed itself
+      } else if (speed !== target) {
         const a = clamp((target - speed) * 1.8, -BRAKE_MAX, ACCEL_MAX);
         speed += a * dt;
         if ((a > 0 && speed > target) || (a < 0 && speed < target) || Math.abs(speed - target) < 0.01) speed = target;
@@ -214,7 +216,7 @@ export function createAnimations(ctx) {
         ground.z += Math.sin(ground.yaw) * speed * dt;
       }
       Object.assign(vehicle, { speed, accel, braking: accel < -0.8 && speed > 0.05, steer: steer.x, yawRate });
-      if (road.update(dt, ground, speed, state.get('driving'))) changed = true;
+      if (road.update(dt, ground, speed, state.get('driving') || !!ctx.driveOverride)) changed = true;
 
       // ----- body motion: dive / squat, roll, idle shake -----
       const latAcc = clamp(speed * yawRate, -9.81, 9.81); // tyres saturate around 1 g

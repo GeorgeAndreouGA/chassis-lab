@@ -1,0 +1,125 @@
+/* Test lab: dyno, gears, runs and size (src/perf/index.js). Flat fills, no backdrop blur (costly on the Pi). */
+.lab-btn { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.lab-btn[hidden] { display: none; }
+.lab-btn.active { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+body.phone .lab-btn span { display: none; }
+body.phone .lab-btn { padding: 6px; }
+
+.lab-card {
+  position: fixed; z-index: 5; left: 16px; bottom: 16px;
+  width: min(420px, calc(100% - 32px)); max-height: calc(100% - 150px);
+  display: flex; flex-direction: column;
+  background-color: rgba(16, 18, 24, 0.95); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+.lab-card[hidden] { display: none; }
+.lab-head { position: relative; padding: 14px 44px 4px 18px; }
+.lab-kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.lab-title { margin: 4px 0 0; font-size: 18px; line-height: 1.25; }
+
+.lab-tabs { display: flex; gap: 4px; padding: 6px 14px 8px; border-bottom: 1px solid var(--glass-border); }
+.lab-tab { flex: 1; min-height: 34px; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; font-size: 13px; }
+.lab-tab.active { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+
+.lab-body { overflow: auto; padding: 10px 18px 14px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.lab-page[hidden], .lab-body [hidden] { display: none !important; }
+.lab-page h3 { margin: 8px 0 4px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.lab-chart { display: block; width: 100%; height: 180px; }
+.lab-chart.tall { height: 200px; }
+.lab-dyno .lab-chart { touch-action: none; cursor: crosshair; }
+.lab-read { margin: 6px 0; min-height: 2.6em; font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; color: #c7ccd4; }
+.lab-note { margin: 10px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+
+.lab-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+.lab-actions .btn { flex: 1; min-height: 40px; margin: 0; }
+.lab-main-btn { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
+.lab-rev { user-select: none; -webkit-user-select: none; touch-action: none; -webkit-touch-callout: none; }
+.lab-rev.active { color: #ffa43a; border-color: #ffa43a; }
+
+.lab-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.lab-tile { padding: 7px 10px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); min-width: 0; }
+.lab-tile .k { display: block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.lab-tile .v { display: block; margin-top: 1px; font-size: 19px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.lab-tile small { display: block; margin-top: 1px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+
+.lab-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--muted); }
+.lab-legend span::before { content: ''; display: inline-block; width: 14px; border-top: 2px solid var(--c); margin-right: 5px; vertical-align: 3px; }
+.lab-legend span.dashed::before { border-top-style: dashed; }
+
+.lab-runs { display: grid; gap: 6px; }
+.lab-run {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 22px; align-items: center; gap: 8px;
+  min-height: 48px; padding: 6px 12px; text-align: left; cursor: pointer; color: var(--text);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); border-radius: 10px;
+}
+.lab-run:hover:not(:disabled) { border-color: rgba(79, 195, 255, 0.45); }
+.lab-run:disabled { cursor: default; opacity: 0.6; }
+.lab-run .name { font-size: 13px; }
+.lab-run .val { text-align: right; }
+.lab-run .val b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; }
+.lab-run .val small { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; }
+.lab-run .go { color: var(--accent); text-align: right; }
+
+.lab-hud { display: flex; flex-direction: column; gap: 6px; }
+.lab-hud-name { font-size: 13px; font-weight: 600; line-height: 1.35; }
+.lab-lamps { display: flex; gap: 7px; }
+.lab-lamps i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); }
+.lab-lamps.lit1 i:nth-child(-n + 1), .lab-lamps.lit2 i:nth-child(-n + 2), .lab-lamps.lit3 i { background: #ffb02e; }
+.lab-lamps.go i { background: #37e08c; }
+.lab-speedbox { display: flex; align-items: baseline; gap: 8px; }
+.lab-speed { font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.lab-speedbox small { color: var(--muted); }
+.lab-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.lab-stats div { padding: 5px 8px; border-radius: 9px; background: rgba(255, 255, 255, 0.04); }
+.lab-stats span { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lab-stats b { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lab-hud .lab-read { margin: 0; }
+.lab-hud .lab-main-btn { min-height: 40px; margin: 0; }
+
+.lab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.lab-chip { min-height: 34px; padding: 6px 13px; border-radius: 999px; font-size: 13px; cursor: pointer; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); color: var(--muted); }
+.lab-chip.on { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.4); }
+.lab-sizes { display: grid; grid-template-columns: auto 1fr; margin: 0; font-size: 13px; }
+.lab-sizes dt { color: var(--muted); padding: 5px 14px 5px 0; border-top: 1px solid var(--glass-border); }
+.lab-sizes dd { margin: 0; padding: 5px 0; text-align: right; border-top: 1px solid var(--glass-border); }
+.lab-sizes dd b { font-variant-numeric: tabular-nums; }
+.lab-sizes dd small { display: block; font-size: 11px; color: var(--muted); }
+
+/* dimension numbers over the car */
+.dim-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.dim-layer[hidden] { display: none; }
+.dim-label {
+  position: absolute; left: 0; top: 0; white-space: nowrap; padding: 2px 7px; border-radius: 6px;
+  font-size: 11.5px; font-variant-numeric: tabular-nums; color: #e8f7ff; background: rgba(8, 14, 22, 0.86); border: 1px solid rgba(79, 195, 255, 0.55);
+}
+.dim-label[hidden] { display: none; }
+.dim-label.ghost { border-color: rgba(79, 195, 255, 0.25); color: var(--muted); }
+.dim-label.tape { border-color: #ffd23f; color: #fff2c2; font-size: 13px; }
+body.phone .dim-label { font-size: 10px; padding: 1px 5px; }
+
+/* while the lab is open, the bottom of the screen belongs to its card */
+body.lab-on .hint, body.lab-on .tach { display: none !important; }
+
+/* phones / tablets: bottom sheet over the hidden drive dock, big tap targets */
+body.touch.lab-on .dock { display: none; }
+body.touch .lab-card { left: calc(var(--safe-l, 0px) + var(--gap, 10px)); bottom: calc(var(--safe-b, 0px) + var(--gap, 10px)); }
+body.touch .lab-card .info-close { font-size: 26px; padding: 4px 10px; top: 4px; right: 4px; }
+body.touch .lab-tab, body.touch .lab-chip { min-height: 40px; }
+body.phone .lab-card {
+  left: calc(var(--safe-l, 0px) + var(--gap, 10px)); right: calc(var(--safe-r, 0px) + var(--gap, 10px)); width: auto;
+  max-height: 52%; z-index: 6;
+}
+body.phone .lab-card[data-tab='size'] { max-height: 38%; }
+body.phone .lab-head { padding: 9px 44px 0 14px; }
+body.phone .lab-kicker { display: none; }
+body.phone .lab-title { font-size: 15px; }
+body.phone .lab-tabs { padding: 5px 10px 6px; }
+body.phone .lab-body { padding: 8px 14px 12px; }
+body.phone .lab-chart { height: 150px; }
+body.phone .lab-chart.tall { height: 170px; }
+body.phone .lab-speed { font-size: 38px; }
+body.phone .lab-hud .lab-chart { height: 110px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  body.phone .lab-card, body.phone .lab-card[data-tab='size'] { left: auto; width: min(400px, 52vw); top: calc(var(--safe-t, 0px) + 64px); max-height: none; }
+}

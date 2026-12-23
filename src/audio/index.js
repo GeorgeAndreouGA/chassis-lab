@@ -258,7 +258,7 @@ export function createAudio(app) {
         audio.synth.update(model);
         for (const ev of events) audio.synth.trigger(ev);
       }
-      tach.update(model, driving, dt);
+      tach.update(model, driving || model.override?.speed > 0, dt);
     },
   };
 }
