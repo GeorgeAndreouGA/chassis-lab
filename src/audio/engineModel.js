@@ -60,10 +60,38 @@ export class EngineModel {
    * @param {{running:boolean, driving:boolean, targetKmh:number, throttle:number, brake:boolean}} input
    */
   update(dt, input) {
-    const p = this.p;
     const events = [];
     this.t += dt;
     this.phaseTime += dt;
+    const cut = this.override ? this.#follow(dt, this.override, events) : this.#drive(dt, input, events);
+    this.#common(dt, input, events, cut);
+    return events;
+  }
+
+  /**
+   * The test lab (src/perf) plays a simulated run or dyno sweep: `override` =
+   * { rpm, gear, speed (m/s), throttle, cut } sets the engine instead of the keys.
+   */
+  #follow(dt, o, events) {
+    const p = this.p;
+    this.phase = 'run';
+    this.flare = 0;
+    this.shiftTimer = 0;
+    this.speed = o.speed ?? 0;
+    const gear = Math.min(o.gear ?? 0, p.gears.length);
+    if (this.gear > 0 && gear > this.gear) {
+      events.push({ type: 'shift' });
+      if (p.turbo && this.boost > 0.4) events.push({ type: 'bov', amount: this.boost * 0.6 });
+    }
+    this.gear = gear;
+    this.throttle = approach(this.throttle, o.throttle ?? 0, 14 * dt);
+    this.rpm += (Math.min(o.rpm, p.limiter) - this.rpm) * Math.min(1, 25 * dt);
+    return o.cut ?? 0;
+  }
+
+  /** The normal case: starter, throttle, gears, from the keys and the Motion tab. */
+  #drive(dt, input, events) {
+    const p = this.p;
 
     // ---- phase changes ----
     if (input.running && (this.phase === 'off' || this.phase === 'stop')) {
@@ -118,9 +146,14 @@ export class EngineModel {
     } else {
       cut = this.#runEngine(dt, input, events);
     }
+    return cut;
+  }
 
+  /** Load, overrun, boost and crackle, whoever is in charge of the revs. */
+  #common(dt, input, events, cut) {
+    const p = this.p;
     // ---- load / overrun / boost ----
-    const lugging = input.driving && this.gear > 0 ? 1 : 0.55; // free revs carry little load
+    const lugging = (input.driving || this.override?.speed > 0) && this.gear > 0 ? 1 : 0.55; // free revs carry little load
     this.load = this.phase === 'run' ? this.throttle * lugging : 0;
     const dragging = this.phase === 'run' && this.throttle < 0.08 && this.rpm > p.idle * 1.5;
     this.overrun = approach(this.overrun, dragging ? clamp((this.rpm - p.idle * 1.5) / (p.redline * 0.4), 0, 1) : 0, 6 * dt);
@@ -145,7 +178,6 @@ export class EngineModel {
     }
 
     this.cut = approach(this.cut, cut, 60 * dt);
-    return events;
   }
 
   #lastThrottle = 0;

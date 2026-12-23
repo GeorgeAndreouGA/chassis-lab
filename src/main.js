@@ -28,6 +28,7 @@ import { addLabLinks } from './ui/labLinks.js';
 import './ui/labLinks.css';
 import { createLearn } from './learn/index.js';
 import { createAero } from './aero/index.js';
+import { createLab } from './perf/index.js';
 import { createSpill } from './core/spill.js';
 import { createLampFx } from './core/lampFx.js';
 import { createRain } from './core/rain.js';
@@ -59,6 +60,7 @@ let learn = { active: false, update() {} }; // learn mode (src/learn), created w
 let photo = null; // photo mode (ui/photoMode.js), created with the other top-bar cards
 let ar = null; // AR (ui/arPanel.js + ar/session.js): while its camera session runs, it owns the frame loop
 let aero = { active: false, update: () => false }; // Aero view (src/aero), created with the top bar
+let lab = { active: false, measuring: false, update: () => false }; // test lab (src/perf), created with the top bar
 
 // No ?car= in the URL: open on the car hub (landing page) and load no car until one is picked.
 const landing = !new URLSearchParams(location.search).get('car');
@@ -76,6 +78,7 @@ freeOnLeave({ renderer, scene, audio }); // one car in memory, even with the bac
 bus.on('inspect:change', resize);
 bus.on('learn:change', resize);
 bus.on('aero:change', resize);
+bus.on('lab:change', resize);
 
 // ---------- quality tier → renderer ----------
 function applyQuality() {
@@ -169,6 +172,7 @@ canvas.addEventListener('pointerup', (e) => {
   const long = performance.now() - downAt[2] > LONG_PRESS_MS;
   downAt = null;
   if (inspector.solo || photo?.active) return; // solo view: only the part is on screen, taps just orbit; photo mode: tap to focus
+  if (lab.measuring) return lab.tap(e); // tape measure
   const part = pick(e);
   const key = part && OPENING.find((k) => car.anchors[k] === part);
   const plain = state.get('renderMode') === 'realistic' && state.get('explode') < 0.05;
@@ -238,12 +242,20 @@ function resize() {
   // up so the car sits above the drive dock instead of behind it
   // the part inspector's bottom sheet covers more: lift the part further
   if (device.touch && h > w && !photo?.active) {
-    if (aero.active) { // phone: pull back a little so the force labels stay on screen, car above the sheet
-      const z = 0.8, fw = w * z, fh = h * z; // <1: the image is virtually smaller than the window = zoomed out
-      camera.setViewOffset(fw, fh, (fw - w) / 2 + w * 0.05, (fh - h) / 2 + h * 0.2, w, h);
+    if (aero.active || lab.active) { // phone: pull back a little so the labels stay on screen, car above the sheet
+      const size = lab.active && lab.tab === 'size';
+      const z = size ? 0.68 : 0.8, fw = w * z, fh = h * z; // <1: the image is virtually smaller than the window = zoomed out
+      camera.setViewOffset(fw, fh, (fw - w) / 2 + w * 0.05, (fh - h) / 2 + h * (size ? 0.14 : 0.2), w, h);
     } else camera.setViewOffset(w, h, 0, h * (inspector.solo || learn?.active ? 0.2 : 0.06), w, h);
   }
-  else if (aero.active && w > 820 && !photo?.active && w > h) camera.setViewOffset(w, h, -Math.min(150, w * 0.11), 0, w, h); // wide screens: the Aero card stands on the left, push the car right of it
+  else if ((aero.active || lab.active) && w > 820 && !photo?.active && w > h) {
+    // wide screens: the Aero / lab card stands on the left, push the car right of it
+    // (and step back a little for the lab's dimension lines)
+    const size = lab.active && lab.tab === 'size';
+    const z = size ? 0.82 : 1;
+    const shift = size ? Math.min(210, w * 0.155) : Math.min(170, w * 0.13);
+    camera.setViewOffset(w * z, h * z, (w * z - w) / 2 - shift * z, (h * z - h) / 2, w, h);
+  }
   else camera.clearViewOffset();
   rig.setAspect(w / h, car.anchors.root);
   renderer.setPixelRatio(quality.pixelRatio);
@@ -271,7 +283,8 @@ function frame() {
   const flew = photo?.update(dt) ?? false;
   const moved = rig.update(dt) || flew;
   const aeroMoving = aero.update(dt); // the airflow lines never rest while the Aero view is open
-  const animating = car.update(dt, time) || aeroMoving;
+  const labMoving = lab.update(dt); // before car.update: a test run sets the road speed
+  const animating = car.update(dt, time) || aeroMoving || labMoving;
   const weather = atmosphere.update(dt); // light changing, rain falling, lamps fading
   audio.update(dt);
   // full-detail model when still, light copy while moving (model.js)
@@ -324,6 +337,7 @@ photo = createPhotoMode(document.querySelector('.topbar'), { ...app, car, rig, s
 ar = createArPanel(document.querySelector('.topbar'), app, { car, audio, modes, weather: atmosphere }); // AR in your room (V)
 aero = createAero(app, { rig, car, setView }); // airflow, body pressure, downforce (A)
 car.aero = aero;
+lab = createLab(app, { rig, car, setView, audio }); // dyno, gears, test runs, size (K)
 const loaderEl = document.querySelector('.loader');
 bus.on('car:loaded', (info) => {
   document.querySelector('.brand small').textContent = info.name;
@@ -363,4 +377,4 @@ setView('exterior');
 requestAnimationFrame(frame);
 
 // Debug handle for the console and automated screenshots.
-window.chassis = { THREE, app, car, rig, setView, print, learn, photo, ar, aero, atmosphere, lampFx, rain, spill };
+window.chassis = { THREE, app, car, rig, setView, print, learn, photo, ar, aero, lab, audio, atmosphere, lampFx, rain, spill };
