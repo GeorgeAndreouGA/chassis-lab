@@ -33,6 +33,8 @@ export function buildChassis(kit, L) {
   const noBars = spec.bars === false;
   // torsion bars instead of coil springs (930, Ford GT, Formula 1)
   const torsion = /torsion[- ]bar/i.test(susp.note ?? '') || (spec.type === 'f1' && spec.year >= 2000);
+  // the E-Type has torsion bars at the front only
+  const rearTorsion = torsion && !/front torsion/i.test(susp.note ?? '');
 
   // per-axle geometry from the real wheel centres
   const axle = (front) => {
@@ -185,7 +187,8 @@ export function buildChassis(kit, L) {
       });
     }
     // upper arm
-    if (type === 'wishbone' || type === 'multilink' || type === 'pushrod') {
+    // (shaftLink: the driveshaft is the upper link at the rear, so there is no upper arm)
+    if ((type === 'wishbone' || type === 'multilink' || type === 'pushrod') && !(spec.shaftLink && !c.front)) {
       part('upper-control-arm', [0, 0.18, s * 0.28], delay, (g) => {
         const b = new Batch();
         const inner = A.bjUp - 0.3;
@@ -262,21 +265,26 @@ export function buildChassis(kit, L) {
         b.add(M.steel, rod(foot, rocker, 0.011, 8));
         b.add(M.aluminium, rbox(0.04, 0.09, 0.09, rocker, 0.01));
         b.add(M.aluminium, cyl(0.016, 0.06, 10, 'x', rocker));
-        if (torsion) b.add(M.spring, rod(rocker, [c.front ? x - 0.42 : x + 0.42, rocker[1], rocker[2]], 0.014, 10));
+        if (c.front ? torsion : rearTorsion) b.add(M.spring, rod(rocker, [c.front ? x - 0.42 : x + 0.42, rocker[1], rocker[2]], 0.014, 10));
         b.build('pushrod', g);
       });
       part('coilover', [0, 0.38, s * 0.05], delay - 0.05, (g) => {
         const lo = new THREE.Vector3(x - 0.02, rockerY + 0.04, s * (A.half - 0.56));
         const hi = new THREE.Vector3(x - 0.02, rockerY + 0.04, s * 0.06);
-        damper(g, lo, hi, 0.04, torsion);
+        damper(g, lo, hi, 0.04, c.front ? torsion : rearTorsion);
       });
     } else if (type !== 'trailing') {
       part('coilover', [0, 0.38, s * 0.12], delay - 0.05, (g) => {
         const macph = type === 'macpherson';
         const lo = macph ? new THREE.Vector3(x - 0.02, A.wy + 0.06, s * (A.half - 0.2)) : new THREE.Vector3(x, A.yLo + 0.03, s * (A.bjLo - 0.08));
         const hi = new THREE.Vector3(x - (macph ? 0.05 : 0), A.wy + (macph ? 0.42 : 0.34), s * (A.half - (macph ? 0.27 : 0.3)));
-        damper(g, lo, hi, macph ? 0.06 : 0.047, torsion);
-        if (torsion) {
+        const bars = c.front ? torsion : rearTorsion;
+        const twin = spec.twin === 'all' || (spec.twin === 'rear' && !c.front);
+        for (const dx of twin ? [-0.08, 0.08] : [0]) {
+          const off = new THREE.Vector3(dx, 0, 0);
+          damper(g, lo.clone().add(off), hi.clone().add(off), macph ? 0.06 : twin ? 0.036 : 0.047, bars);
+        }
+        if (bars) {
           // the spring is a bar twisted by the lower arm, running along the car
           const bar = new Batch();
           bar.add(M.spring, rod([x, A.yLo, s * 0.3], [c.front ? x - 0.6 : x + 0.6, A.yLo, s * 0.3], 0.014, 10));

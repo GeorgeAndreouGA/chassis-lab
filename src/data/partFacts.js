@@ -22,7 +22,7 @@
  *   stressed    true: the engine is a structural part of the chassis
  *   rearAxle    'live' | 'swing' (what the 'trailing' rear suspension really is)
  *   awdLink     what shares the drive between the axles (four-wheel drive with a propshaft)
- *   tank        'front' | 'sills': fuel tank somewhere other than the layout suggests
+ *   tank        'front' | 'sills' | 'sides' (of the engine): somewhere other than the layout suggests
  *   carbs       number of carburettors
  *   steerType   steering box type, on the old cars that had no steering rack
  *   carbonDiscs true: carbon-carbon racing brakes
@@ -30,6 +30,9 @@
  *   bars        false: no anti-roll bars (hydraulically linked suspension)
  *   leaf        true: leaf springs on the live rear axle
  *   cant        degrees an inline engine leans to the left (its intake then sits on the right)
+ *   airBarrels  true: air-cooled cylinders under water-cooled heads
+ *   twin        'rear' | 'all': two spring and damper units per wheel
+ *   shaftLink   true: the driveshaft is the upper link of the rear suspension
  *   discSize    false: disc diameters not confirmed for this car, so not shown
  */
 
@@ -150,4 +153,9 @@ export const PART_FACTS = {
   'redbull-rb19': { ...F1 },
   'ferrari-f2004': { ...F1 },
   'mclaren-mp4-4': { ...F1, steer: 'none', diff: undefined, discSize: false },
+  'ferrari-f50': { tank: 'sides', steer: 'none', servo: false, fuel: 'efi', diff: 'lsd', hub: 'centre', stressed: true },
+  'porsche-959': { airBarrels: true, twin: 'all', steer: 'hyd', fuel: 'efi', diff: 'ediff', hub: 'centre', awdLink: 'An electronically controlled multi-plate clutch' },
+  'lamborghini-diablo': { twin: 'rear', steer: 'hyd', fuel: 'efi', diff: 'lsd', awdLink: 'A viscous coupling' },
+  'jaguar-xj220': { steer: 'none', fuel: 'efi', diff: 'lsd', hub: 'bolts' },
+  'jaguar-e-type': { twin: 'rear', shaftLink: true, carbs: 3, steer: 'none', fuel: 'carb', ign: 'dist', hub: 'centre', cat: 'none', ac: false },
 };

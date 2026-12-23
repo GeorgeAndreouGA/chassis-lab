@@ -492,6 +492,9 @@ export function buildDrivetrain(kit, L, engAnim) {
         // GT40: the tanks fill the sills on either side of the cockpit
         const z = Math.min(0.7, car.halfWidth - 0.24);
         for (const s of [1, -1]) b.add(M.blackPlastic, rbox((FX - RX) * 0.55, 0.16, 0.2, [(FX + RX) / 2, wy, s * z], 0.06, 3));
+      } else if (spec.tank === 'sides') {
+        // F50: a tank on each side of the engine
+        for (const s of [1, -1]) b.add(M.blackPlastic, rbox(0.5, 0.3, 0.2, [eng.x, wy + 0.08, s * Math.min(car.halfWidth - 0.28, eng.width / 2 + 0.2)], 0.06, 3));
       } else if (spec.layout === 'mid') {
         // behind the seats, between cabin and engine (split saddle tanks)
         const x = across ? eng.x + eng.width / 2 + 0.16 : spec.reversed ? eng.x + eng.len / 2 + 0.72 : eng.x + eng.len / 2 + 0.16;

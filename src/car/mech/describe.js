@@ -166,17 +166,19 @@ function piston(c) {
   const { e, spec, ind, id, V, twoBanks, across, turbo, sc, air, hot, year } = c;
   const valves = e.valves ?? (e.valvetrain === 'ohv' ? 2 : 4);
   const stressed = spec.stressed ? ' Here the engine is part of the chassis: it is bolted between the cockpit and the gearbox and carries the loads of the rear suspension.' : '';
-  const extra = id === 'mercedes-300sl' ? ' It is canted 50° to the left so the bonnet can stay low.' : id === 'lamborghini-miura' ? ' Its casing is made in one with the gearbox.' : '';
+  const extra = id === 'mercedes-300sl' ? ' It is canted 50° to the left so the bonnet can stay low.' : id === 'lamborghini-miura' ? ' Its casing is made in one with the gearbox.' : spec.airBarrels ? ' Each cylinder is a separate finned barrel cooled by air, while the four-valve heads are water-cooled.' : '';
   const turned = across ? ', mounted across the car' : spec.reversed ? ', with its flywheel end facing forwards' : '';
 
   set('engine-block', {
     name: `${e.code}: engine block`,
     description: `${blockStory(c)} It sits ${c.where}${turned}.${extra}${stressed}`,
-    specs: rows(['Layout', cylinderName(c)], ['Displacement', e.cc && `${fmt(e.cc)} cc`], ['Bore × stroke', e.bore && `${e.bore} × ${e.stroke} mm`], ['Power', e.power], ['Torque', e.torque], ['Redline', e.redline && `${fmt(e.redline)} rpm`], ['Lubrication', e.sump === 'dry' ? 'Dry sump' : 'Wet sump'], ['Cooling', air ? 'Air' : 'Water']),
+    specs: rows(['Layout', cylinderName(c)], ['Displacement', e.cc && `${fmt(e.cc)} cc`], ['Bore × stroke', e.bore && `${e.bore} × ${e.stroke} mm`], ['Power', e.power], ['Torque', e.torque], ['Redline', e.redline && `${fmt(e.redline)} rpm`], ['Lubrication', e.sump === 'dry' ? 'Dry sump' : 'Wet sump'], ['Cooling', air ? 'Air' : spec.airBarrels ? 'Air (cylinders), water (heads)' : 'Water']),
   });
   note('engine-block', air
     ? { how: 'Combustion pressure pushes the pistons down inside the cylinders, and the crankcase carries those forces into the main bearings. Each finned cylinder is cooled by air blown over it, with engine oil carrying away much of the heat.', materials: 'Light-alloy crankcase with separate finned cylinder barrels.', fact: null }
-    : { materials: 'Cast aluminium alloy or cast iron, depending on the engine. Aluminium blocks need iron liners or a hard coating in the bores.', fact: null });
+    : spec.airBarrels
+      ? { how: 'Combustion pressure pushes the pistons down inside the cylinders, and the crankcase carries those forces into the main bearings. Air cools the finned barrels and coolant flows through the heads, where the heat is most intense.', materials: 'Light-alloy crankcase with separate finned cylinder barrels.', fact: null }
+      : { materials: 'Cast aluminium alloy or cast iron, depending on the engine. Aluminium blocks need iron liners or a hard coating in the bores.', fact: null });
 
   set('cylinder-head', {
     name: twoBanks ? 'Cylinder heads' : 'Cylinder head',
@@ -523,11 +525,14 @@ function driveline(c) {
   });
   note('driveshaft', { how: 'A propeller shaft has to stay below the speed at which it would start to bow and vibrate, so long ones are often split and supported in the middle, or run inside a rigid tube.', materials: 'Steel, aluminium or carbon-fibre tube.', fact: null });
   const live = spec.rearAxle === 'live';
+  const old = year < 1972;
   set('half-shaft', {
     description: live
       ? 'Shafts inside the axle casing carry torque from the differential out to the two rear wheels.'
-      : `Carry torque from the differential to ${awd ? 'each driven wheel' : 'each rear wheel'}. Constant-velocity joints at both ends let them follow the suspension without the speed fluctuating.`,
-    specs: rows(['Driven wheels', awd ? 'All four' : 'Rear'], ['Joints', !live && 'Constant-velocity (CV)']),
+      : spec.shaftLink
+        ? 'Carry torque from the differential to each rear wheel, with a universal joint at both ends. Each shaft also works as the upper link of the rear suspension.'
+        : `Carry torque from the differential to ${awd ? 'each driven wheel' : 'each rear wheel'}. ${old ? 'Joints at both ends let them follow the suspension.' : 'Constant-velocity joints at both ends let them follow the suspension without the speed fluctuating.'}`,
+    specs: rows(['Driven wheels', awd ? 'All four' : 'Rear'], ['Joints', !live && (spec.shaftLink ? 'Universal' : old ? 'Universal or constant-velocity' : 'Constant-velocity (CV)')]),
   });
   if (live) note('half-shaft', { how: 'Because the whole axle moves with the wheels, the shafts inside it stay straight and need no joints at the wheel end.', materials: 'Hardened steel.', fact: null });
 
@@ -659,6 +664,9 @@ function fuelAndElectrics(c) {
   if (spec.tank === 'sills') {
     where = 'The fuel is carried in the wide sills on both sides of the cockpit, low down and between the axles.';
     position = 'In the sills';
+  } else if (spec.tank === 'sides') {
+    where = 'Two rubber fuel tanks sit one on each side of the engine, inside the wheelbase.';
+    position = 'Either side of the engine';
   } else if (spec.tank === 'front') {
     where = 'The tank is in the nose, over the front axle, far from the engine behind the seats. The balance shifts as it empties.';
     position = 'Nose, over the front axle';
@@ -711,7 +719,8 @@ function chassis(c) {
   }
   set('bumper-beam', { name: 'Bumper beam', description: 'A beam behind each bumper spreads an impact across the structure on both sides.', specs: [] });
   note('bumper-beam', { materials: 'Metal or composite.' });
-  set('front-subframe', { name: year < 1972 ? 'Front frame section' : 'Front subframe', description: `${year < 1972 ? 'The part of the frame' : 'A frame'} under the front of the car carrying the lower suspension arms and steering${frontEng && !ev ? ', and supporting the engine' : ''}.`, specs: [] });
+  const section = year < 1972 && c.id !== 'jaguar-e-type'; // the E-Type does have a tubular front subframe
+  set('front-subframe', { name: section ? 'Front frame section' : 'Front subframe', description: `${section ? 'The part of the frame' : 'A frame'} under the front of the car carrying the lower suspension arms and steering${frontEng && !ev ? ', and supporting the engine' : ''}.`, specs: [] });
   set('rear-subframe', { name: year < 1972 ? 'Rear frame section' : 'Rear subframe', description: `${year < 1972 ? 'The part of the frame' : 'A frame'} under the back of the car carrying the rear suspension${integrated || !frontEng ? '' : ' and differential'}.`, specs: [] });
   note('front-subframe', { materials: 'Steel tube or pressings, or aluminium.' });
   note('rear-subframe', { materials: 'Steel tube or pressings, or aluminium.', how: 'Carries the rear suspension and feeds its loads into the main structure, often through bushes that filter out noise.' });
@@ -757,7 +766,7 @@ function suspension(c) {
 
   set('lower-control-arm', { description: `A wishbone-shaped link from the ${tub ? 'chassis' : 'subframe'} to the bottom of the upright. Bushes or joints at the inner end let it move up and down; a ball joint at the outer end carries the wheel.`, specs: axles });
   note('lower-control-arm', { materials: tub ? 'Steel or carbon-fibre composite.' : 'Steel or aluminium, with rubber or harder bushes.' });
-  set('upper-control-arm', { description: 'The upper link of the wheel. Because it is shorter than the lower arm, the top of the tyre tips inwards as the wheel rises, keeping the tread flat on the road when the body rolls in a corner.', specs: axles });
+  set('upper-control-arm', { description: `The upper link of the wheel. Because it is shorter than the lower arm, the top of the tyre tips inwards as the wheel rises, keeping the tread flat on the road when the body rolls in a corner.${spec.shaftLink ? ' Only the front has one: at the rear the driveshaft does this job.' : ''}`, specs: axles });
   note('upper-control-arm', { materials: tub ? 'Steel or carbon-fibre composite.' : 'Steel or aluminium.', fact: c.id === 'porsche-911-gt3' ? PART_DETAILS['upper-control-arm'].fact : null });
   set('toe-link', { specs: axles });
   note('toe-link', { materials: 'A steel or aluminium rod with adjustable ends for wheel alignment.' });
@@ -773,7 +782,15 @@ function suspension(c) {
   const adaptive = /adaptive|magnet|magneride|hydraulic|hydropneumatic|control/i.test(note_);
   const inboard = spec.susp.front === 'pushrod' || spec.susp.rear === 'pushrod';
   const macStrut = spec.susp.front === 'macpherson';
-  set('coilover', torsion
+  const frontBars = torsion && /front torsion/i.test(note_);
+  const twins = spec.twin === 'all' ? ' There are two units at each wheel.' : spec.twin === 'rear' ? ' At the rear there are two on each side.' : '';
+  set('coilover', frontBars
+    ? {
+        name: 'Front torsion bars, rear coil-overs',
+        description: `At the front, long steel bars that twist as the wheels move do the job of springs, with separate dampers. At the rear, ${spec.twin ? 'two coil springs on each side sit round two dampers' : 'coil springs sit round the dampers'}.`,
+        specs: rows(['Front spring', 'Torsion bar'], ['Rear spring', 'Coil'], ...axles),
+      }
+    : torsion
     ? {
         name: inboard ? 'Inboard dampers (torsion-bar sprung)' : 'Dampers (torsion-bar sprung)',
         description: `Steel bars that twist as the wheels move do the job of springs; the dampers stop the car bouncing.${inboard ? ' Here both sit inside the bodywork, out of the airflow.' : ''}`,
@@ -781,7 +798,7 @@ function suspension(c) {
       }
     : {
         name: inboard ? 'Inboard springs & dampers' : macStrut ? 'Struts & coil-overs' : spec.rearAxle ? 'Springs & dampers' : 'Coil-over (spring + damper)',
-        description: `The spring carries the weight of the car and lets the wheel move over bumps. The damper turns that motion into heat by forcing oil through small valves, so the car does not keep bouncing.${macStrut ? ' At the front, a MacPherson strut: the damper is also the upper locating link of the wheel.' : ''}${spec.leaf ? ' At the rear, coil springs round the dampers help the leaf springs.' : ''}`,
+        description: `The spring carries the weight of the car and lets the wheel move over bumps. The damper turns that motion into heat by forcing oil through small valves, so the car does not keep bouncing.${macStrut ? ' At the front, a MacPherson strut: the damper is also the upper locating link of the wheel.' : ''}${spec.leaf ? ' At the rear, coil springs round the dampers help the leaf springs.' : ''}${twins}`,
         specs: rows(...axles),
       });
   note('coilover', torsion
