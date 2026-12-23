@@ -10519,7 +10519,7 @@
         "length": 4605,
         "weight": 1280,
         "layout": "Mid-engine, rear-wheel drive",
-        "power": "591 kW (800 PS)",
+        "power": "562 kW (764 PS)",
         "engine": "6.0 L twin-turbo V12 (Mercedes-AMG M158)"
       },
       "runtime": {
@@ -10634,7 +10634,7 @@
               }
             ],
             "hinge": "front",
-            "style": "gullwing"
+            "style": "swing"
           },
           "doorR": {
             "cut": [
@@ -10685,7 +10685,7 @@
               }
             ],
             "hinge": "front",
-            "style": "gullwing"
+            "style": "swing"
           },
           "trunk": {
             "cut": [
@@ -10966,7 +10966,7 @@
         "length": 4850,
         "weight": 1660,
         "layout": "Mid-engine plug-in hybrid, all-wheel drive",
-        "power": "772 kW (1,050 PS)",
+        "power": "757 kW (1,030 PS) combined",
         "engine": "4.0 L twin-turbo V8 + 3 electric motors"
       },
       "runtime": {
@@ -11686,7 +11686,7 @@
         "length": 4763,
         "weight": 1385,
         "layout": "Mid engine, rear-wheel drive",
-        "power": "476 kW (647 PS)",
+        "power": "482 kW (656 PS)",
         "engine": "3.5 L twin-turbo V6 (EcoBoost)"
       },
       "runtime": {
@@ -15687,11 +15687,11 @@
         "pivots": {
           "doorL": {
             "hinge": "front",
-            "style": "scissor"
+            "style": "swing"
           },
           "doorR": {
             "hinge": "front",
-            "style": "scissor"
+            "style": "swing"
           },
           "hood": {
             "hinge": "front"
@@ -26292,7 +26292,7 @@
         "weight": 1435,
         "layout": "Mid engine, rear-wheel drive",
         "power": "530 kW (720 PS)",
-        "engine": "3.9 L twin-turbo V8 (F154CD)"
+        "engine": "3.9 L twin-turbo V8 (F154CG)"
       }
     },
     {
@@ -27439,7 +27439,7 @@
         "length": 4560,
         "weight": 1590,
         "layout": "Mid engine, rear-wheel drive, Koenigsegg Direct Drive",
-        "power": "1300 kW (1500 PS) combined",
+        "power": "1,100 kW (1,500 PS) combined",
         "engine": "5.0 L twin-turbo V8 + three electric motors"
       }
     },
@@ -29231,7 +29231,7 @@
         "length": 4727,
         "weight": 1655,
         "layout": "Mid engine plug-in hybrid, all-wheel drive",
-        "power": "735 kW (1079 PS) combined",
+        "power": "794 kW (1,079 PS) combined",
         "engine": "4.0 L twin-turbo flat-plane V8 + three electric motors"
       }
     },
@@ -31670,7 +31670,7 @@
         "length": 4180,
         "weight": 1090,
         "layout": "Front engine, all-wheel drive",
-        "power": "about 350 kW (480 PS)",
+        "power": "350 kW (476 PS)",
         "engine": "2.1 L turbo inline-5"
       },
       "fileLite": "cars/audi-sport-quattro-s1/car-lite.glb",
@@ -32151,7 +32151,7 @@
         "length": 3900,
         "weight": 1300,
         "layout": "Front engine, all-wheel drive",
-        "power": "157 kW (215 PS)",
+        "power": "158 kW (215 PS)",
         "engine": "2.0 L turbo inline-4"
       },
       "baked": {
@@ -33165,8 +33165,8 @@
         "length": 4120,
         "weight": 960,
         "layout": "Mid engine, rear-wheel drive",
-        "power": "about 232 kW (315 PS)",
-        "engine": "2.1 L supercharged inline-4"
+        "power": "about 200 kW (270 PS)",
+        "engine": "2.0 L supercharged inline-4"
       },
       "fileLite": "cars/lancia-037/car-lite.glb",
       "baked": {
@@ -33522,7 +33522,7 @@
         "length": 3700,
         "weight": 1180,
         "layout": "Mid engine, four-wheel drive",
-        "power": "about 309 kW (420 PS)",
+        "power": "about 330 kW (450 PS)",
         "engine": "1.8 L turbo inline-4"
       },
       "baked": {
@@ -34257,7 +34257,7 @@
         "length": 4000,
         "weight": 1260,
         "layout": "Front engine, four-wheel drive",
-        "power": "about 280 kW (380 PS)",
+        "power": "about 285 kW (390 PS)",
         "engine": "1.6 L turbo inline-3 hybrid"
       },
       "baked": {
@@ -35072,7 +35072,7 @@
         "length": 4770,
         "weight": 850,
         "layout": "Mid engine, rear-wheel drive",
-        "power": "about 480 kW (650 PS) in race trim",
+        "power": "about 515 kW (700 PS)",
         "engine": "3.0 L twin-turbo flat-6"
       },
       "fileLite": "cars/porsche-962c/car-lite.glb",
@@ -35982,7 +35982,7 @@
         "length": 4870,
         "weight": 1440,
         "layout": "Mid engine, rear-wheel drive",
-        "power": "about 460 kW (630 PS)",
+        "power": "about 450 kW (612 PS)",
         "engine": "6.9 L V12"
       },
       "baked": {

@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { carVariant } from '../core/device.js';
-import { PARTS } from '../data/parts.js';
 import { trimWheels } from './wheelTrim.js';
 import { VIEWS } from '../core/cameraRig.js';
 import { cutPanels } from './panels.js';
@@ -325,7 +324,6 @@ export function createModel(ctx) {
     const doorExplode = { doorL: [0, 1.6, -1.3], doorR: [0, 1.6, 1.3], hood: [0.7, 2.1, 0], trunk: [-0.7, 2.1, 0] };
     const doorIds = { doorL: 'door', doorR: 'door', hood: 'hood', trunk: 'trunk-lid' };
     for (const k of openable) parts.register(anchors[k], { id: doorIds[k], explode: doorExplode[k], delay: 0.15 });
-    describe();
   }
 
   function setEye(eye) {
@@ -342,22 +340,6 @@ export function createModel(ctx) {
     }
     g.updateMatrixWorld(true);
     return g;
-  }
-
-  function describe() {
-    const info = ctx.carModel.info;
-    if (!info || !PARTS['body-shell']) return;
-    const s = info.specs ?? {};
-    PARTS['body-shell'] = {
-      ...PARTS['body-shell'],
-      name: `${info.name} body`,
-      specs: [
-        ...(s.length ? [['Length', `${s.length} mm`]] : []),
-        ...(s.weight ? [['Kerb weight', `${s.weight} kg`]] : []),
-        ...(s.layout ? [['Layout', s.layout]] : []),
-        ['3D model', `${info.source?.author ?? 'unknown'} · ${info.source?.license ?? ''}`],
-      ],
-    };
   }
 
   return {

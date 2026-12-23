@@ -9,7 +9,7 @@
   "specs": {
     "engine": "2.0 L turbocharged inline-4 with 16 valves",
     "power": "215 PS (158 kW) at 5,750 rpm",
-    "torque": "300 Nm",
+    "torque": "314 Nm at 2,500 rpm",
     "zeroTo100": "about 5.7 s",
     "topSpeed": "about 220 km/h",
     "weight": "about 1,300 kg",
@@ -22,7 +22,7 @@
     "The Evoluzione 2 was the last and most powerful road version, sold so that the rally car could stay legal. Its wide arches, big wheels and stiff chassis came straight from the competition cars. The Martini roof lettering recalls the team's famous livery."
   ],
   "highlights": [
-    "A permanent all-wheel-drive system with a Torsen centre differential sends more torque to the rear axle, so the car feels lively in corners.",
+    "A permanent all-wheel-drive system uses a centre differential with a viscous coupling and a Torsen differential at the rear to share the torque, so the car feels lively in corners.",
     "The Garrett turbocharger and the intercooler under the nose give strong mid-range pull.",
     "The wide arches are not decoration: they let the car use wide rally wheels and tyres."
   ],
