@@ -240,7 +240,8 @@ Logos and badges are dropped at bake time. Every model is credited in the app
 memory) and picks the car file: phones load only `car-mobile.glb` (made by
 `tools/cars/mobile.mjs` from the baked `car.glb`, so node and material names are
 identical and `model.js` installs it the same way), everything else loads
-`car-lite.glb` then `car.glb`. `core/quality.js` caps the pixel ratio per tier on
+`car-mobile.glb` then `car.glb` for heavy cars (`fileLite` in the manifest) and
+just `car.glb` for the rest. `core/quality.js` caps the pixel ratio per tier on
 touch screens (`MOBILE`) and never auto-raises a phone past `high`. `ui/mobile.js`
 adds the touch layout (drive dock, settings sheet, view strip, loading progress,
 WebGL context-loss recovery); it drives the audio through `audio.controls`
