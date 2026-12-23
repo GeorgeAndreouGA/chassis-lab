@@ -1,0 +1,11 @@
+Model Information:
+* title:	1963 Jaguar E-Type (XK-E) Series 1 4.2
+* source:	https://sketchfab.com/3d-models/1963-jaguar-e-type-xk-e-series-1-42-d526aafcb857434284b1a432993a77cf
+* author:	Ddiaz Design (https://sketchfab.com/ddiaz-design)
+
+Model License:
+* license type:	CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+* requirements:	Author must be credited. No commercial use. Modified versions must have the same license.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "1963 Jaguar E-Type (XK-E) Series 1 4.2" (https://sketchfab.com/3d-models/1963-jaguar-e-type-xk-e-series-1-42-d526aafcb857434284b1a432993a77cf) by Ddiaz Design (https://sketchfab.com/ddiaz-design) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)

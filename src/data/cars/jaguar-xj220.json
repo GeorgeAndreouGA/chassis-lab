@@ -1,0 +1,33 @@
+{
+  "id": "jaguar-xj220",
+  "name": "Jaguar XJ220",
+  "maker": "Jaguar",
+  "country": "United Kingdom",
+  "years": "1992–1994",
+  "class": "Supercar",
+  "tagline": "Briefly the fastest production car in the world, with a twin-turbo V6 and no driver aids.",
+  "specs": {
+    "engine": "3.5 L twin-turbo V6",
+    "power": "550 PS (405 kW) at 7,200 rpm",
+    "torque": "644 Nm at 4,500 rpm",
+    "zeroTo100": "about 3.8 s",
+    "topSpeed": "about 340 km/h",
+    "weight": "1,470 kg",
+    "layout": "Mid engine, rear-wheel drive",
+    "transmission": "5-speed manual transaxle",
+    "chassis": "Bonded aluminium honeycomb chassis with aluminium panels",
+    "production": "about 280 cars"
+  },
+  "history": [
+    "Jaguar showed a V12, four-wheel-drive XJ220 concept in 1988 and took deposits. The production car, built with TWR at Bloxham, used a smaller twin-turbo V6 and rear-wheel drive.",
+    "In 1992 Martin Brundle drove one to 217.1 mph (349 km/h) at Nardò in Italy, with the catalytic converters removed and the rev limit raised."
+  ],
+  "highlights": [
+    "Twin-turbo V6 with belt-driven camshafts, related to the engine of the Metro 6R4 rally car.",
+    "Inboard springs and dampers, worked by rockers, front and rear.",
+    "No power steering and no anti-lock brakes."
+  ],
+  "facts": [
+    "It is 4.93 m long and about 2 m wide before the mirrors, very large for a two-seat sports car."
+  ]
+}

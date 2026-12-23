@@ -37508,6 +37508,2347 @@
         "triangles": 459659,
         "textureSize": 1024
       }
+    },
+    {
+      "id": "ferrari-f50",
+      "name": "Ferrari F50",
+      "source": {
+        "sketchfabUid": "9d7ec096be3546e3967ebdb5e4a87e31",
+        "title": "1995 Ferrari F50",
+        "url": "https://sketchfab.com/3d-models/1995-ferrari-f50-9d7ec096be3546e3967ebdb5e4a87e31",
+        "author": "Ddiaz Design",
+        "authorUrl": "https://sketchfab.com/ddiaz-design",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.48,
+        "centerX": -9e-05,
+        "maxTriangles": 3000000,
+        "liteTriangles": 450000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "BadgeA_Material",
+          "ManufacturerPlate"
+        ],
+        "split": {
+          "Ferrari_F50CrewRecycled_1995LightA_Material": "xz",
+          "RED_GLASS": "xz",
+          "ORANGE_GLASS": "xz"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.0055,
+                  -0.001,
+                  0.0092
+                ],
+                [
+                  0.0102,
+                  0.0067,
+                  0.0166
+                ]
+              ],
+              "material": "Wheel1A"
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.0055,
+                  -0.001,
+                  0.0092
+                ],
+                [
+                  0.0102,
+                  0.0067,
+                  0.0166
+                ]
+              ],
+              "material": "CalliperGloss"
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.0055,
+                  -0.001,
+                  0.0092
+                ],
+                [
+                  -0.0102,
+                  0.0067,
+                  0.0166
+                ]
+              ],
+              "material": "Wheel1A"
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -0.0055,
+                  -0.001,
+                  0.0092
+                ],
+                [
+                  -0.0102,
+                  0.0067,
+                  0.0166
+                ]
+              ],
+              "material": "CalliperGloss"
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.0055,
+                  -0.001,
+                  -0.0168
+                ],
+                [
+                  0.0102,
+                  0.0067,
+                  -0.0093
+                ]
+              ],
+              "material": "Wheel1A"
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.0055,
+                  -0.001,
+                  -0.0168
+                ],
+                [
+                  0.0102,
+                  0.0067,
+                  -0.0093
+                ]
+              ],
+              "material": "CalliperGloss"
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.0055,
+                  -0.001,
+                  -0.0168
+                ],
+                [
+                  -0.0102,
+                  0.0067,
+                  -0.0093
+                ]
+              ],
+              "material": "Wheel1A"
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -0.0055,
+                  -0.001,
+                  -0.0168
+                ],
+                [
+                  -0.0102,
+                  0.0067,
+                  -0.0093
+                ]
+              ],
+              "material": "CalliperGloss"
+            }
+          ],
+          "steeringWheel": [
+            {
+              "box": [
+                [
+                  0.0012,
+                  0.0042,
+                  0.0051
+                ],
+                [
+                  0.0058,
+                  0.0082,
+                  0.0063
+                ]
+              ],
+              "material": "InteriorA",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "file": "cars/ferrari-f50/car.glb",
+      "baked": {
+        "bytes": 3801700,
+        "triangles": 217837,
+        "sourceTriangles": 218668,
+        "drawCalls": 32,
+        "materials": 24,
+        "textures": 18,
+        "size": [
+          4.48,
+          1.1,
+          2.287
+        ]
+      },
+      "fileMobile": "cars/ferrari-f50/car-mobile.glb",
+      "mobile": {
+        "bytes": 3778156,
+        "triangles": 217837,
+        "textureSize": 1024
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4480,
+        "weight": 1230,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "382 kW (520 PS)",
+        "engine": "4.7 L V12, 60 valves, naturally aspirated"
+      },
+      "runtime": {
+        "paintColor": "#c8100c",
+        "materials": {
+          "paint": [
+            "Ferrari_F50CrewRecycled_1995Paint_Material"
+          ],
+          "glass": [
+            "Ferrari_F50CrewRecycled_1995Window_Material"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "Ferrari_F50CrewRecycled_1995LightA_Material@FL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "Ferrari_F50CrewRecycled_1995LightA_Material@FR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "Ferrari_F50CrewRecycled_1995LightA_Material@BL": [
+            "tail",
+            "brake"
+          ],
+          "Ferrari_F50CrewRecycled_1995LightA_Material@BR": [
+            "tail",
+            "brake"
+          ],
+          "RED_GLASS@BL": [
+            "tail",
+            "brake"
+          ],
+          "RED_GLASS@BR": [
+            "tail",
+            "brake"
+          ],
+          "ORANGE_GLASS@FL": [
+            "indicatorL"
+          ],
+          "ORANGE_GLASS@FR": [
+            "indicatorR"
+          ],
+          "ORANGE_GLASS@BL": [
+            "indicatorL"
+          ],
+          "ORANGE_GLASS@BR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "driverEye": [
+          0,
+          0.9,
+          -0.35
+        ],
+        "engineProfile": "ferrariF50",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.36,
+                    0.18
+                  ],
+                  [
+                    0.9,
+                    0.18
+                  ],
+                  [
+                    0.9,
+                    0.85
+                  ],
+                  [
+                    0.55,
+                    1.1
+                  ],
+                  [
+                    -0.36,
+                    1.1
+                  ]
+                ],
+                "z": [
+                  -1.2,
+                  -0.62
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.36,
+                    0.18
+                  ],
+                  [
+                    0.9,
+                    0.18
+                  ],
+                  [
+                    0.9,
+                    0.85
+                  ],
+                  [
+                    0.55,
+                    1.1
+                  ],
+                  [
+                    -0.36,
+                    1.1
+                  ]
+                ],
+                "z": [
+                  0.62,
+                  1.2
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "box": [
+                  [
+                    0.73,
+                    0.05,
+                    -1.02
+                  ],
+                  [
+                    2.45,
+                    1,
+                    1.02
+                  ]
+                ],
+                "mat": "(Paint|Carbon2|GLASS|LightA|Window|Grille)"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -2.25,
+                    -1
+                  ],
+                  [
+                    -0.9,
+                    -1
+                  ],
+                  [
+                    -0.9,
+                    -0.48
+                  ],
+                  [
+                    -0.45,
+                    -0.46
+                  ],
+                  [
+                    -0.45,
+                    0.46
+                  ],
+                  [
+                    -0.9,
+                    0.48
+                  ],
+                  [
+                    -0.9,
+                    1
+                  ],
+                  [
+                    -2.25,
+                    1
+                  ]
+                ],
+                "y": [
+                  0.79,
+                  1.3
+                ],
+                "cut": "Ferrari_F50CrewRecycled_1995(Paint|Carbon2|Window)_Material"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      }
+    },
+    {
+      "id": "porsche-959",
+      "name": "Porsche 959",
+      "source": {
+        "sketchfabUid": "e85725e652ff464bb4b71e760387daf2",
+        "title": "Porsche 959",
+        "url": "https://sketchfab.com/3d-models/porsche-959-e85725e652ff464bb4b71e760387daf2",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.26,
+        "centerX": -206,
+        "maxTriangles": 1100000,
+        "liteTriangles": 400000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^Sign$",
+          "^Number$"
+        ],
+        "split": {
+          "Car_Glass_Orange": "z",
+          "Car_Glass_Orange_2": "z",
+          "Car_Glass_Red_4": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  590,
+                  -5,
+                  590
+                ],
+                [
+                  935,
+                  660,
+                  1265
+                ]
+              ],
+              "material": "^(Rubber|Material__1|Material__255|Rims_Paint|Rims_Paint_Sign|Brake_Disc_Steel|Clear_Metall|Simple_White_Paint)$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  590,
+                  90,
+                  637.5
+                ],
+                [
+                  900,
+                  570,
+                  1217.5
+                ]
+              ],
+              "material": "^Simple_Black_Plastic$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -590,
+                  -5,
+                  590
+                ],
+                [
+                  -935,
+                  660,
+                  1265
+                ]
+              ],
+              "material": "^(Rubber|Material__1|Material__255|Rims_Paint|Rims_Paint_Sign|Brake_Disc_Steel|Clear_Metall|Simple_White_Paint)$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -590,
+                  90,
+                  637.5
+                ],
+                [
+                  -900,
+                  570,
+                  1217.5
+                ]
+              ],
+              "material": "^Simple_Black_Plastic$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  590,
+                  -5,
+                  -1665
+                ],
+                [
+                  935,
+                  660,
+                  -1010
+                ]
+              ],
+              "material": "^(Rubber|Material__1|Material__255|Rims_Paint|Rims_Paint_Sign|Brake_Disc_Steel|Clear_Metall|Simple_White_Paint)$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  590,
+                  90,
+                  -1627.5
+                ],
+                [
+                  900,
+                  570,
+                  -1047.5
+                ]
+              ],
+              "material": "^Simple_Black_Plastic$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -590,
+                  -5,
+                  -1665
+                ],
+                [
+                  -935,
+                  660,
+                  -1010
+                ]
+              ],
+              "material": "^(Rubber|Material__1|Material__255|Rims_Paint|Rims_Paint_Sign|Brake_Disc_Steel|Clear_Metall|Simple_White_Paint)$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -590,
+                  90,
+                  -1627.5
+                ],
+                [
+                  -900,
+                  570,
+                  -1047.5
+                ]
+              ],
+              "material": "^Simple_Black_Plastic$",
+              "tri": true
+            }
+          ],
+          "steeringWheel": [
+            {
+              "box": [
+                [
+                  139,
+                  646,
+                  -106
+                ],
+                [
+                  517,
+                  1044,
+                  142
+                ]
+              ],
+              "material": "^(P959_Leather_Black|Simple_Black_Plastic|Plastic_Silver)$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "file": "cars/porsche-959/car.glb",
+      "fileLite": "cars/porsche-959/car-lite.glb",
+      "baked": {
+        "bytes": 8025604,
+        "triangles": 1038250,
+        "sourceTriangles": 1039070,
+        "drawCalls": 67,
+        "liteTriangles": 403339,
+        "liteBytes": 2491980,
+        "materials": 37,
+        "textures": 0,
+        "size": [
+          4.26,
+          1.276,
+          1.867
+        ]
+      },
+      "fileMobile": "cars/porsche-959/car-mobile.glb",
+      "mobile": {
+        "bytes": 3924804,
+        "triangles": 404149,
+        "textureSize": 1024
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4260,
+        "weight": 1450,
+        "layout": "Rear engine, all-wheel drive",
+        "power": "331 kW (450 PS)",
+        "engine": "2.85 L twin-turbo flat-six"
+      },
+      "runtime": {
+        "paintColor": "#c9ccd1",
+        "materials": {
+          "paint": [
+            "Porsche_Carpaint"
+          ],
+          "glass": [
+            "Glass_Simple"
+          ]
+        },
+        "overrides": {},
+        "lights": {
+          "Headlights_Glass": [
+            "head",
+            "highBeam"
+          ],
+          "Car_Glass_Orange@L": [
+            "indicatorL",
+            "drl"
+          ],
+          "Car_Glass_Orange@R": [
+            "indicatorR",
+            "drl"
+          ],
+          "Car_Glass_Orange_2@L": [
+            "indicatorL"
+          ],
+          "Car_Glass_Orange_2@R": [
+            "indicatorR"
+          ],
+          "Car_Glass_Red_4@L": [
+            "tail",
+            "brake"
+          ],
+          "Car_Glass_Red_4@R": [
+            "tail",
+            "brake"
+          ],
+          "Car_Glass_Red_2": [
+            "tail",
+            "brake"
+          ],
+          "Car_Glass_Red_3": [
+            "tail",
+            "brake"
+          ],
+          "Car_Glass_White": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "driverEye": [
+          -0.3,
+          1.06,
+          -0.33
+        ],
+        "engineProfile": "porsche959",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.63,
+                    0.28
+                  ],
+                  [
+                    0.66,
+                    0.28
+                  ],
+                  [
+                    0.66,
+                    0.86
+                  ],
+                  [
+                    0.5,
+                    0.98
+                  ],
+                  [
+                    0.3,
+                    1.22
+                  ],
+                  [
+                    -0.46,
+                    1.2
+                  ],
+                  [
+                    -0.63,
+                    0.86
+                  ]
+                ],
+                "z": [
+                  -1.05,
+                  -0.55
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.63,
+                    0.28
+                  ],
+                  [
+                    0.66,
+                    0.28
+                  ],
+                  [
+                    0.66,
+                    0.86
+                  ],
+                  [
+                    0.5,
+                    0.98
+                  ],
+                  [
+                    0.3,
+                    1.22
+                  ],
+                  [
+                    -0.46,
+                    1.2
+                  ],
+                  [
+                    -0.63,
+                    0.86
+                  ]
+                ],
+                "z": [
+                  0.55,
+                  1.05
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    0.63,
+                    -0.64
+                  ],
+                  [
+                    1.9,
+                    -0.64
+                  ],
+                  [
+                    1.9,
+                    0.64
+                  ],
+                  [
+                    0.63,
+                    0.64
+                  ]
+                ],
+                "y": [
+                  0.53,
+                  0.95
+                ],
+                "mat": "Carpaint|Black_Plastic|Sign"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -2.23,
+                    -0.94
+                  ],
+                  [
+                    -1.4,
+                    -0.94
+                  ],
+                  [
+                    -1.4,
+                    0.94
+                  ],
+                  [
+                    -2.23,
+                    0.94
+                  ]
+                ],
+                "y": [
+                  0.64,
+                  0.98
+                ]
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      }
+    },
+    {
+      "id": "lamborghini-diablo",
+      "name": "Lamborghini Diablo VT",
+      "source": {
+        "sketchfabUid": "4a4eaad208504f10961099feee0d169b",
+        "title": "Lamborghini Diablo VT 1993",
+        "url": "https://sketchfab.com/3d-models/lamborghini-diablo-vt-1993-4a4eaad208504f10961099feee0d169b",
+        "author": "Nieve5677",
+        "authorUrl": "https://sketchfab.com/niev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "-y",
+        "up": "+z",
+        "lengthM": 4.46,
+        "centerX": -0.6,
+        "maxTriangles": 900000,
+        "liteTriangles": 350000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "^Material__[1-4]$"
+        ],
+        "split": {
+          "clearglass": "xz",
+          "orangeglass": "xz",
+          "redglass": "z"
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  55,
+                  -170,
+                  -2
+                ],
+                [
+                  100,
+                  -93,
+                  67
+                ]
+              ],
+              "material": "^(material|tire|gold|brakedisk)$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -55,
+                  -170,
+                  -2
+                ],
+                [
+                  -100,
+                  -93,
+                  67
+                ]
+              ],
+              "material": "^(material|tire|gold|brakedisk)$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  55,
+                  95,
+                  -2
+                ],
+                [
+                  100,
+                  170,
+                  67
+                ]
+              ],
+              "material": "^(material|tire|gold|brakedisk)$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -55,
+                  95,
+                  -2
+                ],
+                [
+                  -100,
+                  170,
+                  67
+                ]
+              ],
+              "material": "^(material|tire|gold|brakedisk)$",
+              "tri": true
+            }
+          ],
+          "steeringWheel": [
+            {
+              "box": [
+                [
+                  14,
+                  -67,
+                  54
+                ],
+                [
+                  55,
+                  -51,
+                  90
+                ]
+              ],
+              "material": "^(interior|black|mattemetal|chrome)$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "file": "cars/lamborghini-diablo/car.glb",
+      "fileLite": "cars/lamborghini-diablo/car-lite.glb",
+      "baked": {
+        "bytes": 6810028,
+        "triangles": 825669,
+        "sourceTriangles": 831705,
+        "drawCalls": 35,
+        "liteTriangles": 344513,
+        "liteBytes": 2059960,
+        "materials": 21,
+        "textures": 0,
+        "size": [
+          4.46,
+          1.106,
+          2.185
+        ]
+      },
+      "fileMobile": "cars/lamborghini-diablo/car-mobile.glb",
+      "mobile": {
+        "bytes": 4830320,
+        "triangles": 492432,
+        "textureSize": 1024
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4460,
+        "weight": 1625,
+        "layout": "Mid engine, all-wheel drive",
+        "power": "362 kW (492 PS)",
+        "engine": "5.7 L V12, naturally aspirated"
+      },
+      "runtime": {
+        "paintColor": "#e2a900",
+        "materials": {
+          "paint": [
+            "carpaint"
+          ],
+          "glass": [
+            "windowglass"
+          ]
+        },
+        "overrides": {
+          "interior": {
+            "color": "#1f1b18",
+            "roughness": 0.6,
+            "metalness": 0
+          },
+          "material": {
+            "color": "#c4c6ca",
+            "roughness": 0.35,
+            "metalness": 0.85
+          },
+          "tire": {
+            "color": "#0d0d0e",
+            "roughness": 0.85,
+            "metalness": 0
+          },
+          "gold": {
+            "color": "#c9a227",
+            "roughness": 0.35,
+            "metalness": 0.9
+          },
+          "mirror": {
+            "color": "#cfd6da",
+            "roughness": 0.05,
+            "metalness": 1
+          }
+        },
+        "lights": {
+          "clearglass@FL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "clearglass@FR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "orangeglass@FL": [
+            "indicatorL"
+          ],
+          "orangeglass@FR": [
+            "indicatorR"
+          ],
+          "orangeglass@BL": [
+            "indicatorL"
+          ],
+          "orangeglass@BR": [
+            "indicatorR"
+          ],
+          "redglass@L": [
+            "tail",
+            "brake"
+          ],
+          "redglass@R": [
+            "tail",
+            "brake"
+          ],
+          "clearglass@BL": [
+            "reverse"
+          ],
+          "clearglass@BR": [
+            "reverse"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "driverEye": [
+          0.02,
+          0.94,
+          -0.33
+        ],
+        "engineProfile": "diablo",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.31,
+                    0.3
+                  ],
+                  [
+                    1.23,
+                    0.3
+                  ],
+                  [
+                    1.23,
+                    1.13
+                  ],
+                  [
+                    -0.31,
+                    1.13
+                  ]
+                ],
+                "z": [
+                  -1.12,
+                  -0.42
+                ]
+              }
+            ],
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.31,
+                    0.3
+                  ],
+                  [
+                    1.23,
+                    0.3
+                  ],
+                  [
+                    1.23,
+                    1.13
+                  ],
+                  [
+                    -0.31,
+                    1.13
+                  ]
+                ],
+                "z": [
+                  0.42,
+                  1.12
+                ]
+              }
+            ],
+            "hinge": "front",
+            "style": "scissor"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.33,
+                    -0.38
+                  ],
+                  [
+                    1.38,
+                    -0.42
+                  ],
+                  [
+                    1.8,
+                    -0.4
+                  ],
+                  [
+                    2.08,
+                    -0.37
+                  ],
+                  [
+                    2.08,
+                    0.37
+                  ],
+                  [
+                    1.8,
+                    0.4
+                  ],
+                  [
+                    1.38,
+                    0.42
+                  ],
+                  [
+                    1.33,
+                    0.38
+                  ]
+                ],
+                "y": [
+                  0.55,
+                  1
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -1.67,
+                    -0.49
+                  ],
+                  [
+                    -0.44,
+                    -0.43
+                  ],
+                  [
+                    -0.44,
+                    0.43
+                  ],
+                  [
+                    -1.67,
+                    0.49
+                  ]
+                ],
+                "y": [
+                  0.6,
+                  1.2
+                ],
+                "cut": "^carpaint$"
+              }
+            ],
+            "hinge": "front",
+            "bay": true
+          }
+        }
+      }
+    },
+    {
+      "id": "jaguar-xj220",
+      "name": "Jaguar XJ220",
+      "source": {
+        "sketchfabUid": "3ac9f9e9a92a4020957a0f1f9d884daa",
+        "title": "1992 Jaguar XJ220",
+        "url": "https://sketchfab.com/3d-models/1992-jaguar-xj220-3ac9f9e9a92a4020957a0f1f9d884daa",
+        "author": "Dave Love SketchFab",
+        "authorUrl": "https://sketchfab.com/Tyler_Dave",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.93,
+        "centerX": -0.03,
+        "maxTriangles": 1400000,
+        "liteTriangles": 420000,
+        "textureSize": 2048,
+        "dropMaterials": [
+          "_25$"
+        ],
+        "retag": {
+          "indFL": [
+            {
+              "box": [
+                [
+                  0.45,
+                  0.2,
+                  1.95
+                ],
+                [
+                  1.1,
+                  0.75,
+                  2.45
+                ]
+              ],
+              "material": "_2$"
+            }
+          ],
+          "lampBL": [
+            {
+              "box": [
+                [
+                  0.3,
+                  0.3,
+                  -2.55
+                ],
+                [
+                  1.1,
+                  0.8,
+                  -2
+                ]
+              ],
+              "material": "_2$"
+            }
+          ],
+          "indFR": [
+            {
+              "box": [
+                [
+                  -0.45,
+                  0.2,
+                  1.95
+                ],
+                [
+                  -1.1,
+                  0.75,
+                  2.45
+                ]
+              ],
+              "material": "_2$"
+            }
+          ],
+          "lampBR": [
+            {
+              "box": [
+                [
+                  -0.3,
+                  0.3,
+                  -2.55
+                ],
+                [
+                  -1.1,
+                  0.8,
+                  -2
+                ]
+              ],
+              "material": "_2$"
+            }
+          ],
+          "headL": [
+            {
+              "box": [
+                [
+                  0.1,
+                  0.3,
+                  1.5
+                ],
+                [
+                  1.1,
+                  0.85,
+                  2.45
+                ]
+              ],
+              "material": "_1$"
+            }
+          ],
+          "tailL": [
+            {
+              "box": [
+                [
+                  0.1,
+                  0.3,
+                  -2.55
+                ],
+                [
+                  1.1,
+                  0.9,
+                  -1.9
+                ]
+              ],
+              "material": "_1$"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -0.1,
+                  0.3,
+                  1.5
+                ],
+                [
+                  -1.1,
+                  0.85,
+                  2.45
+                ]
+              ],
+              "material": "_1$"
+            }
+          ],
+          "tailR": [
+            {
+              "box": [
+                [
+                  -0.1,
+                  0.3,
+                  -2.55
+                ],
+                [
+                  -1.1,
+                  0.9,
+                  -1.9
+                ]
+              ],
+              "material": "_1$"
+            }
+          ]
+        },
+        "groups": {
+          "wheelFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  0.94
+                ],
+                [
+                  1.12,
+                  0.71,
+                  1.66
+                ]
+              ],
+              "material": "_(51|54|55|56|57|58|59|60|61|62|48|49|50)$",
+              "tri": true
+            }
+          ],
+          "brakeFL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  0.94
+                ],
+                [
+                  1.12,
+                  0.71,
+                  1.66
+                ]
+              ],
+              "material": "_63$",
+              "tri": true
+            }
+          ],
+          "wheelFR": [
+            {
+              "box": [
+                [
+                  -0.55,
+                  -0.05,
+                  0.94
+                ],
+                [
+                  -1.12,
+                  0.71,
+                  1.66
+                ]
+              ],
+              "material": "_(51|54|55|56|57|58|59|60|61|62|48|49|50)$",
+              "tri": true
+            }
+          ],
+          "brakeFR": [
+            {
+              "box": [
+                [
+                  -0.55,
+                  -0.05,
+                  0.94
+                ],
+                [
+                  -1.12,
+                  0.71,
+                  1.66
+                ]
+              ],
+              "material": "_63$",
+              "tri": true
+            }
+          ],
+          "wheelRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  -1.73
+                ],
+                [
+                  1.12,
+                  0.71,
+                  -0.97
+                ]
+              ],
+              "material": "_(51|54|55|56|57|58|59|60|61|62|48|49|50)$",
+              "tri": true
+            }
+          ],
+          "brakeRL": [
+            {
+              "box": [
+                [
+                  0.55,
+                  -0.05,
+                  -1.73
+                ],
+                [
+                  1.12,
+                  0.71,
+                  -0.97
+                ]
+              ],
+              "material": "_63$",
+              "tri": true
+            }
+          ],
+          "wheelRR": [
+            {
+              "box": [
+                [
+                  -0.55,
+                  -0.05,
+                  -1.73
+                ],
+                [
+                  -1.12,
+                  0.71,
+                  -0.97
+                ]
+              ],
+              "material": "_(51|54|55|56|57|58|59|60|61|62|48|49|50)$",
+              "tri": true
+            }
+          ],
+          "brakeRR": [
+            {
+              "box": [
+                [
+                  -0.55,
+                  -0.05,
+                  -1.73
+                ],
+                [
+                  -1.12,
+                  0.71,
+                  -0.97
+                ]
+              ],
+              "material": "_63$",
+              "tri": true
+            }
+          ],
+          "steeringWheel": [
+            {
+              "box": [
+                [
+                  -0.6,
+                  0.53,
+                  0.38
+                ],
+                [
+                  -0.02,
+                  0.88,
+                  0.64
+                ]
+              ],
+              "material": "_(35|47)$",
+              "tri": true
+            }
+          ]
+        }
+      },
+      "file": "cars/jaguar-xj220/car.glb",
+      "fileLite": "cars/jaguar-xj220/car-lite.glb",
+      "baked": {
+        "bytes": 14882968,
+        "triangles": 1316667,
+        "sourceTriangles": 1318139,
+        "drawCalls": 90,
+        "liteTriangles": 424621,
+        "liteBytes": 4664052,
+        "materials": 73,
+        "textures": 40,
+        "size": [
+          4.93,
+          1.136,
+          2.188
+        ]
+      },
+      "fileMobile": "cars/jaguar-xj220/car-mobile.glb",
+      "mobile": {
+        "bytes": 5981544,
+        "triangles": 408834,
+        "textureSize": 1024
+      },
+      "class": "Supercar",
+      "specs": {
+        "length": 4930,
+        "weight": 1470,
+        "layout": "Mid engine, rear-wheel drive",
+        "power": "404 kW (550 PS)",
+        "engine": "3.5 L twin-turbo V6"
+      },
+      "runtime": {
+        "paintColor": "#1d3a2c",
+        "materials": {
+          "paint": [
+            "000001C16D9ECDE0_png__000001C16D9E96E0_png__000001C16D9EDE60_png__000001C16D9F07A0_png__000001C1D0D966A0_png__000001C1638615A_30"
+          ],
+          "glass": [
+            "000001C16D9ECDE0_png__000001C16D9E96E0_png__000001C16D9EDE60_png__000001C16D9F07A0_png__000001C1D0D966A0_png__000001C1638615A_2"
+          ]
+        },
+        "overrides": {
+          "000001C16D9ECDE0_png__000001C16D9E96E0_png__000001C16D9EDE60_png__000001C16D9F07A0_png__000001C1D0D966A0_png__000001C1638615A_47": {
+            "color": "#8d867d"
+          },
+          "000001C16D9ECDE0_png__000001C16D9E96E0_png__000001C16D9EDE60_png__000001C16D9F07A0_png__000001C1D0D966A0_png__000001C1638615A_35": {
+            "color": "#6d665e"
+          },
+          "000001C16D9ECDE0_png__000001C16D9E96E0_png__000001C16D9EDE60_png__000001C16D9F07A0_png__000001C1D0D966A0_png__000001C1638615A_23": {
+            "color": "#b4b8be",
+            "metalness": 0.9,
+            "roughness": 0.35
+          },
+          "headL": {
+            "color": "#ffffff",
+            "opacity": 0.85,
+            "roughness": 0.05
+          },
+          "headR": {
+            "color": "#ffffff",
+            "opacity": 0.85,
+            "roughness": 0.05
+          },
+          "tailL": {
+            "color": "#4a0004",
+            "opacity": 0.75,
+            "roughness": 0.1
+          },
+          "tailR": {
+            "color": "#4a0004",
+            "opacity": 0.75,
+            "roughness": 0.1
+          },
+          "lampBL": {
+            "color": "#4a0004",
+            "opacity": 0.75,
+            "roughness": 0.1
+          },
+          "lampBR": {
+            "color": "#4a0004",
+            "opacity": 0.75,
+            "roughness": 0.1
+          },
+          "indFL": {
+            "color": "#7a3a00",
+            "opacity": 0.7
+          },
+          "indFR": {
+            "color": "#7a3a00",
+            "opacity": 0.7
+          }
+        },
+        "lights": {
+          "headL": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "headR": [
+            "head",
+            "highBeam",
+            "drl"
+          ],
+          "tailL": [
+            "tail",
+            "brake"
+          ],
+          "tailR": [
+            "tail",
+            "brake"
+          ],
+          "lampBL": [
+            "tail",
+            "brake",
+            "indicatorL"
+          ],
+          "lampBR": [
+            "tail",
+            "brake",
+            "indicatorR"
+          ],
+          "indFL": [
+            "indicatorL"
+          ],
+          "indFR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "driverEye": [
+          -0.02,
+          0.93,
+          0.36
+        ],
+        "engineProfile": "xj220",
+        "pivots": {
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.34,
+                    0.19
+                  ],
+                  [
+                    0.93,
+                    0.19
+                  ],
+                  [
+                    0.93,
+                    0.9
+                  ],
+                  [
+                    0.6,
+                    1.06
+                  ],
+                  [
+                    -0.1,
+                    1.13
+                  ],
+                  [
+                    -0.34,
+                    1.13
+                  ]
+                ],
+                "z": [
+                  -1.12,
+                  -0.6
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    -0.34,
+                    0.19
+                  ],
+                  [
+                    0.93,
+                    0.19
+                  ],
+                  [
+                    0.93,
+                    0.9
+                  ],
+                  [
+                    0.6,
+                    1.06
+                  ],
+                  [
+                    -0.1,
+                    1.13
+                  ],
+                  [
+                    -0.34,
+                    1.13
+                  ]
+                ],
+                "z": [
+                  0.6,
+                  1.12
+                ]
+              }
+            ],
+            "hinge": "front"
+          },
+          "hood": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    1.1,
+                    -0.84
+                  ],
+                  [
+                    1.78,
+                    -0.84
+                  ],
+                  [
+                    1.9,
+                    -0.58
+                  ],
+                  [
+                    2.4,
+                    -0.58
+                  ],
+                  [
+                    2.4,
+                    0.58
+                  ],
+                  [
+                    1.9,
+                    0.58
+                  ],
+                  [
+                    1.78,
+                    0.84
+                  ],
+                  [
+                    1.1,
+                    0.84
+                  ]
+                ],
+                "y": [
+                  0.44,
+                  0.95
+                ],
+                "not": "^(head|ind)"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          },
+          "trunk": {
+            "cut": [
+              {
+                "top": [
+                  [
+                    -2.5,
+                    -0.62
+                  ],
+                  [
+                    -0.3,
+                    -0.56
+                  ],
+                  [
+                    -0.3,
+                    0.56
+                  ],
+                  [
+                    -2.5,
+                    0.62
+                  ]
+                ],
+                "y": [
+                  0.84,
+                  1.2
+                ],
+                "cut": "(_30|_2)$"
+              }
+            ],
+            "hinge": "rear",
+            "bay": true
+          }
+        }
+      }
+    },
+    {
+      "id": "jaguar-e-type",
+      "name": "Jaguar E-Type",
+      "source": {
+        "sketchfabUid": "d526aafcb857434284b1a432993a77cf",
+        "title": "1963 Jaguar E-Type (XK-E) Series 1 4.2",
+        "url": "https://sketchfab.com/3d-models/1963-jaguar-e-type-xk-e-series-1-42-d526aafcb857434284b1a432993a77cf",
+        "author": "Ddiaz Design",
+        "authorUrl": "https://sketchfab.com/ddiaz-design",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "bake": {
+        "forward": "+z",
+        "up": "+y",
+        "lengthM": 4.453,
+        "centerX": 0,
+        "maxTriangles": 900000,
+        "liteTriangles": 300000,
+        "textureSize": 2048,
+        "retag": {
+          "headL": [
+            {
+              "box": [
+                [
+                  -0.01,
+                  -0.001,
+                  -0.03
+                ],
+                [
+                  0.01,
+                  0.02,
+                  0.03
+                ]
+              ],
+              "material": "^(Light|Light_Glass)$",
+              "node": "headlightL"
+            }
+          ],
+          "headR": [
+            {
+              "box": [
+                [
+                  -0.01,
+                  -0.001,
+                  -0.03
+                ],
+                [
+                  0.01,
+                  0.02,
+                  0.03
+                ]
+              ],
+              "material": "^(Light|Light_Glass)$",
+              "node": "headlightR"
+            }
+          ],
+          "tailL": [
+            {
+              "box": [
+                [
+                  -0.01,
+                  -0.001,
+                  -0.03
+                ],
+                [
+                  0.01,
+                  0.02,
+                  0.03
+                ]
+              ],
+              "material": "^Light_Glass$",
+              "node": "red_glassLTL"
+            }
+          ],
+          "tailR": [
+            {
+              "box": [
+                [
+                  -0.01,
+                  -0.001,
+                  -0.03
+                ],
+                [
+                  0.01,
+                  0.02,
+                  0.03
+                ]
+              ],
+              "material": "^Light_Glass$",
+              "node": "red_glassRTL"
+            }
+          ],
+          "indBL": [
+            {
+              "box": [
+                [
+                  -0.01,
+                  -0.001,
+                  -0.03
+                ],
+                [
+                  0.01,
+                  0.02,
+                  0.03
+                ]
+              ],
+              "material": "^Light_Glass$",
+              "node": "amber_glassLTL"
+            }
+          ],
+          "indBR": [
+            {
+              "box": [
+                [
+                  -0.01,
+                  -0.001,
+                  -0.03
+                ],
+                [
+                  0.01,
+                  0.02,
+                  0.03
+                ]
+              ],
+              "material": "^Light_Glass$",
+              "node": "amber_glassRTL"
+            }
+          ],
+          "sideL": [
+            {
+              "box": [
+                [
+                  0,
+                  -0.001,
+                  0.015
+                ],
+                [
+                  0.01,
+                  0.02,
+                  0.03
+                ]
+              ],
+              "material": "^(Light|Light_Glass)$",
+              "node": "_hooda_"
+            }
+          ],
+          "sideR": [
+            {
+              "box": [
+                [
+                  -0.01,
+                  -0.001,
+                  0.015
+                ],
+                [
+                  0,
+                  0.02,
+                  0.03
+                ]
+              ],
+              "material": "^(Light|Light_Glass)$",
+              "node": "_hooda_"
+            }
+          ]
+        },
+        "groups": {
+          "wheelFL": [
+            "/W1/(?!breaks1:caliper)"
+          ],
+          "brakeFL": [
+            "/W1/breaks1:caliper"
+          ],
+          "wheelFR": [
+            "/W2/(?!breaks1:caliper)"
+          ],
+          "brakeFR": [
+            "/W2/breaks1:caliper"
+          ],
+          "wheelRL": [
+            "/W3/(?!breaks1:caliper)"
+          ],
+          "brakeRL": [
+            "/W3/breaks1:caliper"
+          ],
+          "wheelRR": [
+            "/W4/(?!breaks1:caliper)"
+          ],
+          "brakeRR": [
+            "/W4/breaks1:caliper"
+          ],
+          "steeringWheel": [
+            "_steering_wheel_"
+          ],
+          "hood": [
+            "hooda",
+            "headlight[LR]",
+            "bumperFa"
+          ],
+          "trunk": [
+            "_trunk_",
+            "window_glassR_window"
+          ]
+        }
+      },
+      "class": "Classic sports car",
+      "specs": {
+        "length": 4453,
+        "weight": 1315,
+        "layout": "Front engine, rear-wheel drive",
+        "power": "198 kW (265 bhp gross)",
+        "engine": "4.2 L straight-six"
+      },
+      "runtime": {
+        "paintColor": "#b3120f",
+        "materials": {
+          "paint": [
+            "Jag1body1"
+          ],
+          "glass": [
+            "COPwindow1",
+            "Jag1glass1"
+          ]
+        },
+        "lights": {
+          "headL": [
+            "head",
+            "highBeam"
+          ],
+          "headR": [
+            "head",
+            "highBeam"
+          ],
+          "sideL": [
+            "drl",
+            "indicatorL"
+          ],
+          "sideR": [
+            "drl",
+            "indicatorR"
+          ],
+          "tailL": [
+            "tail",
+            "brake"
+          ],
+          "tailR": [
+            "tail",
+            "brake"
+          ],
+          "indBL": [
+            "indicatorL"
+          ],
+          "indBR": [
+            "indicatorR"
+          ]
+        },
+        "wheels": {
+          "FL": "wheelFL",
+          "FR": "wheelFR",
+          "RL": "wheelRL",
+          "RR": "wheelRR"
+        },
+        "brakes": {
+          "FL": "brakeFL",
+          "FR": "brakeFR",
+          "RL": "brakeRL",
+          "RR": "brakeRR"
+        },
+        "steeringWheel": {
+          "group": "steeringWheel"
+        },
+        "driverEye": [
+          -0.72,
+          0.99,
+          0.3
+        ],
+        "engineProfile": "etype",
+        "pivots": {
+          "hood": {
+            "hinge": "front",
+            "bay": true,
+            "angle": 50
+          },
+          "doorL": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.121,
+                    0.372
+                  ],
+                  [
+                    0.121,
+                    0.68
+                  ],
+                  [
+                    0.095,
+                    0.732
+                  ],
+                  [
+                    -0.14,
+                    0.745
+                  ],
+                  [
+                    -0.15,
+                    0.79
+                  ],
+                  [
+                    -0.25,
+                    1.07
+                  ],
+                  [
+                    -0.32,
+                    1.12
+                  ],
+                  [
+                    -0.825,
+                    1.13
+                  ],
+                  [
+                    -0.797,
+                    0.98
+                  ],
+                  [
+                    -0.733,
+                    0.775
+                  ],
+                  [
+                    -0.728,
+                    0.72
+                  ],
+                  [
+                    -0.712,
+                    0.62
+                  ],
+                  [
+                    -0.678,
+                    0.46
+                  ],
+                  [
+                    -0.65,
+                    0.372
+                  ]
+                ],
+                "z": [
+                  -0.9,
+                  -0.45
+                ],
+                "cut": "^(Jag1body1|COPwindow1|Metal_Ext|rubber)$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "doorR": {
+            "cut": [
+              {
+                "side": [
+                  [
+                    0.121,
+                    0.372
+                  ],
+                  [
+                    0.121,
+                    0.68
+                  ],
+                  [
+                    0.095,
+                    0.732
+                  ],
+                  [
+                    -0.14,
+                    0.745
+                  ],
+                  [
+                    -0.15,
+                    0.79
+                  ],
+                  [
+                    -0.25,
+                    1.07
+                  ],
+                  [
+                    -0.32,
+                    1.12
+                  ],
+                  [
+                    -0.825,
+                    1.13
+                  ],
+                  [
+                    -0.797,
+                    0.98
+                  ],
+                  [
+                    -0.733,
+                    0.775
+                  ],
+                  [
+                    -0.728,
+                    0.72
+                  ],
+                  [
+                    -0.712,
+                    0.62
+                  ],
+                  [
+                    -0.678,
+                    0.46
+                  ],
+                  [
+                    -0.65,
+                    0.372
+                  ]
+                ],
+                "z": [
+                  0.45,
+                  0.9
+                ],
+                "cut": "^(Jag1body1|COPwindow1|Metal_Ext|rubber)$"
+              }
+            ],
+            "hinge": "front"
+          },
+          "trunk": {
+            "hinge": [
+              -1.74,
+              0.865,
+              -0.49
+            ],
+            "axis": [
+              1,
+              -0.49,
+              0
+            ],
+            "angle": 70
+          }
+        }
+      },
+      "file": "cars/jaguar-e-type/car.glb",
+      "baked": {
+        "bytes": 2371888,
+        "triangles": 178333,
+        "sourceTriangles": 178333,
+        "drawCalls": 61,
+        "materials": 30,
+        "textures": 10,
+        "size": [
+          4.453,
+          1.188,
+          1.661
+        ]
+      },
+      "fileMobile": "cars/jaguar-e-type/car-mobile.glb",
+      "mobile": {
+        "bytes": 2267432,
+        "triangles": 178333,
+        "textureSize": 1024
+      }
     }
   ]
 }
