@@ -24,8 +24,12 @@
  *   awdLink     what shares the drive between the axles (four-wheel drive with a propshaft)
  *   tank        'front' | 'sills': fuel tank somewhere other than the layout suggests
  *   carbs       number of carburettors
+ *   steerType   steering box type, on the old cars that had no steering rack
+ *   carbonDiscs true: carbon-carbon racing brakes
+ *   hubBolts    wheel studs, when not 5
  *   bars        false: no anti-roll bars (hydraulically linked suspension)
  *   leaf        true: leaf springs on the live rear axle
+ *   cant        degrees an inline engine leans to the left (its intake then sits on the right)
  *   discSize    false: disc diameters not confirmed for this car, so not shown
  */
 
@@ -42,7 +46,7 @@ export const PART_FACTS = {
   'porsche-918-spyder': { steer: 'elec', diff: 'ediff', hub: 'centre' },
   'porsche-718-cayman-gt4': { steer: 'elec', diff: 'lsd' },
 
-  'ferrari-250-gto': { leaf: true, carbs: 6, steer: 'none', fuel: 'carb', ign: 'dist', hub: 'centre', cat: 'none', ac: false, rearAxle: 'live', discSize: false },
+  'ferrari-250-gto': { steerType: 'worm and peg', leaf: true, carbs: 6, steer: 'none', fuel: 'carb', ign: 'dist', hub: 'centre', cat: 'none', ac: false, rearAxle: 'live', discSize: false },
   'ferrari-testarossa': { steer: 'none', fuel: 'mech', cat: 'market' },
   'ferrari-f40': { steer: 'none', fuel: 'efi', hub: 'centre', cat: 'market', servo: false },
   'ferrari-enzo': { hub: 'centre' },
@@ -102,12 +106,12 @@ export const PART_FACTS = {
   'pagani-zonda-c12': { hub: 'centre', discSize: false },
   'pagani-huayra': { discSize: false },
   'pagani-utopia': {},
-  'mercedes-300sl': { steer: 'none', fuel: 'mech', ign: 'dist', cat: 'none', ac: false, rearAxle: 'swing' },
+  'mercedes-300sl': { steerType: 'recirculating ball', cant: 50, steer: 'none', fuel: 'mech', ign: 'dist', cat: 'none', ac: false, rearAxle: 'swing' },
   'mercedes-sls-amg': { steer: 'hyd', diff: 'lsd' },
   'mercedes-amg-gt-black-series': { steer: 'elec', diff: 'ediff' },
   'mercedes-amg-one': {},
 
-  'toyota-ae86': { fuel: 'efi', ign: 'dist', hub: 'bolts', rearAxle: 'live', discSize: false },
+  'toyota-ae86': { hubBolts: 4, fuel: 'efi', ign: 'dist', hub: 'bolts', rearAxle: 'live', discSize: false },
   'toyota-supra-mk4': { steer: 'hyd', diff: 'lsd', hub: 'bolts' },
   'toyota-gr-supra': { steer: 'elec', diff: 'ediff', hub: 'bolts' },
   'lexus-lfa': { diff: 'lsd' },
@@ -137,8 +141,8 @@ export const PART_FACTS = {
   'jaguar-xjr-9': { ...OLD_PROTO, fuel: 'efi', discSize: false },
   'mclaren-f1-gtr': { type: 'gt', steer: 'none', fuel: 'efi', hub: 'centre', cat: 'unknown', ac: false, servo: false, discSize: false },
   'mercedes-clk-gtr': { type: 'gt', hub: 'centre', cat: 'unknown', discSize: false },
-  'ferrari-499p': { ...PROTO, fuel: 'efi', cat: 'unknown', discSize: false },
-  'porsche-963': { ...PROTO, fuel: 'efi', cat: 'unknown', stressed: true, discSize: false },
+  'ferrari-499p': { ...PROTO, carbonDiscs: true, fuel: 'efi', cat: 'unknown', discSize: false },
+  'porsche-963': { ...PROTO, carbonDiscs: true, fuel: 'efi', cat: 'unknown', stressed: true, discSize: false },
 
   'ferrari-sf23': { ...F1 },
   'mclaren-mcl60': { ...F1 },

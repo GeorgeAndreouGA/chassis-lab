@@ -44,7 +44,8 @@ export function buildEngine(kit, L) {
   };
   // "hot vee": the turbos sit inside the V, so the exhaust ports face inwards
   const hot = V && !flat && e.induction?.type === 'turbo' && /vee/i.test(e.induction.note ?? '');
-  const inner = (b) => (V ? -Math.sign(b.a) * (hot ? -1 : 1) : -1); // intake side (z' sign)
+  // intake side (z' sign): left on an inline engine, except the canted 300 SL with its intake on top, to the right
+  const inner = (b) => (V ? -Math.sign(b.a) * (hot ? -1 : 1) : L.spec.cant ? 1 : -1);
   const bankX = (b) => [b.x0 - eng.bore / 2 - 0.022, b.x0 + (eng.nb - 1) * eng.step + eng.bore / 2 + 0.022];
   const crankcaseW = flat ? 0.25 : V ? Math.max(0.26, 2 * Math.sin(Math.abs(eng.banks[1].a)) * 0.16 + 0.16) : 0.24;
   const ccTop = flat ? 0.13 : 0.075;
@@ -540,7 +541,7 @@ export function buildEngine(kit, L) {
     } else {
       // tuned headers: equal-length primaries into one collector per bank
       for (const o of bankOut) {
-        const z = (V || flat ? o.side : 1) * (eng.width / 2 + 0.06);
+        const z = (V || flat ? o.side : outSide(o.bk)) * (eng.width / 2 + 0.06);
         const col = [rearEnd - toRear * 0.06, flat ? -0.14 : -0.06, z];
         for (const { p } of o.ports) {
           b.add(M.exhaust, pipe([p, [p[0], p[1] - 0.02, p[2] + Math.sign(p[2] || 1) * 0.05], [p[0] * 0.6 + col[0] * 0.4, (p[1] + col[1]) / 2, col[2]], col], 0.018, seg(10), 18));
@@ -605,7 +606,7 @@ export function buildEngine(kit, L) {
 }
 
 // ---------------------------------------------------------------------------
-// Wankel rotary (Mazda 13B-REW)
+// Wankel rotary (13B-REW twin-turbo, R26B four-rotor)
 // ---------------------------------------------------------------------------
 function buildRotary(kit, L) {
   const { M, seg, frame } = kit;
@@ -652,7 +653,7 @@ function buildRotary(kit, L) {
       if (s.housing) {
         b.add(M.aluminium, housingGeo(s.w).translate(s.x, 0, 0));
         // spark plugs (leading + trailing) on the intake-free side
-        for (const dy of [-0.04, 0.03]) b.add(M.steel, cyl(0.008, 0.05, 8, 'z', [s.x, dy, -(R + e + 0.055)]));
+        for (const dy of L.spec.plugs === 3 ? [-0.07, -0.01, 0.05] : [-0.04, 0.03]) b.add(M.steel, cyl(0.008, 0.05, 8, 'z', [s.x, dy, -(R + e + 0.055)]));
       } else {
         b.add(M.castIron, rbox(s.w, 2 * (R + e) + 0.09, 2 * (R - e) + 0.12, [s.x, 0, 0], 0.03));
       }
@@ -741,32 +742,38 @@ function buildRotary(kit, L) {
     b.build('alternator', g);
   });
 
-  // intake: long runners over the top (left), exhaust ports to sequential turbos on the right
+  // intake: long runners over the top (left), or open trumpets on a racing four-rotor
+  const trumpets = /trumpet/i.test(L.spec.engine.induction?.note ?? '');
   part('intake-manifold', [0, 0.35, -0.2], 0.16, (g) => {
     const b = new Batch();
     const plenum = [0.02, R + e + 0.12, -0.05];
-    b.add(M.aluminium, rbox(eng.len + 0.06, 0.09, 0.2, plenum, 0.03, 3));
+    if (!trumpets) b.add(M.aluminium, rbox(eng.len + 0.06, 0.09, 0.2, plenum, 0.03, 3));
     for (const s of xs.filter((s) => s.housing)) {
-      for (const dz of [-0.03, 0.03]) b.add(M.aluminium, pipe([[s.x + dz, plenum[1] - 0.04, plenum[2] - 0.06], [s.x + dz, 0.1, -(R + e + 0.03)], [s.x + dz, 0.02, -(R + e + 0.03)]], 0.017, seg(10), 14));
+      for (const dz of [-0.03, 0.03]) {
+        b.add(M.aluminium, pipe([[s.x + dz, plenum[1] - 0.04, plenum[2] - 0.06], [s.x + dz, 0.1, -(R + e + 0.03)], [s.x + dz, 0.02, -(R + e + 0.03)]], 0.017, seg(10), 14));
+        if (trumpets) b.add(M.aluminium, cyl(0.017, 0.07, seg(14), 'y', [s.x + dz, plenum[1] - 0.005, plenum[2] - 0.06], 0.029, true));
+      }
     }
-    b.add(M.aluminium, cyl(0.035, 0.07, seg(18), 'x', [H + 0.03, plenum[1], plenum[2]])); // throttle body
+    if (!trumpets) b.add(M.aluminium, cyl(0.035, 0.07, seg(18), 'x', [H + 0.03, plenum[1], plenum[2]])); // throttle body
     b.build('intake-manifold', g);
     anim.throttle = [H + 0.07, plenum[1], plenum[2]];
   });
-  const turbos = [
+  // exhaust: to the sequential turbos, or straight to the tail pipes on the naturally aspirated R26B
+  const turbos = L.spec.engine.induction?.type === 'turbo' ? [
     { p: [-0.05, -0.02, R + e + 0.16] },
     { p: [0.12, 0.1, R + e + 0.14] },
-  ];
+  ] : [];
   const collectors = [];
   part('exhaust-manifold', [0, 0.1, 0.32], 0.16, (g) => {
     const b = new Batch();
     for (const s of xs.filter((s) => s.housing)) {
-      for (const t of turbos) b.add(M.exhaust, pipe([[s.x, -0.04, R + e + 0.03], [s.x, -0.02, R + e + 0.09], [t.p[0] + 0.03, t.p[1], t.p[2]]], 0.02, seg(10), 12));
+      const ends = turbos.length ? turbos.map((t) => [t.p[0] + 0.03, t.p[1], t.p[2]]) : [[-H - 0.06, -0.08, R + e + 0.12]];
+      for (const end of ends) b.add(M.exhaust, pipe([[s.x, -0.04, R + e + 0.03], [s.x, -0.03, R + e + 0.09], end], 0.02, seg(10), 12));
     }
     b.build('exhaust-manifold', g);
     collectors.push([-H - 0.06, -0.08, R + e + 0.12]);
   });
-  part('turbocharger', [0, 0.32, 0.45], 0.1, (g) => {
+  if (turbos.length) part('turbocharger', [0, 0.32, 0.45], 0.1, (g) => {
     for (const t of turbos) {
       const b = new Batch();
       const [x, y, z] = t.p;

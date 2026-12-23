@@ -6,7 +6,8 @@ import { buildDrivetrain } from './mech/drivetrain.js';
 import { buildCooling } from './mech/cooling.js';
 import { buildChassis } from './mech/chassis.js';
 import { computeLayout, toCar } from './mech/layout.js';
-import { describeCar } from './mech/describe.js';
+import { describeCar, describeStructure } from './mech/describe.js';
+import { loadCarInfo } from '../data/carInfo.js';
 import { buildCombustion } from './mech/combustion.js';
 import { poseGearTrain } from './mech/gears.js';
 import { powertrainFor } from '../data/powertrains.js';
@@ -132,6 +133,7 @@ export function createMechanical(ctx) {
       frame.name = 'engineFrame';
       frame.position.set(L.eng.x, L.eng.crankY, L.eng.z);
       frame.rotation.y = L.eng.yaw ?? (L.f < 0 ? Math.PI : 0);
+      frame.rotation.x = L.eng.roll ?? 0;
       anchors.mechanical.add(frame);
       built.frame = frame;
       kit.frame = frame;
@@ -145,6 +147,10 @@ export function createMechanical(ctx) {
     built.combustion = engine ? buildCombustion(engine) : null;
     if (built.combustion) built.groups.push(built.combustion.mesh);
     describeCar(spec, info);
+    // the structure ("Carbon-fibre monocoque", ...) comes from the car's description file
+    loadCarInfo(info?.id).then((d) => {
+      if (built?.id === info?.id) describeStructure(d?.specs?.chassis);
+    });
     if (engine) poseEngine(engine, theta);
 
     // the "Engine" camera view looks at this car's engine (or motors / battery)

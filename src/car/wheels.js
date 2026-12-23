@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { DIM } from './dimensions.js';
 import { PARTS } from '../data/parts.js';
+import { powertrainFor } from '../data/powertrains.js';
 
 /**
  * WHEELS — owner: "configurator" thread.
@@ -143,7 +144,7 @@ export function createWheels(ctx) {
 
   let builtKey = '';
   function rebuild() {
-    if (showFactory()) return updateInfo('factory', null);
+    if (showFactory()) return updateInfo('factory', null, ctx.carModel?.info?.id);
     let style = WHEEL_STYLES[state.get('wheelStyle')] ? state.get('wheelStyle') : 'sport5';
     if (WHEEL_STYLES[style].factory) style = 'sport5'; // model not loaded (yet)
     const size = RIM_SIZES.includes(state.get('rimSize')) ? state.get('rimSize') : 19;
@@ -169,21 +170,24 @@ export function createWheels(ctx) {
   return {};
 }
 
-function updateInfo(style, size) {
+function updateInfo(style, size, carId) {
   const s = WHEEL_STYLES[style];
   const info = PARTS.wheel;
   if (!info) return;
   if (s.factory) {
     info.description = `${s.label}: ${s.info} Pick another design to compare spoke layouts and rim sizes.`;
+    // what is known about the real car's wheels
+    const car = carId ? powertrainFor(carId) : null;
     info.specs = [['Wheels', 'Factory fitment']];
+    if (car?.type === 'f1') info.specs.push(['Rim size', car.year >= 2022 ? '18 in' : '13 in']);
+    if (car?.hub === 'centre') info.specs.push(['Fixing', 'Single centre-lock nut']);
     return;
   }
   info.description = `${s.label}: ${s.info} The tyre's outer diameter stays the same at every rim size, so a bigger rim means a lower, stiffer sidewall: sharper steering, but a harsher ride.`;
   info.specs = [
     ['Rim', `${size} × 8.5 in, ${s.label}`],
-    ['Tyre', `${tyreSize(size)} 97Y`],
+    ['Tyre', tyreSize(size)],
     ['Sidewall height', `${Math.round((R - (size * IN) / 2) * 1000)} mm`],
-    ['Bolt pattern', '5 × 112 mm'],
     ['Outer diameter', `${Math.round(R * 2000)} mm`],
   ];
 }

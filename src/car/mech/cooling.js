@@ -172,10 +172,12 @@ export function buildCooling(kit, L, engAnim) {
   const isTurbo = eng && turbos.length && spec.engine.induction?.type === 'turbo';
   if (isTurbo) {
     const ics = [];
-    if (spec.layout === 'rear') ics.push({ p: toCar(L, [-L.f * eng.len * 0.1, 0.42, 0]), w: 0.5, h: 0.06, d: 0.3, flat: true });
+    const topMounted = /top-mounted/i.test(spec.engine.induction.note ?? '');
+    const nose = front && !topMounted; // pipes run to an intercooler in the nose
+    if (spec.layout === 'rear' || topMounted) ics.push({ p: toCar(L, [-L.f * eng.len * 0.1, 0.42, 0]), w: 0.5, h: 0.06, d: 0.3, flat: true });
     else if (front) ics.push({ p: [car.front - 0.16, wy - 0.05, 0], w: Math.min(0.72, hw * 2 - 0.5), h: 0.14, d: 0.05 });
     else for (const s of [1, -1]) ics.push({ p: [car.axleR + 0.55, wy + 0.25, s * (hw - 0.26)], w: 0.3, h: 0.22, d: 0.05, yaw: s * 0.5 });
-    part('intercooler', front ? [0.85, -0.05, 0] : [0, 0.5, 0], 0.05, (g) => {
+    part('intercooler', nose ? [0.85, -0.05, 0] : [0, 0.5, 0], 0.05, (g) => {
       const b = new Batch();
       for (const ic of ics) {
         const core = box(ic.d, ic.h, ic.w);
@@ -199,14 +201,14 @@ export function buildCooling(kit, L, engAnim) {
         } else {
           // each turbo enters the intercooler at its own end; one outlet goes to the throttle
           const side = Math.sign(cold[2]) || 1;
-          const into = front ? [ic.p[0] - 0.03, ic.p[1], side * (ic.w / 2 - 0.05)] : [ic.p[0], ic.p[1], ic.p[2] + 0.1];
-          const down = front ? [cold[0] + 0.12, (cold[1] + ic.p[1]) / 2, side * Math.max(Math.abs(cold[2]), ic.w / 2 - 0.05)] : [(cold[0] + ic.p[0]) / 2, Math.max(cold[1], ic.p[1]) + 0.08, (cold[2] + ic.p[2]) / 2];
-          const pts = front ? [cold, down, [ic.p[0] - 0.12, ic.p[1] + 0.02, into[2]], into] : [cold, down, into];
+          const into = nose ? [ic.p[0] - 0.03, ic.p[1], side * (ic.w / 2 - 0.05)] : [ic.p[0], ic.p[1], ic.p[2] + 0.1];
+          const down = nose ? [cold[0] + 0.12, (cold[1] + ic.p[1]) / 2, side * Math.max(Math.abs(cold[2]), ic.w / 2 - 0.05)] : [(cold[0] + ic.p[0]) / 2, Math.max(cold[1], ic.p[1]) + 0.08, (cold[2] + ic.p[2]) / 2];
+          const pts = nose ? [cold, down, [ic.p[0] - 0.12, ic.p[1] + 0.02, into[2]], into] : [cold, down, into];
           b.add(M.aluminium, pipe(pts, 0.026, seg(12), 28));
           if (i === 0) {
             const other = turbos.length > 1 && Math.sign(toCar(L, turbos[1].cold ?? turbos[1].p)[2]) !== side;
-            const oz = front ? (other ? 0 : -side * (ic.w / 2 - 0.05)) : 0;
-            const out = front ? [ic.p[0] - 0.03, ic.p[1] + (other ? ic.h / 2 : 0), oz] : [ic.p[0], ic.p[1], ic.p[2] - 0.1];
+            const oz = nose ? (other ? 0 : -side * (ic.w / 2 - 0.05)) : 0;
+            const out = nose ? [ic.p[0] - 0.03, ic.p[1] + (other ? ic.h / 2 : 0), oz] : [ic.p[0], ic.p[1], ic.p[2] - 0.1];
             const route = front
               ? [out, [out[0] - 0.12, out[1] + 0.06, oz], [thr[0] + 0.15, thr[1], thr[2] * 0.5 + oz * 0.5], thr]
               : [out, [(out[0] + thr[0]) / 2, Math.max(out[1], thr[1]) + 0.05, out[2] * 0.5], thr];

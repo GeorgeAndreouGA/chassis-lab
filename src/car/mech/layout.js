@@ -199,5 +199,8 @@ export function computeLayout(spec, car) {
 /** Engine-local → car-space point. */
 export function toCar(L, [x, y, z]) {
   if (L.eng.transverse) return [L.eng.x - z, L.eng.crankY + y, L.eng.z + x];
-  return [L.eng.x + L.f * x, L.eng.crankY + y, L.f * z];
+  // a canted engine (300 SL) is rolled about its crank axis
+  const roll = L.eng.roll ?? 0;
+  const side = L.f * z;
+  return [L.eng.x + L.f * x, L.eng.crankY + y * Math.cos(roll) - side * Math.sin(roll), y * Math.sin(roll) + side * Math.cos(roll)];
 }

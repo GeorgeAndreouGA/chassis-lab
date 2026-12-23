@@ -32,7 +32,7 @@ export function buildChassis(kit, L) {
   const susp = spec.susp ?? {};
   const noBars = spec.bars === false;
   // torsion bars instead of coil springs (930, Ford GT, Formula 1)
-  const torsion = /torsion[- ]bar/i.test(susp.note ?? '') || spec.type === 'f1';
+  const torsion = /torsion[- ]bar/i.test(susp.note ?? '') || (spec.type === 'f1' && spec.year >= 2000);
 
   // per-axle geometry from the real wheel centres
   const axle = (front) => {
@@ -70,12 +70,14 @@ export function buildChassis(kit, L) {
   // single-seaters and prototypes have no bumpers or subframes: the crash structures
   // and the suspension bolt straight to the tub and the gearbox
   const tub = spec.type === 'f1' || spec.type === 'proto';
-  if (!tub) part('bumper-beam', [0.45, 0.3, 0], 0.55, (g) => {
+  // cars from before the early 1970s had no energy-absorbing beam behind the bumpers
+  const beams = !tub && !(spec.year < 1972);
+  if (beams) part('bumper-beam', [0.45, 0.3, 0], 0.55, (g) => {
     const b = new Batch();
     b.add(M.aluminium, curvedBeam(car.front - 0.12, AX.front.wy + 0.1, Math.min(1.1, hw * 2 - 0.5), 0.1, 0.05, 0.06, seg));
     b.build('bumper-beam', g);
   });
-  if (!tub) part('bumper-beam', [-0.45, 0.3, 0], 0.55, (g) => {
+  if (beams) part('bumper-beam', [-0.45, 0.3, 0], 0.55, (g) => {
     const b = new Batch();
     b.add(M.aluminium, curvedBeam(car.rear + 0.12, AX.rear.wy + 0.1, Math.min(1.15, hw * 2 - 0.45), 0.09, 0.05, -0.05, seg));
     b.build('bumper-beam', g);
@@ -351,8 +353,9 @@ export function buildChassis(kit, L) {
   if (spec.hub === 'centre') {
     hubB.add(M.steel, cyl(0.038, 0.045, 6, 'z', [0, 0, 0.078])); // single centre-lock nut
   } else {
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2;
+    const studs = spec.hubBolts ?? 5;
+    for (let i = 0; i < studs; i++) {
+      const a = (i / studs) * Math.PI * 2;
       hubB.add(M.steel, cyl(0.007, 0.05, 8, 'z', [Math.cos(a) * 0.056, Math.sin(a) * 0.056, 0.06]));
     }
   }

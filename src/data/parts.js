@@ -146,7 +146,7 @@ export const PARTS = {
     system: 'Wheels',
     description:
       'Cast aluminium rim with a performance tyre. The configurator rewrites this text with the chosen design and size.',
-    specs: [['Rim', '19 × 8.5 in'], ['Tyre', '245/40 R19 97Y'], ['Bolt pattern', '5 × 112 mm']],
+    specs: [['Rim', '19 × 8.5 in'], ['Tyre', '245/40 R19']],
   },
   headlamp: {
     name: 'Headlamp unit',

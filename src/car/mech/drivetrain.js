@@ -506,7 +506,8 @@ export function buildDrivetrain(kit, L, engAnim) {
       b.build('fuel-tank', g);
     });
   }
-  part('battery', [0, 0.55, 0], 0.3, (g) => {
+  // a Formula 1 car has no starter motor, so no starter battery to show
+  if (spec.type !== 'f1') part('battery', [0, 0.55, 0], 0.3, (g) => {
     const b = new Batch();
     const p = spec.layout === 'front' || spec.layout === 'front-mid' ? [car.rear + 0.45, wy + 0.12, -0.4] : [FX + 0.35, wyF + 0.08, -0.32];
     b.add(M.blackPlastic, rbox(0.25, 0.18, 0.17, p, 0.012));
