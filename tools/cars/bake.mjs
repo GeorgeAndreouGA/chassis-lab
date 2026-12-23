@@ -33,8 +33,8 @@
  *     within each group (fewer draw calls). Simplify only above `maxTriangles`.
  *  7. textures: WebP, capped at `textureSize` (GPU memory on the Pi).
  *  8. compress: EXT_meshopt_compression (decoded by three's MeshoptDecoder).
- *  9. lite (`liteTriangles`): a sloppy-simplified copy, car-lite.glb, that the app
- *     draws while moving; the full car.glb shows as soon as everything is still.
+ *  9. heavy cars (over `liteTriangles`) are marked `fileLite`: the app draws the
+ *     copy from step 10 while moving and the full car.glb once everything is still.
  * 10. mobile: car-mobile.glb for phones (tools/cars/mobile.mjs, `bake.mobile`).
  *
  * Writes public/cars/<id>/car.glb and the bake stats back into the manifest.
@@ -43,7 +43,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import {
   dedup, prune, weld, join, simplify, textureCompress, meshopt, getBounds, clearNodeTransform, clearNodeParent,
-  transformMesh, inspect, cloneDocument,
+  transformMesh, inspect,
 } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
@@ -584,29 +584,10 @@ const lic = (await readdir(dirname(source))).find((f) => /^licen[cs]e(\.txt)?$/i
 if (lic) await copyFile(pjoin(dirname(source), lic), pjoin(outDir, 'LICENSE.txt'));
 else console.warn('no license.txt next to the source: add public/cars/<id>/LICENSE.txt by hand');
 
-// ---- 9. lite copy (optional): drawn while the camera or car moves --------------
-// meshoptimizer's "sloppy" simplifier ignores topology, so it also thins out
-// dense grilles and meshes that the regular simplifier cannot touch. Coarse,
-// but this copy is only on screen while things move.
-let lite = null;
-if (cfg.liteTriangles && countTriangles() > cfg.liteTriangles) {
-  lite = cloneDocument(doc);
-  const ratio = cfg.liteTriangles / countTriangles();
-  for (const mesh of lite.getRoot().listMeshes()) {
-    for (const prim of mesh.listPrimitives()) {
-      const idx = prim.getIndices();
-      if (!idx || prim.getMode() !== 4 || idx.getCount() < 3 * 600) continue;
-      const pos = prim.getAttribute('POSITION');
-      const target = Math.max(3 * 200, Math.floor((idx.getCount() * ratio) / 3) * 3);
-      const indices = new Uint32Array(idx.getArray());
-      const positions = new Float32Array(pos.getArray());
-      const [out] = MeshoptSimplifier.simplifySloppy(indices, positions, 3, null, target, cfg.liteError ?? 0.02);
-      if (out.length >= 3) idx.setArray(new Uint32Array(out));
-    }
-  }
-  await lite.transform(prune(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
-  await io.write(pjoin(outDir, 'car-lite.glb'), lite);
-}
+// ---- 9. heavy cars get a light copy to draw while the camera or car moves ------
+// That copy is the phone one (step 10), so nothing extra is written here. A
+// "sloppy"-simplified car-lite.glb used to be made; it tore paint and glass.
+const heavy = !!cfg.liteTriangles && countTriangles() > cfg.liteTriangles;
 
 await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
 const out = pjoin(outDir, 'car.glb');
@@ -615,14 +596,11 @@ await io.write(out, doc);
 const report = inspect(doc);
 const drawCalls = doc.getRoot().listNodes().reduce((n, node) => n + (node.getMesh()?.listPrimitives().length ?? 0), 0);
 car.file = `cars/${id}/car.glb`;
-if (lite) car.fileLite = `cars/${id}/car-lite.glb`;
-else delete car.fileLite;
 car.baked = {
   bytes: (await stat(out)).size,
   triangles: countTriangles(),
   sourceTriangles: before,
   drawCalls,
-  ...(lite ? { liteTriangles: countTriangles(lite), liteBytes: (await stat(pjoin(outDir, 'car-lite.glb'))).size } : {}),
   materials: doc.getRoot().listMaterials().length,
   textures: report.textures.properties.length,
   size: b.max.map((v, i) => +(v - b.min[i]).toFixed(3)),
@@ -633,6 +611,8 @@ console.table(car.baked);
 
 // ---- 10. phone variant: car-mobile.glb (tools/cars/mobile.mjs) -------------------
 await bakeMobile(car);
+if (heavy) car.fileLite = car.fileMobile;
+else delete car.fileLite;
 await writeManifest(manifest);
 
 // ---------------------------------------------------------------------------

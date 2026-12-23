@@ -59,7 +59,10 @@ function stored() {
 /**
  * Which files to load for a manifest entry, in order (each later file replaces
  * the one before when it arrives).
- *   full   lite first (fast first paint) then the full-detail car.glb
+ *   full   the light copy first (fast first paint, and drawn while things move),
+ *          then the full-detail car.glb. Only heavy cars have one (marked by
+ *          `fileLite` in the manifest); the file used is the phone copy
+ *          car-mobile.glb, because an old sloppy car-lite.glb tears the paint
  *   mobile only car-mobile.glb; falls back to car-lite.glb for cars baked
  *          before the mobile variant existed, then to car.glb
  */
@@ -68,5 +71,5 @@ export function carVariant(info, device) {
     const f = info.fileMobile ?? info.fileLite ?? info.file;
     return [['full', f]];
   }
-  return info.fileLite ? [['lite', info.fileLite], ['full', info.file]] : [['full', info.file]];
+  return info.fileLite ? [['lite', info.fileMobile ?? info.fileLite], ['full', info.file]] : [['full', info.file]];
 }

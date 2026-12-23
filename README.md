@@ -329,8 +329,8 @@ The app detects touch screens and switches to a touch layout:
   double-tap to re-frame the view;
 - portrait screens get a wider field of view so the whole car fits.
 
-Phones load a **phone model** of each car (`car-mobile.glb`: about 170k-690k
-triangles, 1024 px textures, 1.4-6.6 MB instead of up to 39 MB for the full
+Phones load a **phone model** of each car (`car-mobile.glb`: about 95k-540k
+triangles, 1024 px textures, 1.4-7.4 MB instead of up to 39 MB for the full
 model). Tablets and computers load the full-detail model. *Quality → Car detail*
 switches between them (remembered per browser); `?detail=mobile|full` does the same
 from the URL, and `?device=phone|tablet|desktop` fakes the device for testing. If a
@@ -542,9 +542,10 @@ The app is built around the Pi 5's VideoCore VII (WebGL2):
 - **Models are baked offline.** Logos stripped, meshes merged per material,
   meshopt-compressed. Full models are up to 39 MB (the 911 GT3 keeps all of its
   2.5M triangles).
-- **Two levels of detail.** A light copy loads first and is drawn while the
-  camera or car moves on the medium and low tiers. The full-detail model takes
-  over as soon as everything is still, so every still frame is full detail.
+- **Two levels of detail.** For heavy cars, a light copy (the phone model) loads
+  first and is drawn while the camera or car moves on the medium and low tiers. The
+  full-detail model takes over as soon as everything is still, so every still frame
+  is full detail.
 - **One car in memory.** Each car is its own page load: picking another car in
   the hub reloads the page, and on leaving, the old car's meshes, textures, audio
   and the WebGL context are freed (`src/core/unload.js`), so the back/forward
@@ -590,8 +591,8 @@ CI builds the app and the `linux/arm64` Docker image on every push and pull requ
    in the car's `bake` block (axes, real length, logos to drop, lamp materials to
    split, groups for doors, wheels and steering wheel, by node name or by a box in
    the model's own coordinates; `tri: true` on a box cuts single triangles out of
-   merged meshes, e.g. one mesh holding all four rims; `liteTriangles` for the
-   moving-camera copy) and its `runtime` block (which materials are paint, glass,
+   merged meshes, e.g. one mesh holding all four rims; `liteTriangles` marks cars
+   heavy enough to draw the phone copy while moving) and its `runtime` block (which materials are paint, glass,
    lamps, `driverEye` when the model has no separate steering wheel...). The
    Porsche entry is a full example; the F40 shows the per-triangle wheel boxes.
    Open `/?car=<id>` to check it.
@@ -630,7 +631,7 @@ that attaches to shared anchors and only reports when it needs a new frame. See
 the shared state keys and the performance budget.
 
 ```
-public/cars/         manifest.json + baked car models (car.glb, car-lite.glb, car-mobile.glb, LICENSE.txt)
+public/cars/         manifest.json + baked car models (car.glb, car-mobile.glb, LICENSE.txt)
 tools/cars/          fetch + bake + phone-copy pipeline (Node, glTF-Transform, meshoptimizer)
 tools/check-cars.mjs lists cars without a description file
 tools/music/         background music: composed in code, rendered in Chromium, encoded to public/audio/music.mp3

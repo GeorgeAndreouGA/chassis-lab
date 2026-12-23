@@ -365,8 +365,8 @@
       "fileLite": "cars/porsche-911-gt3/car-lite.glb",
       "fileMobile": "cars/porsche-911-gt3/car-mobile.glb",
       "mobile": {
-        "bytes": 5669052,
-        "triangles": 531606,
+        "bytes": 4551112,
+        "triangles": 404896,
         "textureSize": 1024
       }
     },
@@ -2569,8 +2569,8 @@
       },
       "fileMobile": "cars/mclaren-720s-spider/car-mobile.glb",
       "mobile": {
-        "bytes": 4688872,
-        "triangles": 555920,
+        "bytes": 3236428,
+        "triangles": 402810,
         "textureSize": 1024
       }
     },
@@ -2990,8 +2990,8 @@
       },
       "fileMobile": "cars/mclaren-p1/car-mobile.glb",
       "mobile": {
-        "bytes": 4586084,
-        "triangles": 405318,
+        "bytes": 4458620,
+        "triangles": 401906,
         "textureSize": 1024
       }
     },
@@ -3308,8 +3308,8 @@
       },
       "fileMobile": "cars/mclaren-senna/car-mobile.glb",
       "mobile": {
-        "bytes": 3663152,
-        "triangles": 465685,
+        "bytes": 3106316,
+        "triangles": 406606,
         "textureSize": 1024
       }
     },
@@ -4383,8 +4383,8 @@
       },
       "fileMobile": "cars/aston-martin-v8-vantage-s/car-mobile.glb",
       "mobile": {
-        "bytes": 5499088,
-        "triangles": 538547,
+        "bytes": 3705272,
+        "triangles": 409909,
         "textureSize": 1024
       }
     },
@@ -4806,8 +4806,8 @@
       },
       "fileMobile": "cars/audi-r8/car-mobile.glb",
       "mobile": {
-        "bytes": 4478728,
-        "triangles": 496852,
+        "bytes": 2917240,
+        "triangles": 402713,
         "textureSize": 1024
       }
     },
@@ -6664,8 +6664,8 @@
       },
       "fileMobile": "cars/bugatti-chiron/car-mobile.glb",
       "mobile": {
-        "bytes": 4678624,
-        "triangles": 431326,
+        "bytes": 4300840,
+        "triangles": 402875,
         "textureSize": 1024
       }
     },
@@ -7438,8 +7438,8 @@
       },
       "fileMobile": "cars/koenigsegg-one1/car-mobile.glb",
       "mobile": {
-        "bytes": 6576500,
-        "triangles": 686610,
+        "bytes": 2958720,
+        "triangles": 403811,
         "textureSize": 1024
       }
     },
@@ -8497,8 +8497,8 @@
       },
       "fileMobile": "cars/toyota-supra-mk4/car-mobile.glb",
       "mobile": {
-        "bytes": 3324072,
-        "triangles": 451409,
+        "bytes": 2953320,
+        "triangles": 401541,
         "textureSize": 1024
       }
     },
@@ -8958,8 +8958,8 @@
       },
       "fileMobile": "cars/toyota-gr-supra/car-mobile.glb",
       "mobile": {
-        "bytes": 3616576,
-        "triangles": 400115,
+        "bytes": 3407928,
+        "triangles": 400485,
         "textureSize": 1024
       }
     },
@@ -9902,8 +9902,8 @@
       },
       "fileMobile": "cars/aston-martin-v12-vantage/car-mobile.glb",
       "mobile": {
-        "bytes": 3042156,
-        "triangles": 400235,
+        "bytes": 3012884,
+        "triangles": 400748,
         "textureSize": 1024
       }
     },
@@ -10510,8 +10510,8 @@
       },
       "fileMobile": "cars/pagani-huayra/car-mobile.glb",
       "mobile": {
-        "bytes": 6246108,
-        "triangles": 497847,
+        "bytes": 4588932,
+        "triangles": 401468,
         "textureSize": 1024
       },
       "class": "Hypercar",
@@ -11830,8 +11830,8 @@
       },
       "fileMobile": "cars/ford-gt/car-mobile.glb",
       "mobile": {
-        "bytes": 3592144,
-        "triangles": 414292,
+        "bytes": 3462532,
+        "triangles": 410039,
         "textureSize": 1024
       }
     },
@@ -12296,8 +12296,8 @@
       },
       "fileMobile": "cars/dodge-challenger-hellcat/car-mobile.glb",
       "mobile": {
-        "bytes": 6391396,
-        "triangles": 446637,
+        "bytes": 4876744,
+        "triangles": 411412,
         "textureSize": 1024
       }
     },
@@ -13198,8 +13198,8 @@
       },
       "fileMobile": "cars/mitsubishi-lancer-evo-ix/car-mobile.glb",
       "mobile": {
-        "bytes": 4714276,
-        "triangles": 400801,
+        "bytes": 4419504,
+        "triangles": 405566,
         "textureSize": 1024
       },
       "runtime": {
@@ -14112,8 +14112,8 @@
       },
       "fileMobile": "cars/toyota-ae86/car-mobile.glb",
       "mobile": {
-        "bytes": 5450512,
-        "triangles": 399952,
+        "bytes": 4981284,
+        "triangles": 400405,
         "textureSize": 1024
       },
       "runtime": {
@@ -16073,8 +16073,8 @@
       },
       "fileMobile": "cars/lamborghini-countach/car-mobile.glb",
       "mobile": {
-        "bytes": 3604268,
-        "triangles": 433308,
+        "bytes": 3145520,
+        "triangles": 406464,
         "textureSize": 1024
       }
     },
@@ -17644,8 +17644,8 @@
       },
       "fileMobile": "cars/bmw-m1/car-mobile.glb",
       "mobile": {
-        "bytes": 2622228,
-        "triangles": 399957,
+        "bytes": 2616096,
+        "triangles": 400617,
         "textureSize": 1024
       }
     },
@@ -18761,8 +18761,8 @@
       },
       "fileMobile": "cars/tesla-roadster/car-mobile.glb",
       "mobile": {
-        "bytes": 2905380,
-        "triangles": 400642,
+        "bytes": 2886432,
+        "triangles": 401443,
         "textureSize": 1024
       }
     },
@@ -19992,8 +19992,8 @@
       },
       "fileMobile": "cars/nissan-silvia-s15/car-mobile.glb",
       "mobile": {
-        "bytes": 4133416,
-        "triangles": 405554,
+        "bytes": 3893160,
+        "triangles": 406986,
         "textureSize": 1024
       },
       "runtime": {
@@ -22425,8 +22425,8 @@
       },
       "fileMobile": "cars/bugatti-veyron/car-mobile.glb",
       "mobile": {
-        "bytes": 5312368,
-        "triangles": 408091,
+        "bytes": 4929200,
+        "triangles": 402024,
         "textureSize": 1024
       }
     },
@@ -23135,8 +23135,8 @@
       },
       "fileMobile": "cars/porsche-918-spyder/car-mobile.glb",
       "mobile": {
-        "bytes": 5269656,
-        "triangles": 524488,
+        "bytes": 3646952,
+        "triangles": 409882,
         "textureSize": 1024
       }
     },
@@ -23537,8 +23537,8 @@
       },
       "fileMobile": "cars/lamborghini-aventador-svj/car-mobile.glb",
       "mobile": {
-        "bytes": 6710748,
-        "triangles": 406540,
+        "bytes": 6417388,
+        "triangles": 406303,
         "textureSize": 1024
       }
     },
@@ -23962,8 +23962,8 @@
       },
       "fileMobile": "cars/mclaren-765lt/car-mobile.glb",
       "mobile": {
-        "bytes": 3140112,
-        "triangles": 416474,
+        "bytes": 2930776,
+        "triangles": 412697,
         "textureSize": 1024
       }
     },
@@ -24738,8 +24738,8 @@
       },
       "fileMobile": "cars/mercedes-amg-one/car-mobile.glb",
       "mobile": {
-        "bytes": 6026204,
-        "triangles": 401550,
+        "bytes": 5959020,
+        "triangles": 402632,
         "textureSize": 1024
       }
     },
@@ -25131,8 +25131,8 @@
       },
       "fileMobile": "cars/koenigsegg-agera-r/car-mobile.glb",
       "mobile": {
-        "bytes": 4942000,
-        "triangles": 436287,
+        "bytes": 4120100,
+        "triangles": 402004,
         "textureSize": 1024
       }
     },
@@ -25888,8 +25888,8 @@
       },
       "fileMobile": "cars/ferrari-f8-tributo/car-mobile.glb",
       "mobile": {
-        "bytes": 7207660,
-        "triangles": 503217,
+        "bytes": 5009964,
+        "triangles": 399959,
         "textureSize": 1024
       },
       "runtime": {
@@ -28914,8 +28914,8 @@
       },
       "fileMobile": "cars/aston-martin-valhalla/car-mobile.glb",
       "mobile": {
-        "bytes": 5885772,
-        "triangles": 400525,
+        "bytes": 5478896,
+        "triangles": 402322,
         "textureSize": 1024
       },
       "runtime": {
@@ -30233,8 +30233,8 @@
       },
       "fileMobile": "cars/ferrari-458-italia/car-mobile.glb",
       "mobile": {
-        "bytes": 2127240,
-        "triangles": 320509,
+        "bytes": 3508696,
+        "triangles": 409097,
         "textureSize": 1024
       }
     },
@@ -31220,8 +31220,8 @@
       },
       "fileMobile": "cars/bmw-i8/car-mobile.glb",
       "mobile": {
-        "bytes": 3264016,
-        "triangles": 530342,
+        "bytes": 3430176,
+        "triangles": 447144,
         "textureSize": 1024
       }
     },
@@ -31248,12 +31248,6 @@
         "dropMaterials": [
           "^LicPlate_"
         ],
-        "mobile": {
-          "triangles": 650000,
-          "error": 0.004,
-          "retryError": 0.006,
-          "minSloppy": 100000000
-        },
         "split": {
           "clearglass.089": "xz",
           "orangeglass.069": "xz",
@@ -31697,8 +31691,8 @@
       },
       "fileMobile": "cars/audi-sport-quattro-s1/car-mobile.glb",
       "mobile": {
-        "bytes": 10191040,
-        "triangles": 682817,
+        "bytes": 6341084,
+        "triangles": 416428,
         "textureSize": 1024
       }
     },
@@ -32203,12 +32197,6 @@
         "dropMaterials": [
           "^LicPlate_"
         ],
-        "mobile": {
-          "triangles": 500000,
-          "error": 0.004,
-          "retryError": 0.006,
-          "minSloppy": 100000000
-        },
         "split": {
           "clearglass": "xz",
           "orangeglass": "xz",
@@ -32678,12 +32666,6 @@
         "dropMaterials": [
           "^LicPlate_"
         ],
-        "mobile": {
-          "triangles": 500000,
-          "error": 0.004,
-          "retryError": 0.006,
-          "minSloppy": 100000000
-        },
         "split": {
           "clearglass": "xz",
           "orangeglass": "xz",
@@ -33204,8 +33186,8 @@
       },
       "fileMobile": "cars/lancia-037/car-mobile.glb",
       "mobile": {
-        "bytes": 3318664,
-        "triangles": 501714,
+        "bytes": 2728104,
+        "triangles": 400173,
         "textureSize": 1024
       }
     },
@@ -35111,8 +35093,8 @@
       },
       "fileMobile": "cars/porsche-962c/car-mobile.glb",
       "mobile": {
-        "bytes": 3799832,
-        "triangles": 400824,
+        "bytes": 3718132,
+        "triangles": 400896,
         "textureSize": 1024
       }
     },
@@ -35282,8 +35264,8 @@
       },
       "fileMobile": "cars/ford-gt40-mk2/car-mobile.glb",
       "mobile": {
-        "bytes": 7720600,
-        "triangles": 449629,
+        "bytes": 5015056,
+        "triangles": 397423,
         "textureSize": 1024
       }
     },
@@ -37450,13 +37432,7 @@
             "material": "^light_glass_cover$",
             "tri": true
           }
-        ],
-        "mobile": {
-          "triangles": 450000,
-          "error": 0.004,
-          "retryError": 0.006,
-          "minSloppy": 100000000
-        }
+        ]
       },
       "runtime": {
         "engineProfile": "f1mp44",
@@ -37504,8 +37480,8 @@
       },
       "fileMobile": "cars/mclaren-mp4-4/car-mobile.glb",
       "mobile": {
-        "bytes": 6630100,
-        "triangles": 459659,
+        "bytes": 5995148,
+        "triangles": 415369,
         "textureSize": 1024
       }
     },
