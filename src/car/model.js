@@ -62,13 +62,14 @@ export function createModel(ctx) {
   ctx.carModel = { ready: null, info: null };
   const panels = {}; // key -> { style, hinge, axis (car space), angle } for animations.js
 
-  // Level of detail: a light copy (car-lite.glb) loads first and is drawn while
+  // Level of detail: a light copy (car-mobile.glb) loads first and is drawn while
   // the camera or the car moves; the full-detail car.glb takes over whenever
   // everything is still (render-on-demand then draws one sharp frame).
   const lods = { full: [], lite: [] };
   let showing = null;
   let first = true;
   let pinned = null; // a detail level held by AR (pinLod)
+  const lightMaps = new Set(); // shared-material textures that came from the light copy
 
   ctx.carModel.ready = (async () => {
     // landing page (no ?car= in the URL): the car hub is shown first and nothing
@@ -95,7 +96,8 @@ export function createModel(ctx) {
       const model = gltf.scene;
       holder.add(model);
       model.updateMatrixWorld(true);
-      install(model, info.runtime ?? {}, lod);
+      // a sloppy car-lite.glb (car without a phone copy) has fused pieces: cut it loosely
+      install(model, info.runtime ?? {}, lod, lod === 'lite' && file !== info.fileMobile);
       // (a pinned detail level, AR, stays while the other copy finishes loading)
       show(pinned && lods.full.length && lods.lite.length ? pinned : lod === 'full' ? 'full' : 'lite');
       bus.emit('car:loaded', info);
@@ -144,11 +146,10 @@ export function createModel(ctx) {
     }
   };
 
-  function install(model, rt, lod) {
+  function install(model, rt, lod, loose) {
     // doors and lids welded into the body mesh: cut them out first (panels.js).
-    // The light copy is cut loosely: it only shows while the camera moves.
     const t0 = performance.now();
-    const cut = cutPanels(model, rt.pivots, { loose: lod === 'lite' });
+    const cut = cutPanels(model, rt.pivots, { loose });
     const trimmed = trimWheels(model, rt);
     if (trimmed) console.info(`[car] ${lod}: ${trimmed} non-wheel pieces moved out of the wheel groups`);
     if (cut) console.info(`[car] ${lod}: ${cut} panel pieces cut in ${Math.round(performance.now() - t0)} ms`);
@@ -184,9 +185,15 @@ export function createModel(ctx) {
       if (!shared) continue;
       for (const n of names) {
         for (const orig of byName.get(n) ?? []) {
-          // keep the model's detail maps (leather grain, tyre lettering, rim normal map)
+          // keep the model's detail maps (leather grain, tyre lettering, rim normal map);
+          // the full copy's sharper ones replace those the light copy brought first
           for (const slot of ['map', 'normalMap', 'aoMap', 'roughnessMap', 'metalnessMap']) {
-            if (orig[slot] && !shared[slot]) shared[slot] = orig[slot];
+            const tex = orig[slot];
+            if (!tex) continue;
+            if (shared[slot] && !(lod === 'full' && lightMaps.has(shared[slot]))) continue;
+            shared[slot]?.dispose(); // frees GPU memory; re-uploads if anything else uses it
+            shared[slot] = tex;
+            if (lod === 'lite') lightMaps.add(tex);
           }
           if (key === 'paint' && first) state.set('paintColor', rt.paintColor ?? `#${orig.color.getHexString()}`);
           swap.set(orig, shared);
