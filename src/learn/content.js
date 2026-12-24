@@ -271,14 +271,15 @@ export function buildTour({ id, spec, info, present, carName }) {
 
   const susp = pick('coilover', 'lower-control-arm', 'upper-control-arm', 'pushrod', 'anti-roll-bar', 'trailing-arm');
   if (susp.length) {
-    const [fName, fWhy] = SUSP[spec.susp?.front] ?? SUSP.wishbone;
-    const [rName] = SUSP[spec.susp?.rear] ?? SUSP.multilink;
+    // the model draws a layout for every car; only confirmed ones are named
+    const [fName, fWhy] = (spec.sourced.has('suspF') && SUSP[spec.susp?.front]) || [null, null];
+    const rName = spec.sourced.has('suspR') ? spec.susp?.rearText ?? SUSP[spec.susp?.rear]?.[0] : null;
     stops.push({
       key: 'suspension',
       kicker: 'Suspension',
-      title: `${fName} at the front`,
-      text: [fWhy, `At the rear: ${spec.susp?.rearText ?? rName.toLowerCase()}.${spec.susp?.note ? ` Special hardware: ${spec.susp.note}.` : ''} The springs hold the car up; the dampers stop it bouncing.`],
-      facts: [['Front', fName], ['Rear', spec.susp?.rearText ?? rName]],
+      title: fName ? `${fName} at the front` : 'Springs and dampers',
+      text: [fWhy, `${rName ? `At the rear: ${spec.susp?.rearText ?? rName.toLowerCase()}. ` : ''}${spec.susp?.note ? `Special hardware: ${spec.susp.note}. ` : ''}The springs hold the car up; the dampers stop it bouncing.`].filter(Boolean),
+      facts: [['Front', fName], ['Rear', rName]].filter((r) => r[1]),
       focus: [susp[0]],
       glow: susp,
       dir: [0.5, 0.3, 1],
@@ -406,7 +407,7 @@ export function buildQuiz({ spec, info, present, carName, count = 10 }) {
     add(pre(choice(inductionLabel(ind), ['Naturally aspirated', 'Supercharged', 'Turbocharged (1 turbo)', 'Turbocharged (2 turbos)', 'Turbocharged (4 turbos)']), { kind: 'induction', prompt: `How does its engine get its air?`, explain: ind.type === 'na' ? 'No turbo or supercharger: it breathes at atmospheric pressure and makes its power with size and revs.' : `${inductionLabel(ind)}${ind.note ? `: ${ind.note}` : ''}. Forcing more air in lets more fuel burn on every stroke.` }));
     if (e.crank && e.kind === 'v' && e.cyl === 8) add(pre(choice(e.crank === 'flat' ? 'Flat-plane (180°)' : 'Cross-plane (90°)', ['Flat-plane (180°)', 'Cross-plane (90°)']), { kind: 'crank', prompt: 'Which crankshaft does its V8 use?', explain: e.crank === 'flat' ? 'Flat-plane: the crank pins are 180° apart, like two four-cylinder engines on one crank. Lighter and revs higher, with a shrieking exhaust note.' : 'Cross-plane: the pins are 90° apart. Smoother, with the classic V8 burble from its uneven firing order on each bank.' }));
     if (e.valvetrain) add(pre(choice({ ohv: 'Pushrods (cam in the block)', sohc: 'One overhead camshaft per head', dohc: 'Two overhead camshafts per head' }[e.valvetrain], ['Pushrods (cam in the block)', 'One overhead camshaft per head', 'Two overhead camshafts per head']), { kind: 'valvetrain', prompt: 'How are its valves worked?', explain: e.valvetrain === 'ohv' ? 'A single camshaft deep in the V works every valve through pushrods and rockers, which keeps the engine short and low.' : `Overhead camshafts work the valves directly from the top of the engine, which lets it rev higher.` }));
-    if (e.sump) add(pre(choice(e.sump === 'dry' ? 'Dry sump with a separate oil tank' : 'Wet sump (oil pan under the engine)', ['Dry sump with a separate oil tank', 'Wet sump (oil pan under the engine)']), { kind: 'sump', prompt: 'How is its engine oil stored?', explain: e.sump === 'dry' ? 'A dry sump pumps oil to a separate tank, so it cannot slosh away from the pickup in hard corners, and the engine can sit lower.' : 'A wet sump keeps the oil in a pan under the crankshaft: simple, light and cheap.' }));
+    if (e.sump && spec.sourced.has('sump')) add(pre(choice(e.sump === 'dry' ? 'Dry sump with a separate oil tank' : 'Wet sump (oil pan under the engine)', ['Dry sump with a separate oil tank', 'Wet sump (oil pan under the engine)']), { kind: 'sump', prompt: 'How is its engine oil stored?', explain: e.sump === 'dry' ? 'A dry sump pumps oil to a separate tank, so it cannot slosh away from the pickup in hard corners, and the engine can sit lower.' : 'A wet sump keeps the oil in a pan under the crankshaft: simple, light and cheap.' }));
   } else {
     add(pre(choice('Electric motors, no engine', ENGINE_POOL), { kind: 'engine', prompt: `What drives the ${car}?`, explain: sentences(PARTS['electric-motor']?.description, 2) }));
   }
@@ -420,7 +421,7 @@ export function buildQuiz({ spec, info, present, carName, count = 10 }) {
     iron: ['Iron (steel) discs', 'Iron discs: heavy but cheap and good at soaking up heat.'],
   };
   if (kind) add(pre(choice(BRAKES[kind][0], Object.values(BRAKES).map((x) => x[0])), { kind: 'brakes', prompt: 'What are its brakes?', explain: BRAKES[kind][1] }));
-  const sf = SUSP[spec.susp?.front];
+  const sf = spec.sourced.has('suspF') && SUSP[spec.susp?.front];
   if (sf) add(pre(choice(sf[0], Object.values(SUSP).map((s) => s[0])), { kind: 'susp', prompt: 'What front suspension does it use?', explain: sf[1] }));
 
   // ---- numbers ----

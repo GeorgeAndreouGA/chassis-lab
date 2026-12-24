@@ -24,7 +24,8 @@
  *   stressed    true: the engine is a structural part of the chassis
  *   rearAxle    'live' | 'swing' (what the 'trailing' rear suspension really is)
  *   awdLink     what shares the drive between the axles (four-wheel drive with a propshaft)
- *   tank        'front' | 'sills' | 'sides' (of the engine): somewhere other than the layout suggests
+ *   tank        'front' | 'sills' | 'sides' (of the engine) | 'chassis' (built into the tub):
+ *               somewhere other than the layout suggests
  *   carbs       number of carburettors
  *   steerType   steering box type ('box': kind not known), on cars with no steering rack
  *   carbonDiscs true: carbon-carbon racing brakes
@@ -52,7 +53,7 @@ export const PART_FACTS = {
   'porsche-930-turbo': { fuel: 'mech', ign: 'dist', cat: 'market' },
   'porsche-carrera-gt': { hub: 'centre' },
   'porsche-918-spyder': { steer: 'elec', diff: 'ediff', hub: 'centre' },
-  'porsche-718-cayman-gt4': { steer: 'elec', diff: 'lsd' },
+  'porsche-718-cayman-gt4': { steer: 'elec', diff: 'lsd', tank: 'front' },
 
   'ferrari-250-gto': { steerType: 'box', leaf: true, carbs: 6, fuel: 'carb', ign: 'dist', hub: 'centre', cat: 'none', ac: false, rearAxle: 'live' },
   'ferrari-testarossa': { fuel: 'mech', cat: 'market' },
@@ -91,7 +92,7 @@ export const PART_FACTS = {
   'aston-martin-v8-vantage-s': {},
   'aston-martin-v12-vantage': { steer: 'elec' },
   'aston-martin-valkyrie': { carbonDiscs: true, hub: 'centre', stressed: true, ac: false },
-  'aston-martin-valhalla': { steer: 'elec' },
+  'aston-martin-valhalla': { steer: 'elec', diff: 'ediff' },
 
   'audi-r8': { steer: 'elec' },
   'bmw-m1': { steer: 'none', diff: 'lsd', fuel: 'mech', cat: 'none' },
@@ -107,10 +108,10 @@ export const PART_FACTS = {
   'bugatti-veyron': { awdLink: 'An electronically controlled multi-plate clutch' },
   'bugatti-chiron': { steer: 'elec', awdLink: 'An electronically controlled multi-plate clutch' },
   'bugatti-divo': { steer: 'elec' },
-  'koenigsegg-agera-r': { steer: 'eh', diff: 'ediff', hub: 'centre' },
-  'koenigsegg-one1': { steer: 'eh', diff: 'ediff', hub: 'centre' },
-  'koenigsegg-jesko': { steer: 'power', diff: 'ediff', hub: 'centre' },
-  'koenigsegg-regera': { steer: 'power', hub: 'centre' },
+  'koenigsegg-agera-r': { steer: 'eh', diff: 'ediff', hub: 'centre', tank: 'chassis' },
+  'koenigsegg-one1': { steer: 'eh', diff: 'ediff', hub: 'centre', tank: 'chassis' },
+  'koenigsegg-jesko': { steer: 'power', diff: 'ediff', hub: 'centre', tank: 'chassis' },
+  'koenigsegg-regera': { steer: 'power', hub: 'centre', tank: 'chassis' },
   'pagani-zonda-c12': { hub: 'centre' },
   'pagani-huayra': {},
   'pagani-utopia': { diff: 'ediff' },
@@ -167,7 +168,7 @@ export const PART_FACTS = {
   'chevrolet-corvette-c7-z06': { steer: 'elec', diff: 'ediff' },
   'maserati-mc20': { steer: 'elec', plugs: 2, diff: 'limited' },
   'alfa-romeo-8c': { diff: 'lsd' },
-  'alpine-a110': { steer: 'elec' },
+  'alpine-a110': { steer: 'elec', tank: 'front' },
 };
 
 // Car ids per detail: a source gave this car's value.
@@ -230,6 +231,92 @@ const SOURCED = {
     mercedes-amg-one mercedes-clk-gtr mclaren-f1-gtr ferrari-499p porsche-963 porsche-917k
     porsche-962c ford-gt40-mk2 mazda-787b jaguar-xjr-9 ferrari-sf23 mclaren-mcl60 mercedes-w14
     redbull-rb19 ferrari-f2004 mclaren-mp4-4`,
+  sump: `
+    porsche-911-gt3 porsche-930-turbo porsche-carrera-gt porsche-918-spyder porsche-718-cayman-gt4
+    porsche-959 porsche-962c ferrari-250-gto ferrari-testarossa ferrari-f40 ferrari-f50
+    ferrari-488-pista ferrari-f8-tributo ferrari-sf90 ferrari-sf90-xx lamborghini-miura
+    lamborghini-countach lamborghini-murcielago lamborghini-aventador-svj lamborghini-centenario
+    lamborghini-huracan-sto lamborghini-revuelto mclaren-720s-spider mclaren-765lt mclaren-senna
+    mclaren-artura mclaren-f1-gtr ford-gt ford-gt40-mk2 dodge-viper-srt chevrolet-corvette-c8
+    chevrolet-corvette-c7-z06 aston-martin-v8-vantage-s aston-martin-valhalla jaguar-xj220 audi-r8
+    bmw-m1 bmw-m4-csl maserati-mc20 alfa-romeo-8c koenigsegg-one1 koenigsegg-agera-r koenigsegg-jesko
+    koenigsegg-regera pagani-huayra mercedes-300sl mercedes-sls-amg mercedes-amg-gt-black-series
+    toyota-ae86 toyota-gr-supra lexus-lfa honda-nsx mazda-787b lancia-037`,
+  cam: `
+    ferrari-sf90 ferrari-sf90-xx ferrari-488-pista ferrari-f8-tributo ferrari-296-gtb
+    ferrari-testarossa lamborghini-revuelto lamborghini-centenario lamborghini-countach
+    lamborghini-miura lamborghini-murcielago lamborghini-aventador-svj lamborghini-diablo
+    lamborghini-huracan-sto ford-mustang-shelby-gt500 ford-gt40-mk2 ford-rs200 shelby-cobra-427
+    audi-r8 bmw-m1 bmw-m4-csl jaguar-e-type jaguar-xj220 jaguar-xjr-9 lotus-emira mclaren-f1-gtr
+    toyota-gr-supra toyota-supra-mk4 toyota-ae86 honda-s2000 nissan-350z nissan-silvia-s15
+    nissan-skyline-r34 subaru-impreza-wrx-sti subaru-impreza-wrc lancia-037 lancia-delta-integrale
+    porsche-917k`,
+  redline: `
+    porsche-911-gt3 porsche-carrera-gt ferrari-296-gtb ferrari-458-italia ferrari-enzo ferrari-f50
+    mclaren-720s-spider mclaren-765lt mclaren-p1 mclaren-senna mclaren-artura mclaren-f1-gtr
+    bmw-m4-csl bmw-m3-e46-csl koenigsegg-one1 koenigsegg-agera-r koenigsegg-jesko koenigsegg-regera
+    mercedes-amg-gt-black-series mercedes-amg-one toyota-gr-supra toyota-ae86 lexus-lfa honda-nsx
+    honda-s2000 subaru-impreza-wrx-sti jaguar-e-type mazda-787b maserati-mc20 alfa-romeo-8c
+    ferrari-sf23 mclaren-mcl60 mercedes-w14 redbull-rb19`,
+  suspF: `
+    porsche-911-gt3 ferrari-f40 ferrari-laferrari lamborghini-revuelto lamborghini-centenario
+    mclaren-720s-spider mclaren-senna ford-mustang-shelby-gt500 dodge-viper-srt
+    aston-martin-v8-vantage-s audi-r8 porsche-carrera-gt rimac-nevera bugatti-chiron nissan-gtr-nismo
+    koenigsegg-one1 pagani-zonda-c12 toyota-supra-mk4 mazda-rx7 chevrolet-corvette-c8
+    aston-martin-v12-vantage koenigsegg-jesko pagani-huayra chevrolet-camaro-zl1 ford-gt
+    dodge-challenger-hellcat honda-nsx lexus-lfa toyota-ae86 lamborghini-huracan-sto
+    lamborghini-countach lamborghini-miura ferrari-250-gto ferrari-testarossa bmw-m1 lotus-emira
+    mercedes-amg-gt-black-series mercedes-300sl aston-martin-db5 lamborghini-murcielago
+    nissan-silvia-s15 subaru-impreza-wrx-sti honda-s2000 nissan-350z nissan-skyline-r34
+    bugatti-veyron ferrari-enzo porsche-918-spyder lamborghini-aventador-svj mclaren-765lt
+    mercedes-amg-one koenigsegg-agera-r lotus-evija ferrari-f8-tributo mclaren-artura
+    koenigsegg-regera bugatti-divo aston-martin-valhalla pagani-utopia ferrari-458-italia
+    mercedes-sls-amg bmw-i8 lancia-delta-integrale lancia-037 peugeot-205-t16 ford-rs200
+    toyota-gr-yaris-wrc mazda-787b mclaren-f1-gtr mercedes-clk-gtr ferrari-499p porsche-963
+    jaguar-xjr-9 ferrari-sf23 mclaren-mcl60 mercedes-w14 redbull-rb19 ferrari-f2004 mclaren-mp4-4
+    ferrari-f50 porsche-959 lamborghini-diablo jaguar-xj220 jaguar-e-type shelby-cobra-427
+    chevrolet-corvette-c7-z06 maserati-mc20 alfa-romeo-8c alpine-a110`,
+  suspR: `
+    porsche-911-gt3 ferrari-f40 ferrari-laferrari lamborghini-revuelto lamborghini-centenario
+    mclaren-720s-spider mclaren-senna ford-mustang-shelby-gt500 dodge-viper-srt
+    aston-martin-v8-vantage-s audi-r8 bmw-m4-csl porsche-carrera-gt rimac-nevera bugatti-chiron
+    nissan-gtr-nismo koenigsegg-one1 pagani-zonda-c12 toyota-gr-supra mazda-rx7 chevrolet-corvette-c8
+    aston-martin-v12-vantage koenigsegg-jesko pagani-huayra chevrolet-camaro-zl1 ford-gt
+    dodge-challenger-hellcat honda-nsx mitsubishi-lancer-evo-ix lexus-lfa toyota-ae86
+    lamborghini-huracan-sto lamborghini-miura ferrari-250-gto ferrari-testarossa bmw-m1 lotus-emira
+    mercedes-amg-gt-black-series mercedes-300sl aston-martin-db5 lamborghini-murcielago
+    nissan-silvia-s15 subaru-impreza-wrx-sti honda-s2000 nissan-350z nissan-skyline-r34
+    bugatti-veyron ferrari-enzo porsche-918-spyder lamborghini-aventador-svj mclaren-765lt
+    mercedes-amg-one koenigsegg-agera-r lotus-evija ferrari-f8-tributo mclaren-artura
+    koenigsegg-regera bugatti-divo aston-martin-valhalla pagani-utopia ferrari-458-italia
+    mercedes-sls-amg bmw-i8 lancia-delta-integrale lancia-037 peugeot-205-t16 ford-rs200
+    toyota-gr-yaris-wrc subaru-impreza-wrc mazda-787b mclaren-f1-gtr mercedes-clk-gtr ferrari-499p
+    porsche-963 jaguar-xjr-9 ferrari-sf23 mclaren-mcl60 mercedes-w14 redbull-rb19 ferrari-f2004
+    mclaren-mp4-4 ferrari-f50 porsche-959 lamborghini-diablo jaguar-xj220 shelby-cobra-427
+    chevrolet-corvette-c7-z06 maserati-mc20 alfa-romeo-8c alpine-a110 jaguar-e-type`,
+  rad: `
+    ferrari-f40 ferrari-testarossa lamborghini-countach chevrolet-corvette-c8 lexus-lfa mazda-787b
+    lancia-037 alpine-a110 porsche-911-gt3 ford-mustang-shelby-gt500 dodge-viper-srt
+    aston-martin-v8-vantage-s bmw-m4-csl nissan-gtr-nismo toyota-supra-mk4 toyota-gr-supra mazda-rx7
+    aston-martin-v12-vantage chevrolet-camaro-zl1 dodge-challenger-hellcat mitsubishi-lancer-evo-ix
+    toyota-ae86 bmw-m3-e46-csl ferrari-250-gto mercedes-amg-gt-black-series mercedes-300sl
+    aston-martin-db5 nissan-silvia-s15 subaru-impreza-wrx-sti honda-s2000 nissan-350z
+    nissan-skyline-r34 mercedes-sls-amg audi-sport-quattro-s1 lancia-delta-integrale
+    toyota-gr-yaris-wrc subaru-impreza-wrc porsche-959 jaguar-e-type shelby-cobra-427
+    chevrolet-corvette-c7-z06 alfa-romeo-8c`,
+  tank: `
+    lexus-lfa ferrari-f50 jaguar-xj220 mclaren-f1-gtr alpine-a110 mercedes-300sl
+    porsche-718-cayman-gt4 koenigsegg-one1 koenigsegg-agera-r koenigsegg-jesko koenigsegg-regera
+    ferrari-sf23 mclaren-mcl60 mercedes-w14 redbull-rb19 ferrari-f2004 mclaren-mp4-4 ferrari-499p
+    porsche-963 ford-mustang-shelby-gt500 dodge-viper-srt aston-martin-v8-vantage-s bmw-m4-csl
+    nissan-gtr-nismo toyota-supra-mk4 toyota-gr-supra mazda-rx7 aston-martin-v12-vantage
+    chevrolet-camaro-zl1 dodge-challenger-hellcat mitsubishi-lancer-evo-ix toyota-ae86 bmw-m3-e46-csl
+    ferrari-250-gto mercedes-amg-gt-black-series aston-martin-db5 nissan-silvia-s15
+    subaru-impreza-wrx-sti honda-s2000 nissan-350z nissan-skyline-r34 mercedes-sls-amg
+    audi-sport-quattro-s1 lancia-delta-integrale toyota-gr-yaris-wrc subaru-impreza-wrc jaguar-e-type
+    shelby-cobra-427 chevrolet-corvette-c7-z06 alfa-romeo-8c`,
+  twin: `
+    porsche-959 ford-rs200 jaguar-e-type`,
 };
 const SOURCED_SETS = Object.entries(SOURCED).map(([k, v]) => [k, new Set(v.trim().split(/\s+/))]);
 

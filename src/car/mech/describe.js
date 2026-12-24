@@ -172,7 +172,7 @@ function piston(c) {
   set('engine-block', {
     name: `${e.code}: engine block`,
     description: `${blockStory(c)} It sits ${c.where}${turned}.${extra}${stressed}`,
-    specs: rows(['Layout', cylinderName(c)], ['Displacement', e.cc && `${fmt(e.cc)} cc`], ['Bore × stroke', e.bore && `${e.bore} × ${e.stroke} mm`], ['Power', e.power], ['Torque', e.torque], ['Redline', e.redline && `${fmt(e.redline)} rpm`], ['Lubrication', e.sump === 'dry' ? 'Dry sump' : 'Wet sump'], ['Cooling', air ? 'Air' : spec.airBarrels ? 'Air (cylinders), water (heads)' : 'Water']),
+    specs: rows(['Layout', cylinderName(c)], ['Displacement', e.cc && `${fmt(e.cc)} cc`], ['Bore × stroke', e.bore && `${e.bore} × ${e.stroke} mm`], ['Power', e.power], ['Torque', e.torque], ['Redline', spec.sourced.has('redline') && e.redline && `${fmt(e.redline)} rpm`], ['Lubrication', spec.sourced.has('sump') && (e.sump === 'dry' ? 'Dry sump' : 'Wet sump')], ['Cooling', air ? 'Air' : spec.airBarrels ? 'Air (cylinders), water (heads)' : 'Water']),
   });
   note('engine-block', air
     ? { how: 'Combustion pressure pushes the pistons down inside the cylinders, and the crankcase carries those forces into the main bearings. Each finned cylinder is cooled by air blown over it, with engine oil carrying away much of the heat.', materials: 'Light-alloy crankcase with separate finned cylinder barrels.', fact: null }
@@ -190,7 +190,8 @@ function piston(c) {
   });
   note('cylinder-head', { fact: valves === 4 ? PART_DETAILS['cylinder-head'].fact : null });
 
-  const chain = e.camDrive === 'belt' ? 'Toothed timing belt' : e.camDrive === 'gears' ? 'Train of gears' : 'Timing chain';
+  const camKnown = spec.sourced.has('cam');
+  const chain = camKnown && (e.camDrive === 'belt' ? 'Toothed timing belt' : e.camDrive === 'gears' ? 'Train of gears' : 'Timing chain');
   if (e.valvetrain === 'ohv') {
     set('camshafts', {
       name: 'Camshaft (in the block) & pushrods',
@@ -243,7 +244,11 @@ function piston(c) {
   });
 
   // cam drive
-  if (e.camDrive === 'belt') {
+  if (!camKnown) {
+    const drawn = e.camDrive === 'belt' ? 'a toothed belt' : e.camDrive === 'gears' ? 'a train of gears' : 'a chain';
+    set('timing-chain', { name: 'Timing drive', description: `Turns the camshaft${e.valvetrain === 'ohv' ? '' : 's'} from the crankshaft at exactly half its speed, so the valves open in step with the pistons. Whether this engine uses a chain, a belt or gears was not confirmed; the model shows ${drawn}.`, specs: rows(['Ratio', '2 : 1 crank : cam']) });
+    note('timing-chain', { how: 'Every kind of timing drive does the same job: it keeps the valves and pistons in step.', materials: null, fact: null });
+  } else if (e.camDrive === 'belt') {
     set('timing-chain', { name: 'Timing belt', description: 'A toothed rubber belt turns the camshafts from the crankshaft at exactly half its speed. It is quieter and lighter than a chain, but has to be replaced at service intervals: if it snaps, valves can hit the pistons.', specs: rows(['Type', 'Toothed belt'], ['Ratio', '2 : 1 crank : cam']) });
     note('timing-chain', { how: 'Teeth on the belt mesh with toothed pulleys, so the camshafts can never slip out of step with the crankshaft. A tensioner keeps it tight.', materials: 'Reinforced synthetic rubber with strong cords inside.' });
   } else if (e.camDrive === 'gears') {
@@ -256,23 +261,26 @@ function piston(c) {
   note('timing-cover', { materials: 'Cast light alloy.' });
 
   // accessories (a Formula 1 engine has none of these)
-  const driven = [!air && 'water pump', 'alternator', spec.ac !== false && 'air-conditioning compressor', air && spec.layout === 'rear' && 'cooling fan'].filter(Boolean);
+  const driven = ['alternator', air && spec.layout === 'rear' && 'cooling fan'].filter(Boolean);
+  const often = [!air && 'the water pump', spec.ac !== false && 'an air-conditioning compressor'].filter(Boolean);
   set('accessory-drive', {
     name: 'Accessory belt drive',
-    description: `${year >= 1990 ? 'A belt' : 'Belts'} from the crankshaft pulley drive${year >= 1990 ? 's' : ''} the ${list(driven)}. A small pulley spins faster than a big one.`,
+    description: `${year >= 1990 ? 'A belt' : 'Belts'} from the crankshaft pulley drive${year >= 1990 ? 's' : ''} the ${list(driven)}.${often.length ? ` On many engines it also turns ${list(often)}.` : ''} A small pulley spins faster than a big one.`,
     specs: rows(['Drives', cap(list(driven))]),
   });
   if (year < 1990) note('accessory-drive', { how: 'Belts carry power from the crankshaft pulley to the accessories; the size of each pulley sets how fast that accessory turns.', materials: 'Reinforced rubber belts, steel or aluminium pulleys.', fact: null });
   const dynamo = year < 1963;
   set('alternator', {
-    name: `${dynamo ? 'Generator' : 'Alternator'}${spec.ac !== false ? ' & A/C compressor' : ''}`,
-    description: `${dynamo ? 'A belt-driven generator (cars of this age often used a DC dynamo)' : 'A belt-driven alternator'} recharges the battery and powers the electrics while the engine runs.${spec.ac !== false ? ' The air-conditioning compressor beside it pumps refrigerant.' : ''}`,
+    name: dynamo ? 'Generator' : 'Alternator',
+    description: `${dynamo ? 'A belt-driven generator (cars of this age often used a DC dynamo)' : 'A belt-driven alternator'} recharges the battery and powers the electrics while the engine runs.`,
     specs: rows(['System', '12 V']),
   });
   if (dynamo) note('alternator', { how: 'A spinning coil or magnet generates electricity, and a regulator limits the voltage so the battery is charged without boiling.', fact: null });
 
   const miura = id === 'lamborghini-miura';
-  set('oil-pan', e.sump === 'dry'
+  set('oil-pan', !spec.sourced.has('sump')
+    ? { name: 'Sump', description: `Closes the bottom of the engine and collects the oil draining back down. Whether this engine has a wet sump (the oil stays in the pan) or a dry sump (the oil is pumped to a separate tank) was not confirmed; the model shows a ${e.sump === 'dry' ? 'dry' : 'wet'} sump.`, specs: [] }
+    : e.sump === 'dry'
     ? { name: 'Dry sump & oil tank', description: 'Instead of a deep oil pan, scavenge pumps suck oil out of a shallow pan into a separate tank. Oil cannot slosh away from the pickup in hard corners, and the engine sits lower in the car.', specs: rows(['System', 'Dry sump']) }
     : { name: miura ? 'Engine & gearbox sump' : 'Oil pan (sump)', description: miura ? 'The sump is cast together with the gearbox, so engine and gearbox share one casing.' : `Holds the oil under the crankshaft. A pump draws it from here and feeds it under pressure to ${turbo ? 'the bearings, the valve gear and the turbo' : 'the bearings and the valve gear'}; it then drains back down.`, specs: rows(['System', 'Wet sump']) });
 
@@ -299,7 +307,7 @@ function intake(c) {
     varies: 'Versions of this engine used carburettors or fuel injection to add the fuel',
     carb: '',
   }[fuel] ?? 'Injectors add the fuel';
-  const throttle = year >= 2010 && !race && ['Throttle', 'Electronic (drive-by-wire)'];
+  const throttle = year >= 2012 && !race && ['Throttle', 'Electronic (drive-by-wire)'];
 
   if (fuel === 'carb') {
     const note_ = (ind.note ?? 'carburettors').replace(/ \(.*\)$/, '');
@@ -354,7 +362,7 @@ function rotary(c) {
   set('rotor-housings', {
     name: `${e.code}: rotor housings`,
     description: `${car} uses a Wankel rotary instead of pistons: ${n} rotors turn inside figure-of-eight shaped housings, stacked between end and centre plates. It is mounted ${c.where}. It is small for its power and revs smoothly because nothing goes up and down.`,
-    specs: rows(['Rotors', `${e.cyl} × 654 cc`], ['Displacement', e.cc && `${fmt(e.cc)} cc`], ['Power', e.power], ['Torque', e.torque], ['Redline', e.redline && `${fmt(e.redline)} rpm`], ['Induction', indText], ['Spark plugs', spec.plugs && `${spec.plugs} per rotor`]),
+    specs: rows(['Rotors', `${e.cyl} × 654 cc`], ['Displacement', e.cc && `${fmt(e.cc)} cc`], ['Power', e.power], ['Torque', e.torque], ['Redline', spec.sourced.has('redline') && e.redline && `${fmt(e.redline)} rpm`], ['Induction', indText], ['Spark plugs', spec.plugs && `${spec.plugs} per rotor`]),
   });
   set('rotors', { name: `Rotors (${e.cyl})`, specs: rows(['Count', `${e.cyl}`], ['Speed', '⅓ × eccentric shaft']) });
   set('eccentric-shaft', { specs: rows(['Lobes', `${e.cyl}`], ['Function', 'Output shaft']) });
@@ -365,9 +373,11 @@ function rotary(c) {
   note('intake-manifold', { how: 'A rotary has no valves: the rotor itself uncovers the intake port, draws in mixture, and carries it round to the spark plugs.', materials: 'Light alloy and composite.', fact: null });
   set('exhaust-manifold', { description: `Collects the very hot gas from the exhaust port in each rotor housing${turbo ? ' and feeds it to the turbochargers' : ''}.`, specs: rows(['Feeds', turbo ? 'Turbochargers' : 'Exhaust pipes']) });
   note('exhaust-manifold', { how: 'The rotor uncovers the exhaust port and sweeps the burnt gas out. Rotary exhaust gas is hotter than a piston engine\'s.', fact: null });
-  set('accessory-drive', { name: 'Accessory belt drive', description: `A belt from the front of the eccentric shaft drives the water pump${spec.ac !== false ? ', alternator and air-conditioning compressor' : ' and alternator'}.`, specs: [] });
-  set('alternator', { name: `Alternator${spec.ac !== false ? ' & A/C compressor' : ''}`, description: `A belt-driven alternator recharges the battery and powers the electrics while the engine runs.${spec.ac !== false ? ' The air-conditioning compressor pumps refrigerant.' : ''}`, specs: rows(['System', '12 V']) });
-  set('oil-pan', e.sump === 'dry'
+  set('accessory-drive', { name: 'Accessory belt drive', description: `A belt from the front of the eccentric shaft drives the alternator and other accessories${spec.ac !== false ? ', such as an air-conditioning compressor where one is fitted' : ''}.`, specs: [] });
+  set('alternator', { name: 'Alternator', description: 'A belt-driven alternator recharges the battery and powers the electrics while the engine runs.', specs: rows(['System', '12 V']) });
+  set('oil-pan', !spec.sourced.has('sump')
+    ? { name: 'Sump', description: `Holds or drains the engine oil, which lubricates the bearings and also cools the rotors from the inside. Whether this engine uses a wet or a dry sump was not confirmed; the model shows a ${e.sump === 'dry' ? 'dry' : 'wet'} sump.`, specs: [] }
+    : e.sump === 'dry'
     ? { name: 'Dry sump & oil tank', description: 'Scavenge pumps move oil from a shallow pan to a separate tank. Oil also cools the rotors from the inside.', specs: rows(['System', 'Dry sump']) }
     : { name: 'Oil pan (sump)', description: 'Holds the engine oil, which lubricates the bearings and also cools the rotors from the inside.', specs: rows(['System', 'Wet sump']) });
   note('oil-pan', { fact: null });
@@ -392,8 +402,8 @@ function engineBay(c) {
     const where = spec.layout === 'rear' ? 'on top of the engine, under the engine-cover grille' : topMounted ? 'on top of the engine, fed by the bonnet scoop' : frontEng ? 'in the nose' : 'in the side intakes ahead of the rear wheels';
     set('intercooler', {
       name: frontEng || spec.layout === 'rear' ? 'Intercooler' : 'Intercoolers',
-      description: `Compressing air heats it up. The intercooler cools the boosted air before it enters the engine, so it is denser and less likely to cause knock. Shown ${where}.`,
-      specs: rows(['Position', cap(where)]),
+      description: `Compressing air heats it up. The intercooler cools the boosted air before it enters the engine, so it is denser and less likely to cause knock. The model shows it ${where}.`,
+      specs: [],
     });
     note('intercooler', { fact: null });
     set('charge-pipes', { description: `Pipes carrying compressed air from the turbo${n > 1 ? 's' : ''} to the intercooler and on to the engine's intake.`, specs: rows(['Turbos', `${n}`]) });
@@ -632,18 +642,19 @@ function cooling(c) {
     note('cooling-fan', { how: 'The fan and its sheet shrouds force air between the cooling fins, so cooling depends on engine speed, not road speed.', materials: 'A light-alloy or composite fan in a shroud.' });
     set('radiator', {
       name: flat ? 'Oil coolers' : 'Oil cooler',
-      description: `With no water cooling, the engine oil carries away a lot of the heat. It is pumped forward to a cooler in the ${flat ? 'nose' : 'front right wing'} and back again.`,
-      specs: rows(['Medium', 'Engine oil'], ['Position', flat ? 'Nose' : 'Front right wing']),
+      description: `With no water cooling, the engine oil carries away a lot of the heat. It is pumped to a cooler and back again; the model shows the cooler in the ${flat ? 'nose' : 'front right wing'}.`,
+      specs: rows(['Medium', 'Engine oil']),
     });
     note('radiator', { how: 'Hot oil flows through finned tubes and the air passing through carries the heat away.', materials: 'Light-alloy cooler with metal oil lines.', fact: null });
     return;
   }
-  const position = { front: 'Nose', side: 'Side intakes ahead of the rear wheels', both: 'Nose and side intakes', rear: 'Tail, either side of the gearbox' }[spec.radiators];
+  const radKnown = spec.sourced.has('rad');
+  const position = radKnown && { front: 'Nose', side: 'Side intakes ahead of the rear wheels', both: 'Nose and side intakes', rear: 'Tail, either side of the gearbox' }[spec.radiators];
   set('radiator', {
     name: spec.radiators === 'rear' ? 'Rear radiators' : 'Radiator & coolant hoses',
     description: spec.radiators === 'rear'
       ? 'Two radiators in the tail, either side of the gearbox, fed by ducts in the rear bodywork. Moving them out of the nose puts their weight behind the driver.'
-      : 'Hot coolant from the engine flows through thin finned tubes, and the air passing through carries the heat away. Hoses bring the coolant there and back.',
+      : `Hot coolant from the engine flows through thin finned tubes, and the air passing through carries the heat away. Hoses bring the coolant there and back.${radKnown ? '' : ' Where this car mounts its radiators was not confirmed; the model shows a typical layout.'}`,
     specs: rows(['Position', position]),
   });
   note('radiator', { fact: null, materials: year >= 1980 ? 'Aluminium tubes and fins with end tanks.' : 'Metal tubes and fins with end tanks.' });
@@ -668,15 +679,19 @@ function fuelAndElectrics(c) {
   } else if (spec.tank === 'sides') {
     where = 'Two rubber fuel tanks sit one on each side of the engine, inside the wheelbase.';
     position = 'Either side of the engine';
+  } else if (!spec.sourced.has('tank')) {
+    const drawn = spec.tank === 'front' || spec.layout === 'rear' ? 'in the nose' : spec.layout === 'mid' ? 'between the cockpit and the engine' : 'towards the back';
+    where = `The fuel tank. ${spec.layout === 'rear' ? 'Rear-engined cars usually carry it in the nose, but where this car does was not confirmed' : 'Where this car carries it was not confirmed'}; the model shows it ${drawn}.`;
+    position = 'Not confirmed';
+  } else if (spec.tank === 'chassis') {
+    where = 'The fuel tanks are built into the carbon-fibre chassis.';
+    position = 'Inside the chassis';
   } else if (spec.tank === 'front') {
     where = 'The tank is in the nose, over the front axle, far from the engine behind the seats. The balance shifts as it empties.';
     position = 'Nose, over the front axle';
   } else if (spec.layout === 'rear') {
     where = 'The tank is in the nose, ahead of the cockpit, because the engine is in the back.';
     position = 'Nose';
-  } else if (race && !modernRace) {
-    where = 'The fuel tank. Its exact shape and position on this car were not confirmed; it is shown between the cockpit and the engine.';
-    position = 'Not confirmed';
   } else if (spec.layout === 'mid') {
     where = 'Between the cockpit and the engine, inside the wheelbase, where it is well protected and its changing weight barely moves the balance.';
     position = 'Behind the seats';
@@ -763,8 +778,9 @@ const SUSP_NAMES = { wishbone: 'Double wishbone', multilink: 'Multi-link', macph
 function suspension(c) {
   const { spec, f1, year, type } = c;
   const note_ = spec.susp.note ?? '';
+  const knownF = spec.sourced.has('suspF'), knownR = spec.sourced.has('suspR');
   const torsion = /torsion[- ]bar/i.test(note_) || (f1 && year >= 2000);
-  const axles = rows(['Front', SUSP_NAMES[spec.susp.front]], ['Rear', spec.susp.rearText ?? SUSP_NAMES[spec.susp.rear]], ['Special', note_ && cap(note_)]);
+  const axles = rows(['Front', knownF && SUSP_NAMES[spec.susp.front]], ['Rear', knownR && (spec.susp.rearText ?? SUSP_NAMES[spec.susp.rear])], ['Special', note_ && cap(note_)]);
   const tub = f1 || type === 'proto';
 
   set('lower-control-arm', { description: `A wishbone-shaped link from the ${tub ? 'chassis' : 'subframe'} to the bottom of the upright. Bushes or joints at the inner end let it move up and down; a ball joint at the outer end carries the wheel.`, specs: axles });
@@ -787,14 +803,15 @@ function suspension(c) {
   note('wheel-hub', { how: 'A bearing lets the hub spin while carrying the car\'s weight and cornering loads.', materials: 'Hardened bearing steel and a forged flange.' });
 
   const adaptive = /adaptive|magnet|magneride|hydraulic|hydropneumatic|control/i.test(note_);
-  const inboard = spec.susp.front === 'pushrod' || spec.susp.rear === 'pushrod';
-  const macStrut = spec.susp.front === 'macpherson';
+  const inboard = (knownF && spec.susp.front === 'pushrod') || (knownR && spec.susp.rear === 'pushrod');
+  const macStrut = knownF && spec.susp.front === 'macpherson';
   const frontBars = torsion && /front torsion/i.test(note_);
-  const twins = spec.twin === 'all' ? ' There are two units at each wheel.' : spec.twin === 'rear' ? ' At the rear there are two on each side.' : '';
+  const twin = spec.sourced.has('twin') && spec.twin;
+  const twins = twin === 'all' ? ' There are two units at each wheel.' : twin === 'rear' ? ' At the rear there are two on each side.' : '';
   set('coilover', frontBars
     ? {
         name: 'Front torsion bars, rear coil-overs',
-        description: `At the front, long steel bars that twist as the wheels move do the job of springs, with separate dampers. At the rear, ${spec.twin ? 'two coil springs on each side sit round two dampers' : 'coil springs sit round the dampers'}.`,
+        description: `At the front, long steel bars that twist as the wheels move do the job of springs, with separate dampers. At the rear, ${twin ? 'two coil springs on each side sit round two dampers' : 'coil springs sit round the dampers'}.`,
         specs: rows(['Front spring', 'Torsion bar'], ['Rear spring', 'Coil'], ...axles),
       }
     : torsion
@@ -815,7 +832,7 @@ function suspension(c) {
   const pull = /pull-rod/i.test(note_);
   set('pushrod', {
     name: pull ? 'Push-rods, pull-rods & rockers' : 'Pushrod & rocker',
-    description: `When the wheel rises, a diagonal rod turns a rocker on the chassis, which works a ${torsion ? 'torsion bar and damper' : 'spring and damper'} inside the bodywork. Moving them out of the wheel area cuts the weight that moves with the wheel and frees the airflow.${pull ? ` A pull-rod runs from the top of the upright down to a low rocker: ${note_}.` : ''}`,
+    description: `When the wheel rises, a diagonal rod turns a rocker on the chassis, which works a ${torsion ? 'torsion bar and damper' : 'spring and damper'} inside the bodywork. Moving them out of the wheel area cuts the weight that moves with the wheel and frees the airflow.${pull ? ` A pull-rod runs from the top of the upright down to a low rocker: ${note_}.` : ''}${(spec.susp.front === 'pushrod' && !knownF) || (spec.susp.rear === 'pushrod' && !knownR) ? ' Whether this car uses this layout was not confirmed.' : ''}`,
     specs: axles,
   });
   note('pushrod', { how: 'The shape of the rocker changes how far the spring and damper move for each millimetre of wheel movement, so engineers can tune how the suspension stiffens as it compresses.', materials: tub ? 'Steel or carbon-fibre rods with machined rockers.' : 'Steel or aluminium rods with machined rockers.' });
@@ -823,8 +840,8 @@ function suspension(c) {
   if (spec.rearAxle === 'live') {
     set('trailing-arm', {
       name: spec.leaf ? 'Live axle on leaf springs' : 'Live rear axle & links',
-      description: `A rigid beam carries both rear wheels and the differential, so when one wheel hits a bump the other tilts with it. ${spec.susp.rearText ? `Here: ${spec.susp.rearText.toLowerCase().replace("watt's", "Watt's")}.` : ''}`,
-      specs: rows(['Rear', spec.susp.rearText]),
+      description: `A rigid beam carries both rear wheels and the differential, so when one wheel hits a bump the other tilts with it. ${knownR && spec.susp.rearText ? `Here: ${spec.susp.rearText.toLowerCase().replace("watt's", "Watt's")}.` : ''}`,
+      specs: rows(['Rear', knownR && spec.susp.rearText]),
     });
     note('trailing-arm', { how: 'Links hold the axle fore and aft and stop it twisting; a Watt\'s linkage or lateral rod holds it sideways while letting it move up and down.', materials: 'Steel axle casing and links.', fact: null });
   } else if (spec.rearAxle === 'swing') {
@@ -835,7 +852,7 @@ function suspension(c) {
     });
     note('trailing-arm', { how: 'As the suspension moves, each wheel swings in an arc around the inner pivot, tilting as it goes.', materials: 'Steel tubes and pressings.', fact: null });
   } else {
-    set('trailing-arm', { specs: rows(['Rear', spec.susp.rearText ?? SUSP_NAMES[spec.susp.rear]], ['Spring', 'Torsion bar across the car']) });
+    set('trailing-arm', { specs: knownR ? rows(['Rear', spec.susp.rearText ?? SUSP_NAMES[spec.susp.rear]], ['Spring', 'Torsion bar across the car']) : [] });
   }
 }
 
