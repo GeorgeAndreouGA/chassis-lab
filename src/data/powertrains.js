@@ -963,7 +963,7 @@ export const POWERTRAINS = {
   },
   'ford-gt40-mk2': {
     year: 1966,
-    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 107.5, stroke: 96, cc: 6998, valves: 2, valvetrain: 'ohv', induction: { type: 'na', note: 'a single four-barrel Holley carburettor' }, sump: 'dry', cooling: W, cover: '#4a4d52', code: '7.0 L (427 cu in) V8', power: 'about 360 kW (485 PS)', redline: 6200 },
+    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 107.5, stroke: 96.1, cc: 6997, valves: 2, valvetrain: 'ohv', induction: { type: 'na', note: 'a single four-barrel Holley carburettor' }, sump: 'dry', cooling: W, cover: '#4a4d52', code: '7.0 L (427 cu in) V8', power: 'about 360 kW (485 PS)', redline: 6200 },
     layout: 'mid',
     gearbox: { type: 'manual', gears: 4, pos: 'transaxle', name: '4-speed manual transaxle behind the engine' },
     drive: 'RWD',
@@ -1156,7 +1156,7 @@ export const POWERTRAINS = {
   },
   'shelby-cobra-427': {
     year: 1965,
-    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 107.5, stroke: 96, cc: 6970, valves: 2, valvetrain: 'ohv', induction: { type: 'na', note: 'two Holley four-barrel carburettors' }, sump: 'wet', cooling: W, cover: '#2f5d9b', code: '7.0 L Ford FE V8 (427 "side oiler")', power: '362 kW (485 hp, gross)', torque: '651 Nm at 3,700 rpm (standard tune)', redline: 6000 },
+    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 107.5, stroke: 96.1, cc: 6997, valves: 2, valvetrain: 'ohv', induction: { type: 'na', note: 'two Holley four-barrel carburettors' }, sump: 'wet', cooling: W, cover: '#2f5d9b', code: '7.0 L Ford FE V8 (427 "side oiler")', power: '362 kW (485 hp, gross)', torque: '651 Nm at 3,700 rpm (standard tune)', redline: 6000 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 4, pos: 'behind', name: '4-speed Ford "Toploader" manual' },
     drive: 'RWD',
