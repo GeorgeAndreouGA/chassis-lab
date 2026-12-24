@@ -141,7 +141,7 @@ export const PART_FACTS = {
   'peugeot-205-t16': { ...GROUP_B },
   'ford-rs200': { ...GROUP_B, servo: false },
   'subaru-impreza-wrc': { ...RALLY },
-  'toyota-gr-yaris-wrc': { ...RALLY, fuel: 'efi', diff: 'lsd' },
+  'toyota-gr-yaris-wrc': { ...RALLY, fuel: 'efi', diff: 'lsd', steer: 'hyd' },
 
   'porsche-917k': { ...OLD_PROTO, fuel: 'mech', ign: 'dist', plugs: 2 },
   'porsche-962c': { ...OLD_PROTO, fuel: 'efi' },
@@ -173,6 +173,27 @@ export const PART_FACTS = {
 
 // Car ids per detail: a source gave this car's value.
 const SOURCED = {
+  bore: `
+    porsche-911-gt3 ferrari-sf90 ferrari-f40 ferrari-laferrari lamborghini-revuelto
+    lamborghini-centenario mclaren-720s-spider mclaren-p1 mclaren-senna ford-mustang-shelby-gt500
+    dodge-viper-srt aston-martin-v8-vantage-s audi-r8 bmw-m4-csl porsche-930-turbo
+    porsche-carrera-gt bugatti-chiron nissan-gtr-nismo koenigsegg-one1 pagani-zonda-c12
+    toyota-supra-mk4 toyota-gr-supra chevrolet-corvette-c8 aston-martin-v12-vantage
+    koenigsegg-jesko pagani-huayra ferrari-sf90-xx chevrolet-camaro-zl1 ford-gt
+    dodge-challenger-hellcat honda-nsx mitsubishi-lancer-evo-ix lexus-lfa toyota-ae86
+    ferrari-296-gtb ferrari-488-pista bmw-m3-e46-csl lamborghini-huracan-sto lamborghini-countach
+    lamborghini-miura ferrari-250-gto ferrari-testarossa bmw-m1 lotus-emira
+    mercedes-amg-gt-black-series mercedes-300sl aston-martin-db5 lamborghini-murcielago
+    nissan-silvia-s15 subaru-impreza-wrx-sti honda-s2000 nissan-350z nissan-skyline-r34
+    bugatti-veyron ferrari-enzo porsche-918-spyder lamborghini-aventador-svj mclaren-765lt
+    mercedes-amg-one koenigsegg-agera-r ferrari-f8-tributo mclaren-artura koenigsegg-regera
+    bugatti-divo porsche-718-cayman-gt4 aston-martin-valhalla pagani-utopia ferrari-458-italia
+    mercedes-sls-amg bmw-i8 audi-sport-quattro-s1 lancia-delta-integrale lancia-stratos lancia-037
+    peugeot-205-t16 ford-rs200 toyota-gr-yaris-wrc subaru-impreza-wrc porsche-917k ford-gt40-mk2
+    mclaren-f1-gtr mercedes-clk-gtr porsche-963 jaguar-xjr-9 ferrari-sf23 mclaren-mcl60
+    mercedes-w14 redbull-rb19 ferrari-f2004 mclaren-mp4-4 ferrari-f50 porsche-959
+    lamborghini-diablo jaguar-xj220 jaguar-e-type shelby-cobra-427 chevrolet-corvette-c7-z06
+    maserati-mc20 alfa-romeo-8c alpine-a110`,
   discF: `
     porsche-911-gt3 porsche-930-turbo porsche-carrera-gt porsche-918-spyder porsche-718-cayman-gt4
     porsche-959 ferrari-testarossa ferrari-f40 ferrari-enzo ferrari-f50 ferrari-laferrari
@@ -190,7 +211,7 @@ const SOURCED = {
     mercedes-amg-one mercedes-clk-gtr toyota-supra-mk4 toyota-gr-supra lexus-lfa nissan-gtr-nismo
     nissan-350z nissan-silvia-s15 nissan-skyline-r34 honda-s2000 honda-nsx mazda-rx7 mazda-787b
     mitsubishi-lancer-evo-ix subaru-impreza-wrx-sti lancia-delta-integrale lancia-037 mclaren-f1-gtr
-    ferrari-499p porsche-963 ferrari-sf23 mclaren-mcl60 mercedes-w14 redbull-rb19`,
+    ferrari-499p porsche-963 ferrari-sf23 mclaren-mcl60 mercedes-w14 redbull-rb19 toyota-gr-yaris-wrc`,
   discR: `
     porsche-911-gt3 porsche-930-turbo porsche-carrera-gt porsche-918-spyder porsche-718-cayman-gt4
     porsche-959 ferrari-testarossa ferrari-f40 ferrari-laferrari ferrari-458-italia ferrari-488-pista
@@ -206,7 +227,7 @@ const SOURCED = {
     mercedes-amg-one mercedes-clk-gtr toyota-supra-mk4 toyota-gr-supra lexus-lfa nissan-gtr-nismo
     nissan-350z nissan-silvia-s15 nissan-skyline-r34 honda-s2000 honda-nsx mazda-rx7 mazda-787b
     mitsubishi-lancer-evo-ix subaru-impreza-wrx-sti lancia-delta-integrale lancia-037 mclaren-f1-gtr
-    ferrari-499p porsche-963 ferrari-sf23 mclaren-mcl60 mercedes-w14 redbull-rb19`,
+    ferrari-499p porsche-963 ferrari-sf23 mclaren-mcl60 mercedes-w14 redbull-rb19 toyota-gr-yaris-wrc`,
   pistonF: `
     porsche-911-gt3 porsche-918-spyder lamborghini-revuelto lamborghini-centenario mclaren-senna lamborghini-diablo
     aston-martin-v8-vantage-s nissan-gtr-nismo lexus-lfa honda-nsx mercedes-amg-one

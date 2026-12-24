@@ -931,14 +931,14 @@ export const POWERTRAINS = {
   },
   'toyota-gr-yaris-wrc': {
     year: 2022,
-    engine: { transverse: true, kind: 'inline', cyl: 3, bore: 87.5, stroke: 89.7, cc: 1618, valvetrain: 'dohc', camDrive: 'chain', induction: { type: 'turbo', count: 1, note: 'single turbo, limited by a 36 mm air restrictor' }, sump: 'dry', cooling: W, cover: '#8a8e94', code: '1.6 L turbo inline-3 (G16E-GTS)', power: 'about 285 kW (390 PS) with the hybrid boost', torque: 'about 500 Nm', redline: 8000 },
+    engine: { transverse: true, kind: 'inline', cyl: 4, bore: 83.8, stroke: 72.5, cc: 1600, valvetrain: 'dohc', camDrive: 'chain', induction: { type: 'turbo', count: 1, note: 'single turbo, limited by a 36 mm air restrictor' }, sump: 'dry', cooling: W, cover: '#8a8e94', code: '1.6 L turbo inline-4', power: 'over 370 kW (500 PS) with the hybrid boost', torque: 'over 500 Nm', redline: 8000 },
     layout: 'front',
     gearbox: { type: 'manual', gears: 5, pos: 'behind', name: '5-speed sequential manual' },
     drive: 'AWD',
     awd: 'prop',
     hybrid: { motor: 'on the gearbox', battery: 3.9, batteryPos: 'behind-seats' },
     susp: { front: 'macpherson', rear: 'macpherson', note: 'MacPherson struts at all four corners' },
-    brakes: { front: [370, 4], rear: [355, 4], ceramic: false },
+    brakes: { front: [370, 4], rear: [370, 4], ceramic: false, note: 'tarmac size; 300 mm on gravel' },
     radiators: 'front',
   },
   'porsche-917k': {
@@ -963,7 +963,7 @@ export const POWERTRAINS = {
   },
   'ford-gt40-mk2': {
     year: 1966,
-    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 107.7, stroke: 96, cc: 6998, valves: 2, valvetrain: 'ohv', induction: { type: 'na', note: 'a single four-barrel Holley carburettor' }, sump: 'dry', cooling: W, cover: '#4a4d52', code: '7.0 L (427 cu in) V8', power: 'about 360 kW (485 PS)', redline: 6200 },
+    engine: { kind: 'v', cyl: 8, vAngle: 90, crank: 'cross', bore: 107.5, stroke: 96, cc: 6998, valves: 2, valvetrain: 'ohv', induction: { type: 'na', note: 'a single four-barrel Holley carburettor' }, sump: 'dry', cooling: W, cover: '#4a4d52', code: '7.0 L (427 cu in) V8', power: 'about 360 kW (485 PS)', redline: 6200 },
     layout: 'mid',
     gearbox: { type: 'manual', gears: 4, pos: 'transaxle', name: '4-speed manual transaxle behind the engine' },
     drive: 'RWD',
@@ -1081,7 +1081,7 @@ export const POWERTRAINS = {
   },
   'ferrari-f2004': {
     year: 2004,
-    engine: { camDrive: 'gears', kind: 'v', cyl: 10, vAngle: 90, bore: 96, stroke: 41.4, cc: 2997, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '3.0 L V10 (Tipo 053)', power: 'about 650 kW (880 PS) at 19,000 rpm', redline: 19000 },
+    engine: { camDrive: 'gears', kind: 'v', cyl: 10, vAngle: 90, bore: 98, stroke: 39.75, cc: 2997, valvetrain: 'dohc', induction: { type: 'na' }, sump: 'dry', cooling: W, cover: '#b3121f', code: '3.0 L V10 (Tipo 053)', power: 'about 650 kW (880 PS) at 19,000 rpm', redline: 19000 },
     layout: 'mid',
     gearbox: { type: 'amt', gears: 7, pos: 'transaxle', name: '7-speed semi-automatic gearbox, shifted with paddles' },
     drive: 'RWD',

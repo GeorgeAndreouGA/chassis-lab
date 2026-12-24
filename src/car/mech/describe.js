@@ -172,7 +172,7 @@ function piston(c) {
   set('engine-block', {
     name: `${e.code}: engine block`,
     description: `${blockStory(c)} It sits ${c.where}${turned}.${extra}${stressed}`,
-    specs: rows(['Layout', cylinderName(c)], ['Displacement', e.cc && `${fmt(e.cc)} cc`], ['Bore × stroke', e.bore && `${e.bore} × ${e.stroke} mm`], ['Power', e.power], ['Torque', e.torque], ['Redline', spec.sourced.has('redline') && e.redline && `${fmt(e.redline)} rpm`], ['Lubrication', spec.sourced.has('sump') && (e.sump === 'dry' ? 'Dry sump' : 'Wet sump')], ['Cooling', air ? 'Air' : spec.airBarrels ? 'Air (cylinders), water (heads)' : 'Water']),
+    specs: rows(['Layout', cylinderName(c)], ['Displacement', e.cc && `${fmt(e.cc)} cc`], ['Bore × stroke', spec.sourced.has('bore') && e.bore && `${e.bore} × ${e.stroke} mm`], ['Power', e.power], ['Torque', e.torque], ['Redline', spec.sourced.has('redline') && e.redline && `${fmt(e.redline)} rpm`], ['Lubrication', spec.sourced.has('sump') && (e.sump === 'dry' ? 'Dry sump' : 'Wet sump')], ['Cooling', air ? 'Air' : spec.airBarrels ? 'Air (cylinders), water (heads)' : 'Water']),
   });
   note('engine-block', air
     ? { how: 'Combustion pressure pushes the pistons down inside the cylinders, and the crankcase carries those forces into the main bearings. Each finned cylinder is cooled by air blown over it, with engine oil carrying away much of the heat.', materials: 'Light-alloy crankcase with separate finned cylinder barrels.', fact: null }
@@ -236,11 +236,11 @@ function piston(c) {
   set('pistons', {
     name: `Pistons & connecting rods (${e.cyl})`,
     description: 'The burning mixture pushes each piston down; the connecting rod turns that push into rotation of the crankshaft. Turn the engine on and explode the view to watch the four strokes: intake, compression, power, exhaust.',
-    specs: rows(['Count', `${e.cyl}`], ['Bore', `${e.bore} mm`], ['Stroke', `${e.stroke} mm`]),
+    specs: rows(['Count', `${e.cyl}`], ['Bore', spec.sourced.has('bore') && `${e.bore} mm`], ['Stroke', spec.sourced.has('bore') && `${e.stroke} mm`]),
   });
   set('crankshaft', {
     description: crankStory(c),
-    specs: rows(['Throws', crankThrows(c)], ['Stroke', `${e.stroke} mm`], e.kind === 'v' && e.cyl === 8 && ['Type', e.crank === 'flat' ? 'Flat-plane (180°)' : 'Cross-plane (90°)']),
+    specs: rows(['Throws', crankThrows(c)], ['Stroke', spec.sourced.has('bore') && `${e.stroke} mm`], e.kind === 'v' && e.cyl === 8 && ['Type', e.crank === 'flat' ? 'Flat-plane (180°)' : 'Cross-plane (90°)']),
   });
 
   // cam drive
@@ -889,7 +889,7 @@ function brakes(c) {
       : b.ceramic
         ? 'Carbon-fibre reinforced silicon carbide: much lighter than iron discs, very resistant to fade and long lasting.'
         : "Spins with the wheel. When the pads squeeze it, friction turns the car's motion into heat, which the air flowing round it carries away.",
-    specs: rows(['Front', sizeF && `${ff} mm`], ['Rear', sizeR && `${rf} mm`], ['Material', carbon ? 'Carbon-carbon' : b.ceramic ? 'Carbon-ceramic' : !c.race && 'Iron'], !sizeF && !sizeR && ['Size', 'Not confirmed for this car']),
+    specs: rows(['Front', sizeF && `${ff} mm`], ['Rear', sizeR && `${rf} mm`], ['Material', carbon ? 'Carbon-carbon' : b.ceramic ? 'Carbon-ceramic' : !c.race && 'Iron'], b.note && ['Note', b.note], !sizeF && !sizeR && ['Size', 'Not confirmed for this car']),
   });
   note('brake-disc', carbon
     ? { materials: 'Carbon fibre in a carbon matrix, which keeps its strength at temperatures that would ruin an iron disc.', fact: null }

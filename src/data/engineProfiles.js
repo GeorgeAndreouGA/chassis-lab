@@ -2782,8 +2782,8 @@ export const ENGINE_PROFILES = {
 
   yaris: {
     name: 'Toyota GR Yaris Rally1',
-    engine: '1.6 L turbocharged inline-3 hybrid (Toyota G16E-GTS)',
-    firings: 3,
+    engine: '1.6 L turbocharged inline-4 hybrid',
+    firings: 4,
     cycleRevs: 2,
     idle: 1100,
     redline: 8000,
@@ -2795,11 +2795,11 @@ export const ENGINE_PROFILES = {
     finalDrive: 4.3,
     tyreRadius: 0.345,
     tone: {
-      // a small three-cylinder with a big turbo: a rasping, rapid-fire bark with a
+      // a small turbo four with a big turbo: a rasping, rapid-fire bark with a
       // sharp whistle and the pops and bangs of the anti-lag system
       rolloff: 0.8,
-      uneven: 0.28,
-      halfOrder: 0.14,
+      uneven: 0.16,
+      halfOrder: 0.08,
       drive: 0.74,
       lp: [1100, 7400],
       q: 1.6,

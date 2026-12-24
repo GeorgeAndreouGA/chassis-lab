@@ -165,7 +165,7 @@ export function buildTour({ id, spec, info, present, carName }) {
       text: e.kind === 'rotary'
         ? [sentences(PARTS.rotors?.description, 2), sentences(PARTS['eccentric-shaft']?.description, 2)]
         : [`The engine is pulled apart and running in slow motion. Each of the ${e.cyl} pistons is pushed down by burning fuel; the connecting rods turn that up-and-down push into the crankshaft's rotation.`, sentences(PARTS.crankshaft?.description, 2), e.valvetrain === 'ohv' ? 'One camshaft in the middle of the V opens the valves through pushrods.' : 'The camshafts on top turn at half crank speed and open the valves at exactly the right moment.'],
-      facts: [['Cylinders', e.kind === 'rotary' ? `${e.cyl} rotors` : `${e.cyl}`], ['Bore × stroke', e.bore ? `${e.bore} × ${e.stroke} mm` : null], ['Crank', e.crank ? (e.crank === 'flat' ? 'Flat-plane (180°)' : 'Cross-plane (90°)') : null], ['Valvetrain', { ohv: 'Pushrod (OHV)', sohc: 'SOHC', dohc: 'DOHC' }[e.valvetrain]]].filter((r) => r[1]),
+      facts: [['Cylinders', e.kind === 'rotary' ? `${e.cyl} rotors` : `${e.cyl}`], ['Bore × stroke', spec.sourced.has('bore') && e.bore ? `${e.bore} × ${e.stroke} mm` : null], ['Crank', e.crank ? (e.crank === 'flat' ? 'Flat-plane (180°)' : 'Cross-plane (90°)') : null], ['Valvetrain', { ohv: 'Pushrod (OHV)', sohc: 'SOHC', dohc: 'DOHC' }[e.valvetrain]]].filter((r) => r[1]),
       focus: [moving[0]],
       glow: moving,
       dir: [0.5 * back, 0.6, 0.9],
