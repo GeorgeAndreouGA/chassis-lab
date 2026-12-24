@@ -49,7 +49,7 @@
  * radiators     'front' | 'side' | 'both' | 'rear' | 'none' (air-cooled)
  */
 
-import { PART_FACTS } from './partFacts.js';
+import { PART_FACTS, sourcedFor } from './partFacts.js';
 
 const W = 'water';
 
@@ -128,7 +128,7 @@ export const POWERTRAINS = {
     awd: 'electric',
     hybrid: { motor: 'MGU-K between engine and gearbox', battery: 7.9, batteryPos: 'behind-seats' },
     susp: { front: 'wishbone', rear: 'multilink' },
-    brakes: { front: [398, 6], rear: [360, 4], ceramic: true },
+    brakes: { front: [398, 6], rear: [390, 4], ceramic: true },
     radiators: 'front',
   },
   'lamborghini-centenario': {
@@ -183,7 +183,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed dual-clutch' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone', note: 'RaceActive Chassis Control II, hydraulic' },
-    brakes: { front: [390, 6], rear: [380, 4], ceramic: true },
+    brakes: { front: [390, 6], rear: [390, 4], ceramic: true },
     radiators: 'side',
   },
   'ford-mustang-shelby-gt500': {
@@ -278,7 +278,7 @@ export const POWERTRAINS = {
     drive: 'AWD',
     awd: 'prop',
     susp: { front: 'wishbone', rear: 'multilink' },
-    brakes: { front: [410, 6], rear: [390, 4], ceramic: true },
+    brakes: { front: [390, 6], rear: [380, 4], ceramic: false },
     radiators: 'front',
   },
   'koenigsegg-one1': {
@@ -298,7 +298,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'lst', gears: 9, pos: 'transaxle', name: '9-speed Light Speed Transmission (seven wet clutches)' },
     drive: 'RWD',
     susp: { front: 'pushrod', rear: 'pushrod', note: 'Triplex dampers front and rear' },
-    brakes: { front: [398, 6], rear: [380, 4], ceramic: true },
+    brakes: { front: [410, 6], rear: [395, 4], ceramic: true },
     radiators: 'both',
   },
   'pagani-zonda-c12': {
@@ -308,7 +308,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'manual', gears: 5, pos: 'transaxle', name: '5-speed manual' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone' },
-    brakes: { front: [355, 4], rear: [355, 4], ceramic: false },
+    brakes: { front: [355, 4], rear: [335, 4], ceramic: false },
     radiators: 'side',
   },
   'pagani-huayra': {
@@ -458,7 +458,7 @@ export const POWERTRAINS = {
     awd: 'motors',
     hybrid: { battery: 70, batteryPos: 'behind-seats' },
     susp: { front: 'pushrod', rear: 'pushrod', note: 'three adaptive dampers per axle' },
-    brakes: { front: [400, 6], rear: [380, 6], ceramic: true },
+    brakes: { front: [390, 6], rear: [390, 6], ceramic: true },
     radiators: 'front',
   },
   'dodge-challenger-hellcat': {
@@ -500,7 +500,7 @@ export const POWERTRAINS = {
     awd: 'electric',
     hybrid: { motor: 'direct-drive motor between engine and gearbox, twin-motor unit at the front axle', battery: 1.3, batteryPos: 'tunnel' },
     susp: { front: 'wishbone', rear: 'multilink', note: 'magnetic dampers' },
-    brakes: { front: [380, 6], rear: [360, 4], ceramic: true },
+    brakes: { front: [370, 6], rear: [360, 4], ceramic: false },
     radiators: 'both',
   },
   'mitsubishi-lancer-evo-ix': {
@@ -583,7 +583,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'manual', gears: 5, pos: 'ahead', name: '5-speed manual, gearbox ahead of the engine between the seats' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone', note: 'twin coil-over dampers per rear wheel' },
-    brakes: { front: [300, 4], rear: [284, 4], ceramic: false },
+    brakes: { front: [300, 4], rear: [279, 4], ceramic: false },
     radiators: 'side',
   },
   'lamborghini-miura': {
@@ -633,7 +633,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'manual', gears: 6, pos: 'transaxle', name: '6-speed manual with open gate' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone' },
-    brakes: { front: [370, 4], rear: [350, 2], ceramic: false },
+    brakes: { front: [370, 4], rear: [350, 4], ceramic: false },
     radiators: 'front',
   },
   'mercedes-amg-gt-black-series': {
@@ -677,7 +677,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'manual', gears: 5, pos: 'behind', name: 'ZF 5-speed manual' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'trailing', rearText: "Live axle, trailing links, Watt's linkage", note: 'live rear axle with Watt linkage' },
-    brakes: { front: [292, 2], rear: [276, 2], ceramic: false },
+    brakes: { front: [292, 2], rear: [274, 2], ceramic: false },
     radiators: 'front',
   },
   'lamborghini-murcielago': {
@@ -700,7 +700,7 @@ export const POWERTRAINS = {
     drive: 'AWD',
     awd: 'prop',
     susp: { front: 'macpherson', rear: 'wishbone', note: 'DCCD driver-controlled centre differential' },
-    brakes: { front: [340, 4], rear: [330, 2], ceramic: false },
+    brakes: { front: [330, 4], rear: [305, 2], ceramic: false },
     radiators: 'front',
   },
   'nissan-silvia-s15': {
@@ -710,7 +710,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'manual', gears: 6, pos: 'behind', name: '6-speed manual' },
     drive: 'RWD',
     susp: { front: 'macpherson', rear: 'multilink', note: 'helical limited-slip differential' },
-    brakes: { front: [296, 4], rear: [297, 2], ceramic: false },
+    brakes: { front: [280, 4], rear: [258, 2], ceramic: false },
     radiators: 'front',
   },
   'honda-s2000': {
@@ -838,7 +838,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'dct', gears: 7, pos: 'transaxle', name: '7-speed AMG Speedshift DCT, rear transaxle via a carbon torque tube' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone', note: 'forged aluminium double wishbones front and rear' },
-    brakes: { front: [390, 6], rear: [360, 1], ceramic: false },
+    brakes: { front: [390, 6], rear: [360, 4], ceramic: false },
     radiators: 'front',
   },
   'bmw-i8': {
@@ -851,7 +851,7 @@ export const POWERTRAINS = {
     awd: 'electric',
     hybrid: { motor: 'one motor on the front axle plus a starter-generator on the engine', battery: 11.6, batteryPos: 'tunnel', motors: 2 },
     susp: { front: 'wishbone', rear: 'multilink' },
-    brakes: { front: [340, 4], rear: [345, 1], ceramic: false },
+    brakes: { front: [340, 4], rear: [340, 1], ceramic: false },
     radiators: 'front',
   },
   'lancia-delta-integrale': {
@@ -862,7 +862,7 @@ export const POWERTRAINS = {
     drive: 'AWD',
     awd: 'prop',
     susp: { front: 'macpherson', rear: 'macpherson', note: 'MacPherson struts at all four corners, viscous-coupled centre and Torsen rear differential' },
-    brakes: { front: [284, 2], rear: [251, 1], ceramic: false },
+    brakes: { front: [281, 2], rear: [251, 1], ceramic: false },
     radiators: 'front',
   },
   'audi-sport-quattro-s1': {
@@ -893,7 +893,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'manual', gears: 5, pos: 'transaxle', name: '5-speed ZF manual transaxle' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone', note: 'double wishbones with long-travel rally dampers' },
-    brakes: { front: [300, 4], rear: [280, 2], ceramic: false },
+    brakes: { front: [300, 4], rear: [300, 2], ceramic: false },
     radiators: 'front',
   },
   'peugeot-205-t16': {
@@ -915,7 +915,7 @@ export const POWERTRAINS = {
     drive: 'AWD',
     awd: 'prop',
     susp: { front: 'wishbone', rear: 'wishbone', note: 'double wishbones all round with twin dampers at the rear' },
-    brakes: { front: [300, 4], rear: [280, 2], ceramic: false },
+    brakes: { front: [300, 4], rear: [300, 2], ceramic: false },
     radiators: 'front',
   },
   'subaru-impreza-wrc': {
@@ -978,7 +978,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'manual', gears: 5, pos: 'transaxle', name: '5-speed manual transaxle behind the engine' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone' },
-    brakes: { front: [330, 4], rear: [330, 4], ceramic: false },
+    brakes: { front: [356, 4], rear: [356, 4], ceramic: false },
     radiators: 'side',
   },
   'mclaren-f1-gtr': {
@@ -998,7 +998,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'amt', gears: 6, pos: 'transaxle', name: '6-speed sequential gearbox' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone' },
-    brakes: { front: [380, 6], rear: [355, 4], ceramic: false },
+    brakes: { front: [380, 6], rear: [335, 4], ceramic: false },
     radiators: 'front',
   },
   'ferrari-499p': {
@@ -1022,7 +1022,7 @@ export const POWERTRAINS = {
     drive: 'RWD',
     hybrid: { motor: 'on the gearbox', battery: 1.4, batteryPos: 'behind-seats', text: 'On the rear of the engine sits a standard hybrid unit that all cars of this class must use. It adds a short burst of drive on the way out of corners and charges the battery under braking.' },
     susp: { front: 'pushrod', rear: 'pushrod', note: 'dampers on pushrods, tucked inside the bodywork' },
-    brakes: { front: [380, 6], rear: [355, 4], ceramic: false },
+    brakes: { front: [380, 6], rear: [365, 4], ceramic: false },
     radiators: 'side',
   },
   'jaguar-xjr-9': {
@@ -1171,7 +1171,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'manual', gears: 7, pos: 'transaxle', name: '7-speed manual rear transaxle with rev matching' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone', note: 'transverse composite leaf springs, magnetorheological dampers' },
-    brakes: { front: [394, 6], rear: [388, 4], ceramic: true },
+    brakes: { front: [371, 6], rear: [365, 4], ceramic: false },
     radiators: 'front',
   },
   'maserati-mc20': {
@@ -1191,7 +1191,7 @@ export const POWERTRAINS = {
     gearbox: { type: 'amt', gears: 6, pos: 'transaxle', name: '6-speed automated manual rear transaxle' },
     drive: 'RWD',
     susp: { front: 'wishbone', rear: 'wishbone', note: '' },
-    brakes: { front: [380, 6], rear: [360, 4], ceramic: false },
+    brakes: { front: [380, 6], rear: [360, 4], ceramic: true },
     radiators: 'front',
   },
   'alpine-a110': {
@@ -1218,5 +1218,5 @@ export const GENERIC_POWERTRAIN = {
 };
 
 export function powertrainFor(id) {
-  return { ...(POWERTRAINS[id] ?? GENERIC_POWERTRAIN), ...PART_FACTS[id] };
+  return { ...(POWERTRAINS[id] ?? GENERIC_POWERTRAIN), ...PART_FACTS[id], sourced: sourcedFor(id) };
 }

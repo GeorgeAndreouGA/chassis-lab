@@ -840,7 +840,9 @@ function brakes(c) {
   const b = spec.brakes;
   const [ff, fp] = b.front;
   const [rf, rp] = b.rear;
-  const known = spec.discSize !== false;
+  const sourced = spec.sourced;
+  const sizeF = sourced.has('discF'), sizeR = sourced.has('discR');
+  const potF = sourced.has('pistonF'), potR = sourced.has('pistonR');
   const carbon = !!(f1 || spec.carbonDiscs);
 
   set('brake-booster', spec.servo === false
@@ -851,7 +853,7 @@ function brakes(c) {
     : { how: 'A servo multiplies the pedal force, usually with engine vacuum on older cars; many modern cars use an electric or hydraulic unit.', materials: 'Pressed-metal servo shell with a light-alloy master cylinder.' });
 
   if (b.drum) {
-    set('brake-disc', { name: 'Finned drum brakes', description: 'Before disc brakes, shoes inside a spinning drum pressed outwards against it. These finned drums shed heat well for their day, but fade with repeated hard stops as the drum heats up and expands away from the shoes.', specs: rows(['Front', known && `${ff} mm drums`], ['Rear', known && `${rf} mm drums`]) });
+    set('brake-disc', { name: 'Finned drum brakes', description: 'Before disc brakes, shoes inside a spinning drum pressed outwards against it. These finned drums shed heat well for their day, but fade with repeated hard stops as the drum heats up and expands away from the shoes.', specs: rows(['Front', sizeF && `${ff} mm drums`], ['Rear', sizeR && `${rf} mm drums`]) });
     note('brake-disc', { how: 'Hydraulic cylinders inside the drum push curved shoes outwards. Friction against the drum turns the car\'s motion into heat, which the fins pass to the air.', materials: 'A light-alloy finned drum with an iron friction surface.', fact: null });
     return;
   }
@@ -863,14 +865,14 @@ function brakes(c) {
       : b.ceramic
         ? 'Carbon-fibre reinforced silicon carbide: much lighter than iron discs, very resistant to fade and long lasting.'
         : "Spins with the wheel. When the pads squeeze it, friction turns the car's motion into heat, which the air flowing round it carries away.",
-    specs: rows(['Front', known && `${ff} mm`], ['Rear', known && `${rf} mm`], ['Material', carbon ? 'Carbon-carbon' : b.ceramic ? 'Carbon-ceramic' : !c.race && 'Iron'], !known && ['Size', 'Not confirmed for this car']),
+    specs: rows(['Front', sizeF && `${ff} mm`], ['Rear', sizeR && `${rf} mm`], ['Material', carbon ? 'Carbon-carbon' : b.ceramic ? 'Carbon-ceramic' : !c.race && 'Iron'], !sizeF && !sizeR && ['Size', 'Not confirmed for this car']),
   });
   note('brake-disc', carbon
     ? { materials: 'Carbon fibre in a carbon matrix, which keeps its strength at temperatures that would ruin an iron disc.', fact: null }
     : b.ceramic ? { materials: 'Silicon carbide reinforced with carbon fibre.' } : { materials: 'Usually grey cast iron, which absorbs heat well; many are ventilated with vanes between the two faces.' });
   set('brake-caliper', {
-    description: `A hydraulic clamp straddling the disc. Pressing the pedal pushes fluid into it and pistons press the pads onto both faces of the disc.${known ? '' : ' The piston count shown was not confirmed for this car.'}`,
-    specs: known ? rows(['Front', `${fp}-piston`], ['Rear', `${rp}-piston`]) : [],
+    description: `A hydraulic clamp straddling the disc. Pressing the pedal pushes fluid into it and pistons press the pads onto both faces of the disc.${potF && potR ? '' : potF ? ' The rear piston count was not confirmed for this car, so it is not listed.' : ' The piston counts on the model were not confirmed for this car.'}`,
+    specs: rows(['Front', potF && `${fp}-piston`], ['Rear', potR && `${rp}-piston`]),
   });
   note('brake-caliper', { materials: 'Metal bodies, usually aluminium on performance cars, with sealed pistons.' });
   set('brake-pads', { specs: [] });
