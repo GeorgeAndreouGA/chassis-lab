@@ -147,7 +147,7 @@ export function buildTour({ id, spec, info, present, carName }) {
       kicker: ev ? 'Motors' : 'Engine',
       title: ev ? name('electric-motor') : `${engineLabel(e)}: ${e.code ?? name(h)}`,
       text: [sentences(PARTS[h]?.description, 3), sentences(PART_DETAILS[h]?.how, 2)].filter(Boolean),
-      facts: [['Type', engineLabel(e)], ['Displacement', e.cc ? `${e.cc.toLocaleString('en-GB')} cc` : null], ['Power', e.power], ['Torque', e.torque], ['Redline', !ev && e.redline ? `${e.redline.toLocaleString('en-GB')} rpm` : null]].filter((r) => r[1]),
+      facts: [['Type', engineLabel(e)], ['Displacement', e.cc ? `${e.cc.toLocaleString('en-GB')} cc` : null], ['Power', e.power], ['Torque', e.torque], ['Redline', !ev && spec.sourced.has('redline') && e.redline ? `${e.redline.toLocaleString('en-GB')} rpm` : null]].filter((r) => r[1]),
       focus: [h],
       glow: [h],
       dir: [0.55 * back, 0.85, 0.75],

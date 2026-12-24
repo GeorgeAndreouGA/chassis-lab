@@ -681,7 +681,7 @@ function fuelAndElectrics(c) {
     position = 'Either side of the engine';
   } else if (!spec.sourced.has('tank')) {
     const drawn = spec.tank === 'front' || spec.layout === 'rear' ? 'in the nose' : spec.layout === 'mid' ? 'between the cockpit and the engine' : 'towards the back';
-    where = `The fuel tank. ${spec.layout === 'rear' ? 'Rear-engined cars usually carry it in the nose, but where this car does was not confirmed' : 'Where this car carries it was not confirmed'}; the model shows it ${drawn}.`;
+    where = `The fuel tank. ${spec.layout === 'rear' ? 'Rear-engined cars usually carry it in the nose, but the position on this car was not confirmed' : 'Where this car carries it was not confirmed'}; the model shows it ${drawn}.`;
     position = 'Not confirmed';
   } else if (spec.tank === 'chassis') {
     where = 'The fuel tanks are built into the carbon-fibre chassis.';

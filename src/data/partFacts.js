@@ -162,7 +162,7 @@ export const PART_FACTS = {
   'ferrari-f50': { tank: 'sides', steer: 'none', servo: false, fuel: 'efi', diff: 'lsd', hub: 'centre', stressed: true },
   'porsche-959': { airBarrels: true, twin: 'all', steer: 'hyd', fuel: 'efi', diff: 'ediff', hub: 'centre', awdLink: 'An electronically controlled multi-plate clutch' },
   'lamborghini-diablo': { twin: 'rear', steer: 'hyd', fuel: 'efi', awdLink: 'A viscous coupling' },
-  'jaguar-xj220': { steer: 'power', fuel: 'efi', diff: 'lsd', servo: false },
+  'jaguar-xj220': { steer: 'none', fuel: 'efi', diff: 'lsd', servo: false },
   'jaguar-e-type': { twin: 'rear', shaftLink: true, carbs: 3, fuel: 'carb', ign: 'dist', hub: 'centre', cat: 'none', ac: false },
   'shelby-cobra-427': { carbs: 2, fuel: 'carb', ign: 'dist', hub: 'centre', cat: 'none', ac: false },
   'chevrolet-corvette-c7-z06': { steer: 'elec', diff: 'ediff' },
