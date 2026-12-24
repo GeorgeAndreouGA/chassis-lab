@@ -489,13 +489,14 @@ function driveline(c) {
   const diffText = {
     lsd: ' A mechanical limited-slip unit stops all the drive going to a wheel that loses grip.',
     ediff: ' An electronically controlled limited-slip unit decides how tightly the two wheels are locked together.',
+    limited: ' A limited-slip unit stops all the drive going to a wheel that loses grip.',
     open: ' This is a plain open differential: slip is controlled by braking the spinning wheel instead.',
   }[spec.diff] ?? '';
   const evo = id === 'mitsubishi-lancer-evo-ix';
   set('differential', {
     name: integrated ? 'Rear differential (in the gearbox unit)' : 'Rear differential',
     description: `Turns the drive towards the wheels and lowers the speed by the final-drive ratio. Its gears let the outer wheel turn faster than the inner one in a corner.${evo ? ' Active Yaw Control can push more torque to one rear wheel to help the car turn.' : diffText}`,
-    specs: rows(['Type', evo ? 'Active yaw control' : { lsd: 'Limited-slip', ediff: 'Electronic limited-slip', open: 'Open' }[spec.diff]], ['Drives', awd ? 'Rear axle of an all-wheel-drive car' : 'Rear wheels']),
+    specs: rows(['Type', evo ? 'Active yaw control' : { lsd: 'Limited-slip', ediff: 'Electronic limited-slip', limited: 'Limited-slip', open: 'Open' }[spec.diff]], ['Drives', awd ? 'Rear axle of an all-wheel-drive car' : 'Rear wheels']),
   });
   note('differential', { materials: 'Case-hardened steel gears in a metal housing, running in gear oil.', fact: 'The final-drive ratio multiplies torque one last time before the wheels; it is chosen together with tyre size to set the gearing.' });
   if (across && spec.layout !== 'mid') set('front-differential', { name: 'Front differential', description: 'On this transverse-engined car the front differential is built into the gearbox unit; it splits the drive between the front wheels.', specs: rows(['Front/rear split by', spec.awdLink]) });
@@ -732,13 +733,15 @@ function chassis(c) {
     hyd: ['Hydraulic pressure helps the driver turn the wheels.', 'Hydraulic'],
     eh: ['Hydraulic assistance, with the pressure supplied by an electric pump.', 'Electro-hydraulic'],
     elec: ['An electric motor provides the power assistance.', 'Electric'],
-  }[spec.steer] ?? (!race && year >= 1999 ? ['The steering is power assisted.', 'Power assisted'] : ['', undefined]);
+    power: ['The steering is power assisted.', 'Power assisted'],
+  }[spec.steer] ?? ['', undefined];
+  const box = spec.steerType === 'box' ? 'steering box' : spec.steerType && `${spec.steerType} steering box`;
   set('steering-rack', {
     name: spec.steerType ? 'Steering box & linkage' : 'Steering rack & tie rods',
     description: `${spec.steerType
-      ? `This car steers through a ${spec.steerType} steering box and a linkage rather than a rack; the model shows the linkage in simplified form.`
+      ? `This car steers through a ${box} and a linkage rather than a rack; the model shows the linkage in simplified form.`
       : 'Rack-and-pinion steering: a pinion on the steering shaft meshes with a toothed bar that slides left and right, pushing the tie rods that turn the wheels.'} ${assist[0]}${hasRear ? ' The rear wheels also steer.' : ''}`.trim(),
-    specs: rows(['Type', spec.steerType ? cap(spec.steerType) : 'Rack & pinion'], ['Assistance', assist[1]], hasRear && ['Rear-wheel steering', 'Yes']),
+    specs: rows(['Type', spec.steerType ? (spec.steerType === 'box' ? 'Steering box' : cap(spec.steerType)) : 'Rack & pinion'], ['Assistance', assist[1]], hasRear && ['Rear-wheel steering', 'Yes']),
   });
   note('steering-rack', {
     how: spec.steerType
@@ -773,10 +776,14 @@ function suspension(c) {
   set('knuckle', { description: 'The upright the wheel bearing sits in. The suspension links attach to it, the steering or toe link pulls on its arm, and the brake caliper or backplate bolts to it.', specs: [] });
   note('knuckle', { materials: 'Cast, forged or machined metal.' });
 
-  const hubText = spec.hub === 'centre'
-    ? 'Spins on the wheel bearing inside the upright. The brake disc bolts to it, and a single large centre-lock nut holds the wheel on, which allows very fast wheel changes.'
-    : `Spins on the wheel bearing inside the upright. The brake ${spec.brakes.drum ? 'drum' : 'disc'} and the wheel bolt onto its flange.`;
-  set('wheel-hub', { name: spec.hub === 'centre' ? 'Wheel hub (centre-lock)' : 'Wheel hub', description: hubText, specs: rows(['Fixing', spec.hub === 'centre' ? 'Single centre-lock nut' : spec.hub === 'bolts' ? `${spec.hubBolts ?? 5} studs or bolts` : undefined]) });
+  const fixing = spec.sourced.has('hub') ? spec.hub : undefined;
+  const flange = `Spins on the wheel bearing inside the upright. The brake ${spec.brakes.drum ? 'drum' : 'disc'}`;
+  const hubText = fixing === 'centre'
+    ? `${flange} bolts to it, and a single large centre-lock nut holds the wheel on, which allows very fast wheel changes.`
+    : fixing === 'bolts'
+      ? `${flange} and the wheel bolt onto its flange.`
+      : `${flange} and the wheel are fixed to its flange. How this car's wheels are fastened was not confirmed; the model shows ${spec.hub === 'centre' ? 'a centre nut' : 'studs'}.`;
+  set('wheel-hub', { name: fixing === 'centre' ? 'Wheel hub (centre-lock)' : 'Wheel hub', description: hubText, specs: rows(['Fixing', fixing === 'centre' ? 'Single centre-lock nut' : fixing === 'bolts' ? `${spec.hubBolts ?? 5} studs or bolts` : undefined]) });
   note('wheel-hub', { how: 'A bearing lets the hub spin while carrying the car\'s weight and cornering loads.', materials: 'Hardened bearing steel and a forged flange.' });
 
   const adaptive = /adaptive|magnet|magneride|hydraulic|hydropneumatic|control/i.test(note_);
@@ -847,7 +854,7 @@ function brakes(c) {
 
   set('brake-booster', spec.servo === false
     ? { name: 'Brake master cylinders', description: "There is no servo: the driver's leg does all the work. The pedal pushes the master cylinders, which send hydraulic pressure to the brakes.", specs: rows(['Servo', 'None']) }
-    : { name: 'Brake master cylinder & servo', description: `The pedal pushes a master cylinder, which sends hydraulic pressure down the brake lines to every wheel.${year >= 1975 ? ' A servo (booster) multiplies the driver\'s force.' : ' The model shows a servo, which multiplies the driver\'s force; it was not confirmed for every car of this age.'}`, specs: [] });
+    : { name: 'Brake master cylinder', description: `The pedal pushes a master cylinder, which sends hydraulic pressure down the brake lines to every wheel. ${c.race ? 'The model also shows a servo to boost the pedal; whether this car had one was not confirmed.' : 'Road cars usually add a servo (booster), as the model shows, to multiply the driver\'s force.'}`, specs: [] });
   note('brake-booster', spec.servo === false
     ? { how: 'The pedal\'s leverage and the sizes of the hydraulic pistons are all that multiply the force, which gives very direct feel.', materials: 'Light-alloy cylinders and braided or metal lines.' }
     : { how: 'A servo multiplies the pedal force, usually with engine vacuum on older cars; many modern cars use an electric or hydraulic unit.', materials: 'Pressed-metal servo shell with a light-alloy master cylinder.' });

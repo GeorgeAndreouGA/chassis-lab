@@ -243,7 +243,7 @@ export function buildTour({ id, spec, info, present, carName }) {
       key: 'drive',
       kicker: 'Driveline',
       title: spec.drive === 'AWD' ? 'Power to all four wheels' : 'Power to the rear wheels',
-      text: [sentences(PARTS.differential?.description, 2), spec.drive === 'AWD' ? sentences(PARTS.driveshaft?.description, 2) : 'Half shafts with constant-velocity joints carry the drive from the differential to each wheel while the suspension moves up and down.'],
+      text: [sentences(PARTS.differential?.description, 2), sentences(PARTS[spec.drive === 'AWD' ? 'driveshaft' : 'half-shaft']?.description, 2)],
       facts: [['Driven wheels', spec.drive === 'AWD' ? 'All four' : 'Rear'], ['Differential', PARTS.differential?.specs?.find((s) => s[0] === 'Type')?.[1]]].filter((r) => r[1]),
       focus: [drive[0]],
       glow: drive,
