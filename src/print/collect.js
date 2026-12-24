@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { PARTS } from '../data/parts.js';
 import { buildStand } from './stand.js';
+import { isTyre, splitTyre } from './tyres.js';
 
 /**
  * 3D PRINT: gathers the triangles of the car as it stands, in print space.
@@ -16,8 +17,9 @@ import { buildStand } from './stand.js';
  *
  * What counts: meshes that are on screen (the full-detail model, the wheel style
  * chosen in the configurator, bays under open lids), plus the whole mechanical
- * layer when `mechanical` is set. Floor decals and the dark inner copy of
- * panels are left out.
+ * layer when `mechanical` is set. Without it the brakes and hubs belong to their
+ * wheel. A system isolated in the exploded view does not limit the export. Floor
+ * decals and the dark inner copy of panels are left out.
  */
 
 const SKIP_NAMES = new Set(['panelInner', 'rollingRoad', 'lightFloorFx', 'aeroFx']);
@@ -76,11 +78,27 @@ export function collectPieces(ctx, opts) {
 
     const piece = (key, label, order, color) => {
       let p = pieces.get(key);
-      if (!p) pieces.set(key, (p = { key, label, order, color, chunks: [], count: 0, lo: [Infinity, Infinity, Infinity], hi: [-Infinity, -Infinity, -Infinity] }));
+      if (!p) pieces.set(key, (p = { key, label, order, color, tally: new Map(), chunks: [], count: 0, lo: [Infinity, Infinity, Infinity], hi: [-Infinity, -Infinity, -Infinity] }));
       return p;
     };
+    // where a material goes: its piece, and the colour it adds there
+    const into = (color, key, label, order) => ({ p: piece(key, label, order, color), color });
+    // cars with a livery have no paint of their own: their whole shell is the body
+    const painted = !!model.info?.runtime?.materials?.paint;
+    let hasFull = false;
+    anchors.root.traverse((o) => o.userData.lod === 'full' && (hasFull = true));
+    // wheels with no tyre material of their own (tyres.js)
+    const bare = new Set();
+    for (const [group, id] of cornerOf) {
+      let named = false;
+      group.traverse((o) => {
+        if (o.isMesh && onScreen(o) && [o.material].flat().some((m) => isTyre(m, M))) named = true;
+      });
+      if (!named) bare.add(id);
+    }
+    // (a tyre is partly cut out of its wheel, so picking the tyre reads the wheel)
+    const wanted = (key) => !opts.keys || opts.keys.has(key) || (key.startsWith('wheel') && opts.keys.has(`tyre${key.slice(5)}`));
 
-    const dryBox = new THREE.Box3();
     const mesh = new THREE.Matrix4();
     const inst = new THREE.Matrix4();
     const box = new THREE.Box3();
@@ -95,8 +113,8 @@ export function collectPieces(ctx, opts) {
 
       // which piece each material of this mesh goes to
       const target = mats.map((m) => classify(o, m));
-      if (!opts.glass) for (let i = 0; i < target.length; i++) if (target[i]?.key === 'glass') target[i] = null;
-      if (opts.keys) for (let i = 0; i < target.length; i++) if (target[i] && !opts.keys.has(target[i].key)) target[i] = null;
+      if (!opts.glass) for (let i = 0; i < target.length; i++) if (target[i]?.p.key === 'glass') target[i] = null;
+      for (let i = 0; i < target.length; i++) if (target[i] && !wanted(target[i].p.key)) target[i] = null;
       if (target.every((t) => !t)) return;
 
       const count = o.isInstancedMesh ? o.count : 1;
@@ -117,6 +135,13 @@ export function collectPieces(ctx, opts) {
       }
     });
 
+    for (const id of cornerOf.values()) cutTyre(id);
+    // four wheels, one colour (models often give each wheel its own material)
+    const rims = [...pieces.values()].filter((p) => p.key.startsWith('wheel'));
+    const shared = new Map();
+    for (const p of rims) for (const [color, n] of p.tally) shared.set(color, (shared.get(color) ?? 0) + n);
+    for (const p of rims) p.tally = shared;
+    if (opts.keys) for (const key of pieces.keys()) if (!opts.keys.has(key)) pieces.delete(key);
     if (opts.axles) addAxles(piece, toPrint, opts);
 
     const list = [...pieces.values()]
@@ -124,7 +149,9 @@ export function collectPieces(ctx, opts) {
       .sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
     for (const p of list) {
       p.tris = opts.dry ? null : concat(p.chunks, p.count * 9);
+      p.color = mainColor(p.tally, p.key === 'body' && !painted) ?? p.color;
       delete p.chunks;
+      delete p.tally;
       if (p.tris) bounds(p.tris, p.lo, p.hi);
     }
     const lo = [Infinity, Infinity, Infinity];
@@ -145,10 +172,12 @@ export function collectPieces(ctx, opts) {
 
     // ---------------------------------------------------------------------
     function onScreen(o) {
+      if (hasFull && o.userData.lod === 'lite') return false; // never both detail levels
       for (let p = o; p; p = p.parent) {
         // the whole mechanical layer on request, even where the view hides it
         if (opts.mechanical && (p === anchors.mechanical || p.parent === anchors.mechanical)) return true;
-        if (!p.visible) return false;
+        // hidden by "isolate system" (car/exploded.js): still part of the car
+        if (!p.visible && !p.userData.isoHidden) return false;
         if (p === anchors.root) return true;
       }
       return false;
@@ -164,24 +193,29 @@ export function collectPieces(ctx, opts) {
       if (skipMaterial(m)) return null;
       const glass = m === M.glass || (m.transparent && m.opacity < 0.6);
       const root = parts.resolve(o);
-      const color = colorOf(m);
+      const window_ = () => into(FIXED.glass.color, 'glass', FIXED.glass.label, FIXED.glass.order);
       if (root && root === holder) {
-        if (glass) return piece('glass', FIXED.glass.label, FIXED.glass.order, FIXED.glass.color);
-        if (lightNames.has(m.name)) return piece('lights', FIXED.lights.label, FIXED.lights.order, FIXED.lights.color);
-        if (m === M.paint) return piece('body', FIXED.body.label, FIXED.body.order, color);
-        return piece('trim', FIXED.trim.label, FIXED.trim.order, '#3b3d42');
+        if (glass) return window_();
+        if (lightNames.has(m.name)) return into(FIXED.lights.color, 'lights', FIXED.lights.label, FIXED.lights.order);
+        if (m === M.paint) return into(ctx.state.get('paintColor'), 'body', FIXED.body.label, FIXED.body.order);
+        // a livery: its colours are read from the texture where the surface is
+        if (!painted) return { ...into(colorOf(m), 'body', FIXED.body.label, FIXED.body.order), livery: m };
+        return into('#3b3d42', 'trim', FIXED.trim.label, FIXED.trim.order);
       }
       if (root && pivots.has(root)) {
         const k = pivots.get(root);
-        if (glass) return piece('glass', FIXED.glass.label, FIXED.glass.order, FIXED.glass.color);
-        return piece(k, labels[k] ?? k, FIXED[k].order, ctx.state.get('paintColor'));
+        if (glass) return window_();
+        return into(painted ? ctx.state.get('paintColor') : colorOf(m), k, labels[k] ?? k, FIXED[k].order);
       }
-      if (root && cornerOf.has(root)) {
-        const id = cornerOf.get(root);
-        const tyre = m === M.tyre || /tyre|tire|rubber/i.test(m.name ?? '');
-        return tyre
-          ? piece(`tyre${id}`, `Tyre (${SIDE[id]})`, 20 + order4(id), '#202124')
-          : piece(`wheel${id}`, `Wheel (${SIDE[id]})`, 10 + order4(id), colorOf(m));
+      // a wheel, or (without the mechanical layer) the brake and hub inside it
+      let corner = root && cornerOf.get(root);
+      if (!corner && !opts.mechanical && root?.userData.partId) {
+        for (let p = root.parent; p && !corner; p = p.parent) corner = cornerOf.get(p);
+      }
+      if (corner) {
+        return isTyre(m, M)
+          ? into('#202124', `tyre${corner}`, `Tyre (${SIDE[corner]})`, 20 + order4(corner))
+          : into(colorOf(m), `wheel${corner}`, `Wheel (${SIDE[corner]})`, 10 + order4(corner));
       }
       if (root && root.userData.partId) {
         let key = mechNames.get(root);
@@ -196,10 +230,42 @@ export function collectPieces(ctx, opts) {
           mechNames.set(root, key);
           piece(key, label, 100, colorOf(m));
         }
-        return pieces.get(key);
+        return { p: pieces.get(key), color: colorOf(m) };
       }
-      for (let p = o; p; p = p.parent) if (p.name === 'steeringWheel') return piece('steering', FIXED.steering.label, FIXED.steering.order, '#26272b');
-      return piece('other', FIXED.other.label, FIXED.other.order, colorOf(m));
+      for (let p = o; p; p = p.parent) if (p.name === 'steeringWheel') return into('#26272b', 'steering', FIXED.steering.label, FIXED.steering.order);
+      return into(colorOf(m), 'other', FIXED.other.label, FIXED.other.order);
+    }
+
+    /** Moves the tyre out of a wheel piece, where its material did not say so. */
+    function cutTyre(id) {
+      const wheel = pieces.get(`wheel${id}`);
+      if (!wheel?.count) return;
+      const make = () => piece(`tyre${id}`, `Tyre (${SIDE[id]})`, 20 + order4(id), '#202124');
+      if (opts.dry) {
+        // only the list and the sizes: the tyre is what sets them
+        if (!bare.has(id)) return;
+        const tyre = make();
+        tyre.count = Math.ceil(wheel.count / 2);
+        grow(tyre, wheel.lo, wheel.hi);
+        return;
+      }
+      const spin = anchors.corners[id].spin;
+      const centre = spin.getWorldPosition(new THREE.Vector3()).applyMatrix4(toPrint);
+      const axis = new THREE.Vector3(0, 0, 1).applyQuaternion(spin.getWorldQuaternion(new THREE.Quaternion()));
+      axis.transformDirection(toPrint);
+      const named = pieces.get(`tyre${id}`);
+      const cut = splitTyre(concat(wheel.chunks, wheel.count * 9), centre.toArray(), axis.toArray(), named?.chunks ?? []);
+      if (!cut.tyre.length) return;
+      wheel.chunks = [cut.rim];
+      wheel.count = cut.rim.length / 9;
+      const tyre = make();
+      tyre.chunks.push(cut.tyre);
+      tyre.count += cut.tyre.length / 9;
+      // one texture for both would leave the rim tyre-black: call it alloy then
+      for (const [color, n] of wheel.tally) {
+        const { r, g, b } = new THREE.Color(color);
+        if (0.21 * r + 0.72 * g + 0.07 * b < 0.02) (wheel.tally.delete(color), wheel.tally.set('#9ea2a9', (wheel.tally.get('#9ea2a9') ?? 0) + n));
+      }
     }
 
     function addTriangles(geo, mats, target, mtx, dry) {
@@ -211,18 +277,18 @@ export function collectPieces(ctx, opts) {
       const flip = mtx.determinant() < 0;
       const e = mtx.elements;
       for (const g of groups) {
-        const t = target[g.materialIndex ?? 0];
-        if (!t) continue;
+        const hit = target[g.materialIndex ?? 0];
+        if (!hit) continue;
+        const t = hit.p;
         const a0 = Math.max(start, g.start);
         const a1 = Math.min(end, g.start + g.count);
         const n = Math.max(0, Math.floor((a1 - a0) / 3));
         if (!n) continue;
         t.count += n;
         if (dry) {
-          // a dry run only measures: the mesh's box is close enough
-          if (!geo.boundingBox) geo.computeBoundingBox();
-          dryBox.copy(geo.boundingBox).applyMatrix4(mtx);
-          grow(t, dryBox.min.toArray(), dryBox.max.toArray());
+          // a dry run only measures, but from the real points: the box of a
+          // turned wheel would claim more bed than the wheel needs
+          measure(t, pos, index, a0, a0 + n * 3, e);
           continue;
         }
         const out = new Float32Array(n * 9);
@@ -240,6 +306,10 @@ export function collectPieces(ctx, opts) {
           }
         }
         t.chunks.push(out);
+        // the colour that covers most of a piece's surface is the piece's colour
+        if (!hit.livery || !tallyLivery(t.tally, hit.livery, geo.attributes.uv, index, a0, out)) {
+          t.tally.set(hit.color, (t.tally.get(hit.color) ?? 0) + area(out));
+        }
       }
     }
   }
@@ -297,6 +367,108 @@ export function collectPieces(ctx, opts) {
   }
 }
 
+/** Grows a piece's bounds by the vertices a0…a1 of a mesh placed with matrix elements e. */
+function measure(b, pos, index, a0, a1, e) {
+  const whole = a0 === 0 && a1 === (index ? index.count : pos.count);
+  const n = whole ? pos.count : a1 - a0;
+  for (let i = 0; i < n; i++) {
+    const vi = whole ? i : index ? index.getX(a0 + i) : a0 + i;
+    const x = pos.getX(vi);
+    const y = pos.getY(vi);
+    const z = pos.getZ(vi);
+    for (let k = 0; k < 3; k++) {
+      const v = e[k] * x + e[4 + k] * y + e[8 + k] * z + e[12 + k];
+      if (v < b.lo[k]) b.lo[k] = v;
+      if (v > b.hi[k]) b.hi[k] = v;
+    }
+  }
+}
+
+function area(t) {
+  let sum = 0;
+  for (let i = 0; i < t.length; i += 9) {
+    const ux = t[i + 3] - t[i], uy = t[i + 4] - t[i + 1], uz = t[i + 5] - t[i + 2];
+    const vx = t[i + 6] - t[i], vy = t[i + 7] - t[i + 1], vz = t[i + 8] - t[i + 2];
+    sum += Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2;
+  }
+  return sum;
+}
+
+/**
+ * The colour covering most of a piece. On a livery the team colour is what one
+ * expects the print to be, not the larger black floor and carbon: a strong
+ * colour, or failing that a light one, wins once it covers a real share.
+ */
+function mainColor(tally, livery) {
+  let list = [...tally];
+  if (livery) {
+    const total = list.reduce((sum, [, n]) => sum + n, 0);
+    const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const strong = ([hex]) => {
+      const c = rgb(hex);
+      const max = Math.max(...c);
+      return max > 60 && (max - Math.min(...c)) / max > 0.45;
+    };
+    const light = ([hex]) => Math.max(...rgb(hex)) >= 150;
+    for (const test of [strong, light]) {
+      const some = list.filter(test);
+      if (some.reduce((sum, [, n]) => sum + n, 0) > 0.08 * total) {
+        list = some;
+        break;
+      }
+    }
+  }
+  let best = null;
+  for (const entry of list) if (!best || entry[1] > best[1]) best = entry;
+  return best?.[0];
+}
+
+/**
+ * Adds the colours a textured surface really shows (sampled at each triangle's
+ * middle, weighted by its area) to a tally. False when there is nothing to read.
+ */
+function tallyLivery(tally, material, uv, index, a0, tris) {
+  const image = material.map && texels(material.map);
+  if (!image || !uv) return false;
+  const { data, width, height } = image;
+  material.map.updateMatrix(); // quantized models shift their UVs through the texture
+  const at = new THREE.Vector2();
+  const bins = new Map(); // coarse colour → [area, r, g, b]
+  for (let t = 0; t < tris.length / 9; t++) {
+    let u = 0;
+    let v = 0;
+    for (let c = 0; c < 3; c++) {
+      const vi = index ? index.getX(a0 + t * 3 + c) : a0 + t * 3 + c;
+      u += uv.getX(vi) / 3;
+      v += uv.getY(vi) / 3;
+    }
+    at.set(u, v).applyMatrix3(material.map.matrix);
+    u = at.x;
+    v = at.y;
+    const x = Math.min(width - 1, Math.floor((u - Math.floor(u)) * width));
+    let y = Math.min(height - 1, Math.floor((v - Math.floor(v)) * height));
+    if (material.map.flipY) y = height - 1 - y;
+    const i = (y * width + x) * 4;
+    const key = ((data[i] >> 6) << 4) | ((data[i + 1] >> 6) << 2) | (data[i + 2] >> 6);
+    let bin = bins.get(key);
+    if (!bin) bins.set(key, (bin = [0, 0, 0, 0]));
+    const a = area(tris.subarray(t * 9, t * 9 + 9));
+    bin[0] += a;
+    bin[1] += data[i] * a;
+    bin[2] += data[i + 1] * a;
+    bin[3] += data[i + 2] * a;
+  }
+  const tint = material.color;
+  const color = new THREE.Color();
+  for (const [n, r, g, b] of bins.values()) {
+    if (!n) continue;
+    color.setRGB(r / n / 255, g / n / 255, b / n / 255, THREE.SRGBColorSpace).multiply(tint);
+    const hex = `#${color.getHexString()}`;
+    tally.set(hex, (tally.get(hex) ?? 0) + n);
+  }
+  return true;
+}
+
 function order4(id) {
   return ['FL', 'FR', 'RL', 'RR'].indexOf(id);
 }
@@ -304,9 +476,44 @@ function order4(id) {
 function colorOf(m) {
   const c = m.color;
   if (!c) return '#9a9ca1';
-  // textured materials often carry a white base colour: print them mid grey
+  const texture = m.map && averageColor(m.map);
+  if (texture) return `#${texture.clone().multiply(c).getHexString()}`;
+  // a texture that cannot be read, on a white base: print it mid grey
   if (m.map && c.r > 0.95 && c.g > 0.95 && c.b > 0.95) return '#8a8d93';
   return `#${c.getHexString()}`;
+}
+
+const images = new WeakMap(); // texture → ImageData | null
+/** A small readable copy of a texture, or null (compressed or missing image). */
+function texels(map) {
+  if (!images.has(map)) {
+    let data = null;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 256;
+      const g = canvas.getContext('2d', { willReadFrequently: true });
+      g.drawImage(map.image, 0, 0, 256, 256);
+      data = g.getImageData(0, 0, 256, 256);
+    } catch {
+      /* not an image the canvas can draw */
+    }
+    images.set(map, data);
+  }
+  return images.get(map);
+}
+
+/** The mean colour of a texture, so 3MF parts of a textured car get its real colours. */
+function averageColor(map) {
+  const image = texels(map);
+  if (!image) return null;
+  const px = image.data;
+  const sum = [0, 0, 0, 0];
+  for (let i = 0; i < px.length; i += 4) {
+    for (let k = 0; k < 3; k++) sum[k] += px[i + k] * px[i + 3];
+    sum[3] += px[i + 3];
+  }
+  if (!sum[3]) return null;
+  return new THREE.Color().setRGB(sum[0] / sum[3] / 255, sum[1] / sum[3] / 255, sum[2] / sum[3] / 255, THREE.SRGBColorSpace);
 }
 
 function concat(chunks, n) {

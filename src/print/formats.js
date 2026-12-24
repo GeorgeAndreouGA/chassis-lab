@@ -331,12 +331,14 @@ export function stl(meshes, title = 'Chassis Lab') {
 }
 
 /**
- * 3MF package: one object per mesh, each with its own colour (basematerials), all
- * placed on one build plate. Slicers (Bambu Studio, PrusaSlicer, Cura) open the
- * objects as separate parts, so each can get its own filament.
- * @param objects [{ name, color '#rrggbb', pos, idx }]
+ * 3MF package: one mesh per object, each with its own colour (basematerials).
+ * Several meshes are grouped as the components of one object, so slicers (Bambu
+ * Studio, PrusaSlicer, Cura) keep them together and each part can get its own
+ * filament.
+ * @param objects [{ name, color '#rrggbb', pos, idx }] centred on x/y, on z = 0
+ * @param opts.center [x, y] mm: where on the plate (3MF keeps positions)
  */
-export async function threeMF(objects, { title = 'Chassis Lab', designer = 'Chassis Lab' } = {}) {
+export async function threeMF(objects, { title = 'Chassis Lab', designer = 'Chassis Lab', center } = {}) {
   const enc = new TextEncoder();
   const parts = [];
   let chunk = '';
@@ -367,9 +369,15 @@ export async function threeMF(objects, { title = 'Chassis Lab', designer = 'Chas
     for (let k = 0; k < t.length; k += 3) out(`<triangle v1="${t[k]}" v2="${t[k + 1]}" v3="${t[k + 2]}"/>\n`);
     out('</triangles>\n</mesh>\n</object>\n');
   });
-  out('</resources>\n<build>\n');
-  objects.forEach((o, i) => out(`<item objectid="${i + 2}"/>\n`));
-  out('</build>\n</model>\n');
+  let top = 2;
+  if (objects.length > 1) {
+    top = objects.length + 2;
+    out(`<object id="${top}" type="model" name="${esc(title)}">\n<components>\n`);
+    objects.forEach((o, i) => out(`<component objectid="${i + 2}"/>\n`));
+    out('</components>\n</object>\n');
+  }
+  const at = center ? ` transform="1 0 0 0 1 0 0 0 1 ${num(center[0])} ${num(center[1])} 0"` : '';
+  out(`</resources>\n<build>\n<item objectid="${top}"${at}/>\n</build>\n</model>\n`);
   parts.push(enc.encode(chunk));
 
   return zip([

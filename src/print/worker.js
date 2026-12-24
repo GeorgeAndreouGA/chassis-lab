@@ -1,5 +1,7 @@
 import { solidify } from './solid.js';
-import { weld, placeOnBed, stl, threeMF, zip, compact, dropDuplicateFaces, splitNonManifold, checkClosed } from './formats.js';
+import { weld, placeOnBed, stl, threeMF, zip, compact, checkClosed } from './formats.js';
+import { simplifyClosed, dropSpecks } from './clean.js';
+import { thinAxis, fitBed } from './printers.js';
 import { MeshoptSimplifier } from 'meshoptimizer';
 
 /**
@@ -7,7 +9,7 @@ import { MeshoptSimplifier } from 'meshoptimizer';
  * page (and the Pi) stays responsive while a car is turned into a print.
  *
  * in:  { pieces: [{ key, label, color, tris }], opts: { format, solid, voxel, maxVoxels,
- *        whole, base, title, scale, pose } }
+ *        whole, base, title, scale, pose, bed: [x, y, z] mm, printer: name } }
  * out: { type: 'progress', f, text } … then { type: 'done', blob, name, stats } or { type: 'error', message }
  */
 self.onmessage = async ({ data }) => {
@@ -24,7 +26,7 @@ const say = (f, text) => self.postMessage({ type: 'progress', f, text });
 
 async function run(pieces, o) {
   const ext = o.format === '3mf' ? '3mf' : 'stl';
-  const stats = { triangles: 0, files: 0, voxel: null, size: null, open: 0, over: 0 };
+  const stats = { triangles: 0, files: 0, voxel: null, size: null, open: 0, over: 0, joined: 0, loose: 0 };
 
   /** One piece (or the merged car) → indexed mesh, solid or as modelled. */
   const build = async (tris, f0, f1, label) => {
@@ -32,27 +34,24 @@ async function run(pieces, o) {
     const m = solidify(tris, {
       voxel: o.voxel,
       maxVoxels: o.maxVoxels,
+      // one car must be one piece; a single part only closes short gaps (the
+      // trim file holds seats, mirrors and the like, which are apart by design)
+      join: { maxGap: o.whole ? Infinity : 4 },
       progress: (f) => say(f0 + (f1 - f0) * 0.8 * f, `${label}: making it solid`),
     });
     stats.voxel = Math.max(stats.voxel ?? 0, m.voxel);
+    stats.joined += m.joined;
+    stats.loose += m.loose;
     if (!m.idx.length) return m;
     // flat areas come out of the voxels as millions of tiny triangles: merge them
     // while keeping every point within a few hundredths of a millimetre
     // (well under what a printer resolves)
     say(f0 + (f1 - f0) * 0.85, `${label}: simplifying`);
     await MeshoptSimplifier.ready;
-    const [idx] = MeshoptSimplifier.simplify(m.idx, m.pos, 3, 0, Math.min(0.05, m.voxel * 0.15), ['ErrorAbsolute']);
-    // where the simplifier squeezed a thin wall flat or pinched two walls together,
-    // put the surface right again (slicers would flag those edges)
-    const flat = compact({ pos: m.pos, idx: dropDuplicateFaces(idx) });
-    let fixed = splitNonManifold(flat);
-    if (fixed !== flat) fixed = compact(fixed);
-    let c = checkClosed(fixed);
-    if (c.open && fixed.idx !== flat.idx) {
-      // a pinch the split could not untangle: a pinched edge beats a hole
-      fixed = flat;
-      c = checkClosed(flat);
-    }
+    let fixed = simplifyClosed(MeshoptSimplifier, m, Math.min(0.05, m.voxel * 0.15), m.voxel);
+    const kept = dropSpecks(fixed);
+    if (kept !== fixed) fixed = compact(kept);
+    const c = checkClosed(fixed);
     stats.open += c.open;
     stats.over += c.over;
     return { pos: fixed.pos, idx: fixed.idx, voxel: m.voxel };
@@ -62,7 +61,8 @@ async function run(pieces, o) {
     stats.triangles += objects.reduce((n, m) => n + m.idx.length / 3, 0);
     stats.files++;
     if (ext === 'stl') return [stl(objects, title)];
-    return threeMF(objects, { title });
+    // 3MF keeps positions: put the print in the middle of the plate
+    return threeMF(objects, { title, center: o.bed && [o.bed[0] / 2, o.bed[1] / 2] });
   };
 
   if (o.whole) {
@@ -86,7 +86,7 @@ async function run(pieces, o) {
         return { ...weld(p.tris), name: p.label, color: p.color };
       });
     }
-    stats.size = placeOnBed(objects);
+    stats.size = turnToBed(objects, placeOnBed(objects), o.bed);
     say(0.88, `Writing ${ext.toUpperCase()}`);
     const data = await write(objects, o.title);
     return { blob: new Blob(data, { type: mime(ext) }), name: `${o.base}.${ext}`, stats };
@@ -94,10 +94,11 @@ async function run(pieces, o) {
 
   // every part: one file per piece, each centred on its own bed, in one zip
   const entries = [];
+  const over = [];
   const lines = [
     `${o.title} — printable parts`,
     `Scale 1:${o.scale}, millimetres, Z up. Pose: ${o.pose}.`,
-    o.solid ? 'Each part is a closed solid (watertight), ready to slice. Flat parts (doors, lids, wheels) are laid flat on the bed.' : 'Parts are the original model surfaces: they may need a repair pass (most slicers do it on import).',
+    o.solid ? 'Each part is a closed solid (watertight), ready to slice. Flat parts (doors, lids, wheels) are laid flat on the bed. Parts made of separate pieces (trim: seats, mirrors) need supports.' : 'Parts are the original model surfaces: they may need a repair pass (most slicers do it on import).',
     '',
   ];
   for (const [i, p] of pieces.entries()) {
@@ -108,12 +109,14 @@ async function run(pieces, o) {
     p.tris = null;
     if (!m.idx.length) continue;
     layFlat(m);
-    const size = placeOnBed([m]);
+    const size = turnToBed([m], placeOnBed([m]), o.bed);
+    if (o.bed && !fitBed(size, o.bed).fits) over.push(p.label);
     const file = `${String(i + 1).padStart(2, '0')}-${slug(p.label)}.${ext}`;
     const data = await write([{ ...m, name: p.label, color: p.color }], `${o.title} - ${p.label}`);
     entries.push({ name: file, data, store: ext === '3mf' });
     lines.push(`${file}  ${p.label}  ${size.map((v) => v.toFixed(1)).join(' × ')} mm`);
   }
+  if (over.length) lines.push('', `Too big for ${o.printer} at this scale: ${over.join(', ')}.`);
   entries.push({ name: 'README.txt', data: new TextEncoder().encode(lines.join('\n') + '\n') });
   say(0.95, 'Packing the zip');
   const data = await zip(entries);
@@ -133,9 +136,8 @@ function layFlat({ pos }) {
       if (pos[i + k] > hi[k]) hi[k] = pos[i + k];
     }
   }
-  const d = hi.map((v, k) => v - lo[k]);
-  const thin = d[0] < d[1] ? 0 : 1;
-  if (d[thin] > 0.6 * d[2]) return;
+  const thin = thinAxis(hi.map((v, k) => v - lo[k]));
+  if (thin < 0) return;
   for (let i = 0; i < pos.length; i += 3) {
     const x = pos[i], y = pos[i + 1], z = pos[i + 2];
     if (thin === 1) {
@@ -146,6 +148,19 @@ function layFlat({ pos }) {
       pos[i + 2] = x;
     }
   }
+}
+
+/** A quarter turn on the plate when that is the only way it fits. Returns the size. */
+function turnToBed(meshes, size, bed) {
+  if (!bed || !fitBed(size, bed).turned) return size;
+  for (const { pos } of meshes) {
+    for (let i = 0; i < pos.length; i += 3) {
+      const x = pos[i];
+      pos[i] = -pos[i + 1];
+      pos[i + 1] = x;
+    }
+  }
+  return [size[1], size[0], size[2]];
 }
 
 function mime(ext) {
