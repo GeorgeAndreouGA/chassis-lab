@@ -88,6 +88,21 @@ const yearOf = (info, spec) => Number(String(info?.years ?? '').match(/\d{4}/)?.
 
 // ---------------------------------------------------------------- tour
 
+// What the disc is made of, or null when that was not confirmed: race cars use
+// all sorts of materials, so only a known carbon one is named.
+function discKind(spec) {
+  const b = spec.brakes ?? {};
+  if (b.drum) return 'drum';
+  if (spec.type === 'f1' || spec.carbonDiscs) return 'carbon';
+  if (b.ceramic) return 'ceramic';
+  return spec.type && spec.type !== 'road' ? null : 'iron';
+}
+
+// Only the brake details a source gave for this car (see partFacts.js).
+function brakeFact([mm, pistons] = [], sourced, end, drum) {
+  return [sourced.has(`disc${end}`) && `${mm} mm${drum ? ' drums' : ''}`, !drum && sourced.has(`piston${end}`) && `${pistons}-piston`].filter(Boolean).join(', ');
+}
+
 export function buildTour({ id, spec, info, present, carName }) {
   const has = (x) => present.has(x);
   const pick = (...ids) => ids.filter(has);
@@ -132,7 +147,7 @@ export function buildTour({ id, spec, info, present, carName }) {
       kicker: ev ? 'Motors' : 'Engine',
       title: ev ? name('electric-motor') : `${engineLabel(e)}: ${e.code ?? name(h)}`,
       text: [sentences(PARTS[h]?.description, 3), sentences(PART_DETAILS[h]?.how, 2)].filter(Boolean),
-      facts: [['Type', engineLabel(e)], ['Displacement', e.cc ? `${e.cc.toLocaleString('en-GB')} cc` : null], ['Power', e.power], ['Torque', e.torque], ['Redline', !ev && e.redline ? `${e.redline.toLocaleString('en-GB')} rpm` : null]].filter((r) => r[1]),
+      facts: [['Type', engineLabel(e)], ['Displacement', e.cc ? `${e.cc.toLocaleString('en-GB')} cc` : null], ['Power', e.power], ['Torque', e.torque], ['Redline', !ev && spec.sourced.has('redline') && e.redline ? `${e.redline.toLocaleString('en-GB')} rpm` : null]].filter((r) => r[1]),
       focus: [h],
       glow: [h],
       dir: [0.55 * back, 0.85, 0.75],
@@ -150,7 +165,7 @@ export function buildTour({ id, spec, info, present, carName }) {
       text: e.kind === 'rotary'
         ? [sentences(PARTS.rotors?.description, 2), sentences(PARTS['eccentric-shaft']?.description, 2)]
         : [`The engine is pulled apart and running in slow motion. Each of the ${e.cyl} pistons is pushed down by burning fuel; the connecting rods turn that up-and-down push into the crankshaft's rotation.`, sentences(PARTS.crankshaft?.description, 2), e.valvetrain === 'ohv' ? 'One camshaft in the middle of the V opens the valves through pushrods.' : 'The camshafts on top turn at half crank speed and open the valves at exactly the right moment.'],
-      facts: [['Cylinders', e.kind === 'rotary' ? `${e.cyl} rotors` : `${e.cyl}`], ['Bore × stroke', e.bore ? `${e.bore} × ${e.stroke} mm` : null], ['Crank', e.crank ? (e.crank === 'flat' ? 'Flat-plane (180°)' : 'Cross-plane (90°)') : null], ['Valvetrain', { ohv: 'Pushrod (OHV)', sohc: 'SOHC', dohc: 'DOHC' }[e.valvetrain]]].filter((r) => r[1]),
+      facts: [['Cylinders', e.kind === 'rotary' ? `${e.cyl} rotors` : `${e.cyl}`], ['Bore × stroke', spec.sourced.has('bore') && e.bore ? `${e.bore} × ${e.stroke} mm` : null], ['Crank', e.crank ? (e.crank === 'flat' ? 'Flat-plane (180°)' : 'Cross-plane (90°)') : null], ['Valvetrain', { ohv: 'Pushrod (OHV)', sohc: 'SOHC', dohc: 'DOHC' }[e.valvetrain]]].filter((r) => r[1]),
       focus: [moving[0]],
       glow: moving,
       dir: [0.5 * back, 0.6, 0.9],
@@ -228,7 +243,7 @@ export function buildTour({ id, spec, info, present, carName }) {
       key: 'drive',
       kicker: 'Driveline',
       title: spec.drive === 'AWD' ? 'Power to all four wheels' : 'Power to the rear wheels',
-      text: [sentences(PARTS.differential?.description, 2), spec.drive === 'AWD' ? sentences(PARTS.driveshaft?.description, 2) : 'Half shafts with constant-velocity joints carry the drive from the differential to each wheel while the suspension moves up and down.'],
+      text: [sentences(PARTS.differential?.description, 2), sentences(PARTS[spec.drive === 'AWD' ? 'driveshaft' : 'half-shaft']?.description, 2)],
       facts: [['Driven wheels', spec.drive === 'AWD' ? 'All four' : 'Rear'], ['Differential', PARTS.differential?.specs?.find((s) => s[0] === 'Type')?.[1]]].filter((r) => r[1]),
       focus: [drive[0]],
       glow: drive,
@@ -256,14 +271,15 @@ export function buildTour({ id, spec, info, present, carName }) {
 
   const susp = pick('coilover', 'lower-control-arm', 'upper-control-arm', 'pushrod', 'anti-roll-bar', 'trailing-arm');
   if (susp.length) {
-    const [fName, fWhy] = SUSP[spec.susp?.front] ?? SUSP.wishbone;
-    const [rName] = SUSP[spec.susp?.rear] ?? SUSP.multilink;
+    // the model draws a layout for every car; only confirmed ones are named
+    const [fName, fWhy] = (spec.sourced.has('suspF') && SUSP[spec.susp?.front]) || [null, null];
+    const rName = spec.sourced.has('suspR') ? spec.susp?.rearText ?? SUSP[spec.susp?.rear]?.[0] : null;
     stops.push({
       key: 'suspension',
       kicker: 'Suspension',
-      title: `${fName} at the front`,
-      text: [fWhy, `At the rear: ${spec.susp?.rearText ?? rName.toLowerCase()}.${spec.susp?.note ? ` Special hardware: ${spec.susp.note}.` : ''} The springs hold the car up; the dampers stop it bouncing.`],
-      facts: [['Front', fName], ['Rear', spec.susp?.rearText ?? rName]],
+      title: fName ? `${fName} at the front` : 'Springs and dampers',
+      text: [fWhy, `${rName ? `At the rear: ${spec.susp?.rearText ?? rName.toLowerCase()}. ` : ''}${spec.susp?.note ? `Special hardware: ${spec.susp.note}. ` : ''}The springs hold the car up; the dampers stop it bouncing.`].filter(Boolean),
+      facts: [['Front', fName], ['Rear', rName]].filter((r) => r[1]),
       focus: [susp[0]],
       glow: susp,
       dir: [0.5, 0.3, 1],
@@ -275,19 +291,21 @@ export function buildTour({ id, spec, info, present, carName }) {
   const brk = pick('brake-disc', 'brake-caliper', 'brake-pads');
   if (brk.length) {
     const b = spec.brakes ?? {};
+    const kind = discKind(spec);
     stops.push({
       key: 'brakes',
       kicker: 'Brakes',
-      title: b.drum ? 'Finned drum brakes' : b.ceramic ? 'Carbon-ceramic brakes' : 'Steel disc brakes',
+      title: { drum: 'Finned drum brakes', carbon: 'Carbon racing brakes', ceramic: 'Carbon-ceramic brakes', iron: 'Iron disc brakes' }[kind] ?? 'Disc brakes',
       text: [
         sentences(PARTS['brake-disc']?.description, 2),
-        b.drum
-          ? 'Drum brakes press shoes outwards against a spinning drum. The fins shed heat, but they still fade on long descents, which is why discs took over.'
-          : b.ceramic
-            ? 'The discs are carbon-fibre reinforced silicon carbide: about half the weight of steel, and they shrug off heat that would make steel discs fade.'
-            : 'Iron discs: heavy, but cheap, quiet and good at soaking up heat.',
+        {
+          drum: 'Drum brakes press shoes outwards against a spinning drum. The fins shed heat, but they still fade on long descents, which is why discs took over.',
+          carbon: 'Carbon discs and pads are very light and keep working at temperatures that would ruin iron ones.',
+          ceramic: 'The discs are carbon-fibre reinforced silicon carbide: about half the weight of steel, and they shrug off heat that would make steel discs fade.',
+          iron: 'Iron discs: heavy, but cheap, quiet and good at soaking up heat.',
+        }[kind] ?? 'The pads squeeze the discs and turn speed into heat, which the air carries away.',
       ],
-      facts: [['Front', b.front ? `${b.front[0]} mm${b.drum ? ' drums' : ''}, ${b.front[1]}-piston` : null], ['Rear', b.rear ? `${b.rear[0]} mm, ${b.rear[1]}-piston` : null], ['Disc', b.drum ? 'Drum' : b.ceramic ? 'Carbon-ceramic' : 'Iron']].filter((r) => r[1]),
+      facts: [['Front', brakeFact(b.front, spec.sourced, 'F', b.drum)], ['Rear', brakeFact(b.rear, spec.sourced, 'R', b.drum)], ['Disc', { drum: 'Drum', carbon: 'Carbon-carbon', ceramic: 'Carbon-ceramic', iron: 'Iron' }[kind]]].filter((r) => r[1]),
       focus: [brk[0]],
       glow: brk,
       dir: [0.35, 0.25, 1],
@@ -389,15 +407,21 @@ export function buildQuiz({ spec, info, present, carName, count = 10 }) {
     add(pre(choice(inductionLabel(ind), ['Naturally aspirated', 'Supercharged', 'Turbocharged (1 turbo)', 'Turbocharged (2 turbos)', 'Turbocharged (4 turbos)']), { kind: 'induction', prompt: `How does its engine get its air?`, explain: ind.type === 'na' ? 'No turbo or supercharger: it breathes at atmospheric pressure and makes its power with size and revs.' : `${inductionLabel(ind)}${ind.note ? `: ${ind.note}` : ''}. Forcing more air in lets more fuel burn on every stroke.` }));
     if (e.crank && e.kind === 'v' && e.cyl === 8) add(pre(choice(e.crank === 'flat' ? 'Flat-plane (180°)' : 'Cross-plane (90°)', ['Flat-plane (180°)', 'Cross-plane (90°)']), { kind: 'crank', prompt: 'Which crankshaft does its V8 use?', explain: e.crank === 'flat' ? 'Flat-plane: the crank pins are 180° apart, like two four-cylinder engines on one crank. Lighter and revs higher, with a shrieking exhaust note.' : 'Cross-plane: the pins are 90° apart. Smoother, with the classic V8 burble from its uneven firing order on each bank.' }));
     if (e.valvetrain) add(pre(choice({ ohv: 'Pushrods (cam in the block)', sohc: 'One overhead camshaft per head', dohc: 'Two overhead camshafts per head' }[e.valvetrain], ['Pushrods (cam in the block)', 'One overhead camshaft per head', 'Two overhead camshafts per head']), { kind: 'valvetrain', prompt: 'How are its valves worked?', explain: e.valvetrain === 'ohv' ? 'A single camshaft deep in the V works every valve through pushrods and rockers, which keeps the engine short and low.' : `Overhead camshafts work the valves directly from the top of the engine, which lets it rev higher.` }));
-    if (e.sump) add(pre(choice(e.sump === 'dry' ? 'Dry sump with a separate oil tank' : 'Wet sump (oil pan under the engine)', ['Dry sump with a separate oil tank', 'Wet sump (oil pan under the engine)']), { kind: 'sump', prompt: 'How is its engine oil stored?', explain: e.sump === 'dry' ? 'A dry sump pumps oil to a separate tank, so it cannot slosh away from the pickup in hard corners, and the engine can sit lower.' : 'A wet sump keeps the oil in a pan under the crankshaft: simple, light and cheap.' }));
+    if (e.sump && spec.sourced.has('sump')) add(pre(choice(e.sump === 'dry' ? 'Dry sump with a separate oil tank' : 'Wet sump (oil pan under the engine)', ['Dry sump with a separate oil tank', 'Wet sump (oil pan under the engine)']), { kind: 'sump', prompt: 'How is its engine oil stored?', explain: e.sump === 'dry' ? 'A dry sump pumps oil to a separate tank, so it cannot slosh away from the pickup in hard corners, and the engine can sit lower.' : 'A wet sump keeps the oil in a pan under the crankshaft: simple, light and cheap.' }));
   } else {
     add(pre(choice('Electric motors, no engine', ENGINE_POOL), { kind: 'engine', prompt: `What drives the ${car}?`, explain: sentences(PARTS['electric-motor']?.description, 2) }));
   }
   add(pre(choice(spec.drive === 'AWD' ? 'All four wheels' : 'Rear wheels only', ['All four wheels', 'Rear wheels only', 'Front wheels only']), { kind: 'drive', prompt: 'Which wheels does the engine drive?'.replace('the engine', ev ? 'its motors' : 'the engine'), explain: spec.drive === 'AWD' ? 'All four: more grip to put the power down out of slow corners and in the wet.' : 'The rear wheels: the front ones only steer, and weight shifts onto the rears when it accelerates.' }));
   add(pre(choice(GEARBOX[spec.gearbox.type], Object.values(GEARBOX)), { kind: 'gearbox', prompt: 'What kind of gearbox does it have?', explain: `${spec.gearbox.name}. ${GEARBOX_WHY[spec.gearbox.type] ?? ''}` }));
-  const b = spec.brakes ?? {};
-  add(pre(choice(b.drum ? 'Drum brakes' : b.ceramic ? 'Carbon-ceramic discs' : 'Iron (steel) discs', ['Drum brakes', 'Carbon-ceramic discs', 'Iron (steel) discs']), { kind: 'brakes', prompt: 'What are its brakes?', explain: b.drum ? 'Finned drums: discs were still rare on road cars then.' : b.ceramic ? 'Carbon-ceramic discs: about half the weight of iron and they resist fade.' : 'Iron discs: heavy but cheap and good at soaking up heat.' }));
-  const sf = SUSP[spec.susp?.front];
+  const kind = discKind(spec);
+  const BRAKES = {
+    drum: ['Drum brakes', 'Finned drums: discs were still rare on road cars then.'],
+    carbon: ['Carbon-carbon racing discs', 'Carbon discs with carbon pads: very light, and at their best when very hot.'],
+    ceramic: ['Carbon-ceramic discs', 'Carbon-ceramic discs: about half the weight of iron and they resist fade.'],
+    iron: ['Iron (steel) discs', 'Iron discs: heavy but cheap and good at soaking up heat.'],
+  };
+  if (kind) add(pre(choice(BRAKES[kind][0], Object.values(BRAKES).map((x) => x[0])), { kind: 'brakes', prompt: 'What are its brakes?', explain: BRAKES[kind][1] }));
+  const sf = spec.sourced.has('suspF') && SUSP[spec.susp?.front];
   if (sf) add(pre(choice(sf[0], Object.values(SUSP).map((s) => s[0])), { kind: 'susp', prompt: 'What front suspension does it use?', explain: sf[1] }));
 
   // ---- numbers ----

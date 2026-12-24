@@ -180,7 +180,7 @@ function updateInfo(style, size, carId) {
     const car = carId ? powertrainFor(carId) : null;
     info.specs = [['Wheels', 'Factory fitment']];
     if (car?.type === 'f1') info.specs.push(['Rim size', car.year >= 2022 ? '18 in' : '13 in']);
-    if (car?.hub === 'centre') info.specs.push(['Fixing', 'Single centre-lock nut']);
+    if (car?.hub === 'centre' && car.sourced.has('hub')) info.specs.push(['Fixing', 'Single centre-lock nut']);
     return;
   }
   info.description = `${s.label}: ${s.info} The tyre's outer diameter stays the same at every rim size, so a bigger rim means a lower, stiffer sidewall: sharper steering, but a harsher ride.`;
