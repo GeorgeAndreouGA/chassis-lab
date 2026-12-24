@@ -62,12 +62,16 @@ built on open and disposed on close. The rig gets `setPhoto()` (free limits),
 meshes as they stand (full-detail model, chosen wheel style, open bays, optionally the
 whole mechanical layer) into print space (mm, Z up) and groups them into pieces by the
 part registry (body split by material into body / windows / lamps / trim, doors and lids,
-wheels and tyres per corner, each mechanical part). `print/worker.js` turns the pieces
+wheels and tyres per corner, each mechanical part; `print/tyres.js` cuts the tyre off a
+wheel where the materials do not tell them apart). `print/worker.js` turns the pieces
 into files off the main thread: `print/solid.js` makes a closed solid (distance field on a
-voxel grid, outside-air flood fill, marching cubes, Taubin smoothing) that is then
-simplified with meshoptimizer, after which `formats.js` drops twin faces and splits pinched
-edges (nudging the copies 4 µm apart so slicers do not weld them back); `print/formats.js`
-writes binary STL, 3MF and ZIP. `print/stand.js` builds the display stand + nameplate
+voxel grid, outside-air flood fill, marching cubes, Taubin smoothing). Before the surface
+is extracted `print/clean.js` struts loose pieces onto the rest and removes specks; after
+it, it simplifies with meshoptimizer without pinching thin walls (locking the vertices
+around a pinch and trying again), and `formats.js` drops twin faces and splits any pinched
+edge left (nudging the copies 4 µm apart so slicers do not weld them back).
+`print/formats.js` writes binary STL, 3MF and ZIP. `print/printers.js` holds the printer
+build volumes and the lay-flat and bed-fit rules shared by the panel and the worker. `print/stand.js` builds the display stand + nameplate
 (font loaded lazily). **New
 meshes that are not part of the car** (floor decals, glows) must use an additive or
 `visible: false` material, or a name in `SKIP_NAMES`, or they end up in prints.
