@@ -4,8 +4,8 @@
 .print-btn.active { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
 
 .print-card {
-  position: fixed; z-index: 5; top: 84px; right: 16px; width: min(440px, calc(100% - 32px));
-  max-height: calc(100% - 110px); display: flex; flex-direction: column;
+  position: fixed; z-index: 5; top: calc(var(--bar-bottom, 76px) + 8px); right: 16px; width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - var(--bar-bottom, 76px) - 34px); display: flex; flex-direction: column;
   border: 1px solid var(--glass-border); border-radius: var(--radius); background-color: rgba(16, 18, 24, 0.95);
 }
 .print-card[hidden] { display: none; }

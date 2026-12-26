@@ -54,6 +54,7 @@ export function createLearn(app, { rig, car, setView }) {
   btn.hidden = true;
   btn.setAttribute('aria-haspopup', 'dialog');
   btn.setAttribute('aria-label', 'Learn: guided tour and quiz');
+  btn.title = 'Learn: guided tour and quiz (Q)';
   btn.innerHTML =
     '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v6"/></svg><span>Learn</span>';
   const topbar = document.querySelector('.topbar');

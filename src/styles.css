@@ -30,6 +30,16 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
 .logo::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--accent); }
 .views { display: flex; gap: 4px; flex-wrap: wrap; }
 
+/* Desktop windows too narrow for every label: icons only (names stay in the tooltips),
+   then the logo without its text, so the bar stays on one row. */
+@media (max-width: 1700px) {
+  body:not(.touch) .topbar { column-gap: 8px; }
+  body:not(.touch) .topbar :is(.print-btn, .about-btn, .photo-btn, .aero-btn, .lab-btn, .ar-btn-top, .learn-btn) span { display: none; }
+}
+@media (max-width: 1400px) {
+  body:not(.touch) .brand > div { display: none; }
+}
+
 button { font: inherit; color: inherit; cursor: pointer; }
 .views button, .seg button, .tab, .btn {
   background: transparent; border: 1px solid transparent; border-radius: 9px; padding: 6px 11px; font-size: 13px; color: var(--muted);
@@ -38,7 +48,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .views button:hover, .seg button:hover, .tab:hover, .btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
 .views button.active, .seg button.active, .tab.active { color: var(--accent); background: var(--accent-soft); border-color: rgba(79, 195, 255, 0.35); }
 
-.panel { top: 92px; right: 16px; width: 300px; max-height: calc(100% - 160px); display: flex; flex-direction: column; overflow: hidden; }
+/* --bar-bottom follows the top bar (main.js), so nothing sits under it if it still wraps. */
+.panel { top: calc(var(--bar-bottom, 76px) + 16px); right: 16px; width: 300px; max-height: calc(100% - var(--bar-bottom, 76px) - 84px); display: flex; flex-direction: column; overflow: hidden; }
 .panel-tabs { display: flex; gap: 2px; padding: 8px; border-bottom: 1px solid var(--glass-border); flex-wrap: wrap; }
 .tab { padding: 6px 9px; font-size: 12px; }
 .panel-body { overflow-y: auto; padding: 4px 14px 14px; }
@@ -94,7 +105,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Credits (licensed 3D models) */
 .credits-card {
-  position: fixed; top: 84px; right: 16px; width: min(420px, calc(100% - 32px)); max-height: calc(100% - 120px); overflow: auto;
+  position: fixed; top: calc(var(--bar-bottom, 76px) + 8px); right: 16px; width: min(420px, calc(100% - 32px)); max-height: calc(100% - var(--bar-bottom, 76px) - 44px); overflow: auto;
   padding: 16px 18px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius); font-size: 13px; z-index: 5;
 }
 .credits-card[hidden] { display: none; }
