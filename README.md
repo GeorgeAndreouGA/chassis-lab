@@ -84,8 +84,8 @@ changed live in the app.
 - **Real cars:** detailed 3D models, scaled to real size. On every car the doors,
   the hood or frunk and the trunk or engine cover open on hinges (where the model
   has them), each the way the real car's do: ordinary doors, Lamborghini scissor
-  doors, McLaren / LaFerrari / Nevera butterfly doors, Koenigsegg dihedral doors
-  Huayra, 300 SL and Valkyrie gullwings. The wheels spin and steer, the steering wheel
+  doors, McLaren / LaFerrari / Nevera butterfly doors, Koenigsegg dihedral doors,
+  300 SL and Valkyrie gullwings. The wheels spin and steer, the steering wheel
   turns, and the lamps light up. Logos and badges are removed.
 - **Luxury garage:** the car sits on a turntable in a showroom garage with a
   matte honed-porcelain floor (no floor reflections), a hexagonal LED ceiling light, walnut slat and

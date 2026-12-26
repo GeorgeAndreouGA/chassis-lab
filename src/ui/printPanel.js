@@ -41,6 +41,7 @@ export function createPrintPanel(topbar, app) {
   btn.hidden = true;
   btn.setAttribute('aria-haspopup', 'dialog');
   btn.setAttribute('aria-label', '3D print this car');
+  btn.title = '3D print (P)';
   btn.innerHTML =
     '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 7h16v6H4z"/><path d="M8 13v6h8v-6"/><path d="M9 7V4h6v3"/><path d="M11 16h2"/></svg><span>3D print</span>';
   const about = topbar.querySelector('.about-btn');

@@ -326,6 +326,12 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
+// Cards and the panel hang below the top bar, however tall the window makes it.
+const topbarEl = document.querySelector('.topbar');
+new ResizeObserver(() => {
+  if (topbarEl.offsetHeight) document.documentElement.style.setProperty('--bar-bottom', `${topbarEl.offsetTop + topbarEl.offsetHeight}px`);
+}).observe(topbarEl, { box: 'border-box' });
+
 // ---------- the car model arrives async ----------
 const hub = createCarHub(document.querySelector('.topbar'), loadManifest, { device, landing });
 addLabLinks(new URLSearchParams(location.search).get('car')); // Compare / Spec charts pages, in the hub header

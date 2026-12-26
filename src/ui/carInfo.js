@@ -14,6 +14,7 @@ export function createCarInfo(topbar, loadManifest, { bus, device }) {
   btn.className = 'btn about-btn';
   btn.setAttribute('aria-haspopup', 'dialog');
   btn.setAttribute('aria-label', 'About this car');
+  btn.title = 'About this car (C)';
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="currentColor"/></svg><span>About</span>';
   const picker = topbar.querySelector('.car-picker');
   if (picker) picker.after(btn);
